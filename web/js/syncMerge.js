@@ -337,13 +337,13 @@ export function planSync(local, files, me) {
         if (table === 'my_memo') {
           const c = conflicts.get(k);
           if (c) {
-            // 이미 충돌로 묻기로 한 메모: 다른 기기 쪽은 가장 늦게 고친 글로
-            if (o.updated_at > c.other.updated_at) Object.assign(c, { other: o, device: f.device });
+            // 이미 충돌로 묻기로 한 메모: 한 번만 묻는다. 다른 기기 쪽 글과 vv는 끝에서 정한다(askedConflict)
+            c.cands.push({ row: o, device: f.device });
             continue;
           }
           choice = memoSync(m, o);
           if (choice === CONFLICT) {
-            conflicts.set(k, { key: k, local: m, other: o, device: f.device });
+            conflicts.set(k, { key: k, local: m, cands: [{ row: o, device: f.device }] });
             continue;
           }
           // 내 것을 그대로 두어도 vv에는 다른 쪽 항목을 더한다(그래야 다음에 '다 아는 것'이 된다)
@@ -379,7 +379,23 @@ export function planSync(local, files, me) {
       }
     }
   }
-  return { puts, conflicts: [...conflicts.values()], taken, memosByBook };
+  return { puts, conflicts: [...conflicts.values()].map(askedConflict), taken, memosByBook };
+}
+
+/**
+ * 같은 메모로 여러 기기와 충돌했을 때 묻는 하나(sync-format 5절 '여러 기기의 같은 충돌은 한 번만 묻는다', 앱 MemoConflict.combine).
+ * 다른 기기 쪽은 가장 늦게 고친 글(같으면 먼저 합친 파일). vv는 그 글과 같은 글(지움 포함)을 가진 기기들의 큰 값으로 둔다:
+ * 예전에는 보인 기기 하나의 vv만 넣어, 같은 글을 가진 다른 기기들과 다음 동기화에서 또 물을 수 있었다(앱이 2026-11-29 찾음).
+ * 글이 다른 기기의 vv는 넣지 않는다(보지 못한 글을 '다 안다'고 하면 잃는다). 그 기기는 다음 동기화에서 다시 묻는다
+ */
+function askedConflict({ key, local, cands }) {
+  let best = cands[0];
+  for (const x of cands) if (x.row.updated_at > best.row.updated_at) best = x;
+  if (cands.length === 1) return { key, local, other: best.row, device: best.device };
+  const text = memoText(best.row);
+  const vv = cands.filter((x) => memoText(x.row) === text)
+    .reduce((acc, x) => maxVv(acc, effectiveVv(x.row.vv, x.row.updated_at)), {});
+  return { key, local, other: { ...best.row, vv }, device: best.device };
 }
 
 const sortVv = (vv) => Object.fromEntries(Object.entries(vv).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
