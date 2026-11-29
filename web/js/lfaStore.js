@@ -48,19 +48,61 @@ export async function deleteLfa(url) {
 }
 
 /**
- * 서버 목록에 없는 주소의 보관본을 지운다. 서버 목록에서 역본을 빼면 웹에서는 고를 수 없게 되므로
- * 남은 파일은 자리만 차지한다. 주소가 바뀐 역본의 옛 파일도 여기서 지워진다
+ * 서버 목록에 없는 주소의 보관본을 정리한다. 서버 목록에서 역본을 빼면 웹에서는 고를 수 없게 되므로
+ * 남은 파일은 자리만 차지한다(지운다).
+ * 단, 주소만 바뀐 역본(파일 이름이 같은 주소가 목록에 있음)은 새 주소로 옮긴다. 2026-11-30 다운로드 집계를 위해
+ * 목록의 모든 주소를 github.io → 집계 Worker로 바꾸는데, 예전처럼 지우면 모든 사용자가 역본을 다시 받아야 하고 집계도 튄다.
+ * 옮기기가 끝나야 '받음' 표시가 맞으므로 부르는 쪽은 기다린 뒤 cachedUrls를 읽는다
  * @param {string[]} keepUrls 서버 목록의 주소들
  */
 export async function pruneLfa(keepUrls) {
   const cache = await openCache();
   if (!cache) return;
+  const { move, drop } = planPrune((await cache.keys()).map((req) => req.url), keepUrls);
+  for (const [from, to] of move) {
+    try {
+      const res = await cache.match(from);
+      if (res) await cache.put(to, new Response(await res.blob(), { headers: { 'Content-Type': 'application/zip' } }));
+    } catch (e) {
+      // 공간 부족 등. 옛 것을 지우고 넘어간다(열 때 새 주소에서 다시 받는다)
+      console.warn('lfa move failed', from, e);
+    }
+    await cache.delete(from);
+  }
+  for (const url of drop) await cache.delete(url);
+}
+
+/**
+ * 보관본 정리 계획(Cache Storage 없이 계산만, 테스트 대상).
+ * @param {string[]} cached 보관 키들(브라우저가 고친 꼴의 주소)
+ * @param {string[]} keepUrls 서버 목록의 주소들
+ * @returns {{move: [string, string][], drop: string[]}} move: [옛 주소, 새 주소], drop: 지울 주소
+ */
+export function planPrune(cached, keepUrls) {
   // 보관 키(req.url)는 브라우저가 고친 꼴이라(공백 → %20 등) 같은 꼴로 바꿔 비교한다
   const keep = new Set();
-  for (const u of keepUrls) { try { keep.add(new URL(u).href); } catch { /* 깨진 주소는 무시 */ } }
-  for (const req of await cache.keys()) {
-    if (!keep.has(req.url)) await cache.delete(req);
+  const byName = new Map(); // 파일 이름(소문자) → 목록 주소. 서버 파일 이름에 대문자가 섞여 있다(korHKJV.lfa)
+  for (const u of keepUrls) {
+    try {
+      const href = new URL(u).href;
+      keep.add(href);
+      byName.set(fileName(href), href);
+    } catch { /* 깨진 주소는 무시 */ }
   }
+  const have = new Set(cached);
+  const move = [], drop = [];
+  for (const url of cached) {
+    if (keep.has(url)) continue;
+    const to = byName.get(fileName(url));
+    // 새 주소에 이미 보관본이 있으면 옛 것만 지운다
+    if (to && !have.has(to)) { move.push([url, to]); have.add(to); }
+    else drop.push(url);
+  }
+  return { move, drop };
+}
+
+function fileName(href) {
+  try { return new URL(href).pathname.split('/').pop().toLowerCase(); } catch { return ''; }
 }
 
 async function openCache() {
