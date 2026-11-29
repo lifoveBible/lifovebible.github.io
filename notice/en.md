@@ -1,22 +1,21 @@
-<!-- 2026-11-20 -->
+<!-- 2026-11-29 -->
 
-## Version 7.5.2 has been released!
+## Version 7.6.0 has been released!
 
-- New app icon: a book with a bookmark
-- Bookmarks, History, My Highlights, My Memos and Reading Statistics now look like the reading screen (they follow its background color, text color and text size)
-- Search in My Memos: results narrow as you type, matching the memo text and the verse location (such as the book name)
-- My Highlights shows each verse in your highlight style (underline, highlighter or text color)
-- Reading Statistics shows progress bars
-- Fixed multi-line memos showing only their first line in the list
-- Fixed My Memos ignoring the menu button position setting
-- The FAQ is updated from the server without an app update
-- New open-book icon for the audio notification
-- Fixed the audio notification not appearing in one-column view on Android 8 or later
-- 'Status/Title Bars' is disabled while Full screen reading is on (Android 11 or later)
-- Fixed text-to-speech in two-column comparison reading other versions in the left column with the first version's voice: only the first version is read now
-- Auto scroll: shorter wait on a new chapter (it now waits until you've read down to where text-to-speech places the current verse, instead of a third of the screen)
-- Auto scroll now starts at 30 lines per minute by default (a speed you already used is kept)
-- Auto scroll keeps its lines-per-minute speed when you pinch to change the text size
+- Much improved memos
+  - Create memo books to keep separate notes for copying out Scripture, translation, sermon notes and more (handy for writing memos on the text with the S Pen on Samsung Ultra phones)
+  - The memo editor now shows the verse and the verses around it while you write
+  - New option for copying out or translating: press Enter to save and go straight to the next verse
+- Better data restore with a new 'Merge' option (the default): keeps your current data and adds records that are only in the backup or were changed later in the backup. For memos with different content, you choose this phone, the backup, or both. 'Replace' keeps your current bookmarks if the backup has none. Backups from very old versions (before 7.4.0) can now be restored. A backup made by a newer version of the app keeps your current data and asks you to update. The app backs up automatically right after an update, before changing the data structure
+- Long-press a verse for "Report Text Error": opens an email with the verse and version filled in, so you can describe what is wrong
+- Cleaner widget settings: the verse to show (random or chosen) and the look are shown separately, with Cancel and Create Widget buttons at the bottom. You are told if you create one without choosing a verse. Tapping the widget opens the verse it shows (it used to open the book list)
+- Chapter audio for other versions can play from the mp3 folder too: put files like mp3/<version code>/01_1.mp3 and they play instead of text-to-speech
+- Fixed the ≡ menu opening with no items on e-ink devices: on ONYX BOOX and similar devices the menu opens as a still list. Turn it on or off in Settings > Menu Settings > E-ink Menu
+- History, Bookmarks and Last Read (↻) now remember the verse at the top of the screen (they used to open about one screen further down)
+- Fixed search results, History and Bookmarks going to the wrong verse in two-column comparison
+- Search fixes: searching one book with no search word showed the whole book, and searching for a symbol such as "?" closed the app
+- Fixed verses after several missing verses in a row showing one place off
+- Fixed newly downloaded versions not appearing in the Other Version and Comparison lists right away
 
 ## New commentaries and cross-references
 
