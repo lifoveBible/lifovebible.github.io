@@ -355,6 +355,7 @@ const STRINGS = {
     syncFileReplaceConfirm: (name) => `${name}: 이 기기에 이미 있습니다. 받으면 드라이브의 것으로 바꿉니다. 받을까요?`, // 6b 동기화 창의 [다운로드](2026-11-28 앱 7-4)
     syncFileIncomplete: '(아직 다 올라오지 않음)',
     syncPositionAsk: (device, ref) => `${device}에서 읽던 곳은 ${ref}입니다. 이동할까요?`, // 웹에서 먼저: 동기화 읽던 곳 제안(sync-format 4절)
+    syncAskPos: '다른 기기에서 읽던 곳으로 이동할지 묻기',
     syncGo: '이동',
     syncVersionsAsk: (names) => `다른 기기에 있는 역본을 이 기기에도 받을까요?
 ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
@@ -713,6 +714,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     syncFileReplaceConfirm: (name) => `${name} is already on this device. Downloading replaces it with the one on your Drive. Download it?`,
     syncFileIncomplete: '(not fully uploaded yet)',
     syncPositionAsk: (device, ref) => `You were reading ${ref} on ${device}. Go there?`,
+    syncAskPos: 'Ask to go to where you were reading on another device',
     syncGo: 'Go',
     syncVersionsAsk: (names) => `Download the versions you have on your other devices?
 ${names}`,
@@ -1073,6 +1075,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `${name}はこの端末にすでにあります。ダウンロードするとドライブのものに置き換えます。ダウンロードしますか?`,
     syncFileIncomplete: '(まだすべてアップロードされていません)',
     syncPositionAsk: (device, ref) => `${device}で読んでいた所は${ref}です。移動しますか？`,
+    syncAskPos: '他の端末で読んでいた所へ移動するか尋ねる',
     syncGo: '移動',
     syncVersionsAsk: (names) => `他の端末にある訳をこの端末にもダウンロードしますか？
 ${names}`,
@@ -1434,6 +1437,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `這部裝置已有 ${name}。下載後會以雲端硬碟中的檔案取代。要下載嗎？`,
     syncFileIncomplete: '（尚未完整上傳）',
     syncPositionAsk: (device, ref) => `在${device}上讀到${ref}。要前往嗎？`,
+    syncAskPos: '詢問是否前往在其他裝置上讀到的位置',
     syncGo: '前往',
     syncVersionsAsk: (names) => `要在此裝置下載其他裝置上的譯本嗎？
 ${names}`,
@@ -1795,6 +1799,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `这部装置已有 ${name}。下载后会以云端硬碟中的档案取代。要下载吗？`,
     syncFileIncomplete: '（尚未完整上传）',
     syncPositionAsk: (device, ref) => `在${device}上读到${ref}。要前往吗？`,
+    syncAskPos: '询问是否前往在其他装置上读到的位置',
     syncGo: '前往',
     syncVersionsAsk: (names) => `要在此装置下载其他装置上的译本吗？
 ${names}`,
@@ -2155,6 +2160,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `${name} ya está en este dispositivo. Al descargarlo se reemplaza por el de tu Drive. ¿Descargarlo?`,
     syncFileIncomplete: '(aún no se ha subido por completo)',
     syncPositionAsk: (device, ref) => `En ${device} estabas leyendo ${ref}. ¿Ir allí?`,
+    syncAskPos: 'Preguntar si quieres ir a donde estabas leyendo en otro dispositivo',
     syncGo: 'Ir',
     syncVersionsAsk: (names) => `¿Descargar en este dispositivo las versiones que tienes en otros dispositivos?
 ${names}`,
@@ -2515,6 +2521,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `${name} já está neste dispositivo. Ao baixar, ele será substituído pelo do seu Drive. Baixar?`,
     syncFileIncomplete: '(ainda não enviado por completo)',
     syncPositionAsk: (device, ref) => `Em ${device} você estava lendo ${ref}. Ir para lá?`,
+    syncAskPos: 'Perguntar se você quer ir para onde estava lendo em outro aparelho',
     syncGo: 'Ir',
     syncVersionsAsk: (names) => `Baixar neste dispositivo as traduções que você tem em outros dispositivos?
 ${names}`,
@@ -2875,6 +2882,7 @@ ${names}`,
     syncFileReplaceConfirm: (name) => `${name} est déjà sur cet appareil. Le télécharger le remplace par celui de votre Drive. Le télécharger ?`,
     syncFileIncomplete: '(pas encore entièrement envoyé)',
     syncPositionAsk: (device, ref) => `Sur ${device}, vous lisiez ${ref}. Y aller ?`,
+    syncAskPos: 'Proposer d\'aller là où vous lisiez sur un autre appareil',
     syncGo: 'Y aller',
     syncVersionsAsk: (names) => `Télécharger sur cet appareil les versions présentes sur vos autres appareils ?
 ${names}`,
