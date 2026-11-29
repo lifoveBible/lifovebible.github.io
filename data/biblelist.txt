@@ -1,4 +1,4 @@
-79
+78
 korhrv,https://lifovebible.github.io/data/korhrv.lfa,개역한글,ko
 korhkjv,https://lifovebible.github.io/data/korHKJV.lfa,흠정역,ko
 kchhrv,https://lifovebible.github.io/data/kchhrv.lfa,개역한글국한문,ko
@@ -70,7 +70,6 @@ tagangbiblia,https://lifovebible.github.io/data/tagangbiblia.lfa,Tagalog(AngBibl
 tagamag,https://lifovebible.github.io/data/tagamag.lfa,Tagalog(mag.bal.),fil
 thai,https://lifovebible.github.io/data/thai.lfa,Thai,th
 turkish,https://lifovebible.github.io/data/turkish.lfa,Turkish,tr
-kornkrv,https://lifovebible.github.io/data/kornkrv.lfa,개역개정,ko
 vietnamese,https://lifovebible.github.io/data/vietnamese.lfa,Vietnamese,vi
 my,https://lifovebible.github.io/data/my.lfa,Myanmarese,my
 amharic,https://lifovebible.github.io/data/amharic.lfa,Amharic(መጽሐፍ ቅዱስ),am
@@ -81,4 +80,5 @@ luganda,https://lifovebible.github.io/data/luganda.lfa,Luganda(Baibuli y'Olugand
 
 korktv,https://lifovebible.github.io/data/korktv.lfa,바른성경,ko
 swefolk,https://lifovebible.github.io/data/swefolk.lfa,Swedish(Folkbibeln2015),sv
+kornkrv,https://lifovebible.github.io/data/kornkrv.lfa,개역개정,ko
  
