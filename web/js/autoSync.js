@@ -113,6 +113,8 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
     visible(reason = 'visible') {
       if (!enabled) return null;
       if (timer) return flush();
+      // 도는 중이면 그것이 받는다. 탭을 바꾸면 visibilitychange와 focus가 함께 와서, 이것이 없으면 미룬 받기가 한 번 더 돌았다
+      if (running) return null;
       const wait = minIntervalMs - (now() - lastRun);
       if (state !== 'needsTap' && state !== 'error' && wait > 0) {
         if (!later) later = timers.setTimeout(() => { later = null; run(reason); }, wait);
@@ -129,6 +131,9 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
     hidden() {
       if (!enabled) return;
       if (later) { timers.clearTimeout(later); later = null; } // 보지 않을 때는 받지 않는다(다시 볼 때 다시 정함)
+      // 토큰이 없으면 올리지 못한다. 띠를 눌러 구글 팝업이 뜰 때도 창이 포커스를 잃어(blur) 여기로 오는데, 그때 needsTap으로
+      // 띠를 다시 띄우지 않게. 다시 볼 때(visible) 돌면서 띠가 뜬다
+      if (!hasToken()) return;
       if (timer) flush();
       else if (positionAt() > lastRun) run('hidden');
     },

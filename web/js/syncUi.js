@@ -482,6 +482,11 @@ export function setupSync($, S, hooks) {
     else auto.hidden();
   });
   window.addEventListener('online', () => auto.visible('online'));
+  // PC에서 크롬 창이 보이는 채로 다른 프로그램으로 가면 visibilitychange가 오지 않아, 읽던 곳을 올리지도 돌아와 받지도
+  // 않았다(2026-11-29 JC). 창의 포커스로도 떠남·돌아옴을 본다. 탭 바꾸기·폰에서는 둘이 함께 오지만, hidden은 올릴 것이
+  // 없으면 돌지 않고 visible은 도는 중이면 건너뛴다
+  window.addEventListener('blur', () => auto.hidden());
+  window.addEventListener('focus', () => auto.visible());
   refresh();
   // 켜 둔 채로 열었으면: 띠를 눌렀을 때 팝업이 바로 뜨게 스크립트를 미리 불러 두고, 토큰이 없으니 띠를 보인다
   if (state.on) {
