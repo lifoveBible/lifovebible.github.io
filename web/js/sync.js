@@ -7,6 +7,7 @@
 
 import {
   pickFiles, parseDataFile, parseDeviceFile, planSync, buildDataFile, buildDeviceFile, resolvedMemoRow, dataName, deviceName,
+  DEVICE_QUERY, deviceProps, readDeviceProps,
 } from './syncMerge.js';
 
 /** 6절 (다): 다른 기기의 data-·device- 파일 중 written_at이 이보다 오래된 것은 합친 뒤 지운다 */
@@ -31,8 +32,10 @@ export function fileKey(f) {
  * @param o.deviceInfo () => { name, position, translations }
  * @param o.askConflicts (conflicts) => Promise<(pick|null)[]> 메모 충돌마다 고른 것(멈추면 null)
  * @param o.log (글) => void
- * @param o.onDevices (devices) => void 다른 기기 device 파일을 읽자마자(data 파일을 받기 전에) 부른다. 읽던 곳 제안을 빨리 하려고.
- *   기다리지 않는다(제안 창이 동기화를 막지 않게). devices는 결과의 devices와 같다
+ * @param o.onPositions (devices) => void 기기 파일 목록의 꼬리표(sync-format 4절)만으로 읽던 곳을 알자마자 부른다(파일을 받기 전,
+ *   가장 먼저). devices는 { device, name, position, translations: [] }(꼬리표가 있고 읽던 곳이 있는 기기만). 기다리지 않는다
+ * @param o.onDevices (devices) => void 다른 기기 device 파일을 읽자마자(data 파일을 받기 전에) 부른다. 역본 제안과, 꼬리표가 없는
+ *   기기(이 판 전의 앱·웹)의 읽던 곳. 기다리지 않는다(제안 창이 동기화를 막지 않게). devices는 결과의 devices와 같다
  * @param o.cache { get(): Promise<기억 | null>, set(기억): Promise } 지난번에 합친 다른 기기 파일(바뀐 파일만 받으려고. 없으면 늘 다 받는다).
  *   기억 = { [파일 id]: { key: fileKey, writtenAt, device?: parseDeviceFile 결과 } }. data 파일은 그 내용이 이 기기에
  *   들어갔을 때(메모 충돌 없이 끝났을 때)만 기억한다: 충돌을 남긴 파일을 건너뛰면 다음 동기화에서 다시 묻지 못한다
@@ -40,10 +43,40 @@ export function fileKey(f) {
  *   left: 고르지 않은 메모 충돌 수(있으면 uploaded가 false). devices: 다른 기기의 device 파일(parseDeviceFile 결과,
  *   position이 없는 것도 있다: 앱은 6단계 전까지 넣지 않음). 읽던 곳·역본 제안은 부르는 쪽이 한다
  */
-export async function syncOnce({ drive, store, device, app, deviceInfo, askConflicts, log = () => {}, now = Date.now, cache = null, onDevices = null }) {
-  // 1. 받기. 지난번에 합친 뒤 바뀌지 않은 파일은 받지 않는다(그 내용은 이미 이 기기에 들어 있다)
+export async function syncOnce({ drive, store, device, app, deviceInfo, askConflicts, log = () => {}, now = Date.now, cache = null, onDevices = null, onPositions = null }) {
+  // 0. 기기 파일(device-)만 먼저 목록으로 받아, 꼬리표(appProperties)의 읽던 곳으로 곧바로 제안한다(sync-format 4절 '드라이브
+  //    꼬리표', 2026-11-29 앱 세션). 전에는 전체 목록(역본 파일까지) → 기기 파일 받기 → 제안이라 5~10초 걸렸다(JC 실기기)
+  const devs = pickFiles(await drive.listAppData(DEVICE_QUERY), device);
+  if (onPositions) {
+    const quick = [];
+    for (const f of devs.otherDevice) {
+      const t = readDeviceProps(f.appProperties);
+      const id = f.name.slice('device-'.length, -'.json'.length);
+      if (t.usable && t.position) quick.push({ device: id, name: t.name || id, position: { ver: '', ...t.position }, translations: [] });
+    }
+    log(`Device files ${devs.otherDevice.length}, positions from tags ${quick.length}`);
+    if (quick.length) {
+      try {
+        onPositions(quick);
+      } catch (e) {
+        log('Suggest: ' + (e.message || e)); // 제안이 실패해도 동기화는 계속한다
+      }
+    }
+  }
+
+  // 0b. 내 device 파일(읽던 곳·기기 이름·역본 목록)도 data 합치기·올리기보다 먼저 올린다. 웹을 떠날 때 위치가 가장 먼저
+  //     드라이브에 가서 다른 기기를 집으면 곧바로 제안된다(앱 e85d98f와 같게, 2026-11-29 앱 세션). 합치기와 무관해
+  //     메모 충돌이 남아도 올린다(전과 같음). 꼬리표를 내용과 같은 요청으로 쓴다
+  const info = deviceInfo();
+  const dev = buildDeviceFile({ device, app, now: now(), ...info });
+  const tags = deviceProps({ name: info.name, position: info.position });
+  if (devs.myDevice) await drive.update(devs.myDevice.id, dev, 'application/json', tags);
+  else await drive.create(deviceName(device), dev, 'application/json', tags);
+  log(`Uploaded ${deviceName(device)}`);
+
+  // 1. 받기(전체 목록). 지난번에 합친 뒤 바뀌지 않은 파일은 받지 않는다(그 내용은 이미 이 기기에 들어 있다)
   const listed = await drive.listAppData();
-  const { myData, myDevice, otherData, otherDevice, dupes } = pickFiles(listed, device);
+  const { myData, otherData, otherDevice, dupes } = pickFiles(listed, device);
   const files = [], skipped = [], stale = [];
   const old = (writtenAt) => writtenAt > 0 && now() - writtenAt > STALE_MS; // 시각이 없으면 지우지 않는다
   const known = (cache && await cache.get().catch(() => null)) || {};
@@ -51,8 +84,7 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
   const seenData = {}, seenDevice = {}; // 이번에 알게 된 파일(다음 동기화를 위한 기억)
   let newer = false;
   // 1a. 다른 기기의 device 파일(4절): 합치지 않고 읽기만. 못 읽으면 건너뛰기만 한다.
-  //    data 파일보다 먼저 읽고 onDevices로 곧바로 알린다: 전에는 합치기·메모 충돌 고르기·올리기가 끝난 뒤에 읽어
-  //    '이동할까요?'가 늦게 떴다(앱 8eccbff와 같게, 2026-11-29 앱 세션). 읽던 곳은 합치기와 무관하다
+  //    data 파일보다 먼저 읽고 onDevices로 곧바로 알린다(역본 제안, 꼬리표 없는 기기의 읽던 곳)
   const devices = [];
   for (const f of otherDevice) {
     let d = same(f)?.device;
@@ -87,15 +119,6 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
       log('Suggest: ' + (e.message || e)); // 제안이 실패해도 동기화는 계속한다
     }
   }
-
-  // 1b. 내 device 파일(읽던 곳·기기 이름·역본 목록)도 data 합치기·올리기보다 먼저 올린다. 웹을 떠날 때 위치가 가장 먼저
-  //     드라이브에 가서 다른 기기를 집으면 곧바로 제안된다(앱 e85d98f와 같게, 2026-11-29 앱 세션). 합치기와 무관해
-  //     메모 충돌이 남아도 올린다(전과 같음)
-  const info = deviceInfo();
-  const dev = buildDeviceFile({ device, app, now: now(), ...info });
-  if (myDevice) await drive.update(myDevice.id, dev);
-  else await drive.create(deviceName(device), dev);
-  log(`Uploaded ${deviceName(device)}`);
 
   for (const f of otherData) {
     const was = same(f);

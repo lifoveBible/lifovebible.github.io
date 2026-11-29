@@ -48,12 +48,15 @@ export class DriveClient {
    * appProperties는 역본 파일(sync-format 6b)의 정보. 없는 파일도 있다
    * md5Checksum은 내용의 지문(바뀐 파일만 받으려고, sync.fileKey). 드라이브가 주지 않으면 없다
    */
-  async listAppData() {
+  async listAppData(q = '') {
+    // q: 드라이브 검색 조건(예 syncMerge DEVICE_QUERY). 한 번에 1000개(드라이브 최대): 100(드라이브 기본값)이었을 때는
+    // 역본 파일(역본 하나에 최대 8개)이 늘면 목록 요청이 여러 번이 되어 동기화가 그만큼 늦었다(2026-11-29 앱 세션)
     const out = [];
     let page = '';
     do {
-      const url = API + 'files?spaces=appDataFolder&pageSize=100&fields='
-        + enc('nextPageToken,files(id,name,modifiedTime,size,md5Checksum,appProperties)') + (page ? '&pageToken=' + enc(page) : '');
+      const url = API + 'files?spaces=appDataFolder&pageSize=1000&fields='
+        + enc('nextPageToken,files(id,name,modifiedTime,size,md5Checksum,appProperties)') + (q ? '&q=' + enc(q) : '')
+        + (page ? '&pageToken=' + enc(page) : '');
       const o = await (await this.request('GET', url)).json();
       for (const f of o.files || []) out.push({ ...f, size: f.size == null ? -1 : Number(f.size) });
       page = o.nextPageToken || '';
@@ -61,8 +64,12 @@ export class DriveClient {
     return out;
   }
 
-  /** appDataFolder에 새 파일을 만들고 id를 돌려준다. 같은 이름이 있어도 드라이브는 하나 더 만든다 */
-  async create(name, text, mime = 'application/json') {
+  /**
+   * appDataFolder에 새 파일을 만들고 id를 돌려준다. 같은 이름이 있어도 드라이브는 하나 더 만든다.
+   * appProperties가 있으면 내용과 한 요청으로 함께 쓴다(기기 파일 꼬리표, sync-format 4절)
+   */
+  async create(name, text, mime = 'application/json', appProperties = null) {
+    if (appProperties) return this.upload({ name, body: new TextEncoder().encode(text), mime, appProperties });
     const boundary = 'lifove' + Math.random().toString(16).slice(2) + Date.now().toString(16);
     const meta = JSON.stringify({ name, parents: ['appDataFolder'] });
     const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n`
@@ -73,7 +80,8 @@ export class DriveClient {
   }
 
   /** 있는 파일의 내용을 바꾼다(fetch는 PATCH를 그대로 보낼 수 있어 앱의 X-HTTP-Method-Override는 필요 없다) */
-  async update(id, text, mime = 'application/json') {
+  async update(id, text, mime = 'application/json', appProperties = null) {
+    if (appProperties) { await this.upload({ id, body: new TextEncoder().encode(text), mime, appProperties }); return; }
     await this.request('PATCH', `${UPLOAD}/${enc(id)}?uploadType=media&fields=id`, { type: mime, body: text });
   }
 

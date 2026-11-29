@@ -9,11 +9,13 @@
 
 import { checkLfa, checkBdfText, decodeBdf } from './localBible.js';
 import { LANG_RE } from './langGuess.js';
+import { fitProp } from './syncMerge.js'; // 기기 파일 꼬리표(sync-format 4절)도 써서 그쪽으로 옮김
+
+export { fitProp };
 
 export const BIBLE_FORMAT = 1;
 const LFA_RE = /^bible-(.+)\.lfa$/;
 const BDF_RE = /^bible-(.+)-(\d+)\.bdf$/;
-const PROP_BYTES = 124; // appProperties는 키+값이 124바이트를 넘을 수 없다
 
 export const codeKey = (code) => String(code).toLowerCase();
 
@@ -30,18 +32,6 @@ export function parseBibleName(name) {
   return null;
 }
 
-/** appProperties 값이 키와 합쳐 124바이트를 넘지 않게 UTF-8 글자 단위로 자른다(한글은 3바이트) */
-export function fitProp(key, value) {
-  const max = PROP_BYTES - new TextEncoder().encode(key).length;
-  let out = '', used = 0;
-  for (const ch of String(value ?? '')) {
-    const n = new TextEncoder().encode(ch).length;
-    if (used + n > max) break;
-    out += ch;
-    used += n;
-  }
-  return out;
-}
 
 /**
  * 드라이브 목록 → 코드(소문자)마다 { code, name, lang, kind, parts, device, writtenAt, size, files: [{id, name, part}], extra: [id] }.
