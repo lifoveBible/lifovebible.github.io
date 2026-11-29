@@ -88,6 +88,15 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
     }
   }
 
+  // 1b. 내 device 파일(읽던 곳·기기 이름·역본 목록)도 data 합치기·올리기보다 먼저 올린다. 웹을 떠날 때 위치가 가장 먼저
+  //     드라이브에 가서 다른 기기를 집으면 곧바로 제안된다(앱 e85d98f와 같게, 2026-11-29 앱 세션). 합치기와 무관해
+  //     메모 충돌이 남아도 올린다(전과 같음)
+  const info = deviceInfo();
+  const dev = buildDeviceFile({ device, app, now: now(), ...info });
+  if (myDevice) await drive.update(myDevice.id, dev);
+  else await drive.create(deviceName(device), dev);
+  log(`Uploaded ${deviceName(device)}`);
+
   for (const f of otherData) {
     const was = same(f);
     if (was) {
@@ -152,12 +161,6 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
   } else {
     log(`Not uploaded ${dataName(device)}: ${left} memo conflict(s) left. Sync again after choosing`);
   }
-
-  const info = deviceInfo();
-  const dev = buildDeviceFile({ device, app, now: now(), ...info });
-  if (myDevice) await drive.update(myDevice.id, dev);
-  else await drive.create(deviceName(device), dev);
-  log(`Uploaded ${deviceName(device)}`);
 
   // 5. 정리: 같은 이름 내 파일의 나머지(2절)는 올린 뒤에 지운다(먼저 지우면 올리다 실패했을 때 남는 것이 없다)
   const removed = [];

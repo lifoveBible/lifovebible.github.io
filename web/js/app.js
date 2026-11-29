@@ -2551,6 +2551,7 @@ $('setMemoBooks').addEventListener('click', openMemoBooks);
 // 구글 드라이브 동기화(설정 맨 아래 > 동기화, syncUi.js). syncApi.changed(): 넣은 역본이 바뀌었다(파일째 올리려고)
 const syncApi = setupSync($, S, {
   deviceInfo: syncDeviceInfo, askConflicts: askSyncConflicts, changed: () => reloadUserData(), suggest: syncSuggest,
+  positionAt: () => prefs.posAt || 0, // 떠날 때 읽던 곳만 바뀌었어도 올린다
   when: (at) => new Date(at).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }),
   serverCodes: () => serverList.map((v) => v.code),
   ask: (text, yes, no) => askSync(text, yes, no),
