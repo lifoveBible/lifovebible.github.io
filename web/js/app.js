@@ -2548,6 +2548,13 @@ $mbEdit.addEventListener('close', () => { mbEditing = null; });
 $('mbClose').addEventListener('click', () => $mbBox.close());
 $mbBox.addEventListener('click', (e) => { if (e.target === $mbBox) $mbBox.close(); });
 $('setMemoBooks').addEventListener('click', openMemoBooks);
+// 다른 기기에서 읽던 곳 제안 켜고 끄기(앱 9zv: 기기마다 따로, 끄면 묻지 않기만 하고 바로 옮기지는 않는다)
+$('syncAskPosLabel').textContent = S.syncAskPos;
+$('syncAskPos').checked = prefs.syncAskPos !== false;
+$('syncAskPos').addEventListener('change', (e) => {
+  prefs.syncAskPos = e.target.checked;
+  savePrefs();
+});
 // 구글 드라이브 동기화(설정 맨 아래 > 동기화, syncUi.js). syncApi.changed(): 넣은 역본이 바뀌었다(파일째 올리려고)
 const syncApi = setupSync($, S, {
   deviceInfo: syncDeviceInfo, askConflicts: askSyncConflicts, changed: () => reloadUserData(), suggest: syncSuggest,
@@ -3080,7 +3087,9 @@ function askSync(text, yes, no) {
 async function syncSuggest(devices) {
   const closeSettings = () => { for (const id of ['syncBox', 'backupBox', 'settingsBox']) if ($(id).open) $(id).close(); };
   // 읽던 곳: 책·장·절만 따라가고 역본은 이 기기의 지금 역본
-  const p = suggestPosition(devices, { book: pos.book, chapter: pos.chapter, at: prefs.posAt || 0 }, prefs.syncPosSeen || 0);
+  // 동기화 창에서 끈 브라우저는 읽던 곳을 묻지 않는다(prefs.syncAskPos, 기본 켬. 역본 제안은 그대로)
+  const p = prefs.syncAskPos === false ? null
+    : suggestPosition(devices, { book: pos.book, chapter: pos.chapter, at: prefs.posAt || 0 }, prefs.syncPosSeen || 0);
   if (p && isValidPosition({ book: p.book, chapter: p.chapter })) {
     prefs.syncPosSeen = p.at;
     savePrefs();
