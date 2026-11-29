@@ -293,7 +293,7 @@ export function setupSync($, S, hooks) {
    * 동기화 한 번(자동 동기화가 부른다). 브라우저 잠금(Web Locks)으로 탭이 여럿이어도 한 번에 하나만.
    * interactive가 아니면 메모 충돌을 묻지 않는다(자동: 띠를 눌러야 고른다)
    */
-  async function syncWith(drive, interactive) {
+  async function syncWith(drive, interactive, suggest = false) {
     const work = async () => {
       logFresh = true;
       if (tokenIsNew) {
@@ -310,12 +310,19 @@ export function setupSync($, S, hooks) {
       }
       const device = await deviceId(); // 못 읽으면 여기서 멈춘다(임시 기기ID로는 내 파일 이름을 정할 수 없다)
       line('Device ' + device);
+      // 읽던 곳·역본 제안: device 파일을 읽자마자(data 파일을 받기 전에) 띄운다. 전에는 동기화가 다 끝난 뒤라 늦었다.
+      // 기다리지 않지만, 메모 충돌 창과 역본 파일 제안은 이 창이 닫힌 뒤에 띄운다(두 창이 겹치지 않게)
+      let suggesting = Promise.resolve();
       const r = await syncOnce({
+        onDevices: suggest ? (devices) => {
+          suggesting = Promise.resolve(hooks.suggest(devices)).catch((e) => line('Suggest: ERROR ' + (e.message || e)));
+        } : null,
         drive, device, app: await webVersion(), log: line,
         deviceInfo: hooks.deviceInfo,
         cache: { get: syncFiles, set: setSyncFiles }, // 바뀐 파일만 받기
         askConflicts: interactive
           ? async (conflicts) => {
+            await suggesting; // 읽던 곳 제안 창이 떠 있으면 닫힌 뒤에
             await hooks.changed(); // 받은 메모책 이름이 고르기 창에 보이게
             return hooks.askConflicts(conflicts);
           }
@@ -340,6 +347,7 @@ export function setupSync($, S, hooks) {
         lastBibleError = e;
       }
       await hooks.changed();
+      await suggesting;
       return r;
     };
     return navigator.locks ? navigator.locks.request('lifove-sync', work) : work();
@@ -352,16 +360,16 @@ export function setupSync($, S, hooks) {
       const t = tokenNow();
       if (!t) throw Object.assign(new Error('no token'), { status: 401 });
       try {
-        const r = await syncWith(new DriveClient(t), interactive);
+        // 읽던 곳·역본 제안은 켤 때·열 때·다시 볼 때·눌렀을 때만(고칠 때마다 창이 뜨지 않게)
+        const r = await syncWith(new DriveClient(t), interactive, reason !== 'changed');
         state.at = Date.now();
         // 지금 보고 있지 않은 메모책에 온 메모(본문은 지금 메모책만 보여 '메모가 안 온다'고 헷갈리지 않게, 앱 6-2)
         lastOthers = hooks.otherBooks?.(r.memosByBook) || null;
         hooks.synced?.(); // 떠 있는 '오래 백업 안 함' 알림을 내린다
         save();
         lastNewer = !!r.newer;
-        // 읽던 곳·역본 제안은 켤 때·열 때·다시 볼 때·눌렀을 때만(고칠 때마다 창이 뜨지 않게)
+        // 역본 파일 제안도 같은 때만. 읽던 곳·역본 제안은 syncWith 안에서 device 파일을 읽자마자 했다
         if (reason !== 'changed') {
-          await hooks.suggest(r.devices);
           const t2 = tokenNow();
           if (r.offers.length && t2) {
             // 결과 글은 끝난 뒤의 '동기화를 마쳤습니다' 밑에 붙인다(여기서 보이면 곧 그 글에 덮인다)
