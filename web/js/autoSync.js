@@ -2,7 +2,8 @@
 // 동기화 자체(sync.js syncOnce)와 토큰·화면은 부르는 쪽(syncUi.js)이 넘긴다.
 //
 // - 데이터를 고치면 DEBOUNCE_MS 모았다가 한 번(메모를 여러 절 이어 쓸 때 매번 올리지 않게). 화면을 떠나면 모은 것을 바로
-// - 열 때·다시 볼 때·인터넷이 돌아올 때 받는다. 단 MIN_INTERVAL_MS 안에 이미 돌았으면 건너뛴다(탭을 자주 오갈 때)
+// - 열 때·다시 볼 때·인터넷이 돌아올 때 받는다. 단 MIN_INTERVAL_MS 안에 이미 돌았으면 그때까지 미룬다(탭을 자주 오갈 때).
+//   전에는 1분 안이면 건너뛰어, 떠날 때 올리기 뒤 앱에서 읽고 곧 돌아오면 읽던 곳 제안이 뜨지 않았다(2026-11-29 JC, 앱도 10초)
 // - 웹은 구글 토큰이 1시간짜리이고 새로 받으려면 사용자가 눌러야 한다(누르지 않은 팝업은 브라우저가 막는다).
 //   토큰이 없으면 돌지 않고 'needsTap'을 알린다. 화면은 "누르면 동기화" 띠를 보이고, 누르면 tap()으로 다시
 // - 자동으로 돌 때는 메모 충돌을 묻지 않는다(읽는 도중 창이 뜨지 않게): 'conflicts'를 알리고 띠를 눌러야 고른다.
@@ -10,7 +11,7 @@
 // 웹은 페이지가 열려 있는 동안만 동기화한다(백그라운드 동기화는 사파리에 없어 기대지 않는다)
 
 export const DEBOUNCE_MS = 3000;
-export const MIN_INTERVAL_MS = 60 * 1000;
+export const MIN_INTERVAL_MS = 10 * 1000;
 
 /**
  * @param o.runSync ({ interactive, reason }) => Promise<결과> syncOnce 한 번. interactive면 메모 충돌을 묻는다.
@@ -26,6 +27,7 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
   let running = false;
   let again = null; // 도는 중에 또 돌 일이 생기면 그 까닭
   let timer = null; // 데이터를 고친 뒤 모으는 중
+  let later = null; // 다시 볼 때 방금 돌아서 미뤄 둔 받기
   let lastRun = -Infinity;
   let state = 'off';
 
@@ -44,6 +46,7 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
       set('needsTap');
       return null;
     }
+    if (later) { timers.clearTimeout(later); later = null; } // 지금 도니 미뤄 둔 받기는 필요 없다
     running = true;
     lastRun = now();
     set('running');
@@ -91,6 +94,8 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
       again = null;
       if (timer) timers.clearTimeout(timer);
       timer = null;
+      if (later) timers.clearTimeout(later);
+      later = null;
       set('off');
     },
 
@@ -104,11 +109,15 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
       }, debounceMs);
     },
 
-    /** 화면을 다시 볼 때·인터넷이 돌아올 때. 방금 돌았으면 건너뛴다(모아 둔 고침이 있으면 그것부터) */
+    /** 화면을 다시 볼 때·인터넷이 돌아올 때. 방금 돌았으면 남은 시간 뒤에 한 번(모아 둔 고침이 있으면 그것부터) */
     visible(reason = 'visible') {
       if (!enabled) return null;
       if (timer) return flush();
-      if (state !== 'needsTap' && state !== 'error' && now() - lastRun < minIntervalMs) return null;
+      const wait = minIntervalMs - (now() - lastRun);
+      if (state !== 'needsTap' && state !== 'error' && wait > 0) {
+        if (!later) later = timers.setTimeout(() => { later = null; run(reason); }, wait);
+        return null;
+      }
       return run(reason);
     },
 
@@ -119,6 +128,7 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
      */
     hidden() {
       if (!enabled) return;
+      if (later) { timers.clearTimeout(later); later = null; } // 보지 않을 때는 받지 않는다(다시 볼 때 다시 정함)
       if (timer) flush();
       else if (positionAt() > lastRun) run('hidden');
     },
