@@ -1,8 +1,9 @@
-78
+79
 korhrv,https://lifovebible.github.io/data/korhrv.lfa,개역한글,ko
 korhkjv,https://lifovebible.github.io/data/korHKJV.lfa,흠정역,ko
 kchhrv,https://lifovebible.github.io/data/kchhrv.lfa,개역한글국한문,ko
 korcath,https://lifovebible.github.io/data/korcath.lfa,가톨릭성경,ko
+korbansuk,https://lifovebible.github.io/data/korbansuk.lfa,반석성경(신약),ko
 engkjv,https://lifovebible.github.io/data/engkjv.lfa,KJV,en
 ckjv,https://lifovebible.github.io/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifovebible.github.io/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
