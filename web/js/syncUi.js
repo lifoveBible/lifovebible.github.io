@@ -315,8 +315,13 @@ export function setupSync($, S, hooks) {
       // 기다리지 않지만, 메모 충돌 창과 역본 파일 제안은 이 창이 닫힌 뒤에 띄운다(두 창이 겹치지 않게)
       let suggesting = Promise.resolve();
       const r = await syncOnce({
-        onDevices: suggest ? (devices) => {
+        // 꼬리표로 읽던 곳을 알자마자 한 번, 기기 파일을 읽은 뒤(역본, 꼬리표 없는 기기) 한 번. 뒤의 것은 앞의 창이 닫힌 뒤에.
+        // 같은 읽던 곳은 다시 묻지 않는다(prefs.syncPosSeen)
+        onPositions: suggest ? (devices) => {
           suggesting = Promise.resolve(hooks.suggest(devices)).catch((e) => line('Suggest: ERROR ' + (e.message || e)));
+        } : null,
+        onDevices: suggest ? (devices) => {
+          suggesting = suggesting.then(() => hooks.suggest(devices)).catch((e) => line('Suggest: ERROR ' + (e.message || e)));
         } : null,
         drive, device, app: await webVersion(), log: line,
         deviceInfo: hooks.deviceInfo,

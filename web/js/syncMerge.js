@@ -174,6 +174,56 @@ export function buildDeviceFile({ device, name, app, now = Date.now(), position 
   });
 }
 
+// ---- 기기 파일의 드라이브 꼬리표(4절 '드라이브 꼬리표', 2026-11-29 앱 세션) ----
+// 다른 기기가 파일을 받지 않고 목록만으로 읽던 곳을 알게 한다. 전에는 목록 → 기기 파일 받기 → 제안이라 다른 기기를
+// 집고 5~10초 뒤에야 '이동할까요?'가 떴다(JC 실기기). 공통 사례: 앱 docs/sync-cases.json device_props_cases
+
+/** 기기 파일만 고르는 드라이브 목록 조건. contains는 이름 앞부분을 맞춘다. 결과는 pickFiles(이름 규칙)로 다시 거른다 */
+export const DEVICE_QUERY = "name contains 'device'";
+const PROPS_FORMAT = '1';
+const PROP_BYTES = 124; // appProperties는 키+값이 124바이트를 넘을 수 없다
+
+/** appProperties 값이 키와 합쳐 124바이트를 넘지 않게 UTF-8 글자 단위로 자른다(한글은 3바이트) */
+export function fitProp(key, value) {
+  const max = PROP_BYTES - new TextEncoder().encode(key).length;
+  let out = '', used = 0;
+  for (const ch of String(value ?? '')) {
+    const n = new TextEncoder().encode(ch).length;
+    if (used + n > max) break;
+    out += ch;
+    used += n;
+  }
+  return out;
+}
+
+/** 내 기기 파일에 붙일 꼬리표. position은 buildDeviceFile과 같은 꼴 또는 null(그러면 pos를 넣지 않는다) */
+export function deviceProps({ name, position = null }) {
+  const out = { format: PROPS_FORMAT };
+  if (position) out.pos = `${position.book_id},${position.chapter_no},${position.verse_no},${position.at}`;
+  out.name = fitProp('name', name || '');
+  return out;
+}
+
+/**
+ * 다른 기기 파일의 꼬리표. usable이 false면 꼬리표가 없거나 모르는 형식이라 파일을 받아 읽는다(이 판 전의 앱·웹).
+ * pos는 파일의 position과 같은 검사: 책 0~65, 장 1 이상, 시각 0보다 큼, 절은 아니면 1
+ * @returns {{usable: false}|{usable: true, name: string, position: ({book_id, chapter_no, verse_no, at}|null)}}
+ */
+export function readDeviceProps(props) {
+  if (!props || props.format !== PROPS_FORMAT) return { usable: false };
+  const name = typeof props.name === 'string' ? props.name : '';
+  const a = typeof props.pos === 'string' ? props.pos.split(',') : [];
+  const int = (s) => (/^-?\d+$/.test(s) ? Number(s) : NaN);
+  let position = null;
+  if (a.length === 4) {
+    const [book, chapter, verse, at] = [int(a[0]), int(a[1]), int(a[2]), int(a[3])];
+    if (book >= 0 && book < 66 && chapter >= 1 && at > 0) {
+      position = { book_id: book, chapter_no: chapter, verse_no: verse >= 1 ? verse : 1, at };
+    }
+  }
+  return { usable: true, name, position };
+}
+
 // ---- 기기 파일 읽기(4절) ----
 // 기기 파일은 합치지 않고 각 기기의 최신 상태로만 읽는다. 읽던 곳과 역본 목록은 "제안만" 한다(자동으로 옮기지 않음)
 
