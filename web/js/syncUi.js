@@ -10,8 +10,8 @@
 // 서비스 워커는 범위 밖 주소라 손대지 않는다. 토큰은 한 시간짜리를 메모리에만 두고 refresh token은 쓰지 않는다(서버가 필요)
 
 import { DriveClient, SCOPE } from './drive.js';
-import { deviceId, syncFiles, setSyncFiles, forgetSyncFiles } from './syncStore.js';
-import { syncOnce } from './sync.js';
+import { deviceId, syncFiles, setSyncFiles, forgetSyncFiles, lastDataUpload, setLastDataUpload, dataChangedAt, setDataChangedAt, myDeviceFile, setMyDeviceFile } from './syncStore.js';
+import { syncOnce, peekPositions, uploadDeviceFile } from './sync.js';
 import { mergeSyncData, allSyncData, applyResolvedMemos, onUserDataChanged } from './userStore.js';
 import { createAutoSync } from './autoSync.js';
 import { listLocal, getLocal } from './localStore.js';
@@ -89,11 +89,15 @@ function requestToken({ select = false, hint = '' } = {}) {
   });
 }
 
+/** 내 기기 파일 올리기끼리 차례(탭이 여럿이어도). 전체 동기화의 'lifove-sync'와 따로라 떠날 때 기다리지 않는다 */
+const deviceLock = (fn) => (navigator.locks ? navigator.locks.request('lifove-sync-device', fn) : fn());
+
 /** 웹 버전: sw.js의 VERSION(앱 파일 내용의 해시). 못 읽으면 'unknown' */
+let lastWebVersion = null; // 떠날 때 기기 파일을 올리며 sw.js를 다시 받지 않게
 async function webVersion() {
   try {
     const m = /const VERSION = '([0-9a-f]+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text());
-    return m ? 'web-' + m[1] : 'unknown';
+    return (lastWebVersion = m ? 'web-' + m[1] : 'unknown');
   } catch {
     return 'unknown';
   }
@@ -326,6 +330,8 @@ export function setupSync($, S, hooks) {
         drive, device, app: await webVersion(), log: line,
         deviceInfo: hooks.deviceInfo,
         cache: { get: syncFiles, set: setSyncFiles }, // 바뀐 파일만 받기
+        deviceLock, onDeviceFile: (id) => { setMyDeviceFile(id).catch((e) => console.warn('[LifoveSync]', e)); },
+        upload: { get: lastDataUpload, set: setLastDataUpload, changedAt: dataChangedAt }, // 바뀐 것이 없으면 올리지 않기
         askConflicts: interactive
           ? async (conflicts) => {
             await suggesting; // 읽던 곳 제안 창이 떠 있으면 닫힌 뒤에
@@ -339,7 +345,7 @@ export function setupSync($, S, hooks) {
           applyResolved: applyResolvedMemos,
         },
       });
-      line(`Done. Conflicts ${r.conflicts}, resolved ${r.resolved}, left ${r.left}${r.uploaded ? '' : ' (not uploaded)'}, `
+      line(`Done. Conflicts ${r.conflicts}, resolved ${r.resolved}, left ${r.left}${r.uploaded ? '' : r.unchanged ? ' (nothing changed)' : ' (not uploaded)'}, `
         + `skipped ${r.skipped.length}, removed ${r.removed.length}, devices ${r.devices.length}`);
       // 역본 파일은 따로: 실패해도 기록 동기화는 끝났으므로 알리기만 한다(다음 동기화에서 다시)
       r.offers = [];
@@ -359,7 +365,41 @@ export function setupSync($, S, hooks) {
     return navigator.locks ? navigator.locks.request('lifove-sync', work) : work();
   }
 
+  /**
+   * 떠날 때 읽던 곳만 바로 올린다(기억한 내 기기 파일 id로 목록 없이, 도는 동기화의 Web Lock을 기다리지 않고). 기기 파일 올리기끼리는
+   * deviceLock으로 차례(탭이 여럿이어도). 기억한 id가 없거나 파일이 없어졌으면(404) 하지 않는다: 이어지는 동기화가 올린다
+   */
+  async function uploadPosition() {
+    const t = tokenNow();
+    const id = await myDeviceFile().catch(() => null);
+    if (!t || !state.on || !id) return;
+    try {
+      await deviceLock(async () => uploadDeviceFile({
+        drive: new DriveClient(t), device: await deviceId(), app: lastWebVersion || await webVersion(),
+        deviceInfo: hooks.deviceInfo, existingId: id, keepalive: true,
+      }));
+      line('Uploaded my device file first (leaving)');
+    } catch (e) {
+      if (e.status === 404) await setMyDeviceFile(null).catch(() => {});
+      line('Leaving upload: ' + (e.message || e));
+    }
+  }
+
+  // 읽던 곳만 빨리 보기(열 때·다시 볼 때, 전체 동기화와 따로). 제안 창은 앞의 것이 닫힌 뒤에(겹치지 않게)
+  let peekSuggesting = Promise.resolve();
+  async function peek() {
+    const t = tokenNow();
+    if (!t || !state.on) return;
+    await peekPositions({
+      drive: new DriveClient(t), device: await deviceId(), log: line,
+      onPositions: (devices) => {
+        peekSuggesting = peekSuggesting.then(() => hooks.suggest(devices)).catch((e) => line('Suggest: ERROR ' + (e.message || e)));
+      },
+    });
+  }
+
   const auto = createAutoSync({
+    peek, uploadPosition,
     hasToken: () => !!tokenNow(),
     positionAt: () => hooks.positionAt?.() || 0,
     onState: show,
@@ -481,7 +521,11 @@ export function setupSync($, S, hooks) {
     await auto.tap();
   });
 
-  onUserDataChanged(() => auto.changed());
+  onUserDataChanged(() => {
+    // 고친 시각을 남긴다(꺼져 있을 때도: 켜면 forgetSyncFiles로 어차피 올리지만, 시각은 늘 맞게). 동기화가 쓴 것은 알리지 않는다
+    setDataChangedAt(Date.now()).catch((e) => console.warn('[LifoveSync]', e));
+    auto.changed();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') auto.visible();
     else auto.hidden();
