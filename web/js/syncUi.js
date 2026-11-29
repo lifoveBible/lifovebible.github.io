@@ -105,6 +105,7 @@ async function webVersion() {
  * @param hooks.askConflicts (conflicts) => Promise<(pick|null)[]>(메모 고르기 창)
  * @param hooks.changed () => Promise 데이터가 바뀌었을 때 화면을 다시 읽는다
  * @param hooks.suggest (devices) => Promise 다른 기기의 device 파일로 읽던 곳·역본을 제안한다
+ * @param hooks.positionAt () => epochMs 읽던 장을 마지막으로 옮긴 시각(떠날 때 그 뒤로 돌지 않았으면 올린다)
  * @param hooks.when (epochMs) => string 날짜·시각 글
  * @param hooks.serverCodes () => 서버 목록 코드들(이 역본들은 파일째 올리지 않는다)
  * @param hooks.ask (text, yes, no) => Promise<boolean> 묻는 창
@@ -355,13 +356,15 @@ export function setupSync($, S, hooks) {
 
   const auto = createAutoSync({
     hasToken: () => !!tokenNow(),
+    positionAt: () => hooks.positionAt?.() || 0,
     onState: show,
     runSync: async ({ interactive, reason }) => {
       const t = tokenNow();
       if (!t) throw Object.assign(new Error('no token'), { status: 401 });
       try {
-        // 읽던 곳·역본 제안은 켤 때·열 때·다시 볼 때·눌렀을 때만(고칠 때마다 창이 뜨지 않게)
-        const r = await syncWith(new DriveClient(t), interactive, reason !== 'changed');
+        // 읽던 곳·역본 제안은 켤 때·열 때·다시 볼 때·눌렀을 때만(고칠 때마다, 떠날 때 창이 뜨지 않게)
+        const quiet = reason === 'changed' || reason === 'hidden';
+        const r = await syncWith(new DriveClient(t), interactive, !quiet);
         state.at = Date.now();
         // 지금 보고 있지 않은 메모책에 온 메모(본문은 지금 메모책만 보여 '메모가 안 온다'고 헷갈리지 않게, 앱 6-2)
         lastOthers = hooks.otherBooks?.(r.memosByBook) || null;
@@ -369,7 +372,7 @@ export function setupSync($, S, hooks) {
         save();
         lastNewer = !!r.newer;
         // 역본 파일 제안도 같은 때만. 읽던 곳·역본 제안은 syncWith 안에서 device 파일을 읽자마자 했다
-        if (reason !== 'changed') {
+        if (!quiet) {
           const t2 = tokenNow();
           if (r.offers.length && t2) {
             // 결과 글은 끝난 뒤의 '동기화를 마쳤습니다' 밑에 붙인다(여기서 보이면 곧 그 글에 덮인다)

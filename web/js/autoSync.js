@@ -18,8 +18,9 @@ export const MIN_INTERVAL_MS = 60 * 1000;
  * @param o.hasToken () => boolean 지금 쓸 수 있는 토큰이 있는가
  * @param o.onState (state, info) => void  state: 'off' | 'needsTap' | 'running' | 'ok' | 'conflicts'(info: 남은 수) | 'error'(info: 오류)
  * @param o.timers { setTimeout, clearTimeout, now } 시험에서 가짜를 넣으려고
+ * @param o.positionAt () => epochMs 읽던 장을 마지막으로 옮긴 시각(prefs.posAt). 떠날 때 그 뒤로 돌지 않았으면 올린다
  */
-export function createAutoSync({ runSync, hasToken, onState = () => {}, timers = globalThis, debounceMs = DEBOUNCE_MS, minIntervalMs = MIN_INTERVAL_MS }) {
+export function createAutoSync({ runSync, hasToken, onState = () => {}, timers = globalThis, debounceMs = DEBOUNCE_MS, minIntervalMs = MIN_INTERVAL_MS, positionAt = () => 0 }) {
   const now = timers.now ?? (() => Date.now());
   let enabled = false;
   let running = false;
@@ -111,9 +112,15 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
       return run(reason);
     },
 
-    /** 화면을 떠난다: 모아 둔 고침을 바로 올린다(닫히기 전에) */
+    /**
+     * 화면을 떠난다: 모아 둔 고침을 바로 올린다(닫히기 전에). 고침이 없어도 마지막으로 돈 뒤 읽던 장을 옮겼으면 돈다:
+     * 전에는 읽기만 하고 떠나면 읽던 곳이 올라가지 않아, 다른 기기를 집어도 이동을 제안하지 못했다(앱 onBackground와 같게,
+     * 2026-11-29 앱 세션). 읽던 곳(device 파일)은 sync.js가 가장 먼저 올린다
+     */
     hidden() {
-      if (enabled) flush();
+      if (!enabled) return;
+      if (timer) flush();
+      else if (positionAt() > lastRun) run('hidden');
     },
 
     /** 띠를 눌렀다(토큰을 새로 받은 뒤). 메모 충돌도 이때 묻는다 */
