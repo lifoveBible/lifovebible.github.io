@@ -24,6 +24,8 @@ import {
 } from './navBar.js';
 import { swipeDirection } from './swipe.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang } from './localBible.js';
+import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
+import { LANG_RE } from './langGuess.js';
 import { officialName } from './versionNames.js';
 import { listLocal, getLocal, putLocal, deleteLocal } from './localStore.js';
 import { offerKey, codeKey } from './bibleSync.js';
@@ -3731,19 +3733,59 @@ function showImportNote(text, isError = false) {
   note.hidden = !text;
 }
 
+/**
+ * .lifove(다른 기기에서 보낸 역본 묶음, 앱 docs/lifove-format.md)를 검사하고 넣을지 묻는다.
+ * 넣기로 하면 안의 .lfa/.bdf를 보통 파일처럼 넣기 항목으로 돌려준다. 받지 않으면 null(실패는 failed에)
+ * @param packMeta 코드(소문자) → 묶음의 역본 정보(이름·언어를 넣을 때 쓴다)
+ */
+async function openLifove(item, failed, packMeta) {
+  const fileName = item.path.split(/[\\/]/).pop();
+  showImportNote(S.importing);
+  let r, buf;
+  try {
+    buf = await item.file.arrayBuffer();
+    r = await readLifovePack(buf);
+  } catch (e) {
+    console.warn('lifove read failed', fileName, e);
+    r = { ok: false, reason: 'badLifove' };
+  }
+  if (!r.ok) {
+    failed.push(`${fileName} (${S.reasons[r.reason]})`);
+    return null;
+  }
+  // 넣기 전에 목록을 보여 주고 묻는다(4절). 이 기기에 이미 있는 역본(넣은 것, 받아 둔 서버 역본)은 '바꿈' 표시
+  const lines = r.versions.map((v) => {
+    const key = codeKey(v.code);
+    const server = serverList.find((x) => codeKey(x.code) === key);
+    const name = server?.name || v.name || officialName(key, lang) || v.code;
+    const have = localList.some((l) => codeKey(l.code) === key) || (server && cachedSet.has(server.url));
+    return '- ' + name + (have ? ' ' + S.lifoveReplace : '');
+  });
+  if (!confirm(S.lifoveConfirm(lines.join('\n')))) return null;
+  for (const v of r.versions) packMeta.set(codeKey(v.code), v);
+  return packItems(buf, r.versions);
+}
+
 /** @param {{path: string, file: File}[]} items */
 async function importItems(items) {
   if (importing) return;
   if (!$importBox.open) openImport(); // 결과와 넣은 역본을 바로 보이려고
-  const { groups } = groupFiles(items);
-  if (!groups.length) {
-    showImportNote(S.importNone, true);
-    return;
-  }
   importing = true;
   $('importProgress').hidden = false;
   const added = [], failed = [];
+  const packMeta = new Map();
+  let sawPack = false;
   try {
+    const plain = [];
+    for (const it of items) {
+      if (!isLifoveName(it.path)) {
+        plain.push(it);
+        continue;
+      }
+      sawPack = true;
+      plain.push(...((await openLifove(it, failed, packMeta)) || []));
+    }
+    const { groups } = groupFiles(plain);
     for (const [i, g] of groups.entries()) {
       const fileLabel = g.kind === 'lfa' ? g.files[0].path.split(/[\\/]/).pop() : g.code + '.bdf';
       showImportNote(groups.length > 1 ? `${S.importing} (${i + 1}/${groups.length})` : S.importing);
@@ -3754,6 +3796,14 @@ async function importItems(items) {
           continue;
         }
         r.record.addedAt = Date.now();
+        // .lifove의 이름·언어(보낸 기기에서 보이던 것). 코드와 같거나 다른 역본 이름과 겹치는 이름은 쓰지 않는다(앱 VerName.onReceived).
+        // 서버 역본은 mergeLocal이 서버 목록 이름을 쓰므로 여기 이름은 보이지 않는다(4절: 서버 역본은 서버 값)
+        const pm = packMeta.get(codeKey(g.code));
+        if (pm) {
+          const taken = versionList.some((x) => codeKey(x.code) !== codeKey(g.code) && x.name === pm.name);
+          if (pm.name && codeKey(pm.name) !== codeKey(g.code) && !taken) r.record.name = pm.name;
+          if (pm.lang && LANG_RE.test(pm.lang)) r.record.lang = pm.lang; // 동기화로 받을 때처럼 보낸 쪽 언어 먼저
+        }
         // 같은 역본을 다시 넣으면 ✎로 고친 이름은 그대로. 새 파일에 이름이 없으면 있던 이름도 지킨다
         const prev = localList.find((l) => codeKey(l.code) === codeKey(g.code));
         r.record.userName = prev?.userName || null;
@@ -3770,6 +3820,11 @@ async function importItems(items) {
   } finally {
     importing = false;
     $('importProgress').hidden = true;
+  }
+  if (!added.length && !failed.length) {
+    // 성경 파일이 없었거나 .lifove를 넣지 않기로 했다
+    showImportNote(sawPack ? '' : S.importNone, !sawPack);
+    return;
   }
   let changed = await reloadLocal();
   if (added.length) syncApi.changed(); // 서버에 없는 역본이면 동기화가 파일째 올린다(6b)
@@ -3810,8 +3865,8 @@ async function filesFromDrop(dt) {
   const walk = async (entry, dir) => {
     const path = dir + entry.name;
     if (entry.isFile) {
-      // 성경 파일만 연다. 폴더에 mp3 같은 큰 파일이 많아도 건드리지 않게
-      if (classifyName(path)) out.push({ path, file: await new Promise((ok, fail) => entry.file(ok, fail)) });
+      // 성경 파일(.lifove 포함)만 연다. 폴더에 mp3 같은 큰 파일이 많아도 건드리지 않게
+      if (classifyName(path) || isLifoveName(path)) out.push({ path, file: await new Promise((ok, fail) => entry.file(ok, fail)) });
     } else if (entry.isDirectory) {
       const reader = entry.createReader();
       // readEntries는 한 번에 100개 정도씩만 준다. 빈 배열이 나올 때까지 부른다
@@ -4342,5 +4397,25 @@ onDbNotice((kind) => {
   }
 });
 
-start();
+const started = start();
 setTimeout(checkBackupReminder, 3000);
+
+// PC 크롬·엣지에 설치한 웹앱에서 .lifove 파일을 열면(manifest file_handlers) 여기로 온다. 안드로이드 크롬·사파리·파이어폭스는
+// 이 API가 없어 '성경 파일 넣기'로 넣는다. 목록 확인 창은 그대로 뜬다(남이 만든 파일일 수 있어서 묻지 않고 넣지 않는다).
+// 역본 목록을 읽은 뒤에 넣는다('이미 있어 바꿈' 표시와 넣은 뒤 목록 다시 만들기가 목록을 쓰므로)
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (params) => {
+    if (!params.files?.length) return;
+    await started.catch(() => {});
+    const items = [];
+    for (const h of params.files) {
+      try {
+        const f = await h.getFile();
+        items.push({ path: f.name, file: f });
+      } catch (e) {
+        console.warn('launch file unreadable', h.name, e);
+      }
+    }
+    if (items.length) importItems(items);
+  });
+}

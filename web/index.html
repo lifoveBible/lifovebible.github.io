@@ -433,7 +433,7 @@
     </div>
   </dialog>
 
-  <!-- 성경 파일 넣기(가지고 있는 .lfa/.bdf). 폴더 고르기는 webkitdirectory(아이폰 사파리는 안 될 수 있다) -->
+  <!-- 성경 파일 넣기(가지고 있는 .lfa/.bdf, 다른 기기에서 보낸 .lifove). 폴더 고르기는 webkitdirectory(아이폰 사파리는 안 될 수 있다) -->
   <dialog id="importBox">
     <div class="picker-head">
       <h2 id="importTitle"></h2>
@@ -444,7 +444,7 @@
       <div class="import">
         <button id="importFilesBtn"></button>
         <button id="importFolderBtn"></button>
-        <input type="file" id="importFiles" accept=".lfa,.bdf" multiple hidden>
+        <input type="file" id="importFiles" accept=".lfa,.bdf,.lifove" multiple hidden>
         <input type="file" id="importFolder" webkitdirectory multiple hidden>
       </div>
       <progress id="importProgress" hidden></progress>
