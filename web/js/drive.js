@@ -29,10 +29,11 @@ export class DriveClient {
     this.fetch = fetchFn;
   }
 
-  async request(method, url, { type, body, headers: more = {} } = {}) {
+  async request(method, url, { type, body, headers: more = {}, keepalive = false } = {}) {
     const headers = { Authorization: 'Bearer ' + this.token, ...more };
     if (type) headers['Content-Type'] = type;
-    const res = await this.fetch(url, { method, headers, body });
+    // keepalive: 페이지를 떠날 때 보낸 작은 요청(기기 파일)을 브라우저가 끊지 않게(본문 64KB까지)
+    const res = await this.fetch(url, keepalive ? { method, headers, body, keepalive } : { method, headers, body });
     if (!res.ok) throw new DriveError(res.status, await res.text().catch(() => ''));
     return res;
   }
@@ -80,8 +81,8 @@ export class DriveClient {
   }
 
   /** 있는 파일의 내용을 바꾼다(fetch는 PATCH를 그대로 보낼 수 있어 앱의 X-HTTP-Method-Override는 필요 없다) */
-  async update(id, text, mime = 'application/json', appProperties = null) {
-    if (appProperties) { await this.upload({ id, body: new TextEncoder().encode(text), mime, appProperties }); return; }
+  async update(id, text, mime = 'application/json', appProperties = null, { keepalive = false } = {}) {
+    if (appProperties) { await this.upload({ id, body: new TextEncoder().encode(text), mime, appProperties, keepalive }); return; }
     await this.request('PATCH', `${UPLOAD}/${enc(id)}?uploadType=media&fields=id`, { type: mime, body: text });
   }
 
@@ -113,7 +114,7 @@ export class DriveClient {
    * 5 MB가 넘으면 resumable 업로드(드라이브가 multipart는 작은 파일에만 권함). 만든·바꾼 파일 id를 돌려준다
    * @param body ArrayBuffer 또는 Uint8Array
    */
-  async upload({ id = null, name, body, mime = 'application/octet-stream', appProperties = {} }) {
+  async upload({ id = null, name, body, mime = 'application/octet-stream', appProperties = {}, keepalive = false }) {
     const bytes = body instanceof Uint8Array ? body : new Uint8Array(body);
     const meta = id ? { name, appProperties } : { name, parents: ['appDataFolder'], appProperties };
     const url = id ? `${UPLOAD}/${enc(id)}` : UPLOAD;
@@ -133,7 +134,7 @@ export class DriveClient {
       + `--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`;
     const multipart = new Blob([head, bytes, `\r\n--${boundary}--\r\n`]);
     const res = await this.request(method, url + '?uploadType=multipart&fields=id',
-      { type: `multipart/related; boundary=${boundary}`, body: multipart });
+      { type: `multipart/related; boundary=${boundary}`, body: multipart, keepalive });
     return (await res.json()).id;
   }
 }

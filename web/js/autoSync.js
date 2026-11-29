@@ -12,6 +12,11 @@
 
 export const DEBOUNCE_MS = 3000;
 export const MIN_INTERVAL_MS = 10 * 1000;
+/**
+ * 열 때·다시 볼 때 읽던 곳만 바로 본 뒤(peek) 한 번씩 더 볼 때. 다른 기기가 떠나며 올리는 데 1.5초쯤 걸려, 그보다 빨리 열면
+ * 예전 위치를 읽고 다음에 열 때까지 묻지 않았다(2026-11-29 앱 두 폰 logcat, 앱 RECHECK_MS와 같음)
+ */
+export const RECHECK_MS = [2000, 5000];
 
 /**
  * @param o.runSync ({ interactive, reason }) => Promise<결과> syncOnce 한 번. interactive면 메모 충돌을 묻는다.
@@ -20,8 +25,11 @@ export const MIN_INTERVAL_MS = 10 * 1000;
  * @param o.onState (state, info) => void  state: 'off' | 'needsTap' | 'running' | 'ok' | 'conflicts'(info: 남은 수) | 'error'(info: 오류)
  * @param o.timers { setTimeout, clearTimeout, now } 시험에서 가짜를 넣으려고
  * @param o.positionAt () => epochMs 읽던 장을 마지막으로 옮긴 시각(prefs.posAt). 떠날 때 그 뒤로 돌지 않았으면 올린다
+ * @param o.peek () => Promise 다른 기기의 읽던 곳만 바로 본다(sync.js peekPositions, 기기 파일 목록 한 번). 열 때·다시 볼 때
+ *   MIN_INTERVAL_MS를 기다리지 않고 부르고, RECHECK_MS 뒤 한 번씩 더. 전체 동기화와 따로 돈다(드라이브에 쓰지 않음). 실패는 무시
+ * @param o.uploadPosition () => Promise 떠날 때 읽던 곳(내 기기 파일)만 바로 올린다. 도는 동기화를 기다리지 않는다. 실패는 무시
  */
-export function createAutoSync({ runSync, hasToken, onState = () => {}, timers = globalThis, debounceMs = DEBOUNCE_MS, minIntervalMs = MIN_INTERVAL_MS, positionAt = () => 0 }) {
+export function createAutoSync({ runSync, hasToken, onState = () => {}, timers = globalThis, debounceMs = DEBOUNCE_MS, minIntervalMs = MIN_INTERVAL_MS, positionAt = () => 0, peek = null, recheckMs = RECHECK_MS, uploadPosition = null }) {
   const now = timers.now ?? (() => Date.now());
   let enabled = false;
   let running = false;
@@ -30,6 +38,25 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
   let later = null; // 다시 볼 때 방금 돌아서 미뤄 둔 받기
   let lastRun = -Infinity;
   let state = 'off';
+  let rechecks = []; // 읽던 곳 다시 보기 타이머
+  let lastPositionUpload = -Infinity; // 떠날 때 읽던 곳만 올린 때(blur·focus가 잦아도 같은 위치를 거듭 올리지 않게)
+
+  function clearRechecks() {
+    for (const id of rechecks) timers.clearTimeout(id);
+    rechecks = [];
+  }
+
+  /** 읽던 곳만 바로 한 번 + RECHECK_MS 뒤 한 번씩. 토큰이 없으면 하지 않는다(띠를 누르면 tap이 전체 동기화) */
+  function peekSoon() {
+    if (!peek || !enabled || !hasToken()) return;
+    clearRechecks();
+    const go = () => {
+      if (!enabled || !hasToken()) return;
+      Promise.resolve().then(peek).catch(() => {}); // 인터넷·토큰 문제는 전체 동기화가 다시 본다
+    };
+    go();
+    rechecks = recheckMs.map((ms) => timers.setTimeout(go, ms));
+  }
 
   const set = (s, info) => {
     state = s;
@@ -86,12 +113,14 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
      */
     start({ interactive = false } = {}) {
       enabled = true;
+      peekSoon();
       return run('start', interactive);
     },
 
     stop() {
       enabled = false;
       again = null;
+      clearRechecks();
       if (timer) timers.clearTimeout(timer);
       timer = null;
       if (later) timers.clearTimeout(later);
@@ -112,6 +141,7 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
     /** 화면을 다시 볼 때·인터넷이 돌아올 때. 방금 돌았으면 남은 시간 뒤에 한 번(모아 둔 고침이 있으면 그것부터) */
     visible(reason = 'visible') {
       if (!enabled) return null;
+      peekSoon(); // 받기를 미루더라도 읽던 곳은 바로(10초를 기다리지 않게)
       if (timer) return flush();
       // 도는 중이면 그것이 받는다. 탭을 바꾸면 visibilitychange와 focus가 함께 와서, 이것이 없으면 미룬 받기가 한 번 더 돌았다
       if (running) return null;
@@ -131,9 +161,15 @@ export function createAutoSync({ runSync, hasToken, onState = () => {}, timers =
     hidden() {
       if (!enabled) return;
       if (later) { timers.clearTimeout(later); later = null; } // 보지 않을 때는 받지 않는다(다시 볼 때 다시 정함)
+      clearRechecks();
       // 토큰이 없으면 올리지 못한다. 띠를 눌러 구글 팝업이 뜰 때도 창이 포커스를 잃어(blur) 여기로 오는데, 그때 needsTap으로
       // 띠를 다시 띄우지 않게. 다시 볼 때(visible) 돌면서 띠가 뜬다
       if (!hasToken()) return;
+      const moved = positionAt() > Math.max(lastRun, lastPositionUpload);
+      if (uploadPosition && moved) {
+        lastPositionUpload = now();
+        Promise.resolve().then(uploadPosition).catch(() => {}); // 도는 동기화를 기다리지 않고 바로
+      }
       if (timer) flush();
       else if (positionAt() > lastRun) run('hidden');
     },

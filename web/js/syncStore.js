@@ -78,4 +78,19 @@ async function kv(mode, fn) {
 
 export const syncFiles = () => kv('readonly', (s) => s.get(FILES_KEY)).then((m) => m || null);
 export const setSyncFiles = (m) => kv('readwrite', (s) => { s.put(m, FILES_KEY); });
-export const forgetSyncFiles = () => kv('readwrite', (s) => { s.delete(FILES_KEY); });
+// 내 data 파일을 다시 올려야 하는 때(바꾸기 복구, 동기화를 끌 때)도 같으므로 지난번에 올린 것도 함께 지운다
+export const forgetSyncFiles = () => kv('readwrite', (s) => { s.delete(FILES_KEY); s.delete(UPLOAD_KEY); });
+
+// ---- 내 data 파일 올리기 건너뛰기(sync.js canSkipUpload, sync-format 6절 (다)) ----
+// 지난번에 올린 것 { at, fileId, app }과 사용자가 마지막으로 고친 시각. 탭이 여럿이어도 같은 값이게 IndexedDB에
+const UPLOAD_KEY = 'sync_data_upload';
+const CHANGED_KEY = 'sync_changed_at';
+export const lastDataUpload = () => kv('readonly', (s) => s.get(UPLOAD_KEY)).then((v) => v || null);
+export const setLastDataUpload = (v) => kv('readwrite', (s) => { s.put(v, UPLOAD_KEY); });
+export const dataChangedAt = () => kv('readonly', (s) => s.get(CHANGED_KEY)).then((v) => v || 0);
+export const setDataChangedAt = (t) => kv('readwrite', (s) => { s.put(t, CHANGED_KEY); });
+
+// ---- 내 기기 파일 id(떠날 때 목록 없이 바로 올리려고, sync.js uploadDeviceFile) ----
+const DEVICE_FILE_KEY = 'sync_device_file';
+export const myDeviceFile = () => kv('readonly', (s) => s.get(DEVICE_FILE_KEY)).then((v) => v || null);
+export const setMyDeviceFile = (id) => kv('readwrite', (s) => { if (id) s.put(id, DEVICE_FILE_KEY); else s.delete(DEVICE_FILE_KEY); });
