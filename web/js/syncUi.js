@@ -128,6 +128,10 @@ export function setupSync($, S, hooks) {
   let lastOthers = null; // 다른 메모책에 새로 온 메모 안내(앱 text_sync_other_books)
   let driveList = null; // 드라이브의 역본 파일(driveBibles). 이번에 동기화하기 전에는 모른다
   let waitingBibles = 0; // 네트워크 때문에 아직 올리지 못한 역본 수(6b: 데이터 요금이 없는 네트워크에서만)
+  let localBibles = []; // 이 브라우저에 넣은 역본(listLocal, 지난 동기화 때). 드라이브에 없는 것을 다시 올리려고
+  let fileRows = []; // 역본 파일 목록의 줄들
+  const picked = new Set(); // 체크한 줄('d:코드' 드라이브, 'l:코드' 이 기기에만)
+  let fileBusy = false; // 받기·지우기 중
 
   const save = () => {
     try {
@@ -154,6 +158,12 @@ export function setupSync($, S, hooks) {
   $('syncLogTitle').textContent = S.syncLogTitle;
   $('syncFilesTitle').textContent = S.syncFilesTitle;
   $('syncFilesHint').textContent = S.syncFilesHint;
+  $('syncFilesGet').textContent = S.syncGet;
+  $('syncFilesUp').textContent = S.syncUpload;
+  $('syncFilesDel').textContent = S.delete;
+  $('syncFilesGet').addEventListener('click', () => downloadChosen());
+  $('syncFilesUp').addEventListener('click', () => uploadChosen());
+  $('syncFilesDel').addEventListener('click', () => removeChosen());
   $now.textContent = S.syncNow;
   $('syncDone').textContent = S.close;
   $('syncClose').setAttribute('aria-label', S.close);
@@ -179,86 +189,151 @@ export function setupSync($, S, hooks) {
     drawFiles();
   }
 
-  /** 드라이브에 올린 역본 파일 목록(6b): 수·용량과 지우기 단추 */
+  /**
+   * 드라이브에 올린 역본 파일 목록(6b)과, 드라이브에 없는 이 브라우저의 역본(서버 목록에 없는 것). 줄마다 체크하고
+   * 아래 [받기][드라이브에 올리기][지우기]로 고른 것을 한꺼번에(2026-11-29 앱 9zw·9zx와 같게. 전에는 줄마다 ⬇·🗑 단추).
+   * 받기·지우기는 드라이브 줄에만, 올리기는 이 기기에만 있는 줄에만 적용된다. 고른 것이 없으면 그 단추는 꺼진다
+   */
   function drawFiles() {
     const $list = $('syncFilesList');
     if (!driveList) {
       $('syncFilesSummary').textContent = S.syncFilesUnknown;
       $list.replaceChildren();
+      $('syncFilesActions').hidden = true;
       return;
     }
     const { count, mb } = driveSummary(driveList);
     $('syncFilesSummary').textContent = count ? S.syncFilesSummary(count, mb) : S.syncFilesNone;
     $('syncFilesWaiting').textContent = waitingBibles ? S.syncFilesWaiting(waitingBibles) : '';
     $('syncFilesWaiting').hidden = !waitingBibles;
-    $list.replaceChildren(...[...driveList.values()].map((d) => {
+    const rows = [
+      ...[...driveList.values()].map((d) => ({ key: 'd:' + codeKey(d.code), drive: d,
+        text: `${nameOf(d)} (${d.code}, ${mbOf(d.size)} MB)` + (d.complete ? '' : ' ' + S.syncFileIncomplete) })),
+      ...localOnly().map((l) => ({ key: 'l:' + codeKey(l.code), local: l,
+        text: `${l.userName || l.name || l.code} (${l.code}, ${mbOf(l.size || 0)} MB) ${S.syncFileLocal}` })),
+    ];
+    for (const k of [...picked]) if (!rows.some((r) => r.key === k)) picked.delete(k); // 사라진 줄의 체크는 버린다
+    fileRows = rows;
+    $list.replaceChildren(...rows.map((r) => {
       const li = document.createElement('li');
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = picked.has(r.key);
+      box.addEventListener('change', () => {
+        if (box.checked) picked.add(r.key); else picked.delete(r.key);
+        drawFileButtons();
+      });
       const name = document.createElement('span');
-      name.textContent = `${nameOf(d)} (${d.code}, ${Math.max(0.1, Math.round(d.size / 1024 / 102.4) / 10)} MB)`
-        + (d.complete ? '' : ' ' + S.syncFileIncomplete);
-      // 받기 제안은 한 판에 한 번만 묻으므로 여기서 언제든 받을 수 있게(6b). 덜 올라온 bdf·모르는 새 판은 받지 않는다
-      const get = document.createElement('button');
-      get.className = 'icon del';
-      get.textContent = '⬇';
-      get.title = S.syncGet + ' ' + nameOf(d);
-      get.setAttribute('aria-label', get.title);
-      get.disabled = !d.complete || !!d.newer;
-      get.addEventListener('click', () => downloadFromDrive(d, get));
-      const del = document.createElement('button');
-      del.className = 'icon del';
-      del.textContent = '🗑';
-      del.title = S.delete + ' ' + nameOf(d);
-      del.setAttribute('aria-label', del.title);
-      del.addEventListener('click', () => removeBible(d, del));
-      li.append(name, get, del);
+      name.textContent = r.text;
+      label.append(box, name);
+      li.append(label);
       return li;
     }));
+    $('syncFilesActions').hidden = !rows.length;
+    drawFileButtons();
   }
 
-  /** 드라이브의 역본을 받는다. 이 기기에 이미 있으면 드라이브의 것으로 바꾼다고 먼저 묻는다(6b) */
-  async function downloadFromDrive(d, $btn) {
-    const name = nameOf(d);
-    if (hooks.hasBible(d.code) && !await hooks.ask(S.syncFileReplaceConfirm(name), S.syncReplace, S.close)) return;
-    $btn.disabled = true;
+  const mbOf = (size) => Math.max(0.1, Math.round(size / 1024 / 102.4) / 10);
+
+  /** 드라이브에 없는, 올릴 수 있는 이 브라우저의 역본(서버 목록에 없는 것). 지운 뒤 다시 올리려고(앱 9zx) */
+  function localOnly() {
+    if (!driveList) return [];
+    const server = new Set(hooks.serverCodes().map(codeKey));
+    return localBibles.filter((l) => !server.has(codeKey(l.code)) && !driveList.has(codeKey(l.code)));
+  }
+
+  const chosen = () => fileRows.filter((r) => picked.has(r.key));
+
+  function drawFileButtons() {
+    const c = chosen();
+    const busy = fileBusy || auto.state === 'running';
+    $('syncFilesGet').disabled = busy || !c.some((r) => r.drive);
+    $('syncFilesDel').disabled = busy || !c.some((r) => r.drive);
+    $('syncFilesUp').disabled = busy || !c.some((r) => r.local);
+    $('syncFilesUp').hidden = !fileRows.some((r) => r.local);
+  }
+
+  /** 고른 드라이브 역본을 받는다. 이 기기에 이미 있는 것이 있으면 드라이브의 것으로 바꾼다고 한 번 묻는다(6b) */
+  async function downloadChosen() {
+    const ds = chosen().filter((r) => r.drive).map((r) => r.drive);
+    const ready = ds.filter((d) => d.complete && !d.newer); // 덜 올라온 bdf·모르는 새 판은 받지 않는다
+    const skipped = ds.filter((d) => !ready.includes(d)).map(nameOf);
+    if (!ready.length) { status(S.syncFilesNotReady(skipped.join(', ')), true); return; }
+    const have = ready.filter((d) => hooks.hasBible(d.code)).map(nameOf);
+    if (have.length && !await hooks.ask(S.syncFileReplaceConfirm(have.join(', ')), S.syncReplace, S.close)) return;
+    fileBusy = true;
+    drawFileButtons();
     try {
       if (!await ensureToken()) return;
       const drive = new DriveClient(tokenNow());
       status(S.downloading);
-      status(await hooks.downloadBibles([d], (x) => fetchBible(drive, x)));
+      const said = await hooks.downloadBibles(ready, (x) => fetchBible(drive, x));
+      status([said, skipped.length ? S.syncFilesNotReady(skipped.join(', ')) : ''].filter(Boolean).join('\n'));
+      picked.clear();
     } catch (e) {
       console.warn('[LifoveSync]', e);
       if (e.status === 401) token = null;
       status(S.syncFailed(e.message || String(e)), true);
     } finally {
-      $btn.disabled = false;
+      fileBusy = false;
+      drawFiles();
     }
   }
 
-  /** 드라이브에서 역본 파일 지우기. 서버에서 받을 수 없는 역본이면 되찾을 길이 없다고 한 번 더 묻는다(6b, JC 결정) */
-  async function removeBible(d, $btn) {
-    const name = nameOf(d);
-    const onServer = hooks.serverCodes().some((c) => codeKey(c) === codeKey(d.code));
-    if (!await hooks.ask(onServer ? S.syncFileDeleteAskPlain(name) : S.syncFileDeleteAsk(name), S.delete, S.close)) return;
-    $btn.disabled = true;
-    if (!await ensureToken()) { $btn.disabled = false; return; }
+  /** 드라이브에서 고른 역본 파일 지우기. 서버에서 받을 수 없는 역본이 있으면 되찾을 길이 없다고 한 번 더 묻는다(6b, JC 결정) */
+  async function removeChosen() {
+    const ds = chosen().filter((r) => r.drive).map((r) => r.drive);
+    if (!ds.length) return;
+    const names = ds.map(nameOf).join(', ');
+    const server = new Set(hooks.serverCodes().map(codeKey));
+    const plain = ds.every((d) => server.has(codeKey(d.code)));
+    if (!await hooks.ask(plain ? S.syncFileDeleteAskPlain(names) : S.syncFileDeleteAsk(names), S.delete, S.close)) return;
+    fileBusy = true;
+    drawFileButtons();
+    const done = [];
     try {
+      if (!await ensureToken()) return;
       const drive = new DriveClient(tokenNow());
-      const work = async () => { for (const id of [...d.files.map((f) => f.id), ...d.extra]) await drive.remove(id); };
-      await (navigator.locks ? navigator.locks.request('lifove-sync', work) : work());
-      // 이 기기에 있어도 다시 올리지 않는다(그 뒤에 다시 넣으면 올린다)
-      const mine = (await listLocal()).find((l) => codeKey(l.code) === codeKey(d.code));
-      const removed = loadRemoved();
-      removed[codeKey(d.code)] = Math.max(d.writtenAt, Number(mine?.addedAt) || 0);
-      try { localStorage.setItem(REMOVED_KEY, JSON.stringify(removed)); } catch { /* 다음 동기화에서 다시 올라갈 수 있다 */ }
-      driveList.delete(codeKey(d.code));
-      drawFiles();
-      status(S.syncFileDeleted(name));
+      const mine = await listLocal();
+      for (const d of ds) {
+        const work = async () => { for (const id of [...d.files.map((f) => f.id), ...d.extra]) await drive.remove(id); };
+        await (navigator.locks ? navigator.locks.request('lifove-sync', work) : work());
+        // 이 기기에 있어도 다시 올리지 않는다(그 뒤에 다시 넣거나 [드라이브에 올리기]를 누르면 올린다)
+        const l = mine.find((x) => codeKey(x.code) === codeKey(d.code));
+        const removed = loadRemoved();
+        removed[codeKey(d.code)] = Math.max(d.writtenAt, Number(l?.addedAt) || 0);
+        try { localStorage.setItem(REMOVED_KEY, JSON.stringify(removed)); } catch { /* 다음 동기화에서 다시 올라갈 수 있다 */ }
+        driveList.delete(codeKey(d.code));
+        done.push(nameOf(d));
+      }
+      status(S.syncFileDeleted(done.join(', ')));
     } catch (e) {
       console.warn('[LifoveSync]', e);
       if (e.status === 401) token = null;
-      status(S.syncFailed(e.message || String(e)), true);
-      $btn.disabled = false;
+      status([done.length ? S.syncFileDeleted(done.join(', ')) : '', S.syncFailed(e.message || String(e))]
+        .filter(Boolean).join('\n'), true);
+    } finally {
+      picked.clear();
+      fileBusy = false;
+      drawFiles();
     }
+  }
+
+  /**
+   * 고른 이 기기 역본을 다시 올린다(앱 9zx). 드라이브에서 지운 역본은 '지웠음' 기록(REMOVED_KEY) 때문에 저절로 올라가지 않으므로
+   * 그 기록을 지우고 지금 동기화한다. 올리기 규칙(데이터 요금이 없는 네트워크에서만)은 동기화가 그대로 지키고,
+   * 미뤄지면 '아직 올리지 않은 역본' 안내가 보인다
+   */
+  async function uploadChosen() {
+    const ls = chosen().filter((r) => r.local).map((r) => r.local);
+    if (!ls.length) return;
+    const removed = loadRemoved();
+    for (const l of ls) delete removed[codeKey(l.code)];
+    try { localStorage.setItem(REMOVED_KEY, JSON.stringify(removed)); } catch { /* 저장 못 하면 올라가지 않는다 */ }
+    picked.clear();
+    if (!await ensureToken()) { drawFiles(); return; }
+    await auto.tap();
   }
 
   /**
@@ -268,6 +343,7 @@ export function setupSync($, S, hooks) {
   async function syncBibleFiles(drive, listed, device, manual) {
     let list = driveBibles(listed);
     const local = await listLocal();
+    localBibles = local;
     const opts = { serverCodes: hooks.serverCodes(), removed: loadRemoved() };
     const plan = planBibles({ local, drive: list, ...opts });
     // 데이터 요금이 없는 네트워크에서만 올린다(6b). 못 올린 것은 다음 동기화에서 다시 본다

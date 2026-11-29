@@ -387,13 +387,18 @@
       <!-- 다른 기기에서 읽던 곳 제안을 받을지(앱 9zv와 같음). 이 브라우저에만, 동기화하지 않는다 -->
       <label class="setting"><input type="checkbox" id="syncAskPos"> <span id="syncAskPosLabel"></span></label>
       <p id="syncWebNote" class="hint"></p>
-      <!-- 드라이브에 올린 역본 파일(sync-format 6b): 서버에 없는 역본을 파일째. 수·용량과 지우기 -->
+      <!-- 드라이브에 올린 역본 파일(sync-format 6b): 서버에 없는 역본을 파일째. 수·용량, 체크해서 받기·올리기·지우기 -->
       <div id="syncFiles" hidden>
         <h3 id="syncFilesTitle"></h3>
         <p id="syncFilesHint" class="hint"></p>
         <p id="syncFilesSummary" class="hint backup-last"></p>
         <p id="syncFilesWaiting" class="hint" hidden></p>
         <ul id="syncFilesList" class="sync-files"></ul>
+        <div id="syncFilesActions" class="import" hidden>
+          <button id="syncFilesGet"></button>
+          <button id="syncFilesUp"></button>
+          <button id="syncFilesDel"></button>
+        </div>
       </div>
       <details id="syncDetails">
         <summary id="syncLogTitle"></summary>
