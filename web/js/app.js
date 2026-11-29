@@ -248,8 +248,9 @@ async function loadVersionList() {
   listOld = old;
   // 목록을 못 받았으면 고른 역본 중 서버 것만이라도(보관본이 있으면 읽을 수 있다)
   serverList = list.length ? list : prefs.versions.filter((v) => !v.local);
-  // 서버 목록에서 빠진 역본의 받아 둔 파일은 지운다. 새 목록을 받았을 때만(오프라인 목록으로는 지우지 않는다)
-  if (!old && list.length) pruneLfa(list.map((v) => v.url)).catch((e) => console.warn('prune failed', e));
+  // 서버 목록에서 빠진 역본의 받아 둔 파일은 지우고, 주소만 바뀐 것은 새 주소로 옮긴다. 새 목록을 받았을 때만(오프라인 목록으로는 지우지 않는다)
+  // 기다린다: 옮기기 전에 아래 refreshCached가 돌면 '받지 않음'으로 보이고 다시 받을 수 있다
+  if (!old && list.length) await pruneLfa(list.map((v) => v.url)).catch((e) => console.warn('prune failed', e));
   localList = await listLocal();
   await fillLocalLangs(); // 언어 기능 전에 넣은 역본은 처음 한 번 살펴본다
   versionList = mergeLocal(serverList, localList, lang);
