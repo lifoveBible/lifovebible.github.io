@@ -1,4 +1,4 @@
-78
+79
 korhrv,https://lifovebible.github.io/data/korhrv.lfa,개역한글,ko
 korhkjv,https://lifovebible.github.io/data/korHKJV.lfa,흠정역,ko
 kchhrv,https://lifovebible.github.io/data/kchhrv.lfa,개역한글국한문,ko
@@ -77,6 +77,7 @@ bengali,https://lifovebible.github.io/data/bengali.lfa,Bengali(পবিত্�
 italian,https://lifovebible.github.io/data/italian.lfa,Italian(La Sacra Bibbia),it
 kannada,https://lifovebible.github.io/data/kannada.lfa,Kannada(ಪವಿತ್ರ ಬೈಬಲ್),kn
 luganda,https://lifovebible.github.io/data/luganda.lfa,Luganda(Baibuli y'Oluganda),lg
+lfdltest,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,다운로드 시험(Test),ko
 
 korktv,https://lifovebible.github.io/data/korktv.lfa,바른성경,ko
 swefolk,https://lifovebible.github.io/data/swefolk.lfa,Swedish(Folkbibeln2015),sv
