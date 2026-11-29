@@ -31,6 +31,8 @@ export function fileKey(f) {
  * @param o.deviceInfo () => { name, position, translations }
  * @param o.askConflicts (conflicts) => Promise<(pick|null)[]> 메모 충돌마다 고른 것(멈추면 null)
  * @param o.log (글) => void
+ * @param o.onDevices (devices) => void 다른 기기 device 파일을 읽자마자(data 파일을 받기 전에) 부른다. 읽던 곳 제안을 빨리 하려고.
+ *   기다리지 않는다(제안 창이 동기화를 막지 않게). devices는 결과의 devices와 같다
  * @param o.cache { get(): Promise<기억 | null>, set(기억): Promise } 지난번에 합친 다른 기기 파일(바뀐 파일만 받으려고. 없으면 늘 다 받는다).
  *   기억 = { [파일 id]: { key: fileKey, writtenAt, device?: parseDeviceFile 결과 } }. data 파일은 그 내용이 이 기기에
  *   들어갔을 때(메모 충돌 없이 끝났을 때)만 기억한다: 충돌을 남긴 파일을 건너뛰면 다음 동기화에서 다시 묻지 못한다
@@ -38,7 +40,7 @@ export function fileKey(f) {
  *   left: 고르지 않은 메모 충돌 수(있으면 uploaded가 false). devices: 다른 기기의 device 파일(parseDeviceFile 결과,
  *   position이 없는 것도 있다: 앱은 6단계 전까지 넣지 않음). 읽던 곳·역본 제안은 부르는 쪽이 한다
  */
-export async function syncOnce({ drive, store, device, app, deviceInfo, askConflicts, log = () => {}, now = Date.now, cache = null }) {
+export async function syncOnce({ drive, store, device, app, deviceInfo, askConflicts, log = () => {}, now = Date.now, cache = null, onDevices = null }) {
   // 1. 받기. 지난번에 합친 뒤 바뀌지 않은 파일은 받지 않는다(그 내용은 이미 이 기기에 들어 있다)
   const listed = await drive.listAppData();
   const { myData, myDevice, otherData, otherDevice, dupes } = pickFiles(listed, device);
@@ -48,6 +50,44 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
   const same = (f) => { const k = fileKey(f); return k && known[f.id]?.key === k ? known[f.id] : null; };
   const seenData = {}, seenDevice = {}; // 이번에 알게 된 파일(다음 동기화를 위한 기억)
   let newer = false;
+  // 1a. 다른 기기의 device 파일(4절): 합치지 않고 읽기만. 못 읽으면 건너뛰기만 한다.
+  //    data 파일보다 먼저 읽고 onDevices로 곧바로 알린다: 전에는 합치기·메모 충돌 고르기·올리기가 끝난 뒤에 읽어
+  //    '이동할까요?'가 늦게 떴다(앱 8eccbff와 같게, 2026-11-29 앱 세션). 읽던 곳은 합치기와 무관하다
+  const devices = [];
+  for (const f of otherDevice) {
+    let d = same(f)?.device;
+    if (!d) {
+      try {
+        d = parseDeviceFile(f.name, await drive.download(f.id));
+      } catch (e) {
+        d = { skip: 'download: ' + (e.message || e) };
+      }
+      if (!d.skip && fileKey(f)) seenDevice[f.id] = { key: fileKey(f), writtenAt: d.writtenAt, device: d };
+    } else {
+      seenDevice[f.id] = known[f.id];
+    }
+    if (d.skip) {
+      skipped.push({ name: f.name, why: d.skip });
+      if (d.skip === 'newer') newer = true;
+      log(`Skipped ${f.name} (${d.skip})`);
+      continue;
+    }
+    if (old(d.writtenAt)) {
+      stale.push(f); // 오래 쓰이지 않은 기기의 읽던 곳·역본은 제안하지 않는다
+      continue;
+    }
+    devices.push(d);
+    const p = d.position;
+    log(`Device ${d.name}: ${p ? `book ${p.book_id} ch ${p.chapter_no}:${p.verse_no}` : 'no position'}, ${d.translations.length} translation(s)`);
+  }
+  if (onDevices) {
+    try {
+      onDevices(devices);
+    } catch (e) {
+      log('Suggest: ' + (e.message || e)); // 제안이 실패해도 동기화는 계속한다
+    }
+  }
+
   for (const f of otherData) {
     const was = same(f);
     if (was) {
@@ -125,35 +165,6 @@ export async function syncOnce({ drive, store, device, app, deviceInfo, askConfl
     await drive.remove(f.id);
     removed.push(f.name);
     log(`Removed duplicate ${f.name}`);
-  }
-
-  // 6. 다른 기기의 device 파일(4절): 합치지 않고 읽기만. 못 읽어도 동기화는 이미 끝났으므로 건너뛰기만 한다
-  const devices = [];
-  for (const f of otherDevice) {
-    let d = same(f)?.device;
-    if (!d) {
-      try {
-        d = parseDeviceFile(f.name, await drive.download(f.id));
-      } catch (e) {
-        d = { skip: 'download: ' + (e.message || e) };
-      }
-      if (!d.skip && fileKey(f)) seenDevice[f.id] = { key: fileKey(f), writtenAt: d.writtenAt, device: d };
-    } else {
-      seenDevice[f.id] = known[f.id];
-    }
-    if (d.skip) {
-      skipped.push({ name: f.name, why: d.skip });
-      if (d.skip === 'newer') newer = true;
-      log(`Skipped ${f.name} (${d.skip})`);
-      continue;
-    }
-    if (old(d.writtenAt)) {
-      stale.push(f); // 오래 쓰이지 않은 기기의 읽던 곳·역본은 제안하지 않는다
-      continue;
-    }
-    devices.push(d);
-    const p = d.position;
-    log(`Device ${d.name}: ${p ? `book ${p.book_id} ch ${p.chapter_no}:${p.verse_no}` : 'no position'}, ${d.translations.length} translation(s)`);
   }
 
   // 7. 180일 넘게 쓰이지 않은 다른 기기 파일을 지운다(6절 (다)). data 파일은 그 기록이 내 파일에 들어간 뒤라야
