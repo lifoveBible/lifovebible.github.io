@@ -43,6 +43,7 @@ import {
 import { buildBackup, backupName, openBackup, readBackup, planMerge, planReplace } from './appBackup.js';
 import { resolveMemo, PICK_LOCAL, PICK_OTHER, PICK_BOTH } from './mergeRules.js';
 import { backupReminder, DAY, SNOOZE_DAYS } from './backupReminder.js';
+import { needsReport, ownedCodes, reportOwned, OWN_ORIGIN } from './ownReport.js';
 import { loadSqlJs } from './sqlite.js';
 import { setupSync } from './syncUi.js';
 import { forgetSyncFiles } from './syncStore.js';
@@ -4397,8 +4398,42 @@ onDbNotice((kind) => {
   }
 });
 
+// ---- 월간 보유 보고(ownReport.js) ----
+// 그 달(UTC) 처음 열 때 한 번. 탭·설치한 웹앱을 며칠씩 열어 두는 사람도 있어 다시 볼 때도 확인한다(이 달 보냈으면 아무것도 안 함)
+const OWN_KEY = 'lifove.own';
+let ownBusy = false;
+async function maybeReportOwned() {
+  if (ownBusy || navigator.onLine === false) return;
+  let last;
+  try {
+    last = JSON.parse(localStorage.getItem(OWN_KEY))?.month ?? null;
+  } catch {
+    return; // localStorage를 못 쓰면 '보냈음'을 남길 수 없어 열 때마다 세어진다. 보내지 않는다
+  }
+  if (!needsReport(last, Date.now())) return;
+  ownBusy = true;
+  try {
+    await started.catch(() => {}); // 보관본 옮기기(pruneLfa)가 끝난 뒤의 주소로
+    const codes = ownedCodes(await cachedUrls(), (await listLocal()).map((l) => l.code));
+    if (location.origin !== OWN_ORIGIN) {
+      console.info('own report skipped (not the public site)', codes);
+      return;
+    }
+    const month = await reportOwned({ codes, now: Date.now(), fetchFn: (u, i) => fetch(u, i) });
+    if (month) localStorage.setItem(OWN_KEY, JSON.stringify({ month }));
+  } catch (e) {
+    console.warn('own report', e); // 오프라인·Worker 오류. 다음에 열 때 다시
+  } finally {
+    ownBusy = false;
+  }
+}
+
 const started = start();
 setTimeout(checkBackupReminder, 3000);
+setTimeout(maybeReportOwned, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') maybeReportOwned();
+});
 
 // PC 크롬·엣지에 설치한 웹앱에서 .lifove 파일을 열면(manifest file_handlers) 여기로 온다. 안드로이드 크롬·사파리·파이어폭스는
 // 이 API가 없어 '성경 파일 넣기'로 넣는다. 목록 확인 창은 그대로 뜬다(남이 만든 파일일 수 있어서 묻지 않고 넣지 않는다).
