@@ -3341,15 +3341,41 @@ $menu.addEventListener('click', (e) => { if (e.target === $menu) $menu.close(); 
 // ---- 도움말 ----
 // 내용은 help/<언어>.html(우리 파일이라 innerHTML로 넣는다). 앱 파일로 캐시되어 오프라인에서도 열린다.
 // 한 번 넣으면 다시 받지 않는다(펼친 항목도 그대로 둔다)
-const $helpBox = $('helpBox'), $helpBody = $('helpBody');
+const $helpBox = $('helpBox'), $helpBody = $('helpBody'), $helpTabs = $('helpTabs');
 let helpLoaded = false;
 
-/** @param section 도움말 안의 절 id(예 'helpVoices'). 주면 그 절로 스크롤한다 */
+/**
+ * 도움말이 길어 탭으로 나눴다(2026-12-01 사용자: 설치 · 사용법 · 앱 정보). 열 때마다 첫 탭(설치)부터.
+ * @param section 도움말 안의 절 id(예 'helpVoices'). 주면 그 절이 든 탭을 열고 그 절로 스크롤한다
+ */
 async function openHelp(section) {
   $helpBox.showModal();
   await loadHelp();
-  const target = typeof section === 'string' && $helpBody.querySelector('#' + section);
+  // 메뉴에서 열면 section 자리에 클릭 이벤트가 온다. 그때 false가 되지 않게 null로
+  const target = (typeof section === 'string' && $helpBody.querySelector('#' + section)) || null;
+  showHelpTab(target?.closest('section[data-tab]')?.dataset.tab);
   if (target) target.scrollIntoView({ block: 'start' });
+}
+
+/** 탭 하나만 보인다. 모르는 id면 첫 탭 */
+function showHelpTab(id) {
+  const tabs = [...$helpBody.querySelectorAll('section[data-tab]')];
+  if (!tabs.length) return;
+  const cur = tabs.find((s) => s.dataset.tab === id) || tabs[0];
+  for (const s of tabs) s.hidden = s !== cur;
+  for (const b of $helpTabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === cur.dataset.tab));
+  $helpBody.scrollTop = 0;
+}
+
+function drawHelpTabs() {
+  $helpTabs.replaceChildren(...[...$helpBody.querySelectorAll('section[data-tab]')].map((s) => {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.dataset.tab = s.dataset.tab;
+    b.textContent = s.dataset.label;
+    b.addEventListener('click', () => showHelpTab(s.dataset.tab));
+    return b;
+  }));
 }
 
 async function loadHelp() {
@@ -3359,6 +3385,7 @@ async function loadHelp() {
     if (!res.ok) throw new Error(res.status);
     $helpBody.innerHTML = await res.text();
     helpLoaded = true;
+    drawHelpTabs();
   } catch {
     $helpBody.textContent = S.helpFailed;
     return;

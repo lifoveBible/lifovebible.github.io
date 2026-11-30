@@ -1,53 +1,5 @@
 <!-- Help content (English). Loaded by app.js into the help dialog; see help/ko.html for the data-* rules -->
-<h3>Lifove Bible for the web</h3>
-<p>A Bible viewer that brings the Android app Lifove Bible to the browser. It uses the same Bible data as the app, and it is free with no ads. Open it in a browser on iPhone, iPad, PC, Mac, or an Android phone or tablet.</p>
-<ul>
-  <li><b>Change chapters</b>: Swipe the text left or right, or tap the <b>‹ ›</b> buttons. On a computer, the <b>←</b> <b>→</b> keys also work.</li>
-  <li><b>Select verses</b>: Tap a verse to select it, and tap again to unselect. Copy or share the selected verses.</li>
-  <li><b>Highlight</b>: Select verses, then tap <b>Highlight</b> in the strip to color them, or <b>Remove</b> to clear. Each version keeps its own highlights. See them all in ☰ → <b>My Highlight</b>; tap one to go to that verse.</li>
-  <li><b>Memo</b>: Select one verse, then tap <b>Memo</b> in the strip to open the memo panel at the bottom. Write and tap <b>Save</b>; the memo appears in small text under the verse. You can edit it again or <b>Delete</b> it (saving it empty also deletes it). ☰ → <b>Hide memos</b> shows only ★; tap ★ to open the memo.</li>
-  <li><b>Bookmark</b>: ☰ → <b>Add Bookmark</b> saves the verse at the top of the screen. In ☰ → <b>Bookmark</b>, tap a saved place to go to that verse.</li>
-  <li><b>Download</b>: Downloaded versions can be read without an internet connection.</li>
-  <li><b>Single Viewer · Parallel Viewer</b>: Switch versions or read several side by side.</li>
-  <li><b>Search</b>: Search with two keywords and a range (all, OT, NT, themes, a book).</li>
-  <li><b>Add Bible files</b>: Add Bible files you have (.lfa, .bdf). Translation files (.lifove) sent from the app on another device work too. If you installed this web app in Chrome or Edge on a PC, you can also open a .lifove file by double-clicking it.</li>
-  <li><b>Data Backup</b>: ☰ → <b>Data Management</b> → <b>Proceed Backup</b> downloads your highlights, memos, reading checks, and bookmarks as one file (.db). It is the same backup file as the Android app, so the app can open it in Settings → Restore Data.</li>
-  <li><b>Restore Data</b>: ☰ → <b>Data Management</b> → <b>Proceed Restore</b>, then pick a backup file. Backups from the Android app work too (.db files in Download/LifoveBible, or lifovebible from older versions). <b>Merge</b> keeps your current records and adds the backup's (you choose for memos that differ); <b>Replace</b> deletes your current records and uses the backup.</li>
-  <li><b>Viewer Settings</b>: Bar position, text and background colors, navigation buttons.</li>
-  <li><b>Read aloud</b>: Tap <b>▶</b> on the book/chapter bar to hear the current chapter in your device's voice (TTS); at the end it goes on to the next chapter. While reading, tap <b>1.0x</b> in its place to change the speed, and use the new row on the bar to pause, stop or change chapters. In parallel view, the first version is read. Select a verse first and tap <b>▶</b> to start from that verse.</li>
-</ul>
-<p class="hint">The voice comes from your device, so it differs between devices, and a language without an installed voice cannot be read. The screen is kept on while reading, but reading may stop if you switch apps or turn the screen off.</p>
-
-<h3 id="helpVoices">Installing voices for read aloud</h3>
-<p>Read aloud uses the voices installed on your device. A web app cannot open your device settings, so tap your device below and follow the steps. After installing, you may need to close the browser (or the installed app) completely and open it again before the new voice appears. Choose a voice in Viewer Settings → Speech (TTS) Settings → <b>Voice</b>.</p>
-
-<details data-platform="android">
-  <summary>Android</summary>
-  <ol>
-    <li>Install or update <a href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Speech Recognition &amp; Synthesis from Google</a> from the Play Store.</li>
-    <li>In the Settings app, search for <b>Text-to-speech</b>. On Samsung phones it is usually Settings → General management → Text-to-speech.</li>
-    <li>Choose Google as the <b>preferred engine</b>, then tap ⚙ next to it → <b>Install voice data</b> and download the languages you need.</li>
-  </ol>
-  <p>Chrome only shows the voices of the preferred engine. Voices of the Samsung engine may not be available on the web.</p>
-</details>
-
-<details data-platform="ios">
-  <summary>iPhone · iPad</summary>
-  <ol>
-    <li>Go to Settings → <b>Accessibility</b> → <b>Read &amp; Speak</b> → <b>Voices</b>. On older iOS it is Accessibility → Spoken Content → Voices.</li>
-    <li>Choose a language and tap the download button next to a voice. “Enhanced” voices sound more natural.</li>
-  </ol>
-</details>
-
-<details data-platform="desktop">
-  <summary>PC · Mac</summary>
-  <ul>
-    <li><b>Windows</b>: Settings → Time &amp; language → <b>Speech</b> → Add voices. Edge also shows natural online voices when you are connected.</li>
-    <li><b>Mac</b>: System Settings → Accessibility → <b>Read &amp; Speak</b> (Spoken Content) → tap ⓘ next to System voice to download voices.</li>
-    <li>Chrome also shows Google voices (need internet) when you are connected.</li>
-  </ul>
-</details>
-
+<section data-tab="install" data-label="Install">
 <h3>How to install</h3>
 <p data-installed hidden><b>You are using the installed app now.</b></p>
 <p>Once installed on your home screen or desktop, it opens from its icon like an app, without the address bar, and works offline. No app store is needed, and it is very small. Tap your device below.</p>
@@ -116,6 +68,55 @@
 
 <h3>Updates</h3>
 <p>Nothing to do. When a new version is ready, "A new version is available" appears at the top of the screen. Tap <b>Reload</b> to switch.</p>
+</section>
+
+<section data-tab="usage" data-label="How to use">
+<ul>
+  <li><b>Change chapters</b>: Swipe the text left or right, or tap the <b>‹ ›</b> buttons. On a computer, the <b>←</b> <b>→</b> keys also work.</li>
+  <li><b>Select verses</b>: Tap a verse to select it, and tap again to unselect. Copy or share the selected verses.</li>
+  <li><b>Highlight</b>: Select verses, then tap <b>Highlight</b> in the strip to color them, or <b>Remove</b> to clear. Each version keeps its own highlights. See them all in ☰ → <b>My Highlight</b>; tap one to go to that verse.</li>
+  <li><b>Memo</b>: Select one verse, then tap <b>Memo</b> in the strip to open the memo panel at the bottom. Write and tap <b>Save</b>; the memo appears in small text under the verse. You can edit it again or <b>Delete</b> it (saving it empty also deletes it). ☰ → <b>Hide memos</b> shows only ★; tap ★ to open the memo.</li>
+  <li><b>Bookmark</b>: ☰ → <b>Add Bookmark</b> saves the verse at the top of the screen. In ☰ → <b>Bookmark</b>, tap a saved place to go to that verse.</li>
+  <li><b>Download</b>: Downloaded versions can be read without an internet connection.</li>
+  <li><b>Single Viewer · Parallel Viewer</b>: Switch versions or read several side by side.</li>
+  <li><b>Search</b>: Search with two keywords and a range (all, OT, NT, themes, a book).</li>
+  <li><b>Add Bible files</b>: Add Bible files you have (.lfa, .bdf). Translation files (.lifove) sent from the app on another device work too. If you installed this web app in Chrome or Edge on a PC, you can also open a .lifove file by double-clicking it.</li>
+  <li><b>Data Backup</b>: ☰ → <b>Data Management</b> → <b>Proceed Backup</b> downloads your highlights, memos, reading checks, and bookmarks as one file (.db). It is the same backup file as the Android app, so the app can open it in Settings → Restore Data.</li>
+  <li><b>Restore Data</b>: ☰ → <b>Data Management</b> → <b>Proceed Restore</b>, then pick a backup file. Backups from the Android app work too (.db files in Download/LifoveBible, or lifovebible from older versions). <b>Merge</b> keeps your current records and adds the backup's (you choose for memos that differ); <b>Replace</b> deletes your current records and uses the backup.</li>
+  <li><b>Viewer Settings</b>: Bar position, text and background colors, navigation buttons.</li>
+  <li><b>Read aloud</b>: Tap <b>▶</b> on the book/chapter bar to hear the current chapter in your device's voice (TTS); at the end it goes on to the next chapter. While reading, tap <b>1.0x</b> in its place to change the speed, and use the new row on the bar to pause, stop or change chapters. In parallel view, the first version is read. Select a verse first and tap <b>▶</b> to start from that verse.</li>
+</ul>
+<p class="hint">The voice comes from your device, so it differs between devices, and a language without an installed voice cannot be read. The screen is kept on while reading, but reading may stop if you switch apps or turn the screen off.</p>
+
+<h3 id="helpVoices">Installing voices for read aloud</h3>
+<p>Read aloud uses the voices installed on your device. A web app cannot open your device settings, so tap your device below and follow the steps. After installing, you may need to close the browser (or the installed app) completely and open it again before the new voice appears. Choose a voice in Viewer Settings → Speech (TTS) Settings → <b>Voice</b>.</p>
+
+<details data-platform="android">
+  <summary>Android</summary>
+  <ol>
+    <li>Install or update <a href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Speech Recognition &amp; Synthesis from Google</a> from the Play Store.</li>
+    <li>In the Settings app, search for <b>Text-to-speech</b>. On Samsung phones it is usually Settings → General management → Text-to-speech.</li>
+    <li>Choose Google as the <b>preferred engine</b>, then tap ⚙ next to it → <b>Install voice data</b> and download the languages you need.</li>
+  </ol>
+  <p>Chrome only shows the voices of the preferred engine. Voices of the Samsung engine may not be available on the web.</p>
+</details>
+
+<details data-platform="ios">
+  <summary>iPhone · iPad</summary>
+  <ol>
+    <li>Go to Settings → <b>Accessibility</b> → <b>Read &amp; Speak</b> → <b>Voices</b>. On older iOS it is Accessibility → Spoken Content → Voices.</li>
+    <li>Choose a language and tap the download button next to a voice. “Enhanced” voices sound more natural.</li>
+  </ol>
+</details>
+
+<details data-platform="desktop">
+  <summary>PC · Mac</summary>
+  <ul>
+    <li><b>Windows</b>: Settings → Time &amp; language → <b>Speech</b> → Add voices. Edge also shows natural online voices when you are connected.</li>
+    <li><b>Mac</b>: System Settings → Accessibility → <b>Read &amp; Speak</b> (Spoken Content) → tap ⓘ next to System voice to download voices.</li>
+    <li>Chrome also shows Google voices (need internet) when you are connected.</li>
+  </ul>
+</details>
 
 <h3>Where are my versions and settings?</h3>
 <p>They are stored in this browser on this device, and are not shared with other devices or browsers. Clearing site data (cookies and site data) in your browser settings removes them too; just download the versions again.</p>
@@ -126,6 +127,15 @@
 <p>If you turn on Google Drive sync (at the top of ☰ → <b>Data Management</b>), your records are also saved in your own Google Drive and you can continue on your other devices. While sync is on and has run within the last 7 days, the backup reminder does not appear. Keeping backup files as well is still safer.</p>
 <p>You can use the backup file on other devices too. Move the file by email, messenger, cloud drive, or similar, then pick it in the Lifove Bible app on an Android phone or tablet (Settings → Restore Data), or in the web version on another device or browser (☰ → <b>Data Management</b> → <b>Proceed Restore</b>), to keep using your highlights, memos, and more. Do the same when you change devices.</p>
 <p>Making backups and keeping the files is up to you. We cannot restore records that were lost without a backup, and we kindly ask for your understanding that this responsibility rests with you.</p>
+</section>
+
+<section data-tab="about" data-label="About">
+<h3>Lifove Bible for the web</h3>
+<p>A Bible viewer that brings the Android app Lifove Bible to the browser. It uses the same Bible data as the app, and it is free with no ads. Open it in a browser on iPhone, iPad, PC, Mac, or an Android phone or tablet.</p>
 
 <h3>Contact</h3>
 <p>For feature requests or bugs, please leave an issue on the <a href="https://github.com/lifoveBible/lifovebible/issues" target="_blank" rel="noopener">development site</a> or email bible@lifove.net.</p>
+
+<h3>Privacy Policy</h3>
+<p>What this web app stores and where is described in the <a href="https://lifovebible.github.io/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> (in Korean and English).</p>
+</section>
