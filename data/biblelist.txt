@@ -1,10 +1,8 @@
-79
+76
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
-korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,흠정역,ko
-kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
-korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
-korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en
+korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,흠정역,ko
+korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN
@@ -77,8 +75,10 @@ bengali,https://lifove-dl.lifovebible.workers.dev/data/bengali.lfa,Bengali(প�
 italian,https://lifove-dl.lifovebible.workers.dev/data/italian.lfa,Italian(La Sacra Bibbia),it
 kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada(ಪವಿತ್ರ ಬೈಬಲ್),kn
 luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda(Baibuli y'Oluganda),lg
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+
 
 korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish(Folkbibeln2015),sv
- 
+kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
+korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
+kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
