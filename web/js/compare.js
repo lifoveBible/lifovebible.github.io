@@ -127,14 +127,24 @@ export function fallbackVersions(list, cached, canCache, defaultCode, firstRun) 
 /**
  * ver_setting 행들 → 코드 → { index(0부터 차례), color(CSS 색 또는 null) }. 지운 행은 뺀다.
  * ver_order가 같으면 코드 순(앱 DB 정렬은 ver_order만이라 같을 때 순서가 정해지지 않음. syncVerOrder와 같게)
+ * 키는 소문자 코드: 앱은 `korHKJV`, `ENGKJV`처럼 파일 이름 그대로 쓰고 웹은 서버 목록의 소문자 코드라서, 대소문자를 가려 찾던 때는
+ * 이 역본들이 순서에 없는 것으로 보여 목록 끝으로 갔다(2026-11-30 JC. sync-format 6b: 코드 비교는 대소문자 무시). 찾을 때는 verOrderOf
  * @returns {Map<string, {index: number, color: (string|null)}>}
  */
 export function verOrderMap(rows) {
   const alive = (rows || []).filter((r) => r && typeof r.ver === 'string' && !Number(r.deleted))
     .sort((a, b) => (Number(a.ver_order) || 0) - (Number(b.ver_order) || 0) || (a.ver < b.ver ? -1 : a.ver > b.ver ? 1 : 0));
   const out = new Map();
-  for (const r of alive) if (!out.has(r.ver)) out.set(r.ver, { index: out.size, color: verColor(r.text_color) });
+  for (const r of alive) {
+    const k = r.ver.toLowerCase();
+    if (!out.has(k)) out.set(k, { index: out.size, color: verColor(r.text_color) });
+  }
   return out;
+}
+
+/** verOrderMap에서 역본 코드의 { index, color }(대소문자 무시). 없으면 undefined */
+export function verOrderOf(order, code) {
+  return order?.get(String(code ?? '').toLowerCase());
 }
 
 /**
@@ -143,7 +153,7 @@ export function verOrderMap(rows) {
  */
 export function orderVersions(list, order) {
   const codeOf = (v) => (typeof v === 'string' ? v : v.code);
-  return (list || []).map((v, i) => [order?.get(codeOf(v))?.index ?? Infinity, i, v])
+  return (list || []).map((v, i) => [verOrderOf(order, codeOf(v))?.index ?? Infinity, i, v])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
 }
 

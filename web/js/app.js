@@ -13,7 +13,7 @@ import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache } from './lfaStore.js
 import { registerServiceWorker } from './pwa.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
-  alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, orderVersions,
+  alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions,
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
@@ -504,7 +504,7 @@ function showPendingVerse() {
 function colorVerses() {
   // 지금 배경과 대비가 3:1 미만인 색은 기본 글자색으로(sync-format 4a). 배경은 body(--page-bg)에서 읽는다
   const bg = cssColorToHex(getComputedStyle(document.body).backgroundColor);
-  const colors = (shown.codes || []).map((c) => readableColor(verOrder.get(c)?.color, bg) || '');
+  const colors = (shown.codes || []).map((c) => readableColor(verOrderOf(verOrder, c)?.color, bg) || '');
   if (colors.length === 1) {
     for (const li of $verses.children) li.style.color = colors[0];
     return;
