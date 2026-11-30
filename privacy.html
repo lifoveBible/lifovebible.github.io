@@ -15,7 +15,7 @@
 <h1>Lifove Bible 개인정보 처리방침</h1>
 <p>시행일: 2026년 11월 30일</p>
 
-<p>Lifove Bible(안드로이드 앱과 웹 버전 https://lifovebible.github.io/web/, 아래 "Lifove Bible")은 사용자의 개인정보를 중요하게 생각합니다. Lifove Bible은 개발자의 서버로 사용자의 개인정보나 기록을 모으지 않습니다. 성경 파일을 받을 때 역본별로 받은 횟수의 합계만 남깁니다(3절).</p>
+<p>Lifove Bible(안드로이드 앱과 웹 버전 https://lifovebible.github.io/web/, 아래 "Lifove Bible")은 사용자의 개인정보를 중요하게 생각합니다. Lifove Bible은 개발자의 서버로 사용자의 개인정보나 기록을 모으지 않습니다. 성경 파일을 받을 때 역본별로 받은 횟수의 합계만 남기고, 한 달에 한 번 역본별로 그 역본을 가진 기기 수의 합계만 남깁니다(3절).</p>
 
 <h2>1. 기기에 저장하는 정보</h2>
 <p>형광펜, 메모, 메모책, 책갈피, 읽기 기록, 역본 설정, 받거나 직접 넣은 성경 파일은 사용자의 기기 안(앱 저장 공간, 또는 웹 버전에서는 그 브라우저의 저장 공간)에만 저장됩니다. 개발자는 이 정보를 볼 수 없습니다. 앱을 지우거나 브라우저의 사이트 데이터를 지우면 함께 지워집니다.</p>
@@ -35,6 +35,7 @@
 <h2>3. 웹사이트</h2>
 <p>웹 버전과 성경 데이터는 GitHub Pages에서 제공됩니다. GitHub는 서비스 운영을 위해 접속 기록(IP 주소 등)을 남길 수 있으며, 이는 GitHub의 개인정보처리방침을 따릅니다. Lifove Bible은 따로 방문 통계나 광고 추적을 쓰지 않습니다.</p>
 <p><b>성경 파일 받은 횟수</b>: 앱과 웹 버전에서 성경 파일을 받으면 그 파일은 Cloudflare Workers를 거쳐 전달됩니다. 받기가 끝나면 역본·날짜·국가·앱/웹 구분별 받은 횟수의 합계만 남깁니다. 국가는 Cloudflare가 IP 주소로 알아낸 것이며, IP 주소, 기기 정보, 받은 시각은 저장하지 않으므로 이 합계로는 누가 받았는지 알 수 없습니다. 이 합계는 역본별 이용 통계(저작권자와의 계약 등)에만 씁니다. Cloudflare는 서비스 운영을 위해 접속 정보를 처리할 수 있으며, 이는 Cloudflare의 개인정보처리방침(https://www.cloudflare.com/privacypolicy/)을 따릅니다.</p>
+<p><b>역본별 보유 수</b>: 앱과 웹 버전은 한 달에 한 번, 그 달 처음 열 때 기기에 있는 역본 코드 목록(예: kornkrv)을 Cloudflare Workers로 보냅니다. 서버는 역본·달·국가·앱/웹 구분별로 그 역본을 가진 기기 수의 합계만 남깁니다. 기기를 알아볼 수 있는 번호, IP 주소, 기기 정보는 저장하지 않으므로 이 합계로는 누가 어떤 역본을 가졌는지 알 수 없습니다. 국가와 Cloudflare의 처리는 위 받은 횟수와 같고, 이 합계도 역본별 이용 통계(저작권자와의 계약 등)에만 씁니다.</p>
 
 <h2>4. 문제 보고와 건의</h2>
 <p>사용자가 문제 보고·건의나 본문 오류 신고를 메일로 보낼 때 일부 기기 정보가 메일에 들어갈 수 있습니다. 이 정보는 문제를 고치는 데에만 쓰며, 원하지 않으면 메일을 보내기 전에 지울 수 있습니다.</p>
@@ -48,7 +49,7 @@
 <div lang="en">
 <p>Effective date: November 30, 2026</p>
 
-<p>Lifove Bible (the Android app and the web version at https://lifovebible.github.io/web/, "Lifove Bible") respects your privacy. Lifove Bible does not collect your personal information or records on the developer's servers. When Bible files are downloaded, only the total number of downloads per version is kept (section 3).</p>
+<p>Lifove Bible (the Android app and the web version at https://lifovebible.github.io/web/, "Lifove Bible") respects your privacy. Lifove Bible does not collect your personal information or records on the developer's servers. When Bible files are downloaded, only the total number of downloads per version is kept, and once a month only the total number of devices that have each version is kept (section 3).</p>
 
 <h2>1. Information stored on your device</h2>
 <p>Your highlights, memos, memo books, bookmarks, reading records, version settings, and Bible files you download or add are stored only on your device (in the app's storage, or in the web version, in that browser's storage). The developer cannot see them. They are deleted when you uninstall the app or clear the browser's site data.</p>
@@ -68,6 +69,7 @@
 <h2>3. Website</h2>
 <p>The web version and the Bible data are served by GitHub Pages. GitHub may keep access logs (such as IP addresses) to operate its service, under GitHub's privacy statement. Lifove Bible does not use its own visitor analytics or ad tracking.</p>
 <p><b>Bible download counts</b>: when you download a Bible file in the app or the web version, the file is delivered through Cloudflare Workers. When the download finishes, only the total number of downloads per version, day, country, and app/web is kept. The country is determined by Cloudflare from your IP address; your IP address, device information, and the exact time of download are not stored, so these totals cannot show who downloaded a file. The totals are used only for usage statistics of each version (such as agreements with copyright holders). Cloudflare may process connection information to operate its service, under Cloudflare's privacy policy (https://www.cloudflare.com/privacypolicy/).</p>
+<p><b>Number of devices per version</b>: once a month, when the app or the web version is first opened that month, it sends the list of version codes on the device (such as kornkrv) to Cloudflare Workers. The server keeps only the total number of devices that have each version, per version, month, country, and app/web. No device identifier, IP address, or device information is stored, so these totals cannot show who has which version. The country and Cloudflare's processing are the same as for download counts above, and these totals are also used only for usage statistics of each version (such as agreements with copyright holders).</p>
 
 <h2>4. Issue reports and feedback</h2>
 <p>When you send an issue report, feedback, or a Bible text error report by email, some device information may be included in the email. It is used only to fix problems, and you can remove it before sending if you prefer.</p>
