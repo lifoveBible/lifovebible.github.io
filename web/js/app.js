@@ -51,7 +51,7 @@ import { suggestPosition, suggestTranslations } from './syncMerge.js';
 import { highlightMap, targetsOf, highlightActions, highlightList, highlightsText } from './highlight.js';
 import { bookmarkList } from './bookmark.js';
 import {
-  SPEEDS, nextSpeed, speedLabel, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
+  SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
 } from './tts.js';
 import { memoMap, isBlankMemo, memoList, memoWords, memoMatches, memosText } from './memo.js';
@@ -1576,7 +1576,7 @@ function ttsSpeak() {
   const u = new SpeechSynthesisUtterance(it.text);
   u.lang = utterLang(tts.lang, tts.voice); // 고른 목소리의 언어로(안드로이드 크롬은 voice보다 lang을 따름)
   if (tts.voice) u.voice = tts.voice;
-  u.rate = ttsRate();
+  u.rate = speechRate(ttsRate());
   u.onend = () => { if (gen === ttsGen) ttsAdvance(); };
   u.onerror = (e) => {
     if (gen !== ttsGen || e.error === 'interrupted' || e.error === 'canceled') return;
@@ -1807,7 +1807,7 @@ async function voiceSample(lang, voice) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = utterLang(lang, voice);
   if (voice) u.voice = voice;
-  u.rate = ttsRate();
+  u.rate = speechRate(ttsRate());
   synth.speak(u);
 }
 

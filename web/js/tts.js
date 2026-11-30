@@ -7,8 +7,16 @@
 
 import { bookNames } from './books.js';
 
-/** 속도 차례(앱: ▶ 단추를 재생 중에 누를 때마다 1.0 → 1.3 → 1.6 → 1.8 → 2.0 → 1.0) */
-export const SPEEDS = [1, 1.3, 1.6, 1.8, 2];
+/** 속도 차례(앱 AudioSpeed: 재생 중 단추를 누를 때마다 1.0 → 1.2 → … → 2.0 → 0.8 → 1.0).
+ * 단추에 보이는 값이고, 실제로 읽는 속도는 speechRate. 예전 차례는 1.0 → 1.3 → 1.6 → 1.8 → 2.0이었고
+ * 그때 저장된 값(1.3 등)은 SPEEDS에 없어 1.0x로 돌아간다 */
+export const SPEEDS = [1, 1.2, 1.4, 1.6, 1.8, 2, 0.8];
+
+/** 어르신들이 기본 속도도 빠르다고 해서(2026-11-30 JC, 앱과 함께) 실제 0.85배를 "1.0x"로 보여 준다 */
+export const TTS_BASE = 0.85;
+
+/** speechSynthesis에 줄 실제 속도 */
+export const speechRate = (label) => (SPEEDS.includes(label) ? label : 1) * TTS_BASE;
 
 export function nextSpeed(rate) {
   const i = SPEEDS.indexOf(rate);
