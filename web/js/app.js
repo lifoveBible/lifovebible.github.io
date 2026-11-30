@@ -269,7 +269,8 @@ async function refreshCached() {
  * 다 빠지면 받은 것 중 하나(처음 쓰는 사람이면 기본 역본을 받는다. compare.fallbackVersions)
  */
 function syncPrefsVersions() {
-  prefs.versions = orderVersions(prefs.versions.map((v) => versionList.find((x) => x.code === v.code)).filter(Boolean), verOrder);
+  // 단 차례는 사용자가 고른 순서 그대로(역본 순서로 다시 섞지 않는다. 아래 updateDraft 참고)
+  prefs.versions = prefs.versions.map((v) => versionList.find((x) => x.code === v.code)).filter(Boolean);
   if (!prefs.versions.length) {
     prefs.versions = fallbackVersions(versionList, cachedSet, cacheOk, DEFAULT_VERSION[lang], !prefs.started);
   }
@@ -3177,13 +3178,8 @@ async function downloadBibles(want, fetchOne) {
 
 /** 복구·동기화 뒤 화면의 형광펜·메모·읽음·메모책을 다시 읽는다 */
 async function reloadUserData() {
-  if (await loadVerOrder()) {
-    const before = prefs.versions.map((v) => v.code).join();
-    prefs.versions = orderVersions(prefs.versions, verOrder);
-    savePrefs();
-    if (before !== prefs.versions.map((v) => v.code).join()) render();
-    else colorVerses(); // 차례는 같고 색만 바뀜
-  }
+  // 역본 순서는 고르기 목록에만 쓰므로 단 차례는 그대로. 색만 다시 칠한다
+  if (await loadVerOrder()) colorVerses();
   await refreshMemoBooks();
   loadHighlights();
   loadMemos();
@@ -3498,18 +3494,21 @@ function verRow(v) {
   return li;
 }
 
-/** 대조 보기에서 몇째 단인지(둘 이상일 때만)와 확인 버튼. 역본 순서가 있으면 그 순서, 없으면 고른 순서 */
+/**
+ * 대조 보기에서 몇째 단인지(둘 이상일 때만)와 확인 버튼. 단 차례는 고른 순서.
+ * 예전에는 앱에서 받은 역본 순서(verOrder)로 단을 다시 섞었는데, 그 순서에 없는 직접 넣은 역본은 늘 뒤로 가고
+ * 번호가 누를 때마다 뒤바뀌어 헷갈렸다(2026-11-30 JC 결정). 역본 순서는 목록을 늘어놓는 데에만 쓴다
+ */
 function updateDraft() {
-  const cols = orderVersions(draft, verOrder);
   for (const li of $verList.querySelectorAll('li')) {
-    const i = cols.indexOf(li.dataset.code);
+    const i = draft.indexOf(li.dataset.code);
     li.querySelector('.order').textContent = draft.length > 1 && i >= 0 ? i + 1 : '';
   }
   $verOk.disabled = !draft.length; // 앱처럼 하나는 꼭 골라야 한다
 }
 
 function applyVersions() {
-  const chosen = orderVersions(draft, verOrder).map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
+  const chosen = draft.map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
   if (!chosen.length) return;
   prefs.oneColumn = $oneColumn.checked;
   useVersions(chosen);
