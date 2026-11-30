@@ -5,13 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lifove Bible Privacy Policy</title>
   <style>
+    html { scroll-behavior: smooth; }
     body { max-width: 760px; margin: 0 auto; padding: 16px; font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.7; }
+    :lang(ko) { word-break: keep-all; }
+    :lang(ja) { font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+    :lang(zh-Hant) { font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    :lang(zh-Hans) { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
     h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; margin-top: 2em; } h3 { font-size: 1rem; margin-top: 1.5em; }
     hr { margin: 3em 0; }
+    nav.langs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 2em; }
+    nav.langs a { padding: 2px 10px; border: 1px solid #c8c8c8; border-radius: 6px; text-decoration: none; color: inherit; white-space: nowrap; }
+    nav.langs a:hover, nav.langs a:focus-visible { background: #f0f0f0; }
+    section { scroll-margin-top: 16px; }
+    p.top { text-align: right; font-size: .9rem; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #121212; color: #e6e6e6; }
+      a { color: #8ab4f8; }
+      nav.langs a { border-color: #555; }
+      nav.langs a:hover, nav.langs a:focus-visible { background: #2a2a2a; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
 
+<nav class="langs" aria-label="Language">
+  <a href="#ko" lang="ko" hreflang="ko">한국어</a>
+  <a href="#en" lang="en" hreflang="en">English</a>
+  <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+  <a href="#zh" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="#zh-CN" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="#es" lang="es" hreflang="es">Español</a>
+  <a href="#pt" lang="pt" hreflang="pt">Português</a>
+  <a href="#fr" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<!-- ===================== 한국어 ===================== -->
+<section id="ko" lang="ko">
 <h1>Lifove Bible 개인정보 처리방침</h1>
 <p>시행일: 2026년 11월 30일</p>
 
@@ -42,11 +71,14 @@
 
 <h2>5. 바뀌는 내용과 문의</h2>
 <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다. 문의는 메일(bible@lifove.net)이나 https://github.com/lifoveBible/lifovebible/issues 로 해 주세요.</p>
+<p class="top"><a href="#top">↑ 언어 선택</a></p>
+</section>
 
 <hr>
 
-<h1 lang="en">Lifove Bible Privacy Policy</h1>
-<div lang="en">
+<!-- ===================== English ===================== -->
+<section id="en" lang="en">
+<h1>Lifove Bible Privacy Policy</h1>
 <p>Effective date: November 30, 2026</p>
 
 <p>Lifove Bible (the Android app and the web version at https://lifovebible.github.io/web/, "Lifove Bible") respects your privacy. Lifove Bible does not collect your personal information or records on the developer's servers. When Bible files are downloaded, only the total number of downloads per version is kept, and once a month only the total number of devices that have each version is kept (section 3).</p>
@@ -76,7 +108,230 @@
 
 <h2>5. Changes and contact</h2>
 <p>If this policy changes, we will post the new version on this page with its effective date. For questions, please email bible@lifove.net or use https://github.com/lifoveBible/lifovebible/issues.</p>
-</div>
+<p class="top"><a href="#top">↑ Languages</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== 日本語 ===================== -->
+<section id="ja" lang="ja">
+<h1>Lifove Bible プライバシーポリシー</h1>
+<p>施行日：2026年11月30日</p>
+
+<p>Lifove Bible（Androidアプリとウェブ版 https://lifovebible.github.io/web/、以下「Lifove Bible」）は、利用者のプライバシーを大切にします。Lifove Bibleは、開発者のサーバーに利用者の個人情報や記録を集めません。聖書ファイルがダウンロードされたときは訳ごとのダウンロード数の合計だけを残し、月に一度、訳ごとにその訳を持つ端末数の合計だけを残します（第3節）。</p>
+
+<h2>1. 端末に保存する情報</h2>
+<p>線、メモ、メモ帳、しおり、読書の記録、訳の設定、ダウンロードまたは自分で追加した聖書ファイルは、利用者の端末の中（アプリの保存領域、またはウェブ版ではそのブラウザーの保存領域）にだけ保存されます。開発者はこれらの情報を見ることができません。アプリを削除するか、ブラウザーのサイトデータを消去すると、一緒に削除されます。</p>
+
+<h2>2. Googleドライブ同期（利用者がオンにしたときのみ）</h2>
+<p>同期は初期設定でオフになっており、利用者が設定でオンにしてGoogleアカウントでログインしたときにだけ動作します。</p>
+<ul>
+  <li><b>求める権限</b>：Googleドライブの「アプリ専用フォルダー」の権限（<code>https://www.googleapis.com/auth/drive.appdata</code>）ひとつだけです。この権限では、Lifove Bibleが作った非表示のフォルダーだけを読み書きでき、利用者のドライブにあるほかのファイルやフォルダーを見たり変更したりすることはできません。</li>
+  <li><b>ドライブに保存するもの</b>：線、メモ、メモ帳、しおり、読書の記録、訳の並び順と色、端末の情報（「Chrome / Android」のような端末名またはスマートフォンの機種、アプリのバージョン、最後に読んでいた箇所、ダウンロード済みの訳の一覧）、そしてサーバーから再びダウンロードできない訳のファイル（自分で追加した訳と有料の訳）。訳のファイルはWi-Fiに接続しているときだけアップロードします。</li>
+  <li><b>アカウント情報</b>：どのアカウントと同期しているかを画面に表示するため、GoogleアカウントのメールアドレスをLifove Bibleが読み取ります。このアドレスはその端末の外へ送りません。</li>
+  <li><b>保存場所と送信</b>：これらの情報は、利用者の端末と利用者本人のGoogleドライブの間でだけやり取りされます。開発者のサーバーを経由せず、開発者はこれらの情報を見ることができず、ほかの人に提供したり販売したりしません。広告や分析には使いません。ドライブに保存された情報には、Googleのプライバシーポリシー（https://policies.google.com/privacy）が適用されます。</li>
+  <li><b>ログイン情報</b>：ウェブ版は、Googleから受け取る1時間有効のアクセス権限をメモリーにだけ置き、長期間使うログイン情報（リフレッシュトークン）は保存しません。Androidアプリは、Google Play開発者サービスが提供する短期間のアクセス権限だけを使い、ログイン情報をアプリに別途保存しません。</li>
+  <li><b>オフにする・削除する</b>：設定で同期をオフにすると、それ以降ドライブとのやり取りは行いません（すでにドライブにある情報はそのまま残ります）。ドライブに保存されたLifove Bibleの情報をすべて削除するには、Googleドライブ（ウェブ）→ 設定 → アプリの管理 → Lifove Bible → オプション →「非表示のアプリデータを削除」を選びます。権限を取り消すには、https://myaccount.google.com/permissions でLifove Bibleを削除します。ドライブにアップロードした訳のファイルは、同期の画面でひとつずつ削除することもできます。</li>
+</ul>
+<p>Lifove BibleがGoogle APIから受け取った情報の使用およびほかのアプリへの転送は、限定使用（Limited Use）の要件を含むGoogle APIサービスのユーザーデータに関するポリシー（https://developers.google.com/terms/api-services-user-data-policy）に従います。</p>
+
+<h2>3. ウェブサイト</h2>
+<p>ウェブ版と聖書データはGitHub Pagesで提供されています。GitHubはサービス運営のためにアクセス記録（IPアドレスなど）を残すことがあり、これはGitHubのプライバシーに関する声明に従います。Lifove Bibleは独自のアクセス解析や広告トラッキングを使いません。</p>
+<p><b>聖書ファイルのダウンロード数</b>：アプリやウェブ版で聖書ファイルをダウンロードすると、そのファイルはCloudflare Workersを経由して届けられます。ダウンロードが終わると、訳・日付・国・アプリ／ウェブの区別ごとのダウンロード数の合計だけを残します。国はCloudflareがIPアドレスから判定したもので、IPアドレス、端末の情報、ダウンロードした時刻は保存しないため、この合計から誰がダウンロードしたかはわかりません。この合計は訳ごとの利用統計（著作権者との契約など）にだけ使います。Cloudflareはサービス運営のために接続情報を処理することがあり、これはCloudflareのプライバシーポリシー（https://www.cloudflare.com/privacypolicy/）に従います。</p>
+<p><b>訳ごとの保有数</b>：アプリとウェブ版は月に一度、その月に初めて開いたときに、端末にある訳のコードの一覧（例：kornkrv）をCloudflare Workersに送ります。サーバーは、訳・月・国・アプリ／ウェブの区別ごとに、その訳を持つ端末数の合計だけを残します。端末を識別できる番号、IPアドレス、端末の情報は保存しないため、この合計から誰がどの訳を持っているかはわかりません。国とCloudflareによる処理は上のダウンロード数と同じで、この合計も訳ごとの利用統計（著作権者との契約など）にだけ使います。</p>
+
+<h2>4. 不具合の報告とご要望</h2>
+<p>利用者が不具合の報告・ご要望や本文の誤りの報告をメールで送るとき、一部の端末の情報がメールに含まれることがあります。この情報は問題を直すためにだけ使い、望まない場合はメールを送る前に削除できます。</p>
+
+<h2>5. 変更とお問い合わせ</h2>
+<p>このポリシーが変わるときは、このページで施行日とともにお知らせします。お問い合わせは、メール（bible@lifove.net）または https://github.com/lifoveBible/lifovebible/issues までお願いします。</p>
+<p class="top"><a href="#top">↑ 言語の選択</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== 繁體中文 ===================== -->
+<section id="zh" lang="zh-Hant">
+<h1>Lifove Bible 隱私權政策</h1>
+<p>生效日期：2026 年 11 月 30 日</p>
+
+<p>Lifove Bible（Android App 與網頁版 https://lifovebible.github.io/web/，以下稱「Lifove Bible」）重視你的隱私。Lifove Bible 不會把你的個人資料或紀錄收集到開發者的伺服器。下載聖經檔案時，只保留每個譯本的下載次數總計；每月一次，只保留每個譯本擁有該譯本的裝置數總計（第 3 節）。</p>
+
+<h2>1. 儲存在裝置上的資料</h2>
+<p>你的精選、備忘、備忘冊、書籤、閱讀紀錄、譯本設定，以及下載或自行加入的聖經檔案，只儲存在你的裝置中（App 的儲存空間，或在網頁版中為該瀏覽器的儲存空間）。開發者無法看到這些資料。移除 App 或清除瀏覽器的網站資料時，這些資料也會一併刪除。</p>
+
+<h2>2. Google 雲端硬碟同步（只在你開啟時）</h2>
+<p>同步預設為關閉，只有在你於設定中開啟並以 Google 帳戶登入時才會運作。</p>
+<ul>
+  <li><b>要求的權限</b>：只有 Google 雲端硬碟的「應用程式專用資料夾」權限（<code>https://www.googleapis.com/auth/drive.appdata</code>）。透過這個權限，Lifove Bible 只能讀寫它自己建立的隱藏資料夾，無法查看或修改你雲端硬碟中的其他檔案和資料夾。</li>
+  <li><b>儲存在雲端硬碟的內容</b>：精選、備忘、備忘冊、書籤、閱讀紀錄、譯本順序與顏色、裝置資訊（例如「Chrome / Android」的裝置名稱或手機型號、App 版本、上次閱讀的位置、已下載的譯本清單），以及無法從伺服器重新下載的譯本檔案（自行加入的譯本與付費譯本）。譯本檔案只在連上 Wi-Fi 時上傳。</li>
+  <li><b>帳戶資訊</b>：為了在畫面上顯示正在與哪個帳戶同步，Lifove Bible 會讀取你 Google 帳戶的電子郵件地址。這個地址不會傳送到該裝置以外的地方。</li>
+  <li><b>儲存位置與傳輸</b>：這些資料只在你的裝置與你本人的 Google 雲端硬碟之間傳遞，不經過開發者的伺服器。開發者無法看到這些資料，也不會提供或出售給他人，不會用於廣告或分析。儲存在雲端硬碟中的資料適用 Google 隱私權政策（https://policies.google.com/privacy）。</li>
+  <li><b>登入資訊</b>：網頁版只把 Google 提供的一小時存取權限保存在記憶體中，不會儲存長期使用的登入資訊（refresh token）。Android App 只使用 Google Play 服務提供的短期存取權限，不會在 App 中另外儲存登入資訊。</li>
+  <li><b>關閉與刪除</b>：在設定中關閉同步後，便不再與雲端硬碟交換資料（已在雲端硬碟中的資料會保留）。若要刪除雲端硬碟中所有 Lifove Bible 資料，請在 Google 雲端硬碟（網頁版）→ 設定 → 管理應用程式 → Lifove Bible → 選項 → 選擇「刪除隱藏的應用程式資料」。若要撤銷權限，請在 https://myaccount.google.com/permissions 移除 Lifove Bible。上傳到雲端硬碟的譯本檔案，也可以在同步畫面中逐一刪除。</li>
+</ul>
+<p>Lifove Bible 對於從 Google API 取得之資訊的使用及傳輸至其他 App 的方式，將遵守 Google API 服務使用者資料政策（https://developers.google.com/terms/api-services-user-data-policy），包括「有限使用」（Limited Use）規定。</p>
+
+<h2>3. 網站</h2>
+<p>網頁版與聖經資料由 GitHub Pages 提供。GitHub 可能為了營運服務而保留存取紀錄（例如 IP 位址），並依循 GitHub 的隱私權聲明。Lifove Bible 本身不使用訪客統計或廣告追蹤。</p>
+<p><b>聖經檔案下載次數</b>：在 App 或網頁版下載聖經檔案時，檔案會經由 Cloudflare Workers 傳送。下載完成後，只保留依譯本、日期、國家及 App／網頁區分的下載次數總計。國家是 Cloudflare 根據 IP 位址判定的；IP 位址、裝置資訊和下載時間都不會儲存，因此無法從這些總計得知是誰下載的。這些總計只用於各譯本的使用統計（例如與著作權人的合約）。Cloudflare 可能為了營運服務而處理連線資訊，並依循 Cloudflare 的隱私權政策（https://www.cloudflare.com/privacypolicy/）。</p>
+<p><b>各譯本的擁有數</b>：App 與網頁版每月一次，在當月第一次開啟時，會把裝置上的譯本代碼清單（例如 kornkrv）傳送到 Cloudflare Workers。伺服器只保留依譯本、月份、國家及 App／網頁區分、擁有該譯本的裝置數總計。不會儲存可識別裝置的編號、IP 位址或裝置資訊，因此無法從這些總計得知誰擁有哪個譯本。國家與 Cloudflare 的處理方式與上述下載次數相同，這些總計也只用於各譯本的使用統計（例如與著作權人的合約）。</p>
+
+<h2>4. 問題回報與建議</h2>
+<p>你以電子郵件傳送問題回報、建議或經文錯誤回報時，郵件中可能包含部分裝置資訊。這些資訊只用於修正問題；若你不希望提供，可以在寄出前刪除。</p>
+
+<h2>5. 政策變更與聯絡方式</h2>
+<p>本政策如有變更，將在此頁面連同生效日期一併公告。如有疑問，請寄電子郵件至 bible@lifove.net，或使用 https://github.com/lifoveBible/lifovebible/issues。</p>
+<p class="top"><a href="#top">↑ 選擇語言</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== 简体中文 ===================== -->
+<section id="zh-CN" lang="zh-Hans">
+<h1>Lifove Bible 隐私政策</h1>
+<p>生效日期：2026 年 11 月 30 日</p>
+
+<p>Lifove Bible（Android App 与网页版 https://lifovebible.github.io/web/，以下称“Lifove Bible”）重视你的隐私。Lifove Bible 不会把你的个人信息或记录收集到开发者的服务器。下载圣经文件时，只保留每个译本的下载次数总计；每月一次，只保留每个译本拥有该译本的设备数总计（第 3 节）。</p>
+
+<h2>1. 存储在设备上的信息</h2>
+<p>你的精选、备忘、备忘册、书签、阅读记录、译本设置，以及下载或自行添加的圣经文件，只存储在你的设备中（App 的存储空间，或在网页版中为该浏览器的存储空间）。开发者无法看到这些信息。卸载 App 或清除浏览器的网站数据时，这些信息也会一并删除。</p>
+
+<h2>2. Google 云端硬盘同步（仅在你开启时）</h2>
+<p>同步默认关闭，只有在你于设置中开启并用 Google 账号登录时才会运行。</p>
+<ul>
+  <li><b>请求的权限</b>：只有 Google 云端硬盘的“应用专用文件夹”权限（<code>https://www.googleapis.com/auth/drive.appdata</code>）。通过这个权限，Lifove Bible 只能读写它自己创建的隐藏文件夹，无法查看或修改你云端硬盘中的其他文件和文件夹。</li>
+  <li><b>存储在云端硬盘的内容</b>：精选、备忘、备忘册、书签、阅读记录、译本顺序与颜色、设备信息（例如“Chrome / Android”的设备名称或手机型号、App 版本、上次阅读的位置、已下载的译本列表），以及无法从服务器重新下载的译本文件（自行添加的译本与付费译本）。译本文件只在连接 Wi-Fi 时上传。</li>
+  <li><b>账号信息</b>：为了在界面上显示正在与哪个账号同步，Lifove Bible 会读取你 Google 账号的电子邮件地址。这个地址不会发送到该设备以外的地方。</li>
+  <li><b>存储位置与传输</b>：这些信息只在你的设备与你本人的 Google 云端硬盘之间传递，不经过开发者的服务器。开发者无法看到这些信息，也不会提供或出售给他人，不会用于广告或分析。存储在云端硬盘中的信息适用 Google 隐私权政策（https://policies.google.com/privacy）。</li>
+  <li><b>登录信息</b>：网页版只把 Google 提供的一小时访问权限保存在内存中，不会存储长期使用的登录信息（refresh token）。Android App 只使用 Google Play 服务提供的短期访问权限，不会在 App 中另外存储登录信息。</li>
+  <li><b>关闭与删除</b>：在设置中关闭同步后，便不再与云端硬盘交换数据（已在云端硬盘中的信息会保留）。若要删除云端硬盘中所有 Lifove Bible 信息，请在 Google 云端硬盘（网页版）→ 设置 → 管理应用 → Lifove Bible → 选项 → 选择“删除隐藏的应用数据”。若要撤销权限，请在 https://myaccount.google.com/permissions 移除 Lifove Bible。上传到云端硬盘的译本文件，也可以在同步界面中逐个删除。</li>
+</ul>
+<p>Lifove Bible 对于从 Google API 获取之信息的使用及传输至其他 App 的方式，将遵守 Google API 服务用户数据政策（https://developers.google.com/terms/api-services-user-data-policy），包括“有限使用”（Limited Use）要求。</p>
+
+<h2>3. 网站</h2>
+<p>网页版与圣经数据由 GitHub Pages 提供。GitHub 可能为了运营服务而保留访问记录（例如 IP 地址），并遵循 GitHub 的隐私声明。Lifove Bible 本身不使用访客统计或广告追踪。</p>
+<p><b>圣经文件下载次数</b>：在 App 或网页版下载圣经文件时，文件会经由 Cloudflare Workers 传送。下载完成后，只保留按译本、日期、国家及 App／网页区分的下载次数总计。国家是 Cloudflare 根据 IP 地址判定的；IP 地址、设备信息和下载时间都不会存储，因此无法从这些总计得知是谁下载的。这些总计只用于各译本的使用统计（例如与著作权人的合约）。Cloudflare 可能为了运营服务而处理连接信息，并遵循 Cloudflare 的隐私政策（https://www.cloudflare.com/privacypolicy/）。</p>
+<p><b>各译本的拥有数</b>：App 与网页版每月一次，在当月第一次打开时，会把设备上的译本代码列表（例如 kornkrv）发送到 Cloudflare Workers。服务器只保留按译本、月份、国家及 App／网页区分、拥有该译本的设备数总计。不会存储可识别设备的编号、IP 地址或设备信息，因此无法从这些总计得知谁拥有哪个译本。国家与 Cloudflare 的处理方式与上述下载次数相同，这些总计也只用于各译本的使用统计（例如与著作权人的合约）。</p>
+
+<h2>4. 问题回报与建议</h2>
+<p>你通过电子邮件发送问题回报、建议或经文错误回报时，邮件中可能包含部分设备信息。这些信息只用于修正问题；若你不希望提供，可以在发送前删除。</p>
+
+<h2>5. 政策变更与联系方式</h2>
+<p>本政策如有变更，将在此页面连同生效日期一并公告。如有疑问，请发送电子邮件至 bible@lifove.net，或使用 https://github.com/lifoveBible/lifovebible/issues。</p>
+<p class="top"><a href="#top">↑ 选择语言</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== Español ===================== -->
+<section id="es" lang="es">
+<h1>Política de privacidad de Lifove Bible</h1>
+<p>Fecha de entrada en vigor: 30 de noviembre de 2026</p>
+
+<p>Lifove Bible (la aplicación para Android y la versión web en https://lifovebible.github.io/web/, en adelante «Lifove Bible») respeta su privacidad. Lifove Bible no recopila su información personal ni sus registros en los servidores del desarrollador. Cuando se descargan archivos de la Biblia, solo se guarda el número total de descargas de cada versión y, una vez al mes, solo el número total de dispositivos que tienen cada versión (sección 3).</p>
+
+<h2>1. Información guardada en su dispositivo</h2>
+<p>Sus resaltados, notas, cuadernos de notas, marcadores, registros de lectura, ajustes de versiones y los archivos de la Biblia que descargue o añada se guardan solo en su dispositivo (en el almacenamiento de la aplicación o, en la versión web, en el almacenamiento de ese navegador). El desarrollador no puede verlos. Se eliminan al desinstalar la aplicación o al borrar los datos del sitio en el navegador.</p>
+
+<h2>2. Sincronización con Google Drive (solo si usted la activa)</h2>
+<p>La sincronización está desactivada de forma predeterminada. Solo funciona cuando usted la activa en Ajustes e inicia sesión con su cuenta de Google.</p>
+<ul>
+  <li><b>Permiso solicitado</b>: únicamente el permiso de la carpeta de datos de la aplicación de Google Drive (<code>https://www.googleapis.com/auth/drive.appdata</code>). Con él, Lifove Bible solo puede leer y escribir en una carpeta oculta que ella misma creó; no puede ver ni modificar ningún otro archivo o carpeta de su Drive.</li>
+  <li><b>Qué se guarda en su Drive</b>: resaltados, notas, cuadernos de notas, marcadores, registros de lectura, orden y colores de las versiones, información del dispositivo (un nombre de dispositivo como «Chrome / Android» o el modelo de su teléfono, la versión de la aplicación, dónde estaba leyendo por última vez y la lista de versiones que tiene) y los archivos de versiones que no se pueden volver a descargar de nuestro servidor (versiones que usted añadió y versiones de pago). Los archivos de versiones se suben solo cuando está conectado a una red Wi-Fi.</li>
+  <li><b>Información de la cuenta</b>: para mostrar con qué cuenta se está sincronizando, Lifove Bible lee la dirección de correo electrónico de su cuenta de Google. Esta dirección no se envía fuera de ese dispositivo.</li>
+  <li><b>Adónde va</b>: esta información solo se transfiere entre su dispositivo y su propio Google Drive. No pasa por los servidores del desarrollador; el desarrollador no puede verla y no la comparte ni la vende. No se usa para publicidad ni análisis. La información guardada en su Drive está sujeta a la Política de privacidad de Google (https://policies.google.com/privacy).</li>
+  <li><b>Información de inicio de sesión</b>: la versión web guarda solo en memoria el permiso de acceso de una hora que concede Google y no almacena credenciales de inicio de sesión de larga duración (tokens de actualización). La aplicación para Android usa solo permisos de acceso de corta duración proporcionados por los servicios de Google Play y no guarda credenciales de inicio de sesión en la aplicación.</li>
+  <li><b>Desactivar y eliminar</b>: si desactiva la sincronización en Ajustes, Lifove Bible deja de intercambiar datos con su Drive (la información que ya está en su Drive permanece allí). Para eliminar toda la información de Lifove Bible en su Drive, abra Google Drive en la web → Configuración → Administrar aplicaciones → Lifove Bible → Opciones → «Eliminar datos ocultos de la aplicación». Para revocar el acceso, quite Lifove Bible en https://myaccount.google.com/permissions. También puede eliminar uno por uno los archivos de versiones subidos desde la pantalla de sincronización.</li>
+</ul>
+<p>El uso que hace Lifove Bible de la información recibida de las API de Google, y su transferencia a cualquier otra aplicación, se ajustará a la Política de datos de usuario de los servicios de API de Google (https://developers.google.com/terms/api-services-user-data-policy), incluidos los requisitos de Uso limitado (Limited Use).</p>
+
+<h2>3. Sitio web</h2>
+<p>La versión web y los datos de la Biblia se ofrecen a través de GitHub Pages. GitHub puede conservar registros de acceso (como direcciones IP) para operar su servicio, conforme a la declaración de privacidad de GitHub. Lifove Bible no usa analítica de visitantes propia ni seguimiento publicitario.</p>
+<p><b>Número de descargas de archivos de la Biblia</b>: cuando descarga un archivo de la Biblia en la aplicación o en la versión web, el archivo se entrega a través de Cloudflare Workers. Al terminar la descarga, solo se guarda el número total de descargas por versión, día, país y aplicación/web. Cloudflare determina el país a partir de su dirección IP; su dirección IP, la información del dispositivo y la hora exacta de la descarga no se guardan, por lo que estos totales no permiten saber quién descargó un archivo. Los totales se usan solo para las estadísticas de uso de cada versión (por ejemplo, para acuerdos con los titulares de los derechos de autor). Cloudflare puede procesar información de conexión para operar su servicio, conforme a la política de privacidad de Cloudflare (https://www.cloudflare.com/privacypolicy/).</p>
+<p><b>Número de dispositivos por versión</b>: una vez al mes, la primera vez que se abre la aplicación o la versión web ese mes, se envía a Cloudflare Workers la lista de códigos de las versiones que hay en el dispositivo (por ejemplo, kornkrv). El servidor solo guarda el número total de dispositivos que tienen cada versión, por versión, mes, país y aplicación/web. No se guarda ningún identificador del dispositivo, dirección IP ni información del dispositivo, por lo que estos totales no permiten saber quién tiene qué versión. El país y el procesamiento por parte de Cloudflare son iguales que en el número de descargas, y estos totales también se usan solo para las estadísticas de uso de cada versión (por ejemplo, para acuerdos con los titulares de los derechos de autor).</p>
+
+<h2>4. Informes de problemas y sugerencias</h2>
+<p>Cuando envía por correo electrónico un informe de problemas, una sugerencia o un aviso de error en el texto bíblico, el correo puede incluir cierta información del dispositivo. Se usa solo para corregir problemas, y puede borrarla antes de enviar el correo si lo prefiere.</p>
+
+<h2>5. Cambios y contacto</h2>
+<p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha de entrada en vigor. Si tiene preguntas, escriba a bible@lifove.net o use https://github.com/lifoveBible/lifovebible/issues.</p>
+<p class="top"><a href="#top">↑ Idiomas</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== Português ===================== -->
+<section id="pt" lang="pt">
+<h1>Política de privacidade do Lifove Bible</h1>
+<p>Data de vigência: 30 de novembro de 2026</p>
+
+<p>O Lifove Bible (o aplicativo para Android e a versão web em https://lifovebible.github.io/web/, doravante "Lifove Bible") respeita a sua privacidade. O Lifove Bible não coleta suas informações pessoais nem seus registros nos servidores do desenvolvedor. Quando arquivos da Bíblia são baixados, guarda-se apenas o número total de downloads de cada tradução e, uma vez por mês, apenas o número total de dispositivos que têm cada tradução (seção 3).</p>
+
+<h2>1. Informações guardadas no seu dispositivo</h2>
+<p>Seus destaques, notas, cadernos de notas, marcadores, registros de leitura, configurações de traduções e os arquivos da Bíblia que você baixar ou adicionar ficam guardados apenas no seu dispositivo (no armazenamento do aplicativo ou, na versão web, no armazenamento desse navegador). O desenvolvedor não pode vê-los. Eles são apagados quando você desinstala o aplicativo ou limpa os dados do site no navegador.</p>
+
+<h2>2. Sincronização com o Google Drive (somente se você ativar)</h2>
+<p>A sincronização vem desativada por padrão. Ela só funciona quando você a ativa nas Configurações e entra com sua conta do Google.</p>
+<ul>
+  <li><b>Permissão solicitada</b>: apenas a permissão da pasta de dados do aplicativo no Google Drive (<code>https://www.googleapis.com/auth/drive.appdata</code>). Com ela, o Lifove Bible só pode ler e gravar uma pasta oculta criada por ele mesmo; não pode ver nem alterar nenhum outro arquivo ou pasta do seu Drive.</li>
+  <li><b>O que é guardado no seu Drive</b>: destaques, notas, cadernos de notas, marcadores, registros de leitura, ordem e cores das traduções, informações do dispositivo (um nome de dispositivo como "Chrome / Android" ou o modelo do seu celular, a versão do aplicativo, onde você estava lendo por último e a lista de traduções que você tem) e os arquivos de traduções que não podem ser baixados novamente do nosso servidor (traduções que você mesmo adicionou e traduções pagas). Os arquivos de traduções só são enviados quando você está conectado a uma rede Wi-Fi.</li>
+  <li><b>Informações da conta</b>: para mostrar com qual conta você está sincronizando, o Lifove Bible lê o endereço de e-mail da sua conta do Google. Esse endereço não é enviado para fora desse dispositivo.</li>
+  <li><b>Para onde vai</b>: essas informações trafegam apenas entre o seu dispositivo e o seu próprio Google Drive. Elas não passam pelos servidores do desenvolvedor; o desenvolvedor não pode vê-las e não as compartilha nem as vende. Elas não são usadas para publicidade nem análise. As informações guardadas no seu Drive estão sujeitas à Política de Privacidade do Google (https://policies.google.com/privacy).</li>
+  <li><b>Informações de login</b>: a versão web mantém apenas na memória a permissão de acesso de uma hora concedida pelo Google e não guarda credenciais de login de longa duração (tokens de atualização). O aplicativo para Android usa apenas permissões de acesso de curta duração fornecidas pelo Google Play Services e não guarda credenciais de login no aplicativo.</li>
+  <li><b>Desativar e apagar</b>: se você desativar a sincronização nas Configurações, o Lifove Bible deixa de trocar dados com o seu Drive (as informações que já estão no Drive continuam lá). Para apagar todas as informações do Lifove Bible no seu Drive, abra o Google Drive na web → Configurações → Gerenciar apps → Lifove Bible → Opções → "Excluir dados ocultos do app". Para revogar o acesso, remova o Lifove Bible em https://myaccount.google.com/permissions. Você também pode excluir um por um os arquivos de traduções enviados, na tela de sincronização.</li>
+</ul>
+<p>O uso pelo Lifove Bible das informações recebidas das APIs do Google, e a transferência delas para qualquer outro aplicativo, seguirá a Política de dados do usuário dos serviços de API do Google (https://developers.google.com/terms/api-services-user-data-policy), incluindo os requisitos de Uso limitado (Limited Use).</p>
+
+<h2>3. Site</h2>
+<p>A versão web e os dados da Bíblia são fornecidos pelo GitHub Pages. O GitHub pode manter registros de acesso (como endereços IP) para operar o serviço, conforme a declaração de privacidade do GitHub. O Lifove Bible não usa análise de visitantes própria nem rastreamento de anúncios.</p>
+<p><b>Número de downloads de arquivos da Bíblia</b>: quando você baixa um arquivo da Bíblia no aplicativo ou na versão web, o arquivo é entregue pelo Cloudflare Workers. Quando o download termina, guarda-se apenas o número total de downloads por tradução, dia, país e aplicativo/web. O país é determinado pelo Cloudflare a partir do seu endereço IP; seu endereço IP, as informações do dispositivo e o horário exato do download não são guardados, por isso esses totais não permitem saber quem baixou um arquivo. Os totais são usados apenas para estatísticas de uso de cada tradução (por exemplo, contratos com os detentores dos direitos autorais). O Cloudflare pode processar informações de conexão para operar o serviço, conforme a política de privacidade do Cloudflare (https://www.cloudflare.com/privacypolicy/).</p>
+<p><b>Número de dispositivos por tradução</b>: uma vez por mês, na primeira vez em que o aplicativo ou a versão web é aberto naquele mês, ele envia ao Cloudflare Workers a lista de códigos das traduções que estão no dispositivo (por exemplo, kornkrv). O servidor guarda apenas o número total de dispositivos que têm cada tradução, por tradução, mês, país e aplicativo/web. Nenhum identificador do dispositivo, endereço IP ou informação do dispositivo é guardado, por isso esses totais não permitem saber quem tem qual tradução. O país e o processamento pelo Cloudflare são os mesmos do número de downloads acima, e esses totais também são usados apenas para estatísticas de uso de cada tradução (por exemplo, contratos com os detentores dos direitos autorais).</p>
+
+<h2>4. Relatos de problemas e sugestões</h2>
+<p>Quando você envia por e-mail um relato de problema, uma sugestão ou um aviso de erro no texto bíblico, algumas informações do dispositivo podem ser incluídas no e-mail. Elas são usadas apenas para corrigir problemas, e você pode removê-las antes de enviar, se preferir.</p>
+
+<h2>5. Alterações e contato</h2>
+<p>Se esta política mudar, publicaremos a nova versão nesta página com a data de vigência. Em caso de dúvidas, envie um e-mail para bible@lifove.net ou use https://github.com/lifoveBible/lifovebible/issues.</p>
+<p class="top"><a href="#top">↑ Idiomas</a></p>
+</section>
+
+<hr>
+
+<!-- ===================== Français ===================== -->
+<section id="fr" lang="fr">
+<h1>Politique de confidentialité de Lifove Bible</h1>
+<p>Date d'entrée en vigueur&nbsp;: 30 novembre 2026</p>
+
+<p>Lifove Bible (l'application Android et la version web à l'adresse https://lifovebible.github.io/web/, ci-après «&nbsp;Lifove Bible&nbsp;») respecte votre vie privée. Lifove Bible ne collecte ni vos informations personnelles ni vos données sur les serveurs du développeur. Lorsque des fichiers de la Bible sont téléchargés, seul le nombre total de téléchargements par version est conservé, et une fois par mois, seul le nombre total d'appareils possédant chaque version est conservé (section&nbsp;3).</p>
+
+<h2>1. Informations enregistrées sur votre appareil</h2>
+<p>Vos surlignages, notes, carnets de notes, signets, historiques de lecture, réglages de versions, ainsi que les fichiers de la Bible que vous téléchargez ou ajoutez, sont enregistrés uniquement sur votre appareil (dans le stockage de l'application ou, pour la version web, dans le stockage de ce navigateur). Le développeur ne peut pas les voir. Ils sont supprimés lorsque vous désinstallez l'application ou effacez les données du site dans le navigateur.</p>
+
+<h2>2. Synchronisation Google Drive (uniquement si vous l'activez)</h2>
+<p>La synchronisation est désactivée par défaut. Elle ne fonctionne que si vous l'activez dans les Réglages et vous connectez avec votre compte Google.</p>
+<ul>
+  <li><b>Autorisation demandée</b>&nbsp;: uniquement l'autorisation du dossier de données d'application de Google Drive (<code>https://www.googleapis.com/auth/drive.appdata</code>). Avec elle, Lifove Bible ne peut lire et écrire que dans un dossier masqué qu'il a lui-même créé&nbsp;; il ne peut ni voir ni modifier les autres fichiers ou dossiers de votre Drive.</li>
+  <li><b>Ce qui est enregistré dans votre Drive</b>&nbsp;: surlignages, notes, carnets de notes, signets, historiques de lecture, ordre et couleurs des versions, informations sur l'appareil (un nom d'appareil tel que «&nbsp;Chrome / Android&nbsp;» ou le modèle de votre téléphone, la version de l'application, l'endroit où vous lisiez en dernier et la liste des versions que vous possédez), ainsi que les fichiers de versions qui ne peuvent pas être téléchargés à nouveau depuis notre serveur (versions que vous avez ajoutées vous-même et versions payantes). Les fichiers de versions ne sont envoyés que lorsque vous êtes connecté au Wi-Fi.</li>
+  <li><b>Informations du compte</b>&nbsp;: pour afficher le compte avec lequel vous synchronisez, Lifove Bible lit l'adresse e-mail de votre compte Google. Cette adresse n'est envoyée nulle part en dehors de cet appareil.</li>
+  <li><b>Où vont ces informations</b>&nbsp;: elles circulent uniquement entre votre appareil et votre propre Google Drive. Elles ne passent pas par les serveurs du développeur&nbsp;; le développeur ne peut pas les voir et ne les partage ni ne les vend. Elles ne sont pas utilisées à des fins publicitaires ou d'analyse. Les informations enregistrées dans votre Drive sont régies par les Règles de confidentialité de Google (https://policies.google.com/privacy).</li>
+  <li><b>Informations de connexion</b>&nbsp;: la version web conserve uniquement en mémoire l'autorisation d'accès d'une heure accordée par Google et n'enregistre pas d'identifiants de connexion de longue durée (jetons d'actualisation). L'application Android utilise uniquement des autorisations d'accès de courte durée fournies par les services Google Play et n'enregistre pas d'identifiants de connexion dans l'application.</li>
+  <li><b>Désactiver et supprimer</b>&nbsp;: si vous désactivez la synchronisation dans les Réglages, Lifove Bible cesse d'échanger des données avec votre Drive (les informations déjà présentes dans votre Drive y restent). Pour supprimer toutes les informations de Lifove Bible dans votre Drive, ouvrez Google Drive sur le web → Paramètres → Gérer les applications → Lifove Bible → Options → «&nbsp;Supprimer les données d'application cachées&nbsp;». Pour révoquer l'accès, supprimez Lifove Bible sur https://myaccount.google.com/permissions. Vous pouvez aussi supprimer un par un les fichiers de versions envoyés, depuis l'écran de synchronisation.</li>
+</ul>
+<p>L'utilisation par Lifove Bible des informations reçues des API Google, et leur transfert vers toute autre application, respecteront le Règlement sur les données utilisateur des services d'API Google (https://developers.google.com/terms/api-services-user-data-policy), y compris les exigences d'utilisation limitée (Limited Use).</p>
+
+<h2>3. Site web</h2>
+<p>La version web et les données de la Bible sont fournies par GitHub Pages. GitHub peut conserver des journaux d'accès (comme les adresses IP) pour faire fonctionner son service, conformément à la déclaration de confidentialité de GitHub. Lifove Bible n'utilise pas ses propres statistiques de visite ni de suivi publicitaire.</p>
+<p><b>Nombre de téléchargements des fichiers de la Bible</b>&nbsp;: lorsque vous téléchargez un fichier de la Bible dans l'application ou la version web, le fichier est transmis par Cloudflare Workers. Une fois le téléchargement terminé, seul le nombre total de téléchargements par version, jour, pays et application/web est conservé. Le pays est déterminé par Cloudflare à partir de votre adresse IP&nbsp;; votre adresse IP, les informations sur votre appareil et l'heure exacte du téléchargement ne sont pas enregistrées, de sorte que ces totaux ne permettent pas de savoir qui a téléchargé un fichier. Ces totaux servent uniquement aux statistiques d'utilisation de chaque version (par exemple pour les accords avec les titulaires des droits d'auteur). Cloudflare peut traiter des informations de connexion pour faire fonctionner son service, conformément à la politique de confidentialité de Cloudflare (https://www.cloudflare.com/privacypolicy/).</p>
+<p><b>Nombre d'appareils par version</b>&nbsp;: une fois par mois, lors de la première ouverture de l'application ou de la version web dans le mois, la liste des codes des versions présentes sur l'appareil (par exemple kornkrv) est envoyée à Cloudflare Workers. Le serveur conserve uniquement le nombre total d'appareils possédant chaque version, par version, mois, pays et application/web. Aucun identifiant d'appareil, aucune adresse IP ni aucune information sur l'appareil n'est enregistré, de sorte que ces totaux ne permettent pas de savoir qui possède quelle version. Le pays et le traitement par Cloudflare sont les mêmes que pour le nombre de téléchargements ci-dessus, et ces totaux servent également uniquement aux statistiques d'utilisation de chaque version (par exemple pour les accords avec les titulaires des droits d'auteur).</p>
+
+<h2>4. Signalements de problèmes et suggestions</h2>
+<p>Lorsque vous envoyez par e-mail un signalement de problème, une suggestion ou un signalement d'erreur dans le texte biblique, certaines informations sur l'appareil peuvent être incluses dans l'e-mail. Elles servent uniquement à corriger les problèmes, et vous pouvez les supprimer avant l'envoi si vous le souhaitez.</p>
+
+<h2>5. Modifications et contact</h2>
+<p>Si cette politique change, nous publierons la nouvelle version sur cette page avec sa date d'entrée en vigueur. Pour toute question, écrivez à bible@lifove.net ou utilisez https://github.com/lifoveBible/lifovebible/issues.</p>
+<p class="top"><a href="#top">↑ Langues</a></p>
+</section>
 
 </body>
 </html>

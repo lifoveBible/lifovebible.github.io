@@ -570,7 +570,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       <a href="https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible" rel="noopener">Google Play</a>
       <a href="https://github.com/lifoveBible/lifovebible/issues" rel="noopener" data-i18n="foot.feedback">건의 · 문제 보고</a>
       <a href="mailto:bible@lifove.net">bible@lifove.net</a>
-      <a href="privacy.html" data-i18n="foot.privacy">개인정보 보호 정책</a>
+      <a href="privacy.html" id="privacyLink" data-i18n="foot.privacy">개인정보 보호 정책</a>
     </div>
   </div>
 </footer>
@@ -1208,6 +1208,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
   }
 
   var select = document.getElementById('langSelect');
+  var privacyLink = document.getElementById('privacyLink');
   function setLang(l) {
     var dict = T[l] || T.en;
     nodes.forEach(function (el) {
@@ -1218,6 +1219,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
     });
     metaDesc.setAttribute('content', dict['meta.desc'] || ko['meta.desc']);
     root.setAttribute('lang', HTML_LANG[l]);
+    privacyLink.setAttribute('href', 'privacy.html#' + l); // same section ids as privacy.html
     select.value = l;
   }
 
