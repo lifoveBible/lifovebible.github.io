@@ -1,4 +1,4 @@
-76
+75
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,흠정역,ko
@@ -65,7 +65,6 @@ russyn,https://lifove-dl.lifovebible.workers.dev/data/russyn.lfa,Russian(Synodal
 spnrei,https://lifove-dl.lifovebible.workers.dev/data/spnrei.lfa,Spanish(ReinaValera1909),es
 swe1917,https://lifove-dl.lifovebible.workers.dev/data/swe1917.lfa,Swedish(1917),sv
 tagangbiblia,https://lifove-dl.lifovebible.workers.dev/data/tagangbiblia.lfa,Tagalog(AngBiblia1905),fil
-tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog(mag.bal.),fil
 thai,https://lifove-dl.lifovebible.workers.dev/data/thai.lfa,Thai,th
 turkish,https://lifove-dl.lifovebible.workers.dev/data/turkish.lfa,Turkish,tr
 vietnamese,https://lifove-dl.lifovebible.workers.dev/data/vietnamese.lfa,Vietnamese,vi
@@ -82,3 +81,4 @@ swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish(Folkb
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
 korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog(mag.bal.),fil
