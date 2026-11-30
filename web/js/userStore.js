@@ -11,12 +11,13 @@ import { bookmarkRow } from './bookmark.js';
 import { memoRow, deletedMemoRow, pickedMemoRow, isBlankMemo, DEFAULT_MEMO_BOOK } from './memo.js';
 import { deviceId } from './syncStore.js';
 import { newDeviceId } from './drive.js';
+import { foldVerCase } from './syncMerge.js';
 import {
   defaultMemoBookRow, newMemoBookRow, renamedMemoBookRow, reorderedMemoBooks, memoBookList, newUid, optionsMemoBookRow,
 } from './memoBook.js';
 
 const DB_NAME = 'lifove-data';
-const DB_VERSION = 6; // 1: 읽음 표시, 2: 형광펜, 3: 책갈피, 4: 메모, 5: 메모책, 6: 역본 설정(동기화)
+const DB_VERSION = 7; // 1: 읽음 표시, 2: 형광펜, 3: 책갈피, 4: 메모, 5: 메모책, 6: 역본 설정(동기화), 7: 역본 코드 소문자로
 const READ_CHECK = 'my_read_check';
 const UNDERLINE = 'my_underline';
 const BOOKMARK = 'my_bookmark';
@@ -73,6 +74,19 @@ function openDb() {
           // 키는 앱 ver_setting의 내용 키(sync-format 3절: ver). 웹은 역본 순서·색을 아직 고치지 않고,
           // 다른 기기에서 받은 목록을 그대로 두었다가 다시 올린다(sync-format 5a·6절 (가))
           db.createObjectStore(VER_SETTING, { keyPath: 'ver' });
+        }
+        if (e.oldVersion >= 1 && e.oldVersion < 7) {
+          // 역본 코드는 대소문자 무시, 웹 철자는 소문자(sync-format 3절, 2026-11-30). 그 전에 동기화·앱 백업으로 받은
+          // 앱 철자 행(ENGKJV, korHKJV)은 웹 화면이 찾지 못했다. 소문자로 고치고 같은 키가 된 행은 하나만 남긴다
+          for (const name of [UNDERLINE, READ_CHECK, VER_SETTING, MEMO]) {
+            if (!db.objectStoreNames.contains(name)) continue;
+            const s = req.transaction.objectStore(name);
+            s.getAll().onsuccess = (ev) => {
+              const { puts, dels } = foldVerCase(name, ev.target.result);
+              for (const k of dels) s.delete(k);
+              for (const r of puts) s.put(r);
+            };
+          }
         }
       };
       req.onblocked = () => {

@@ -38,9 +38,48 @@ export const SYNC_ORDER = ['memo_book', 'my_memo', 'my_underline', 'my_read_chec
 const TEXT_COLS = new Set(['ver', 'memo_book', 'uid', 'verse_content', 'memo', 'name', 'check_datetime']);
 const NULLABLE = new Set(['name', 'check_datetime']);
 
-/** 행을 알아보는 키(Map 키). JSON이라 숫자 1과 글자 '1'이 섞이지 않는다 */
+/**
+ * 역본 코드(ver)의 비교·저장 꼴: 소문자(sync-format 3절, 2026-11-30). 앱 내장 코드 넷(ENGKJV, korHKJV, engNIV, engNASB)은
+ * 대문자가 섞여 있고 웹은 서버 목록의 소문자 코드를 써서, 가려서 비교하던 때는 폰의 KJV 형광펜이 웹에 안 보이고
+ * 같은 절이 두 행으로 갈라졌다. 웹 코드는 늘 소문자라(서버 목록, localBible) 받은 행을 소문자로 저장하면 화면이 찾는다
+ */
+export const verKey = (v) => (typeof v === 'string' ? v.toLowerCase() : v);
+
+/** 행을 알아보는 키(Map 키). JSON이라 숫자 1과 글자 '1'이 섞이지 않는다. ver는 대소문자 무시 */
 export function keyOf(table, row) {
-  return JSON.stringify(SYNC_TABLES[table].keys.map((k) => row[k]));
+  return JSON.stringify(SYNC_TABLES[table].keys.map((k) => (k === 'ver' ? verKey(row[k]) : row[k])));
+}
+
+/**
+ * 이 규칙 전에 저장된 대문자 코드 행(동기화·앱 백업으로 받은 ENGKJV)을 소문자로 고친다(sync-format 3절).
+ * 같은 키가 된 행은 syncLatest로 하나만 남긴다. 한 행이 두 철자로 적혀 있던 것이라 지운 표시가 아니라 실제로 지운다
+ * (지운 표시를 남기면 그 시각이 새 고침처럼 이겨 살아 있는 행을 지운다). 철자만 바꾸므로 updated_at은 그대로.
+ * @returns {{puts: object[], dels: any[]}} puts: 쓸 행(소문자), dels: 지울 기록의 IndexedDB 키(keyPath 값)
+ */
+export function foldVerCase(table, rows) {
+  const t = SYNC_TABLES[table];
+  const puts = [], dels = [];
+  if (!t || !(t.keys.includes('ver') || t.rest.includes('ver'))) return { puts, dels };
+  const lower = (r) => ({ ...r, ver: verKey(r.ver) });
+  if (!t.keys.includes('ver')) { // 메모: ver는 키가 아니다. 철자만
+    for (const r of rows || []) if (typeof r.ver === 'string' && r.ver !== verKey(r.ver)) puts.push(lower(r));
+    return { puts, dels };
+  }
+  const idbKey = (r) => (t.keys.length === 1 ? r[t.keys[0]] : t.keys.map((k) => r[k]));
+  const groups = new Map();
+  for (const r of rows || []) {
+    if (typeof r.ver !== 'string') continue;
+    const k = keyOf(table, r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  }
+  for (const g of groups.values()) {
+    if (g.every((r) => r.ver === verKey(r.ver))) continue;
+    const win = g.reduce((a, b) => (syncLatest(table, a, b) === TAKE_OTHER ? b : a));
+    for (const r of g) if (r.ver !== verKey(r.ver)) dels.push(idbKey(r));
+    puts.push(lower(win));
+  }
+  return { puts, dels };
 }
 
 /**
@@ -57,6 +96,7 @@ export function normalizeRow(table, raw) {
     if (v == null) return null;
     if (TEXT_COLS.has(k)) {
       if (typeof v !== 'string') return null;
+      if (k === 'ver') v = verKey(v); // 3절: 받은 행은 웹 철자(소문자)로
     } else {
       v = Number(v);
       if (!Number.isInteger(v)) return null;
@@ -65,7 +105,7 @@ export function normalizeRow(table, raw) {
   }
   for (const c of [...t.rest, 'updated_at', 'deleted']) {
     const v = raw[c];
-    if (TEXT_COLS.has(c)) out[c] = v == null ? (NULLABLE.has(c) ? null : '') : String(v);
+    if (TEXT_COLS.has(c)) out[c] = v == null ? (NULLABLE.has(c) ? null : '') : c === 'ver' ? verKey(String(v)) : String(v);
     else {
       const n = Number(v);
       out[c] = Number.isFinite(n) ? Math.trunc(n) : 0;
@@ -298,7 +338,8 @@ export function suggestTranslations(devices, have, server, seen = []) {
 
 /** 행 → 규칙의 꼴(앱 SyncRec): 나머지 칸을 3절 표 순서대로 글로 */
 export function recOf(table, row) {
-  return row ? syncRec(row.updated_at, row.deleted, SYNC_TABLES[table].rest.map((c) => row[c])) : null;
+  // my_memo.ver는 소문자로 비교(3절): 같은 메모가 ENGKJV·engkjv로 시각까지 같으면 매번 '다른 내용'이 되어 서로 주고받는다
+  return row ? syncRec(row.updated_at, row.deleted, SYNC_TABLES[table].rest.map((c) => (c === 'ver' ? verKey(row[c]) : row[c]))) : null;
 }
 
 /** 형광펜·읽음 기록·책갈피·메모책. 없는 쪽은 null. 늦은 쪽(내용이 같아도 시각을 맞춘다), 같은 시각이면 6절 (나) */

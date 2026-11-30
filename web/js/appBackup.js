@@ -3,7 +3,7 @@
 // 표와 칸은 앱과 똑같이 만든다. 앱의 '데이터 복구'(바꾸기·합치기)가 이 파일을 그대로 열 수 있어야 해서다.
 
 import { NO_TIME, rec, latest, memo as memoChoice, TAKE_OTHER, CONFLICT, effectiveVv, maxVv } from './mergeRules.js';
-import { normalizeVv } from './syncMerge.js';
+import { normalizeVv, verKey } from './syncMerge.js';
 
 /**
  * 앱 BibleDbAdapter.DATABASE_VERSION. 백업 파일의 user_version. 이보다 큰 백업은 'newer'로 열지 않는다.
@@ -219,6 +219,8 @@ export function readBackup(db) {
       }
       if (t.keys.some((k) => row[k] == null || Number.isNaN(row[k]))) continue; // 키가 빈 깨진 행
       for (const c of data) row[c] = r[c];
+      // 앱 백업의 역본 코드는 앱 철자(ENGKJV)라 웹 철자(소문자)로. 웹 화면·저장 키가 소문자다(sync-format 3절)
+      if (typeof row.ver === 'string') row.ver = verKey(row.ver);
       if (table === 'my_memo') row.vv = normalizeVv(cols.has('vv') ? r.vv : ''); // 7.6 이하 백업은 칸이 없음 → 옛 메모
       const value = VALUE_COL[table];
       const item = {
