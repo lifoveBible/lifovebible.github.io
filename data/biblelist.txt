@@ -1,5 +1,5 @@
 75
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+kornkrv_kbs,https://lifove-dl.lifovebible.workers.dev/data/kornkrv_kbs.lfa,개역개정,ko
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en
@@ -82,5 +82,5 @@ korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
 korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+kornkrv_kbs,https://lifove-dl.lifovebible.workers.dev/data/kornkrv_kbs.lfa,개역개정,ko
 tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil
