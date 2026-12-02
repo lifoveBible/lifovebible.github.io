@@ -27,6 +27,7 @@ import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectL
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
 import { officialName } from './versionNames.js';
+import { markdownToHtml, isBlankMarkdown, helpFolders } from './markdown.js';
 import { listLocal, getLocal, putLocal, deleteLocal } from './localStore.js';
 import { offerKey, codeKey } from './bibleSync.js';
 import { formatChapter, formatVerses, rowsOfSingle } from './verseCopy.js';
@@ -3365,6 +3366,50 @@ function showHelpTab(id) {
   for (const s of tabs) s.hidden = s !== cur;
   for (const b of $helpTabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === cur.dataset.tab));
   $helpBody.scrollTop = 0;
+  const box = cur.querySelector('[data-faq]');
+  if (box) loadFaq(box);
+}
+
+// FAQ 탭: 안드로이드 앱과 같은 서버 파일(https://lifovebible.github.io/help/<언어>/faq.md)을 탭을 처음 열 때 받는다
+// (2026-12-02 사용자: 배포 없이 FAQ 고친 것이 바로 보이게). 받은 것은 Cache Storage에 두어 오프라인이면 그것을 보인다.
+// 서비스 워커는 /web/ 밖 주소라 손대지 않는다. 로컬(localhost)에서도 같은 주소를 쓴다(GitHub Pages가 CORS를 연다)
+const FAQ_BASE = 'https://lifovebible.github.io/help/';
+const FAQ_CACHE = 'lifove-help'; // sw.js가 지우는 이름(lifove-app-)과 겹치지 않게
+let faqLoaded = false;
+
+async function loadFaq(box) {
+  if (faqLoaded) return;
+  faqLoaded = true;
+  const md = await fetchFaq();
+  if (md == null) {
+    box.textContent = box.dataset.failed;
+    faqLoaded = false; // 다음에 탭을 열면 다시 해 본다
+    return;
+  }
+  box.innerHTML = markdownToHtml(md, { foldLevel: 3 }); // 우리 서버 파일이고 변환기가 HTML을 이스케이프한다
+}
+
+/** 언어 차례(helpFolders)대로 서버 → 저장본. 처음 찾은 것. 못 찾으면 null */
+async function fetchFaq() {
+  let cache = null;
+  try { cache = await caches.open(FAQ_CACHE); } catch { /* http 주소 등 Cache Storage가 없으면 저장 없이 */ }
+  for (const folder of helpFolders(lang)) {
+    const url = `${FAQ_BASE}${folder}/faq.md`;
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (res.status === 404) { await cache?.delete(url); continue; }
+      if (!res.ok) throw new Error(res.status);
+      const md = await res.text();
+      if (isBlankMarkdown(md)) { await cache?.delete(url); continue; } // 앱처럼 빈 파일은 없는 것으로
+      await cache?.put(url, new Response(md, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } }));
+      return md;
+    } catch (e) {
+      const hit = await cache?.match(url);
+      if (hit) return hit.text();
+      console.warn('faq unavailable', url, e);
+    }
+  }
+  return null;
 }
 
 function drawHelpTabs() {

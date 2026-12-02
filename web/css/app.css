@@ -336,19 +336,23 @@ button.link { border: 0; background: none; color: var(--accent); padding: 4px 0;
 .help ul, .help ol { margin: 6px 0; padding-left: 1.4em; }
 .help li { margin: 3px 0; }
 .help a { color: var(--accent); }
-/* 도움말 탭. 폰 폭(360px)에서 세 칸이 한 줄에 들어가게 칸을 똑같이 나눈다 */
-.tabs { display: flex; border-bottom: 1px solid var(--line); }
+/* 도움말 탭. 칸을 글자 길이에 맞춰 나누고 이름은 줄바꿈하지 않는다(똑같이 나누면 일본어 "インストール"이 두 줄로 꺾였다).
+   그래도 넘치면(좁은 폰·긴 이름) 탭 줄을 옆으로 민다 */
+.tabs { display: flex; flex: none; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } /* flex: none: 창 안에서 높이가 0으로 줄지 않게(overflow를 주면 줄어든다) */
 .tabs:empty { display: none; }
 /* 탭마다 내용 길이가 달라 창 크기가 바뀌지 않게 도움말 창은 높이를 채운다 */
 #helpBox { height: calc(100dvh - 32px); }
 .tabs button {
-  flex: 1; min-width: 0; padding: 10px 4px; border: 0; border-bottom: 3px solid transparent;
-  background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer;
+  flex: 1 1 auto; white-space: nowrap; padding: 10px 5px; border: 0; border-bottom: 3px solid transparent;
+  background: none; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer;
 }
 .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .help details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 0 12px; }
 .help details[open] { padding-bottom: 8px; }
 .help summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+/* 서버 FAQ(markdown.js): 질문마다 접는 항목, 들여쓴 목록 */
+.help .faq .fold { padding-bottom: 2px; }
+.help li.sub { margin-left: 1.2em; list-style-type: circle; }
 .help .note { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 8px 10px; border-radius: 4px; }
 /* 꼭 알아야 할 경고(설치 탭의 브라우저 데이터 지우기). 안내(.note)와 구별되게 오류색. 어두운 화면에서도 배경이 튀지 않게 섞는다 */
 .help .warn { border-left: 3px solid var(--error); background: color-mix(in srgb, var(--error) 10%, var(--bg)); padding: 4px 10px; border-radius: 4px; margin: 10px 0; }
