@@ -2,7 +2,7 @@
 
 ### 아이폰이나 PC에서도 Lifove Bible을 사용할 수 있나요?
 
-네, 2026년 12월부터 웹 앱으로도 Lifove Bible을 사용할 수 있습니다. [https://lifovebible.github.io/](https://lifovebible.github.io/)에 접속하여 **웹 앱 바로 열기**를 누르세요.
+네, 2026년 12월부터 안드로이드 앱 뿐만 아니라, 웹 앱으로도 Lifove Bible을 사용할 수 있습니다. [https://lifovebible.github.io/](https://lifovebible.github.io/)에 접속하여 **웹 앱 바로 열기**를 누르세요.
 웹 앱은 단순한 웹사이트가 아니라, 한 번 설치하면 일반 앱처럼 아이콘이 생겨 독립된 앱으로 사용할 수 있습니다. 브라우저로 웹 앱에 처음 접속한 뒤 도움말을 참고하여 설치해 보세요.
 설치한 뒤에는 인터넷에 연결되지 않아도 웹 앱에서 성경을 읽을 수 있습니다.
 
