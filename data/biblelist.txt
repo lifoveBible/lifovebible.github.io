@@ -1,5 +1,5 @@
 75
-kornkrv_kbs,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en
