@@ -8,6 +8,12 @@ Vá em Menu (≡) > Configurações > Gerenciamento de dados > Baixar dados da B
 Só oferecemos traduções com permissão de direitos autorais.
 Depois, escolha a tradução em 'Escolher Bíblia' no menu para lê-la.
 
+### Posso usar o Lifove Bible no iPhone ou no PC?
+
+Sim. Desde dezembro de 2026, o Lifove Bible também está disponível como aplicativo web. Acesse [https://lifovebible.github.io/](https://lifovebible.github.io/) e toque em **Abrir a versão web**.
+O aplicativo web é mais do que um site: depois de instalado, ele ganha um ícone próprio e funciona como um aplicativo independente. Ao abrir o aplicativo web pela primeira vez no navegador, siga a ajuda dele para instalá-lo.
+Depois de instalado, você pode ler a Bíblia no aplicativo web mesmo sem conexão com a internet.
+
 ### Posso adicionar uma Bíblia que não está na lista de download?
 
 Sim. O Lifove Bible lê arquivos .lfa e os antigos dados do Bethlehem Bible (.bdf). Você também pode procurar na internet por "Lifove Bible data download".
