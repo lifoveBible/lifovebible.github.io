@@ -19,11 +19,16 @@ const LOC_SIG = 0x04034b50;
 export function listZip(buf) {
   const view = new DataView(buf);
   const eocd = findEocd(view);
-  const count = view.getUint16(eocd + 10, true);
-  let p = view.getUint32(eocd + 16, true); // 중앙 디렉터리 시작
-  const decoder = new TextDecoder('utf-8');
+  // 중앙 디렉터리 시작(파일 처음부터의 위치)
+  return readCentral(buf, view.getUint32(eocd + 16, true), view.getUint16(eocd + 10, true));
+}
 
+// 중앙 디렉터리 항목들. buf의 at부터 읽는다. offset은 파일 처음부터의 위치 그대로(readBlobEntry가 중앙 디렉터리만 떼어 읽으므로 나눔)
+function readCentral(buf, at, count) {
+  const view = new DataView(buf);
+  const decoder = new TextDecoder('utf-8');
   const entries = [];
+  let p = at;
   for (let i = 0; i < count; i++) {
     if (view.getUint32(p, true) !== CEN_SIG) throw new Error('zip: bad central directory');
     const nameLen = view.getUint16(p + 28, true);
@@ -52,11 +57,37 @@ export async function readEntry(buf, entry) {
   const p = entry.offset;
   if (view.getUint32(p, true) !== LOC_SIG) throw new Error('zip: bad local header');
   const start = p + 30 + view.getUint16(p + 26, true) + view.getUint16(p + 28, true);
-  const data = new Uint8Array(buf, start, entry.compSize);
+  return inflate(new Uint8Array(buf, start, entry.compSize), entry.method);
+}
 
-  if (entry.method === 0) return data.slice();
-  if (entry.method !== 8) throw new Error('zip: unsupported method ' + entry.method);
+/**
+ * Blob(Cache Storage의 응답 등)에서 이름이 name인 항목 하나만 꺼낸다. 없으면 null.
+ * 파일 전체(2~15MB)를 메모리에 올리지 않으려고 끝부분(EOCD)·중앙 디렉터리·그 항목만 잘라 읽는다.
+ * 월간 보유 보고가 받은 역본마다 biblename 한 줄을 읽는 데 쓴다
+ * @param {Blob} blob
+ * @param {string} name
+ * @returns {Promise<Uint8Array|null>}
+ */
+export async function readBlobEntry(blob, name) {
+  const tailStart = Math.max(0, blob.size - 22 - 0xffff);
+  const tail = new DataView(await blob.slice(tailStart).arrayBuffer());
+  const eocd = findEocd(tail);
+  const count = tail.getUint16(eocd + 10, true);
+  const cenSize = tail.getUint32(eocd + 12, true);
+  const cenStart = tail.getUint32(eocd + 16, true);
+  const cen = await blob.slice(cenStart, cenStart + cenSize).arrayBuffer();
+  const entry = readCentral(cen, 0, count).find((e) => e.name === name);
+  if (!entry) return null;
+  const loc = new DataView(await blob.slice(entry.offset, entry.offset + 30).arrayBuffer());
+  if (loc.byteLength < 30 || loc.getUint32(0, true) !== LOC_SIG) throw new Error('zip: bad local header');
+  const start = entry.offset + 30 + loc.getUint16(26, true) + loc.getUint16(28, true);
+  const data = new Uint8Array(await blob.slice(start, start + entry.compSize).arrayBuffer());
+  return inflate(data, entry.method);
+}
 
+async function inflate(data, method) {
+  if (method === 0) return data.slice();
+  if (method !== 8) throw new Error('zip: unsupported method ' + method);
   const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }

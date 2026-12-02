@@ -3,6 +3,8 @@
 // 브라우저가 지울 수 있으므로 없으면 언제든 다시 받는다.
 // Cache Storage는 https나 localhost에서만 있다. 없으면 보관 없이 받기만 한다.
 
+import { readBlobEntry } from './zip.js';
+
 const CACHE_NAME = 'lfa-v1';
 
 /**
@@ -39,6 +41,19 @@ export async function cachedUrls() {
   const cache = await openCache();
   if (!cache) return new Set();
   return new Set((await cache.keys()).map((req) => req.url));
+}
+
+/**
+ * 보관본 안 biblename 내용. 없거나 못 읽으면 null.
+ * 월간 보유 보고(ownReport)가 쓴다. 보관본을 열 때마다 이름을 따로 남겨 두지 않으므로, 파일 전체가 아니라
+ * Blob에서 zip 끝부분과 그 항목만 잘라 읽는다(받은 역본이 여러 개여도 한 달에 한 번이라 가볍게)
+ */
+export async function cachedBibleName(url) {
+  const cache = await openCache();
+  const res = cache && await cache.match(url);
+  if (!res) return null;
+  const bytes = await readBlobEntry(await res.blob(), 'biblename');
+  return bytes ? new TextDecoder().decode(bytes) : null;
 }
 
 /** 보관본을 지운다(앱 설정의 역본 삭제에 해당). 다시 읽으려면 성경다운로드에서 받는다 */
