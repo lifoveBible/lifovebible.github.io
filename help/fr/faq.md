@@ -41,11 +41,6 @@ Les signets sont inclus dans la sauvegarde. Faites une sauvegarde avant de chang
 
 Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom est toujours Lifove Bible : si vous ne la trouvez pas sur l'écran d'accueil, recherchez-la par son nom.
 
-### Puis-je l'utiliser sur iPhone ou sur PC ?
-
-Oui. Vous pouvez obtenir l'app web sur [https://lifovebible.github.io/](https://lifovebible.github.io/) et l'installer. Ouvrez l'app web, touchez le bouton de menu et consultez l'Aide pour savoir comment l'installer sur votre appareil.
-Pour l'instant, elle ne propose que les fonctions de lecture de base ; d'autres fonctions arriveront au fil des mises à jour.
-
 ## Lecture
 
 ### Comment me déplacer rapidement ?
