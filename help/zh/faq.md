@@ -8,6 +8,12 @@
 只提供取得著作权许可的译本。
 下载后，在选单的「单一检视」选择译本即可阅读。
 
+### 可以在 iPhone 或电脑上使用 Lifove Bible 吗？
+
+可以。从 2026 年 12 月起，Lifove Bible 也提供网页版应用。请前往 [https://lifovebible.github.io/](https://lifovebible.github.io/)，点击 **打开网页版**。
+网页版不只是一个网站：安装一次后，它会有自己的图标，可以像独立的应用一样使用。第一次用浏览器打开网页版后，请参照说明进行安装。
+安装后，即使没有连接网络，也能在网页版中阅读圣经。
+
 ### 可以加入下载清单以外的圣经资料吗？
 
 可以。Lifove Bible 是支援 .lfa 档与旧版 Bethlehem 圣经资料（.bdf）的阅读器。也可以在网路上搜寻「Lifove Bible data download」寻找资料。
