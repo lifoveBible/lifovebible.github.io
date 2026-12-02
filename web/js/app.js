@@ -174,7 +174,6 @@ label($('verClose'), S.close);
 $pickerBack.textContent = '◀ ' + S.backToBooks;
 label($('menuBtn'), S.menu);
 $('menuDownload').textContent = S.download;
-$('menuImport').textContent = S.importTitle;
 $('menuVersions').textContent = S.pickVersions;
 $('menuOneVersion').textContent = S.pickOneVersion;
 $('menuSettings').textContent = S.viewerSettings;
@@ -3324,7 +3323,6 @@ function fromMenu(open) {
 
 $('menuBtn').addEventListener('click', openMenu);
 $('menuDownload').addEventListener('click', fromMenu(openDownload));
-$('menuImport').addEventListener('click', fromMenu(openImport));
 $('menuBackup').addEventListener('click', fromMenu(openBackupBox));
 $('menuSettings').addEventListener('click', fromMenu(openSettings));
 $('menuOneVersion').addEventListener('click', fromMenu(() => openVerPicker('one')));
