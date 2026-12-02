@@ -2959,6 +2959,10 @@ $('backupRun').addEventListener('click', async () => {
 });
 $('backupClose').addEventListener('click', () => $backupBox.close());
 $('backupDone').addEventListener('click', () => $backupBox.close());
+$('groupBibleFiles').textContent = S.groupBibleFiles;
+$('backupImportLabel').textContent = S.importTitle;
+// 동기화 줄처럼 데이터 관리 창 위에 넣기 창을 띄운다(닫으면 데이터 관리로 돌아온다)
+$('backupImportOpen').addEventListener('click', () => openImport());
 $backupBox.addEventListener('click', (e) => { if (e.target === $backupBox) $backupBox.close(); });
 
 // 데이터 복구(앱 Settings의 복구: 파일 고르기 → 합치기(추천)/바꾸기 → 요약 → 메모 고르기).

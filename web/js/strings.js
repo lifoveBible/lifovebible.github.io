@@ -318,6 +318,7 @@ const STRINGS = {
     syncOtherBooks: (list) => `다른 메모책에 새로 온 메모가 있습니다: ${list}. 메모 목록에서 메모책을 바꿔 보세요.`, // text_sync_other_books
     // 구글 드라이브 동기화 화면(syncUi.js). 앱 7.7에 아직 화면이 없어 웹에서 먼저(2026-11-28)
     groupSync: '동기화',
+    groupBibleFiles: '성경 파일',
     syncTitle: '구글 드라이브 동기화',
     syncRowOff: '꺼짐',
     syncRowOn: (email) => `켜짐 · ${email}`,
@@ -686,6 +687,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     conflictStoppedSync: 'Memos you did not choose keep this device\'s version for now. You will be asked again at the next sync.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `New memos arrived in other memo books: ${list}. Switch the memo book in My Memo to see them.`, // text_sync_other_books
     groupSync: 'Sync',
+    groupBibleFiles: 'Bible files',
     syncTitle: 'Google Drive sync',
     syncRowOff: 'Off',
     syncRowOn: (email) => `On · ${email}`,
@@ -1055,6 +1057,7 @@ ${names}`,
     conflictStoppedSync: '選ばなかったメモは、ひとまずこの端末のものをそのまま残しました。次の同期でもう一度確認します。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `他のメモ帳に新しいメモが届きました：${list}。メモの一覧でメモ帳を切り替えてご覧ください。`, // text_sync_other_books
     groupSync: '同期',
+    groupBibleFiles: '聖書ファイル',
     syncTitle: 'Googleドライブ同期',
     syncRowOff: 'オフ',
     syncRowOn: (email) => `オン · ${email}`,
@@ -1425,6 +1428,7 @@ ${names}`,
     conflictStoppedSync: '未選擇的備忘暫時保留這個裝置的內容，下次同步時會再詢問。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `其他備忘冊有新的備忘：${list}。請在備忘列表中切換備忘冊查看。`, // text_sync_other_books
     groupSync: '同步',
+    groupBibleFiles: '聖經檔案',
     syncTitle: 'Google 雲端硬碟同步',
     syncRowOff: '關閉',
     syncRowOn: (email) => `開啟 · ${email}`,
@@ -1795,6 +1799,7 @@ ${names}`,
     conflictStoppedSync: '未选择的备忘暂时保留这个装置的内容，下次同步时会再询问。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `其他备忘册有新的备忘：${list}。请在备忘列表中切换备忘册查看。`, // text_sync_other_books
     groupSync: '同步',
+    groupBibleFiles: '圣经档案',
     syncTitle: 'Google 云端硬碟同步',
     syncRowOff: '关闭',
     syncRowOn: (email) => `开启 · ${email}`,
@@ -2164,6 +2169,7 @@ ${names}`,
     conflictStoppedSync: 'Las notas que no elegiste conservan por ahora la versión de este dispositivo. Se te preguntará de nuevo en la próxima sincronización.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `Llegaron notas nuevas a otros cuadernos de notas: ${list}. Cambia el cuaderno en la lista de notas para verlas.`, // text_sync_other_books
     groupSync: 'Sincronización',
+    groupBibleFiles: 'Archivos de la Biblia',
     syncTitle: 'Sincronización con Google Drive',
     syncRowOff: 'Desactivada',
     syncRowOn: (email) => `Activada · ${email}`,
@@ -2533,6 +2539,7 @@ ${names}`,
     conflictStoppedSync: 'As notas que você não escolheu ficam por enquanto com a versão deste aparelho. Vamos perguntar de novo na próxima sincronização.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `Chegaram notas novas em outros cadernos de notas: ${list}. Troque o caderno na lista de notas para vê-las.`, // text_sync_other_books
     groupSync: 'Sincronização',
+    groupBibleFiles: 'Arquivos da Bíblia',
     syncTitle: 'Sincronização com o Google Drive',
     syncRowOff: 'Desativada',
     syncRowOn: (email) => `Ativada · ${email}`,
@@ -2902,6 +2909,7 @@ ${names}`,
     conflictStoppedSync: 'Les notes que vous n\'avez pas choisies gardent pour l\'instant la version de cet appareil. La question vous sera reposée à la prochaine synchronisation.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `De nouvelles notes sont arrivées dans d'autres carnets de notes : ${list}. Changez de carnet dans la liste des notes pour les voir.`, // text_sync_other_books
     groupSync: 'Synchronisation',
+    groupBibleFiles: 'Fichiers de la Bible',
     syncTitle: 'Synchronisation Google Drive',
     syncRowOff: 'Désactivée',
     syncRowOn: (email) => `Activée · ${email}`,
