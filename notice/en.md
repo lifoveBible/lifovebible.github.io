@@ -40,6 +40,12 @@ If you have any problem, please let us know with 'Report Issues' in the menu.
 
 Some Bible versions you can download in Lifove Bible are shared under an open license. The license asks us to show the notice below.
 
+### New Korean Revised Version now licensed
+
+Lifove Bible has received permission from the Korean Bible Society to use the New Korean Revised Version (개역개정). You can read it in the app and the web app.
+
+『성경전서 개역개정판』 © Korean Bible Society. Used by permission.
+
 ### German(Elberfelder)
 
 Elberfelder Übersetzung (Version von bibelkommentare.de). Copyright © 2019 Verbreitung des christlichen Glaubens e.V. Dieser Bibeltext ist online verfügbar auf [www.bibelkommentare.de](https://www.bibelkommentare.de).
