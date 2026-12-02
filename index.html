@@ -115,23 +115,21 @@ h1 em { font-style: normal; color: var(--red); }
 }
 .laptop .screen {
   background: var(--bg-2); border: 10px solid #2b2522; border-bottom-width: 14px; border-radius: 14px 14px 0 0;
-  aspect-ratio: 16 / 10; overflow: hidden; box-shadow: var(--shadow);
+  aspect-ratio: 1648 / 946; overflow: hidden; box-shadow: var(--shadow);
 }
+.laptop .screen img { width: 100%; height: 100%; object-fit: cover; }
 .laptop .base { height: 12px; background: linear-gradient(#cfc4bb, #9e948c); border-radius: 0 0 14px 14px; margin: 0 -6%; }
 .phone {
-  position: absolute; left: 0; bottom: 0; width: 46%; max-width: 200px; aspect-ratio: 9 / 19;
-  background: var(--bg-2); border: 8px solid #1f1a17; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);
+  position: absolute; left: 0; bottom: 0; width: 46%; max-width: 200px; aspect-ratio: 648 / 1268;
+  background: #000; border: 8px solid #1f1a17; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);
 }
-.mock { font-size: 11px; line-height: 1.5; height: 100%; display: flex; flex-direction: column; }
-.mock .bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line); font-weight: 600; background: var(--bg-3); white-space: nowrap; }
-.mock .bar .ver { margin-left: auto; font-weight: 500; color: var(--orange); overflow: hidden; text-overflow: ellipsis; }
-.mock .body { padding: 8px 10px; overflow: hidden; flex: 1; }
-.mock .v { display: grid; grid-template-columns: 16px 1fr; gap: 4px; margin-bottom: 6px; }
-.mock .n { color: var(--ink-2); font-size: .9em; }
-.mock .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.mock .vn { color: var(--orange); font-size: .8em; display: block; }
-.mock.wide { font-size: 10.5px; }
-.phone .mock .bar { padding-top: 14px; }
+/* real app screenshots, shown one after another */
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone img + img { opacity: 0; animation: shot2 15s infinite; }
+.phone img + img + img { animation-name: shot3; }
+@keyframes shot2 { 0%, 30% { opacity: 0; } 33%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes shot3 { 0%, 63% { opacity: 0; } 66%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .phone img + img { animation: none; } }
 
 /* sections */
 section { padding: 64px 0; }
@@ -304,28 +302,14 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
     <div class="stage" aria-hidden="true">
       <div class="laptop">
         <div class="screen">
-          <div class="mock wide" data-i18n="mock.laptop">
-            <div class="bar">‹ 요한복음 1 › <span class="ver">개역한글 + KJV</span></div>
-            <div class="body">
-              <div class="v"><span class="n">1</span><div class="cols"><div><span class="vn">개역한글</span>태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니 이 말씀은 곧 하나님이시니라</div><div><span class="vn">KJV</span>In the beginning was the Word, and the Word was with God, and the Word was God.</div></div></div>
-              <div class="v"><span class="n">2</span><div class="cols"><div><span class="vn">개역한글</span>그가 태초에 하나님과 함께 계셨고</div><div><span class="vn">KJV</span>The same was in the beginning with God.</div></div></div>
-              <div class="v"><span class="n">3</span><div class="cols"><div><span class="vn">개역한글</span>만물이 그로 말미암아 지은바 되었으니 지은 것이 하나도 그가 없이는 된 것이 없느니라</div><div><span class="vn">KJV</span>All things were made by him; and without him was not any thing made that was made.</div></div></div>
-            </div>
-          </div>
+          <img src="img/pc-parallel.webp" alt="" width="1648" height="946">
         </div>
         <div class="base"></div>
       </div>
       <div class="phone">
-        <div class="mock" data-i18n="mock.phone">
-          <div class="bar">‹ 창세기 1 › <span class="ver">개역한글</span></div>
-          <div class="body">
-            <div class="v"><span class="n">1</span><span>태초에 하나님이 천지를 창조하시니라</span></div>
-            <div class="v"><span class="n">2</span><span>땅이 혼돈하고 공허하며 흑암이 깊음 위에 있고 하나님의 신은 수면에 운행하시니라</span></div>
-            <div class="v"><span class="n">3</span><span>하나님이 가라사대 빛이 있으라 하시매 빛이 있었고</span></div>
-            <div class="v"><span class="n">4</span><span>그 빛이 하나님의 보시기에 좋았더라 하나님이 빛과 어두움을 나누사</span></div>
-            <div class="v"><span class="n">5</span><span>빛을 낮이라 칭하시고 어두움을 밤이라 칭하시니라</span></div>
-          </div>
-        </div>
+        <img src="img/android-parallel.webp" alt="" width="648" height="1268">
+        <img src="img/web-highlight.webp" alt="" width="648" height="1268">
+        <img src="img/android-stats.webp" alt="" width="648" height="1268">
       </div>
     </div>
   </div>
@@ -577,24 +561,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
 
 <script>
 (function () {
-  // Bible text for the hero mockups (taken from the data/*.lfa files, shortened to fit)
-  var KJV_JN = [
-    'In the beginning was the Word, and the Word was with God, and the Word was God.',
-    'The same was in the beginning with God.',
-    'All things were made by him; and without him was not any thing made that was made.'
-  ];
-  function laptop(book, name, jn, other, otherJn) {
-    var rows = jn.map(function (t, i) {
-      return '<div class="v"><span class="n">' + (i + 1) + '</span><div class="cols"><div><span class="vn">' + name + '</span>' + t +
-        '</div><div><span class="vn">' + other + '</span>' + otherJn[i] + '</div></div></div>';
-    }).join('');
-    return '<div class="bar">‹ ' + book + ' › <span class="ver">' + name + ' + ' + other + '</span></div><div class="body">' + rows + '</div>';
-  }
-  function phone(book, name, gn) {
-    var rows = gn.map(function (t, i) { return '<div class="v"><span class="n">' + (i + 1) + '</span><span>' + t + '</span></div>'; }).join('');
-    return '<div class="bar">‹ ' + book + ' › <span class="ver">' + name + '</span></div><div class="body">' + rows + '</div>';
-  }
-
   var T = {
     en: {
       'meta.desc': 'Lifove Bible is a free Bible app with no ads. Get it on Google Play for Android, or open and install the web app in the browser on iPhone, iPad, Mac and PC. 70+ versions and commentaries, works offline.',
@@ -603,8 +569,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': 'The Bible, on <em>every device</em> you use.',
       'hero.lead': 'Lifove Bible is a free Bible reader with no ads. Get the Android app on Google Play, or open the web app in any browser on iPhone, iPad, Mac, PC or Chromebook and install it to your home screen or desktop. Downloaded Bibles work offline.',
       'cta.openWeb': 'Open the web app', 'cta.openWebShort': 'Open the web app', 'cta.play': 'Get it on Google Play',
-      'mock.laptop': laptop('John 1', 'KJV', KJV_JN, '개역한글', ['태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니 이 말씀은 곧 하나님이시니라', '그가 태초에 하나님과 함께 계셨고', '만물이 그로 말미암아 지은바 되었으니 지은 것이 하나도 그가 없이는 된 것이 없느니라']),
-      'mock.phone': phone('Genesis 1', 'KJV', ['In the beginning God created the heaven and the earth.', 'And the earth was without form, and void; and darkness was upon the face of the deep.', 'And God said, Let there be light: and there was light.', 'And God saw the light, that it was good: and God divided the light from the darkness.', 'And God called the light Day, and the darkness he called Night.']),
       'apps.title': 'One Bible, two apps',
       'apps.sub': 'Pick the one that fits your device. Both are free and ad-free, and they share the same Bible data and the same backup files.',
       'android.name': 'Android app',
@@ -686,8 +650,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': '聖書を、<br><em>すべての端末</em>で。',
       'hero.lead': 'Lifove Bible は広告のない無料の聖書アプリです。Android は Google Play から入手し、iPhone・iPad・Mac・PC・Chromebook ではブラウザで開いてホーム画面やデスクトップにインストールしてください。ダウンロードした訳はインターネットなしで読めます。',
       'cta.openWeb': 'ウェブ版を開く', 'cta.openWebShort': 'ウェブ版を開く', 'cta.play': 'Google Play で入手',
-      'mock.laptop': laptop('ヨハネ 1', '口語訳', ['初めに言があった。言は神と共にあった。言は神であった。', 'この言は初めに神と共にあった。', 'すべてのものは、これによってできた。'], 'KJV', KJV_JN),
-      'mock.phone': phone('創世記 1', '口語訳', ['はじめに神は天と地とを創造された。', '地は形なく、むなしく、やみが淵のおもてにあり、神の霊が水のおもてをおおっていた。', '神は「光あれ」と言われた。すると光があった。', '神はその光を見て、良しとされた。神はその光とやみとを分けられた。', '神は光を昼と名づけ、やみを夜と名づけられた。']),
       'apps.title': 'ひとつの聖書、ふたつのアプリ',
       'apps.sub': 'お使いの端末に合うアプリを選んでください。どちらも無料で広告がなく、同じ聖書データと同じバックアップファイルを使います。',
       'android.name': 'Android アプリ',
@@ -769,8 +731,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': '聖經，在你使用的<br><em>每一台裝置</em>上。',
       'hero.lead': 'Lifove Bible 是沒有廣告的免費聖經 App。Android 請從 Google Play 下載；iPhone、iPad、Mac、電腦、Chromebook 用瀏覽器開啟，再安裝到主畫面或桌面。下載好的譯本不需網路也能閱讀。',
       'cta.openWeb': '立即開啟網頁版', 'cta.openWebShort': '開啟網頁版', 'cta.play': '在 Google Play 下載',
-      'mock.laptop': laptop('約翰福音 1', '和合本', ['太初有道，道與神同在，道就是神。', '這道太初與神同在。', '萬物是藉著他造的；凡被造的，沒有一樣不是藉著他造的。'], 'KJV', KJV_JN),
-      'mock.phone': phone('創世記 1', '和合本', ['起初，神創造天地。', '地是空虛混沌，淵面黑暗；神的靈運行在水面上。', '神說：「要有光」，就有了光。', '神看光是好的，就把光暗分開了。', '神稱光為「晝」，稱暗為「夜」。']),
       'apps.title': '一本聖經，兩種 App',
       'apps.sub': '選擇適合你裝置的 App。兩者都免費、沒有廣告，使用相同的聖經資料和相同的備份檔。',
       'android.name': 'Android App',
@@ -852,8 +812,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': '圣经，在你使用的<br><em>每一台设备</em>上。',
       'hero.lead': 'Lifove Bible 是没有广告的免费圣经 App。Android 请从 Google Play 下载；iPhone、iPad、Mac、电脑、Chromebook 用浏览器打开，再安装到主屏幕或桌面。下载好的译本不需网络也能阅读。',
       'cta.openWeb': '立即打开网页版', 'cta.openWebShort': '打开网页版', 'cta.play': '在 Google Play 下载',
-      'mock.laptop': laptop('约翰福音 1', '和合本', ['太初有道，道与神同在，道就是神。', '这道太初与神同在。', '万物是藉着他造的；凡被造的，没有一样不是藉着他造的。'], 'KJV', KJV_JN),
-      'mock.phone': phone('创世记 1', '和合本', ['起初，神创造天地。', '地是空虚混沌，渊面黑暗；神的灵运行在水面上。', '神说：「要有光」，就有了光。', '神看光是好的，就把光暗分开了。', '神称光为「昼」，称暗为「夜」。']),
       'apps.title': '一本圣经，两种 App',
       'apps.sub': '选择适合你设备的 App。两者都免费、没有广告，使用相同的圣经资料和相同的备份文件。',
       'android.name': 'Android App',
@@ -935,8 +893,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': 'La Biblia, en <em>todos sus dispositivos</em>.',
       'hero.lead': 'Lifove Bible es una aplicación de la Biblia gratuita y sin anuncios. En Android, descárguela de Google Play; en iPhone, iPad, Mac, PC o Chromebook, ábrala en el navegador e instálela en la pantalla de inicio o el escritorio. Las versiones descargadas se leen sin Internet.',
       'cta.openWeb': 'Abrir la versión web', 'cta.openWebShort': 'Abrir la versión web', 'cta.play': 'Descargar en Google Play',
-      'mock.laptop': laptop('Juan 1', 'RV 1909', ['En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.', 'Este era en el principio con Dios.', 'Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fué hecho.'], 'KJV', KJV_JN),
-      'mock.phone': phone('Génesis 1', 'Reina-Valera 1909', ['En el principio crió Dios los cielos y la tierra.', 'Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la haz del abismo.', 'Y dijo Dios: Sea la luz: y fué la luz.', 'Y vió Dios que la luz era buena: y apartó Dios la luz de las tinieblas.', 'Y llamó Dios á la luz Día, y á las tinieblas llamó Noche.']),
       'apps.title': 'Una Biblia, dos aplicaciones',
       'apps.sub': 'Elija la que mejor se adapte a su dispositivo. Ambas son gratuitas y sin anuncios, y usan los mismos datos de la Biblia y los mismos archivos de copia de seguridad.',
       'android.name': 'Aplicación para Android',
@@ -1018,8 +974,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': 'A Bíblia, em <em>todos os seus aparelhos</em>.',
       'hero.lead': 'Lifove Bible é um aplicativo da Bíblia gratuito e sem anúncios. No Android, baixe no Google Play; no iPhone, iPad, Mac, PC ou Chromebook, abra no navegador e instale na tela de início ou na área de trabalho. As traduções baixadas funcionam sem internet.',
       'cta.openWeb': 'Abrir a versão web', 'cta.openWebShort': 'Abrir a versão web', 'cta.play': 'Baixar no Google Play',
-      'mock.laptop': laptop('João 1', 'Almeida', ['No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.', 'Ele estava no princípio com Deus.', 'Todas as coisas foram feitas por intermédio dele, e sem ele nada do que foi feito se fez.'], 'KJV', KJV_JN),
-      'mock.phone': phone('Gênesis 1', 'Almeida', ['No princípio criou Deus os céus e a terra.', 'A terra era sem forma e vazia; e havia trevas sobre a face do abismo.', 'Disse Deus: haja luz. E houve luz.', 'Viu Deus que a luz era boa; e fez separação entre a luz e as trevas.', 'E Deus chamou à luz dia, e às trevas noite.']),
       'apps.title': 'Uma Bíblia, dois aplicativos',
       'apps.sub': 'Escolha o que combina com seu aparelho. Os dois são gratuitos e sem anúncios, e usam os mesmos dados da Bíblia e os mesmos arquivos de backup.',
       'android.name': 'Aplicativo Android',
@@ -1100,8 +1054,6 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'hero.title': 'La Bible, sur <em>tous vos appareils</em>.',
       'hero.lead': 'Lifove Bible est une application biblique gratuite et sans publicité. Sur Android, téléchargez-la sur Google Play ; sur iPhone, iPad, Mac, PC ou Chromebook, ouvrez la version web dans le navigateur et installez-la sur l’écran d’accueil ou le bureau. Les versions téléchargées se lisent sans connexion.',
       'cta.openWeb': 'Ouvrir la version web', 'cta.openWebShort': 'Ouvrir la version web', 'cta.play': 'Disponible sur Google Play',
-      'mock.laptop': laptop('Jean 1', 'Segond 1910', ['Au commencement était la Parole, et la Parole était avec Dieu, et la Parole était Dieu.', 'Elle était au commencement avec Dieu.', 'Toutes choses ont été faites par elle, et rien de ce qui a été fait n’a été fait sans elle.'], 'KJV', KJV_JN),
-      'mock.phone': phone('Genèse 1', 'Louis Segond 1910', ['Au commencement, Dieu créa les cieux et la terre.', 'La terre était informe et vide : il y avait des ténèbres à la surface de l’abîme.', 'Dieu dit : Que la lumière soit ! Et la lumière fut.', 'Dieu vit que la lumière était bonne ; et Dieu sépara la lumière d’avec les ténèbres.', 'Dieu appela la lumière jour, et il appela les ténèbres nuit.']),
       'apps.title': 'Une Bible, deux applications',
       'apps.sub': 'Choisissez celle qui convient à votre appareil. Les deux sont gratuites et sans publicité, et utilisent les mêmes données bibliques et les mêmes fichiers de sauvegarde.',
       'android.name': 'Application Android',
