@@ -9,7 +9,7 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache } from './lfaStore.js';
+import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
@@ -23,7 +23,7 @@ import {
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
 } from './navBar.js';
 import { swipeDirection } from './swipe.js';
-import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang } from './localBible.js';
+import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
 import { officialName } from './versionNames.js';
@@ -44,7 +44,7 @@ import {
 import { buildBackup, backupName, openBackup, readBackup, planMerge, planReplace } from './appBackup.js';
 import { resolveMemo, PICK_LOCAL, PICK_OTHER, PICK_BOTH } from './mergeRules.js';
 import { backupReminder, DAY, SNOOZE_DAYS } from './backupReminder.js';
-import { needsReport, ownedCodes, reportOwned, OWN_ORIGIN } from './ownReport.js';
+import { needsReport, ownedCodes, ownedNames, reportOwned, OWN_ORIGIN } from './ownReport.js';
 import { loadSqlJs } from './sqlite.js';
 import { setupSync } from './syncUi.js';
 import { forgetSyncFiles } from './syncStore.js';
@@ -4488,12 +4488,24 @@ async function maybeReportOwned() {
   ownBusy = true;
   try {
     await started.catch(() => {}); // 보관본 옮기기(pruneLfa)가 끝난 뒤의 주소로
-    const codes = ownedCodes(await cachedUrls(), (await listLocal()).map((l) => l.code));
+    const urls = await cachedUrls();
+    const locals = await listLocal();
+    const codes = ownedCodes(urls, locals.map((l) => l.code));
+    // 역본마다 파일 안 이름(biblename 첫 줄). 못 읽은 역본은 이름 없이 보낸다(ownedNames가 하나씩 오류를 삼킨다)
+    const names = await ownedNames({
+      codes, cachedUrls: urls,
+      localLfaCodes: locals.filter((l) => l.kind === 'lfa').map((l) => l.code),
+      readCached: cachedBibleName,
+      readLocal: async (code) => {
+        const rec = await getLocal(code);
+        return rec?.data instanceof ArrayBuffer ? bibleNameText(rec.data) : null;
+      },
+    }).catch(() => ({}));
     if (location.origin !== OWN_ORIGIN) {
-      console.info('own report skipped (not the public site)', codes);
+      console.info('own report skipped (not the public site)', codes, names);
       return;
     }
-    const month = await reportOwned({ codes, now: Date.now(), fetchFn: (u, i) => fetch(u, i) });
+    const month = await reportOwned({ codes, names, now: Date.now(), fetchFn: (u, i) => fetch(u, i) });
     if (month) localStorage.setItem(OWN_KEY, JSON.stringify({ month }));
   } catch (e) {
     console.warn('own report', e); // 오프라인·Worker 오류. 다음에 열 때 다시

@@ -10,7 +10,7 @@
 // 여기서는 사용자가 아무 파일이나 넣을 수 있으므로 열어서 장 파일과 본문 줄 형식까지 본다.
 
 import { LfaFile } from './lfa.js';
-import { readEntry } from './zip.js';
+import { listZip, readEntry } from './zip.js';
 import { readChapter } from './chapterLines.js';
 import { parseBibleName, guessBibleLang } from './langGuess.js';
 import { officialName } from './versionNames.js';
@@ -126,13 +126,21 @@ export async function checkLfa(buf) {
     return { ok: false, reason: 'badText' }; // 압축이 깨졌거나 줄 형식이 다르다
   }
   let name = null, lang = null;
-  const entry = lfa.entries.find((e) => e.name === 'biblename');
-  if (entry) {
-    try {
-      ({ name, lang } = parseBibleName(new TextDecoder().decode(await readEntry(buf, entry))));
-    } catch { /* 이름이 없으면 코드로 보인다 */ }
-  }
+  try {
+    ({ name, lang } = parseBibleName(await bibleNameText(buf, lfa.entries)));
+  } catch { /* 이름이 없으면 코드로 보인다 */ }
   return { ok: true, name, lang };
+}
+
+/**
+ * .lfa 안 biblename 내용(없으면 null). 넣은 역본 행의 name은 드라이브·.lifove에서 받은 이름(다른 기기의 ✎ 이름일 수 있음)일 수 있어
+ * 월간 보유 보고는 파일에서 다시 읽는다
+ * @param {ArrayBuffer} buf
+ * @param {{name: string}[]} [entries] 이미 읽은 zip 목록
+ */
+export async function bibleNameText(buf, entries = listZip(buf)) {
+  const entry = entries.find((e) => e.name === 'biblename');
+  return entry ? new TextDecoder().decode(await readEntry(buf, entry)) : null;
 }
 
 /** .bdf 내용 검사: 비어 있지 않은 첫 줄이 본문 줄 형식인가 */
