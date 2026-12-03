@@ -452,6 +452,10 @@
       <p id="importNote" class="hint" role="status" hidden></p>
       <h3 id="localTitle"></h3>
       <ul id="localList" class="ver-list"></ul>
+      <!-- 체크한 역본을 한꺼번에 지운다(2026-12-03 사용자 요청. 전에는 줄마다 🗑). 동기화 창의 역본 파일 목록과 같은 방식 -->
+      <div id="localActions" class="import" hidden>
+        <button id="localDelete"></button>
+      </div>
       <p id="localEmpty" class="hint" hidden></p>
     </div>
   </dialog>
@@ -465,8 +469,11 @@
     </div>
     <div id="backupBody" class="scroll">
       <h3 id="groupSync"></h3>
-      <button id="setSyncOpen" type="button" class="setting nav">
-        <span><span id="setSyncLabel"></span><small id="setSyncHint"></small></span></button>
+      <!-- 동기화·성경 파일도 백업 실행처럼 단추로(2026-12-03 사용자 요청. 전에는 설정 줄 모양). 켜짐·계정은 단추 위 안내 줄에 -->
+      <p id="setSyncHint" class="hint backup-last"></p>
+      <div class="import">
+        <button id="setSyncOpen" type="button"><span id="setSyncLabel"></span></button>
+      </div>
       <h3 id="backupSaveTitle"></h3>
       <p id="backupSaveHint" class="hint"></p>
       <p id="backupLast" class="hint backup-last"></p>
@@ -493,8 +500,9 @@
       </div>
       <!-- 성경 파일 넣기: 처음엔 ☰ 메뉴에 있었는데 데이터 일이라 여기로 옮겼다(2026-12-02 사용자 요청) -->
       <h3 id="groupBibleFiles"></h3>
-      <button id="backupImportOpen" type="button" class="setting nav">
-        <span><span id="backupImportLabel"></span></span></button>
+      <div class="import">
+        <button id="backupImportOpen" type="button"><span id="backupImportLabel"></span></button>
+      </div>
     </div>
     <div class="picker-foot">
       <!-- 창이 알림(#toast)을 가리므로 결과는 여기에 -->

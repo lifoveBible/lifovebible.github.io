@@ -190,6 +190,7 @@ $('importTitle').textContent = S.importTitle;
 label($('importClose'), S.close);
 $('localTitle').textContent = S.localGroup;
 $('localEmpty').textContent = S.noLocal;
+$('localDelete').textContent = S.delete;
 $('verDownload').textContent = S.moreVersions;
 $('verEmpty').textContent = S.noVersions;
 $('emptyDownload').textContent = S.download;
@@ -3746,30 +3747,67 @@ function openImport() {
   $importBox.showModal();
 }
 
+/** 넣은 역본 목록에서 체크한 코드. 줄마다 🗑 대신 체크하고 아래 [삭제]로 한꺼번에(2026-12-03 사용자 요청) */
+const localPicked = new Set();
+let localDeleting = false;
+
 function drawLocalList() {
   const list = versionList.filter((v) => v.local);
+  for (const c of [...localPicked]) if (!list.some((v) => v.code === c)) localPicked.delete(c); // 사라진 줄의 체크는 버린다
   $('localList').replaceChildren(...list.map((v) => {
     const li = document.createElement('li');
+    const lab = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = localPicked.has(v.code);
+    box.addEventListener('change', () => {
+      if (box.checked) localPicked.add(v.code); else localPicked.delete(v.code);
+      drawLocalButtons();
+    });
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = v.name;
+    lab.append(box, name);
     const edit = document.createElement('button');
     edit.className = 'icon edit';
     edit.textContent = '✎';
     label(edit, S.localRename(v.name));
     edit.addEventListener('click', () => renameLocal(v));
-    li.append(nameLabel(v), edit, deleteButton(v.name, async () => {
-      if (!confirm(S.deleteLocalConfirm(v.name))) return;
-      // 드라이브에 올린 파일은 남는다(6b). 지운 역본은 다음 동기화에서 "받을까요?"로 다시 물을 수 있다(자기 드라이브 파일로 되찾게, 앱과 같음)
-      await deleteLocal(v.code);
-      // 서버에도 있는 역본이면 서버 역본으로 돌아간다. 받아 두지 않았으면 고른 역본에서 뺀다
-      const changed = await reloadLocal();
-      const back = versionList.find((x) => x.code === v.code);
-      if (!back || !pickableVersions([back], cachedSet, [], cacheOk).length) dropFromSelection(v.code);
-      else if (changed) render();
-      drawLocalList();
-    }));
+    li.append(lab, edit);
     return li;
   }));
   $('localEmpty').hidden = list.length > 0;
+  $('localActions').hidden = !list.length;
+  drawLocalButtons();
 }
+
+function drawLocalButtons() {
+  $('localDelete').disabled = localDeleting || !localPicked.size;
+}
+
+$('localDelete').addEventListener('click', async () => {
+  const list = versionList.filter((v) => v.local && localPicked.has(v.code));
+  if (!list.length || !confirm(S.deleteLocalConfirm(list.map((v) => v.name)))) return;
+  localDeleting = true;
+  drawLocalButtons();
+  try {
+    // 드라이브에 올린 파일은 남는다(6b). 지운 역본은 다음 동기화에서 "받을까요?"로 다시 물을 수 있다(자기 드라이브 파일로 되찾게, 앱과 같음)
+    for (const v of list) await deleteLocal(v.code);
+  } catch (e) {
+    console.warn('delete failed', e);
+    showImportNote(S.reasons.storeFailed, true);
+  }
+  localPicked.clear();
+  // 서버에도 있는 역본이면 서버 역본으로 돌아간다. 받아 두지 않았으면 고른 역본에서 뺀다
+  const changed = await reloadLocal();
+  for (const v of list) {
+    const back = versionList.find((x) => x.code === v.code);
+    if (!back || !pickableVersions([back], cachedSet, [], cacheOk).length) dropFromSelection(v.code);
+  }
+  if (changed) render();
+  localDeleting = false;
+  drawLocalList();
+});
 
 /**
  * 넣은 역본의 이름을 사용자가 정한다(userName. 파일 안 이름 name은 그대로). 비우면 원래 이름(mergeLocal 차례)으로.
