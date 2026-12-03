@@ -1,21 +1,20 @@
-<!-- 2026-11-29 -->
+<!-- 2026-12-04 -->
 
-## Version 7.6.0 has been released!
+## Version 7.7.0 has been released!
 
-- Much improved memos
-  - Create memo books to keep separate notes for copying out Scripture, translation, sermon notes and more (handy for writing memos on the text with the S Pen on Samsung Ultra phones)
-  - The memo editor now shows the verse and the verses around it while you write
-  - New option for copying out or translating: press Enter to save and go straight to the next verse
-- Better data restore with a new 'Merge' option (the default): keeps your current data and adds records that are only in the backup or were changed later in the backup. For memos with different content, you choose this phone, the backup, or both. 'Replace' keeps your current bookmarks if the backup has none. Backups from very old versions (before 7.4.0) can now be restored. A backup made by a newer version of the app keeps your current data and asks you to update. The app backs up automatically right after an update, before changing the data structure
-- Long-press a verse for "Report Text Error": opens an email with the verse and version filled in, so you can describe what is wrong
-- Cleaner widget settings: the verse to show (random or chosen) and the look are shown separately, with Cancel and Create Widget buttons at the bottom. You are told if you create one without choosing a verse. Tapping the widget opens the verse it shows (it used to open the book list)
-- Chapter audio for other versions can play from the mp3 folder too: put files like mp3/<version code>/01_1.mp3 and they play instead of text-to-speech
-- Fixed the ≡ menu opening with no items on e-ink devices: on ONYX BOOX and similar devices the menu opens as a still list. Turn it on or off in Settings > Menu Settings > E-ink Menu
-- History, Bookmarks and Last Read (↻) now remember the verse at the top of the screen (they used to open about one screen further down)
-- Fixed search results, History and Bookmarks going to the wrong verse in two-column comparison
-- Search fixes: searching one book with no search word showed the whole book, and searching for a symbol such as "?" closed the app
-- Fixed verses after several missing verses in a row showing one place off
-- Fixed newly downloaded versions not appearing in the Other Version and Comparison lists right away
+- Google Drive sync: turn on Settings > Data Management > Google Drive sync to keep memos, memo books, highlights, bookmarks, reading records, and Bible order and colors in step with your other devices and the [web app](https://lifovebible.github.io/web) on the same Google account. Data is kept in a hidden folder for this app in your own Google Drive, and the developer cannot see it
+  - If the same memo was changed differently on two devices, you choose this device, the other device, or both
+  - If you read further on another device, you are asked whether to go there, and whether to download Bibles that only your other devices have
+  - Bibles you added yourself and paid ones are uploaded to Drive as files on Wi-Fi, and your other devices are asked whether to download them
+- Send several Bibles to another device as one .lifove file: Settings > Data Management > Send Bible Data to Another Device. On the other device, just open the file in Lifove Bible
+- Parallel Viewer shows 3 or more Bibles side by side on tablets (and unfolded foldables) and on phones in landscape. Choose Auto (default) or 2–6 columns in Settings > Viewer Settings > Parallel viewer columns
+- Long-press a verse and choose "Add Bookmark" to bookmark that verse
+- Read aloud (TTS): the verse being read is marked in your highlight style, a reading language can be chosen per Bible (Speech (TTS) Settings > Reading language for this Bible), the default speed is a little slower, and the speed you pick is remembered
+- Name Bibles you added yourself: in Settings > Bible Order and Color, tap the Bible and choose "Rename"
+- The Bible download, update and delete lists are grouped by language (your phone language first)
+- Help has a new 'How to use' tab, and the FAQ now matches the web app
+- For copyright fees of Bibles, once a month the app sends the list of Bibles on your device, and only the total number of devices per Bible is kept. It cannot show who has which Bible (Help > About, under Privacy Policy)
+- Fixed several cases where the app closed suddenly
 
 ## New commentaries and cross-references
 
