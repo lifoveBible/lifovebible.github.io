@@ -586,6 +586,16 @@ $verses.addEventListener('click', (e) => {
     openMemo(verse);
     return;
   }
+  if (memoMode) {
+    // 메모 모드: 여럿을 고르지 않고 누른 절 하나만 고른 채로 그 절의 입력판을 연다.
+    // 고르면 동작 바(형광펜·복사·공유)가 그대로 뜬다
+    clearSelection();
+    selected.add(verse);
+    li.classList.add('selected');
+    updateSelBar();
+    openMemo(verse);
+    return;
+  }
   if (selected.has(verse)) selected.delete(verse);
   else selected.add(verse);
   li.classList.toggle('selected', selected.has(verse));
@@ -805,7 +815,10 @@ $('memoAskSave').textContent = S.save;
 $('memoAskDiscard').textContent = S.memoDiscard;
 $('memoAskCancel').textContent = S.cancel;
 
-const memoShown = () => prefs.memoShown !== false;
+// 메모 모드(앱 7.7.2 Util.gMemoMode): 켜면 메모를 늘 보이고 절을 누르면 바로 그 절의 입력판이 열린다.
+// 설정에 저장하지 않는다(새로고침하면 꺼짐): 메모창이 뜨는 걸 잊은 채 읽는 일을 막으려고. 앱은 뒤로 가기로 본문을 나갈 때 꺼진다
+let memoMode = false;
+const memoShown = () => memoMode || prefs.memoShown !== false;
 
 /** 메모책 목록을 다시 읽고 지금 메모책을 맞춘다. 고른 메모책이 없어졌으면 기본으로(앱 MemoBookList.current) */
 function refreshMemoBooks() {
@@ -903,9 +916,17 @@ function paintMemos() {
 
 /** 메모 보이기/숨기기(앱 toggleMemoDisplay). 앱처럼 설정으로 남는다 */
 function toggleMemos() {
-  prefs.memoShown = !memoShown();
+  prefs.memoShown = prefs.memoShown === false; // 설정 값만 뒤집는다(메모 모드가 켜져 있어도 설정은 그대로)
   savePrefs();
   paintMemos();
+}
+
+/** 메모 모드 켜기/끄기. 켜면 고른 절을 풀고(절 하나를 눌러 메모를 여는 방식이라) 메모를 보인다. 끄면 설정대로 */
+function toggleMemoMode() {
+  memoMode = !memoMode;
+  if (memoMode) clearSelection();
+  paintMemos();
+  showToast(memoMode ? S.memoModeOnToast : S.memoModeOffToast);
 }
 
 /** 지금 장의 한 절에 대한 입력판을 연다. 키보드가 뜨도록 기다리지 않고 바로(이미 읽어 둔 memos를 쓴다) */
@@ -3308,8 +3329,9 @@ $conflictBox.addEventListener('cancel', () => {
 // 앱의 옵션 메뉴처럼 오른쪽 위 ☰. 받기·넣기는 여기서만 한다(본문 화면의 역본 고르기는 받은 것만)
 function openMenu() {
   // 메모 보이기/숨기기는 장에 메모가 있을 때만(앱 onPrepareOptionsMenu)
-  $('menuMemoToggle').hidden = !memos.size;
+  $('menuMemoToggle').hidden = !memos.size || memoMode; // 메모 모드는 메모를 늘 보이므로 숨기기는 감춘다
   $('menuMemoToggle').textContent = memoShown() ? S.memoHide : S.memoShow;
+  $('menuMemoMode').textContent = memoMode ? S.memoModeOff : S.memoModeOn;
   $menu.showModal();
   $menu.querySelector('button')?.focus();
 }
@@ -3332,6 +3354,7 @@ $('menuStats').addEventListener('click', fromMenu(openStats));
 $('menuHighlights').addEventListener('click', fromMenu(openHighlights));
 $('menuMemoList').addEventListener('click', fromMenu(openMemoList));
 $('menuMemoToggle').addEventListener('click', fromMenu(toggleMemos));
+$('menuMemoMode').addEventListener('click', fromMenu(toggleMemoMode));
 $('menuAddBookmark').addEventListener('click', fromMenu(saveBookmark));
 $('menuCopyChapter').addEventListener('click', fromMenu(copyChapter));
 $('menuSendChapter').addEventListener('click', fromMenu(sendChapter));
