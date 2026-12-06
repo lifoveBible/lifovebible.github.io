@@ -243,6 +243,10 @@ const STRINGS = {
     memoDeleteConfirm: '이 메모를 삭제할까요?', // memo_delete_confirm
     memoShow: '메모 보이기', // menu_memo_show
     memoHide: '메모 숨기기', // menu_memo_hide
+    memoModeOn: '메모 모드 켜기',
+    memoModeOff: '메모 모드 끄기',
+    memoModeOnToast: '메모 모드를 켰습니다. 절을 누르면 바로 메모를 쓸 수 있습니다.',
+    memoModeOffToast: '메모 모드를 껐습니다.',
     memoFailed: '메모를 저장하지 못했습니다',
     memoLoadFailed: '메모를 읽지 못했습니다',
     myMemos: '나의메모목록', // menu_memo_list
@@ -613,6 +617,10 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     memoDeleteConfirm: 'Delete this memo?', // memo_delete_confirm
     memoShow: 'Show memos', // menu_memo_show
     memoHide: 'Hide memos', // menu_memo_hide
+    memoModeOn: 'Memo mode on',
+    memoModeOff: 'Memo mode off',
+    memoModeOnToast: 'Memo mode is on. Tap a verse to write its memo.',
+    memoModeOffToast: 'Memo mode is off.',
     memoFailed: 'Could not save the memo',
     memoLoadFailed: 'Could not read the memo',
     myMemos: 'My Memos', // menu_memo_list
@@ -982,6 +990,10 @@ ${names}`,
     memoDeleteConfirm: 'このメモを削除しますか?', // memo_delete_confirm
     memoShow: 'メモを表示', // menu_memo_show
     memoHide: 'メモを隠す', // menu_memo_hide
+    memoModeOn: 'メモモードをオン',
+    memoModeOff: 'メモモードをオフ',
+    memoModeOnToast: 'メモモードをオンにしました。節をタップするとすぐにメモを書けます。',
+    memoModeOffToast: 'メモモードをオフにしました。',
     memoFailed: 'メモを保存できませんでした',
     memoLoadFailed: 'メモを読み込めませんでした',
     myMemos: 'マイメモ', // menu_memo_list
@@ -1353,6 +1365,10 @@ ${names}`,
     memoDeleteConfirm: '要刪除這個備忘嗎？', // memo_delete_confirm
     memoShow: '顯示備忘', // menu_memo_show
     memoHide: '隱藏備忘', // menu_memo_hide
+    memoModeOn: '開啟備忘模式',
+    memoModeOff: '關閉備忘模式',
+    memoModeOnToast: '已開啟備忘模式。點一下經文即可直接寫備忘。',
+    memoModeOffToast: '已關閉備忘模式。',
     memoFailed: '無法儲存備忘',
     memoLoadFailed: '無法讀取備忘',
     myMemos: '我的備忘', // menu_memo_list
@@ -1724,6 +1740,10 @@ ${names}`,
     memoDeleteConfirm: '要删除这个备忘吗？', // memo_delete_confirm
     memoShow: '显示备忘', // menu_memo_show
     memoHide: '隐藏备忘', // menu_memo_hide
+    memoModeOn: '开启备忘模式',
+    memoModeOff: '关闭备忘模式',
+    memoModeOnToast: '已开启备忘模式。点一下经文即可直接写备忘。',
+    memoModeOffToast: '已关闭备忘模式。',
     memoFailed: '无法储存备忘',
     memoLoadFailed: '无法读取备忘',
     myMemos: '我的备忘', // menu_memo_list
@@ -2094,6 +2114,10 @@ ${names}`,
     memoDeleteConfirm: '¿Eliminar esta nota?', // memo_delete_confirm
     memoShow: 'Mostrar notas', // menu_memo_show
     memoHide: 'Ocultar notas', // menu_memo_hide
+    memoModeOn: 'Activar modo de notas',
+    memoModeOff: 'Desactivar modo de notas',
+    memoModeOnToast: 'Modo de notas activado. Toca un versículo para escribir su nota.',
+    memoModeOffToast: 'Modo de notas desactivado.',
     memoFailed: 'No se pudo guardar la nota',
     memoLoadFailed: 'No se pudo leer la nota',
     myMemos: 'Mis notas', // menu_memo_list
@@ -2464,6 +2488,10 @@ ${names}`,
     memoDeleteConfirm: 'Excluir esta nota?', // memo_delete_confirm
     memoShow: 'Mostrar notas', // menu_memo_show
     memoHide: 'Ocultar notas', // menu_memo_hide
+    memoModeOn: 'Ativar modo de notas',
+    memoModeOff: 'Desativar modo de notas',
+    memoModeOnToast: 'Modo de notas ativado. Toque em um versículo para escrever a nota.',
+    memoModeOffToast: 'Modo de notas desativado.',
     memoFailed: 'Não foi possível salvar a nota',
     memoLoadFailed: 'Não foi possível ler a nota',
     myMemos: 'Minhas notas', // menu_memo_list
@@ -2835,6 +2863,10 @@ ${names}`,
     memoDeleteConfirm: 'Supprimer cette note ?',
     memoShow: 'Afficher les notes',
     memoHide: 'Masquer les notes',
+    memoModeOn: 'Activer le mode notes',
+    memoModeOff: 'Désactiver le mode notes',
+    memoModeOnToast: 'Mode notes activé. Touchez un verset pour écrire sa note.',
+    memoModeOffToast: 'Mode notes désactivé.',
     memoFailed: "Impossible d'enregistrer la note",
     memoLoadFailed: 'Impossible de lire la note',
     myMemos: 'Mes notes',
