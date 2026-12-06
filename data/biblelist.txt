@@ -1,7 +1,7 @@
 79
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정(성서공회),ko
-korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글(성서공회),ko
-korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역(성서공회),ko
+kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
+korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
+korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en
 korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko
