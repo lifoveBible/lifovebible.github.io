@@ -1,6 +1,6 @@
 grcstat/grcstat.lla,624686,c5593080c18151ef054a9c8bab5c9d2c,text,grcstat,,0,grc,Greek NT (StatResGNT),
 grcstat/grcstat_pron_en.lla,435933,9b8a68464640d1bbb270c25a0ba1c746,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),
-grcstat/grcstat_pron_ko.lla,526244,c61a7d40c53926856e8368761e6e495d,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),
+grcstat/grcstat_pron_ko.lla,526211,4f993b529f15987ff4c86ec65b95e4e5,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),
 grcstat/grcstat_strongs.lla,288229,ac871a5c13e5db438e558c0eaa48b8b1,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en
 hbowlc/hbowlc.lla,1983754,6891ab1817817ea5d98100646d44dba5,text,hbowlc,,0,hbo,Hebrew OT (WLC),
 commons/strongsg.lla,52376,f2d3601f6b5db1d3f01035d837dac008,dict,strongsg,,0,und,Strong's Greek (common),
