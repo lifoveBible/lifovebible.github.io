@@ -1,0 +1,7 @@
+grcstat/grcstat.lla,624533,ba7ce0a86ca54328356648c8135ab9a3,text,grcstat,,0,grc,Greek NT (StatResGNT),
+grcstat/grcstat_pron_en.lla,2335,615ecc2019579ded502d860a2b9fc4b1,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),
+grcstat/grcstat_pron_ko.lla,2698,4fa4a2966e7b58080227de0f79e43c77,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),
+grcstat/grcstat_strongs.lla,1787,f5985b227c55ca901302bd774cc7528a,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en
+hbowlc/hbowlc.lla,1982390,be413d844d7a74b118d34f35ad12fee9,text,hbowlc,,0,hbo,Hebrew OT (WLC),
+commons/strongsg.lla,2437,e5670c59c587afdc7196da6f8ef77591,dict,strongsg,,0,und,Strong's Greek (common),
+commons/strongsg_en.lla,12815,7d38c00170796c0f27b8edb314bfab21,dict,strongsg_en,,0,en,Strong's Greek (English),
