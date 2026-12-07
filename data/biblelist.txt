@@ -80,6 +80,9 @@ kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada (ಪ�
 luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baibuli y'Oluganda),lg
 
 
+
+
+
 korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv
 korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
