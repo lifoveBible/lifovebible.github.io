@@ -69,3 +69,27 @@ Copyright © 2002, 2016 by Biblica, Inc.
 The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.
 
 This adapted text is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### 원문분해 자료 (헬라어·히브리어)
+
+원문분해(단어별 분해) 자료는 메뉴에서 따로 내려받으며, 파일마다 원본의 라이선스를 따릅니다. 아래 고지는 해당 라이선스가 요구하는 출처 표시입니다.
+
+**헬라어 신약 본문과 스트롱 번호**
+
+Statistical Restoration Greek New Testament(StatResGNT), edited by Alan Bunning, Center for New Testament Restoration (https://github.com/Center-for-New-Testament-Restoration/SR). 이 자료는 [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)로 배포됩니다. Lifove Bible에서 문단 표시와 기호를 빼는 등 가공했고, 단어별 분해 항목은 이를 바탕으로 만들었습니다. 이 변경은 원 저작자가 보증한 것이 아닙니다.
+
+**히브리어 구약 본문과 스트롱 번호**
+
+본문은 Westminster Leningrad Codex(WLC)이며 퍼블릭 도메인입니다. 스트롱 번호는 Open Scriptures Hebrew Bible(OSHB)의 것이며 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 배포됩니다. "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb".
+
+**스트롱 사전 (영어·한국어)**
+
+James Strong의 *Strong's Greek Dictionary*(1890)와 *A Concise Dictionary of the Words in the Hebrew Bible*(1894)입니다. 원전은 퍼블릭 도메인이며, 사용한 것은 Open Scriptures의 JSON판으로 [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/) 라이선스입니다. 한국어 사전은 이를 Lifove Bible에서 번역한 것이며 같은 CC BY-SA로 배포합니다. 번역은 원 저작자가 보증한 것이 아닙니다.
+
+**KJV 절 번호 대응표**
+
+히브리어 본문의 절 번호를 KJV 기준으로 맞추는 대응표는 STEPBible의 TVTMS(Tyndale House, Cambridge)를 바탕으로 만들었습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/STEPBible/STEPBible-Data
+
+**발음과 한국어 문맥 뜻**
+
+한글·로마자 발음과 한국어 문맥 뜻은 Lifove Bible을 위해 규칙과 AI로 만들었습니다. 사람이 검수하지 않아 틀린 곳이 있을 수 있습니다.

@@ -52,3 +52,27 @@ The original work by Biblica, Inc. is available for free at www.biblica.com and 
 Changes made for Lifove Bible: converted to the Lifove Bible format (one verse per line, plain text); section headings, paragraph and poetry layout removed, with Psalm titles kept at the start of verse 1; tables flattened into one line per verse; verse numbering changed from NRSV to KJV (3 John 1:15 joined to 1:14, Revelation 12:18 joined to the start of 13:1). Biblica, Inc. does not necessarily endorse these changes.
 
 This adapted text is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### Interlinear data (Greek and Hebrew)
+
+The interlinear (word-by-word) data are downloaded separately from the menu, and each file keeps the license of its source. The notices below are the attributions those licenses ask for.
+
+**Greek New Testament text and Strong's numbers**
+
+Statistical Restoration Greek New Testament (StatResGNT), edited by Alan Bunning, Center for New Testament Restoration (https://github.com/Center-for-New-Testament-Restoration/SR). Licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Changes made for Lifove Bible: paragraph marks and markers removed; the word-by-word items are derived from this text. The original author does not necessarily endorse these changes.
+
+**Hebrew Old Testament text and Strong's numbers**
+
+The text is the Westminster Leningrad Codex (WLC), which is in the public domain. The Strong's numbers are from the Open Scriptures Hebrew Bible (OSHB), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb".
+
+**Strong's dictionaries (English and Korean)**
+
+*Strong's Greek Dictionary* (James Strong, 1890) and *A Concise Dictionary of the Words in the Hebrew Bible* (James Strong, 1894). The originals are in the public domain; the edition used is the JSON edition by Open Scriptures, licensed under [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/). The Korean dictionary is a translation made for Lifove Bible and is distributed under the same CC BY-SA license. The original authors do not necessarily endorse the translation.
+
+**KJV verse-number mapping**
+
+The table that maps Hebrew verse numbers to KJV numbering is based on STEPBible's TVTMS (Tyndale House, Cambridge), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). https://github.com/STEPBible/STEPBible-Data
+
+**Pronunciations and Korean contextual meanings**
+
+The pronunciations (Korean and Latin letters) and the Korean contextual meanings were made for Lifove Bible by rules and by AI. They have not been reviewed by people and may contain errors.
