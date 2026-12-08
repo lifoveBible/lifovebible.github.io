@@ -25,6 +25,15 @@ export function safePath(p) {
   return !p.includes('//');
 }
 
+/**
+ * 목록의 받을 주소(열 11, 선택): https이고 공백·역슬래시·# 없음, 끝 파일 이름이 id.lla. 아니면 ''(기본 주소로 대체).
+ * 앱 LlaCatalog.safeUrl과 같다. 주소를 서버 목록에 두는 이유: 집계 Worker로 옮기거나 되돌릴 때 앱·웹을 고치지 않으려고(2026-12-09)
+ */
+export function safeUrl(u, id) {
+  if (!u.startsWith('https://') || u.length > 300 || !u.endsWith('/' + id + '.lla')) return '';
+  return /[\s\\#]/.test(u) ? '' : u;
+}
+
 function parseLine(line) {
   const c = line.split(',');
   if (c.length < 9) return null;
@@ -45,7 +54,8 @@ function parseLine(line) {
   }
   return {
     path, size: Number(c[1].trim()), md5, type, id, base: c[5].trim(), baseRev: Number(c[6].trim()),
-    lang: c[7].trim(), name: c[8].trim(), needs, names, url: BASE_URL + path,
+    lang: c[7].trim(), name: c[8].trim(), needs, names,
+    url: safeUrl(c.length > 11 ? c[11].trim() : '', id) || BASE_URL + path,
   };
 }
 
