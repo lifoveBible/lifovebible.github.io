@@ -1,8 +1,8 @@
-grcstat/grcstat.lla,624686,c5593080c18151ef054a9c8bab5c9d2c,text,grcstat,,0,grc,Greek NT (StatResGNT),,en=Greek NT (StatResGNT)|ko=헬라어 신약(StatResGNT)
-grcstat/grcstat_gloss_ko.lla,536653,cf00d56bf519e4a9014e38a1fb8673f2,gloss,grcstat_gloss_ko,grcstat,1,ko,Korean contextual meanings,,en=Korean contextual meanings|ko=한국어 문맥 뜻
-grcstat/grcstat_pron_en.lla,435933,9b8a68464640d1bbb270c25a0ba1c746,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),,en=Transliteration (rules)|ko=로마자 음역(규칙 변환)
-grcstat/grcstat_pron_ko.lla,524898,1d1fd54595ab40470f88b85a5f5dfd7c,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),,en=Korean pronunciation (rules)|ko=한글 발음(규칙 변환)
-grcstat/grcstat_strongs.lla,288201,2953181984a88a7582b8a4d4117972a9,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en strongsg_ko,en=Strong's numbers (StatResGNT)|ko=스트롱 번호(StatResGNT)
+grcstat/grcstat.lla,624750,e8d18bedab7a711abf65968211d76afc,text,grcstat,,0,grc,Greek NT (StatResGNT),,en=Greek NT (StatResGNT)|ko=헬라어 신약(StatResGNT)
+grcstat/grcstat_gloss_ko.lla,536746,bb8f69d3d2a8763f6e5364f365acdbb4,gloss,grcstat_gloss_ko,grcstat,1,ko,Korean contextual meanings,,en=Korean contextual meanings|ko=한국어 문맥 뜻
+grcstat/grcstat_pron_en.lla,435998,ae51f5265cbef110994cafe8787d16d5,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),,en=Transliteration (rules)|ko=로마자 음역(규칙 변환)
+grcstat/grcstat_pron_ko.lla,524963,df09cad86473fc2bef4dc42a0b39ddee,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),,en=Korean pronunciation (rules)|ko=한글 발음(규칙 변환)
+grcstat/grcstat_strongs.lla,288264,0fcfcd703d952daea10acdc0c977a2a6,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en strongsg_ko,en=Strong's numbers (StatResGNT)|ko=스트롱 번호(StatResGNT)
 hbowlc/hbowlc.lla,1983754,6891ab1817817ea5d98100646d44dba5,text,hbowlc,,0,hbo,Hebrew OT (WLC),,en=Hebrew OT (WLC)|ko=히브리어 구약(WLC)
 hbowlc/hbowlc_pron_en.lla,1232051,23b36a5839dac13c24f1ed2fec4b8819,pron,hbowlc_pron_en,hbowlc,1,en,Transliteration (rules),,en=Transliteration (rules)|ko=로마자 음역(규칙 변환)
 hbowlc/hbowlc_pron_ko.lla,1334263,c15747dabe969ef23105034bdd60d2a0,pron,hbowlc_pron_ko,hbowlc,1,ko,Korean pronunciation (rules),,en=Korean pronunciation (rules)|ko=한글 발음(규칙 변환)
