@@ -1,20 +1,8 @@
 <!-- 2026-12-04 -->
 
-## Version 7.7.0 has been released!
+## Version 7.7.2 has been released!
 
-- Google Drive sync: turn on Settings > Data Management > Google Drive sync to keep memos, memo books, highlights, bookmarks, reading records, and Bible order and colors in step with your other devices and the [web app](https://lifovebible.github.io/web) on the same Google account. Data is kept in a hidden folder for this app in your own Google Drive, and the developer cannot see it
-  - If the same memo was changed differently on two devices, you choose this device, the other device, or both
-  - If you read further on another device, you are asked whether to go there, and whether to download Bibles that only your other devices have
-  - Bibles you added yourself and paid ones are uploaded to Drive as files on Wi-Fi, and your other devices are asked whether to download them
-- Send several Bibles to another device as one .lifove file: Settings > Data Management > Send Bible Data to Another Device. On the other device, just open the file in Lifove Bible
-- Parallel Viewer shows 3 or more Bibles side by side on tablets (and unfolded foldables) and on phones in landscape. Choose Auto (default) or 2–6 columns in Settings > Viewer Settings > Parallel viewer columns
-- Long-press a verse and choose "Add Bookmark" to bookmark that verse
-- Read aloud (TTS): the verse being read is marked in your highlight style, a reading language can be chosen per Bible (Speech (TTS) Settings > Reading language for this Bible), the default speed is a little slower, and the speed you pick is remembered
-- Name Bibles you added yourself: in Settings > Bible Order and Color, tap the Bible and choose "Rename"
-- The Bible download, update and delete lists are grouped by language (your phone language first)
-- Help has a new 'How to use' tab, and the FAQ now matches the web app
-- For copyright fees of Bibles, once a month the app sends the list of Bibles on your device, and only the total number of devices per Bible is kept. It cannot show who has which Bible (Help > About, under Privacy Policy)
-- Fixed several cases where the app closed suddenly
+Please check Whats's New!
 
 ## New commentaries and cross-references
 
