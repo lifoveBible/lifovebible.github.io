@@ -11,6 +11,7 @@ import {
 } from './books.js';
 import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
+import { createInterlinear, parseIlHash } from './interlinear.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
   alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions,
@@ -147,6 +148,24 @@ let pendingVerse = null; // 검색 결과에서 왔을 때 그린 뒤 보여 줄
 let slideDir = null; // 'next'|'prev'. 이전/다음 장으로 왔으면 그린 뒤 그쪽에서 들어오게(playSlide)
 // 화면에 그린 장(복사·공유할 글을 만들 때). rows는 verseCopy.formatVerses 꼴, names는 역본 이름
 let shown = { rows: [], names: [] };
+
+// ---- 원문분해보기 ----
+// 본문 화면의 한 모드. 그리기와 대화상자는 interlinear.js, 여기서는 본문 화면의 것(바·메모·이동·역본)을 넘겨 줄 뿐이다
+const il = createInterlinear({
+  S, lang, NAMES, prefs, savePrefs, $verses, $main, $ref, $chapterBtn, $verseBtn, $picker, $pickerTitle, $pickerBody, $pickerBack,
+  setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn,
+  openMemo, memoMode: () => memoMode,
+  // 병행 역본: 받아 둔(또는 넣은) 역본을 설정의 역본 순서대로
+  installedVersions: async () => {
+    await refreshCached(); // 방금 받은 역본도 보이게(역본대조보기 창과 같다)
+    return orderVersions(pickableVersions(versionList, cachedSet, [], cacheOk), verOrder);
+  },
+  openVersion,
+  stopTts: () => { if (tts) ttsStop(); },
+  takeSlide: () => { const d = slideDir; slideDir = null; return d; },
+  setSlide: (dir) => { slideDir = dir; },
+  afterRender: (slide) => { updateSideNav(); loadMemos(); playSlide(slide); updateVerseBtn(); },
+});
 const selected = new Set(); // 고른 절 번호. 장을 다시 그리면 비운다
 let marks = new Map(); // 지금 장의 형광펜: 역본 코드 → 칠한 절 번호(highlight.highlightMap)
 let marksSeq = 0; // 늦게 끝난 옛 장의 형광펜 읽기를 버리려고
@@ -380,6 +399,10 @@ async function render() {
   const slide = slideDir; // 이번 그리기에만 쓴다(뒤로 가기 등 다른 길로 그릴 때는 움직이지 않게)
   slideDir = null;
   clearSelection(); // 다른 장(또는 다른 역본)에서 고른 절이 남지 않게
+  if (il.on) { // 원문분해보기 모드: 바·이동 버튼·메모판은 그대로 두고 본문만 interlinear.js가 그린다
+    il.render(slide);
+    return;
+  }
   shown = { rows: [], names: [], codes: [] };
   marks = new Map();
   memos = new Map();
@@ -579,6 +602,10 @@ $('selShare').hidden = typeof navigator.share !== 'function'; // PC 파이어폭
 $verses.addEventListener('click', (e) => {
   // 끌어서 글자를 고른 뒤 손을 뗀 것이면 절 고르기가 아니다
   if (!window.getSelection()?.isCollapsed) return;
+  if (il.on) { // 원문분해: 단어 → 사전, 절 번호·메모 → 메모
+    il.onClick(e);
+    return;
+  }
   const li = e.target.closest('#verses > li');
   if (!li) return;
   const verse = Number(li.id.slice(1));
@@ -612,6 +639,7 @@ function updateSelBar() {
   $('selHl').hidden = !can.add;
   $('selHlOff').hidden = !can.remove;
   $('selMemo').hidden = n !== 1; // 메모는 한 절에 하나라 한 절만 골랐을 때
+  $('selIl').hidden = n !== 1 || !il.hasTexts(); // 원문분해 팝업도 한 절, 받아 둔 원문이 있을 때만
   // 단추가 다 보인 뒤 잰다. 폰 폭에서 단추 글이 긴 언어(스페인어 등)는 "1 versículo"가 "1.."로 잘려서,
   // 다 들어가지 않으면 숫자만 보인다(전체 문구는 title·aria-label로)
   const $count = $('selCount');
@@ -852,10 +880,13 @@ function setMemoBook(uid) {
   savePrefs();
 }
 
+/** 메모가 가리키는 책(0부터)·장. 원문분해보기에서는 원문 장(KJV 장과 다른 곳은 메모를 쓸 수 없다) */
+const mpos = () => (il.on ? il.memoPos() : pos);
+
 /** 지금 장의 메모를 읽어 보인다. IndexedDB를 못 쓰면 보이지 않고 넘어간다 */
 async function loadMemos() {
   const seq = ++memosSeq;
-  const at = { book: pos.book, chapter: pos.chapter };
+  const at = { book: mpos().book, chapter: mpos().chapter };
   let map = new Map();
   try {
     await (memoBooksReady || refreshMemoBooks());
@@ -863,7 +894,7 @@ async function loadMemos() {
   } catch (e) {
     console.warn('memos unavailable', e);
   }
-  if (seq !== memosSeq || at.book !== pos.book || at.chapter !== pos.chapter) return;
+  if (seq !== memosSeq || at.book !== mpos().book || at.chapter !== mpos().chapter) return;
   memos = map;
   paintMemos();
   memoWaiters = memoWaiters.filter((w) => {
@@ -894,7 +925,8 @@ function paintMemos() {
   for (const li of $verses.children) {
     li.querySelector(':scope > .memo')?.remove();
     li.querySelector('.memo-star')?.remove();
-    const verse = Number(li.id.slice(1));
+    // 원문분해 줄은 원문 절 번호가 id이고 메모가 붙는 KJV 절 번호는 data-mv에 있다(없으면 ''→0)
+    const verse = li.dataset.mv !== undefined ? Number(li.dataset.mv) : Number(li.id.slice(1));
     const text = memos.get(verse);
     if (text == null) continue;
     if (shownMode) {
@@ -902,7 +934,7 @@ function paintMemos() {
       m.className = 'memo';
       m.textContent = text; // 사용자 글도 textContent로만
       li.append(m);
-    } else {
+    } else if (!il.on) { // 원문분해 줄은 단어 열이 길어 ★ 한 줄도 자리를 차지하므로 숨기면 ★도 없다(앱과 같다)
       const star = document.createElement('button');
       star.type = 'button';
       star.className = 'memo-star';
@@ -932,7 +964,7 @@ function toggleMemoMode() {
 /** 지금 장의 한 절에 대한 입력판을 연다. 키보드가 뜨도록 기다리지 않고 바로(이미 읽어 둔 memos를 쓴다) */
 function openMemo(verse) {
   if (memoAt) {
-    if (memoAt.book === pos.book && memoAt.chapter === pos.chapter && memoAt.verse === verse) {
+    if (memoAt.book === mpos().book && memoAt.chapter === mpos().chapter && memoAt.verse === verse) {
       $memoText.focus(); // 같은 절이면 그대로 두고 다시 맞추기만
       pinMemo();
       return;
@@ -951,7 +983,7 @@ function openMemo(verse) {
 function memoTarget(verse, book) {
   const original = memos.get(verse) ?? '';
   return {
-    book: pos.book, chapter: pos.chapter, verse, original, exists: memos.has(verse), ver: prefs.versions[0]?.code || '',
+    book: mpos().book, chapter: mpos().chapter, verse, original, exists: memos.has(verse), ver: prefs.versions[0]?.code || '',
     memoBook: book, // 열 때의 메모책. 저장·삭제는 여기에
     opts: memoBookOptions(memoBooks.find((b) => b.uid === book)),
   };
@@ -1102,7 +1134,7 @@ async function saveMemoPanel() {
     }
   }
   if (memoAt === a) closeMemo();
-  if (a.book === pos.book && a.chapter === pos.chapter) loadMemos();
+  if (a.book === mpos().book && a.chapter === mpos().chapter) loadMemos();
   return true;
 }
 
@@ -1114,7 +1146,7 @@ async function saveAndGoOn() {
   const a = memoAt;
   if (!a) return;
   const text = $memoText.value;
-  const sameChapter = a.book === pos.book && a.chapter === pos.chapter;
+  const sameChapter = a.book === mpos().book && a.chapter === mpos().chapter;
   // 바뀐 게 없으면 쓰지 않는다. 연속 입력이면 그냥 다음 절로(필사 중 빈 절을 넘길 때)
   if (text === a.original) {
     if (a.opts.continuous && sameChapter) goToNextVerse(a);
@@ -1135,7 +1167,7 @@ async function saveAndGoOn() {
   }
   if (memoAt !== a) return;
   // 다시 읽지 않고 본문에 바로 보인다(다음 절을 고를 때 건너뛰기가 이 절을 알게)
-  if (a.memoBook === memoBook && a.book === pos.book && a.chapter === pos.chapter) {
+  if (a.memoBook === memoBook && a.book === mpos().book && a.chapter === mpos().chapter) {
     memos.set(a.verse, text);
     paintMemos();
   }
@@ -1146,17 +1178,18 @@ async function saveAndGoOn() {
 /** 다음에 쓸 절로 옮긴다. 장 끝이면 옵션에 따라 다음 장으로, 아니면 닫고 알린다(앱 goToNext) */
 async function goToNextVerse(a) {
   const filled = a.memoBook === memoBook ? memos : null; // 지금 장의 메모(이 메모책)
-  let next = nextMemoVerse(a.verse, $verses.childElementCount, filled, a.opts.skipFilled);
+  const lastVerse = () => (il.on ? il.lastMemoVerse() : $verses.childElementCount); // 원문분해는 KJV 절 수
+  let next = nextMemoVerse(a.verse, lastVerse(), filled, a.opts.skipFilled);
   if (next > 0) {
     moveMemoTo(a, next);
     return;
   }
-  const to = nextChapter(pos);
+  const to = il.on ? il.nextPos() : nextChapter(pos);
   if (a.opts.nextChapter && to) {
     const loaded = waitMemos(to.book, to.chapter);
     goChapter('next');
     if (await loaded && memoAt === a) {
-      next = nextMemoVerse(0, $verses.childElementCount, a.memoBook === memoBook ? memos : null, a.opts.skipFilled);
+      next = nextMemoVerse(0, lastVerse(), a.memoBook === memoBook ? memos : null, a.opts.skipFilled);
       if (next > 0) {
         moveMemoTo(a, next);
         return;
@@ -1185,7 +1218,7 @@ async function deleteMemoPanel() {
     return;
   }
   if (memoAt === a) closeMemo();
-  if (a.book === pos.book && a.chapter === pos.chapter) loadMemos();
+  if (a.book === mpos().book && a.chapter === mpos().chapter) loadMemos();
 }
 
 $('selMemo').addEventListener('click', () => {
@@ -1253,7 +1286,7 @@ $('memoTitle').addEventListener('click', () => {
   const a = memoAt;
   if (!a) return;
   pickMemoBook(() => {
-    const sameChapter = () => a.book === pos.book && a.chapter === pos.chapter;
+    const sameChapter = () => a.book === mpos().book && a.chapter === mpos().chapter;
     closeMemoOrAsk(async () => {
       await loadMemos();
       if (!memoAt && sameChapter()) openMemo(a.verse);
@@ -1276,8 +1309,8 @@ function pinMemo() {
 
 /** 입력판의 절이 지금 장에 있으면 보이는 곳(바·동작 바·입력판을 뺀 곳)에 들어오게. 절이 길면 처음을 맞춘다 */
 function revealMemoVerse() {
-  if (!memoAt || memoAt.book !== pos.book || memoAt.chapter !== pos.chapter) return;
-  const li = $('v' + memoAt.verse);
+  if (!memoAt || memoAt.book !== mpos().book || memoAt.chapter !== mpos().chapter) return;
+  const li = il.on ? il.rowOfMemo(memoAt.verse) : $('v' + memoAt.verse);
   if (!li) return;
   const area = viewArea();
   const r = li.getBoundingClientRect();
@@ -1315,6 +1348,10 @@ function go(newPos) {
 
 /** 이전/다음 장(‹ › 버튼, ←/→ 키, 위·아래 버튼, 옆으로 밀기). 앱처럼 새 장이 그쪽에서 미끄러져 들어온다 */
 function goChapter(dir) {
+  if (il.on) {
+    il.goChapter(dir);
+    return;
+  }
   const to = dir === 'next' ? nextChapter(pos) : prevChapter(pos);
   if (!to) return;
   slideDir = dir;
@@ -1352,8 +1389,14 @@ $main.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 window.addEventListener('hashchange', () => {
+  const o = parseIlHash(location.hash); // #o책:장 = 원문분해보기(뒤로 가기로 본문과 오간다)
+  if (o) {
+    il.open(o.book, o.chapter, il.il.pendingVerse);
+    return;
+  }
   const p = parseHash(location.hash);
   if (!p) return;
+  il.close();
   pos = p;
   render();
 });
@@ -1385,6 +1428,7 @@ function fitLongBookNames(buttons) {
 }
 
 function showBooks() {
+  if (il.on) return il.showBooks();
   $pickerTitle.textContent = S.pickBook;
   $pickerBack.hidden = true;
   const section = (title, from, to) => {
@@ -1412,6 +1456,7 @@ function showBooks() {
 }
 
 function showChapters(book) {
+  if (il.on) return il.showChapters(book);
   $pickerTitle.textContent = NAMES[book];
   $pickerBack.hidden = false;
   const grid = document.createElement('div');
@@ -1445,6 +1490,7 @@ function pick(p) {
 
 /** 지금 장의 절 번호. 누르면 그 절을 맨 위로(앱 DialogVerseSelectionTable). 같은 장이라 최근목록은 그대로 */
 function showVerses() {
+  if (il.on) return il.showVerses();
   $pickerTitle.textContent = S.pickVerse;
   $pickerBack.hidden = true;
   const now = firstVisible();
@@ -1468,7 +1514,7 @@ function showVerses() {
 }
 
 $ref.addEventListener('click', () => openPicker(showBooks));
-$chapterBtn.addEventListener('click', () => openPicker(() => showChapters(pos.book)));
+$chapterBtn.addEventListener('click', () => openPicker(() => showChapters(il.on ? il.il.book : pos.book)));
 $verseBtn.addEventListener('click', () => openPicker(showVerses));
 $pickerBack.addEventListener('click', showBooks);
 $('pickerClose').addEventListener('click', () => $picker.close());
@@ -3332,6 +3378,11 @@ function openMenu() {
   $('menuMemoToggle').hidden = !memos.size || memoMode; // 메모 모드는 메모를 늘 보이므로 숨기기는 감춘다
   $('menuMemoToggle').textContent = memoShown() ? S.memoHide : S.memoShow;
   $('menuMemoMode').textContent = memoMode ? S.memoModeOff : S.memoModeOn;
+  if (il.on) { // 원문분해 모드: 고를 것이 없으면 감춘다(앱 onPrepareOptionsMenu)
+    const st = il.menuState();
+    $('menuIlText').hidden = !st.text;
+    $('menuIlLayers').hidden = !st.layers;
+  }
   $menu.showModal();
   $menu.querySelector('button')?.focus();
 }
@@ -3361,6 +3412,19 @@ $('menuSendChapter').addEventListener('click', fromMenu(sendChapter));
 $('menuReportError').addEventListener('click', fromMenu(reportVerseError));
 $('menuBookmarks').addEventListener('click', fromMenu(openBookmarks));
 $('menuSearch').addEventListener('click', fromMenu(openSearch));
+$('menuIl').addEventListener('click', fromMenu(() => il.openFromReading(
+  pos.book, pos.chapter, Number(firstVisible()?.id.slice(1)) || 1, $verses.childElementCount)));
+$('menuIlClose').addEventListener('click', fromMenu(() => go(pos)));
+$('menuIlText').addEventListener('click', fromMenu(() => il.pickText()));
+$('menuIlLayers').addEventListener('click', fromMenu(() => il.pickLayers()));
+$('menuIlParallel').addEventListener('click', fromMenu(() => il.pickParallel()));
+$('menuIlDownload').addEventListener('click', fromMenu(() => il.openDownload()));
+$('selIl').addEventListener('click', () => {
+  const verse = [...selected][0];
+  if (!verse) return;
+  clearSelection();
+  il.showPopup(pos.book, pos.chapter, verse, $verses.childElementCount);
+});
 $('menuHelp').addEventListener('click', fromMenu(openHelp));
 // 메뉴 밖(배경)을 누르면 닫는다
 $menu.addEventListener('click', (e) => { if (e.target === $menu) $menu.close(); });
@@ -4252,6 +4316,7 @@ function firstVisible(area = viewArea()) {
 
 /** 지금 읽는 곳(맨 위 절). 최근목록에 남긴다 */
 function here() {
+  if (il.on) return { ...pos, verse: 1 }; // 최근목록은 본문 화면의 것(원문분해에서는 주소 뒤로 가기)
   const li = firstVisible();
   return { ...pos, verse: li ? Number(li.id.slice(1)) || 1 : 1 };
 }
@@ -4322,7 +4387,7 @@ function moveDown() {
     if (lv && lv.getBoundingClientRect().top > area.top + 1) scrollToTop(lv);
     else window.scrollBy(0, area.bottom - area.top);
   }
-  if (lastShown && nextChapter(pos)) {
+  if (lastShown && (il.on ? il.hasNext() : nextChapter(pos))) {
     cameToLast = true;
     showToast(S.downAgain);
   }
@@ -4344,10 +4409,10 @@ function updateSideNav() {
   $sideNav.dataset.pos = navPosition(prefs.navPos);
   root.classList.toggle('nav-left', $sideNav.dataset.pos.startsWith('left')); // 넓은 대조 보기가 비울 쪽
   for (const b of $sideNav.children) b.classList.toggle('off', !show[b.dataset.group]);
-  $('navPrevCh').classList.toggle('none', !prevChapter(pos));
-  $('navNextCh').classList.toggle('none', !nextChapter(pos));
-  $('navBack').classList.toggle('none', !canBack(hist));
-  $('navForward').classList.toggle('none', !canForward(hist));
+  $('navPrevCh').classList.toggle('none', il.on ? !il.hasPrev() : !prevChapter(pos));
+  $('navNextCh').classList.toggle('none', il.on ? !il.hasNext() : !nextChapter(pos));
+  $('navBack').classList.toggle('none', il.on || !canBack(hist)); // 최근목록은 본문 화면 것
+  $('navForward').classList.toggle('none', il.on || !canForward(hist));
 }
 
 label($('navPrevCh'), S.prev);
@@ -4448,6 +4513,25 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') goChapter('next');
 });
 
+// ---- 원문분해보기 문구 ----
+// (모드 본체 il은 위쪽 상태 선언 뒤에서 만든다. updateSideNav가 시작 전에 il.on을 보므로)
+$('ilEmptyBtn').textContent = S.ilEmpty;
+$('menuIl').textContent = S.ilMenu;
+$('menuIlClose').textContent = S.ilBack;
+$('menuIlText').textContent = S.ilText;
+$('menuIlLayers').textContent = S.ilLayers;
+$('menuIlParallel').textContent = S.ilParallel;
+$('menuIlDownload').textContent = S.ilDownload;
+$('ilDlTitle').textContent = S.ilDownload;
+$('ilDlCancel').textContent = S.close;
+$('selIl').textContent = S.ilMenu;
+label($('selIl'), S.ilMenu);
+label($('ilBoxClose'), S.close);
+label($('ilDictClose'), S.close);
+label($('ilPopupClose'), S.close);
+label($('ilDlClose'), S.close);
+$('ilPopupFull').textContent = S.ilFullscreen;
+
 // ---- 시작 ----
 async function start() {
   // 받은 역본과 (나중의) 사용자 데이터를 브라우저가 함부로 지우지 않게 요청한다
@@ -4456,6 +4540,12 @@ async function start() {
   setStatus('');
   await loadVerOrder();
   await loadVersionList();
+  il.refreshInstalled().catch((e) => console.warn('interlinear unavailable', e)); // 동작 바의 원문분해 단추를 보일지
+  const o = parseIlHash(location.hash);
+  if (o) { // 원문분해보기 주소로 열었다
+    il.open(o.book, o.chapter);
+    return;
+  }
   if (location.hash !== formatHash(pos)) history.replaceState(null, '', formatHash(pos));
   render();
 }

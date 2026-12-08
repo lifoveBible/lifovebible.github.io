@@ -854,3 +854,35 @@ dialog.ask .ask-title { margin: 0 0 10px; font-size: 1.05rem; }
    keep-all이면 쉼표에서만 줄이 바뀌고 "。iPhone"처럼 문장 부호가 줄 앞에 온다. 화면 언어(html lang)와
    본문 역본 언어(#verses·.cell의 lang)가 일본어·중국어면 보통 규칙으로. 위의 id 선택자보다 앞서려고 !important */
 :lang(ja), :lang(zh) { word-break: normal !important; }
+
+/* ---- 원문분해보기(js/interlinear.js, 앱 InterlinearView) ----
+   본문 화면의 한 모드(html.il-mode). 바·이동 버튼·메모 입력판은 그대로 쓰고 #verses 안만 단어 열로 바뀐다 */
+html:not(.il-mode) .il-only, html.il-mode .rd-only { display: none; }
+/* 이 모드에 없는 것: 읽음 표시, 음성 읽기, 본문 검색 */
+html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
+#ilEmpty { text-align: center; margin: 2rem 0; }
+#ilEmpty[hidden] { display: none; }
+#verses.il li { display: block; padding: 0.35em 0.2em; border-bottom: 1px solid var(--line); cursor: default; }
+/* 단어마다 칸(윗줄 원문, 아래로 켠 층의 값). 칸 단위로 줄이 바뀌고 히브리어(dir=rtl)는 오른쪽에서 왼쪽으로 흐른다 */
+.il-flow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.1em 0.7em; word-break: normal; overflow-wrap: normal; }
+.il-num { color: var(--page-muted); font-size: 0.6em; padding-top: 0.55em; min-width: 1.6em; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.il-w { display: inline-flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.il-w:hover .il-t { color: var(--accent); }
+.il-t { line-height: 1.35; white-space: nowrap; }
+.il-s { font-size: 0.7em; line-height: 1.35; color: var(--page-muted); white-space: nowrap; }
+/* 병행 역본: 원문 단어 열 아래에 그 절의 번역문 */
+.il-par { margin-top: 0.15em; padding: 0 0.2em; }
+.il-par-line b { color: var(--page-muted); font-weight: 600; }
+#verses.il .memo { padding: 0 0.2em; }
+/* 팝업·사전·고르기 창 */
+.il-popup-flow { padding: 0.4em 0.2em; font-size: var(--verse-size); }
+.il-ref { color: var(--page-muted); font-size: 0.8rem; padding-top: 0.4em; }
+.il-card { margin-bottom: 1em; }
+.il-card-line { margin-top: 0.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.il-card-line button.link { display: inline; padding: 0 0.2em; }
+.il-grammar { color: var(--muted); }
+.il-list .il-row, .il-row { display: flex; align-items: center; gap: 6px; padding: 5px 0; }
+.il-row .il-grow { flex: 1; min-width: 0; }
+.il-row.il-layer { padding-left: 1.2em; }
+.il-sub-note { font-size: 0.78rem; color: var(--muted); }
+.il-dl-head { margin: 0.9em 0 0.2em; font-size: 0.95rem; }
