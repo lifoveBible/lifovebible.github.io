@@ -2,14 +2,14 @@ grcstat/grcstat.lla,624686,c5593080c18151ef054a9c8bab5c9d2c,text,grcstat,,0,grc,
 grcstat/grcstat_gloss_ko.lla,536653,cf00d56bf519e4a9014e38a1fb8673f2,gloss,grcstat_gloss_ko,grcstat,1,ko,Korean contextual meanings,
 grcstat/grcstat_pron_en.lla,435933,9b8a68464640d1bbb270c25a0ba1c746,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),
 grcstat/grcstat_pron_ko.lla,524898,1d1fd54595ab40470f88b85a5f5dfd7c,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),
-grcstat/grcstat_strongs.lla,288229,ac871a5c13e5db438e558c0eaa48b8b1,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en strongsg_ko
+grcstat/grcstat_strongs.lla,288197,18778da06ce3d79f0375f2f66f90082a,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en strongsg_ko
 hbowlc/hbowlc.lla,1983754,6891ab1817817ea5d98100646d44dba5,text,hbowlc,,0,hbo,Hebrew OT (WLC),
 hbowlc/hbowlc_pron_en.lla,1232051,23b36a5839dac13c24f1ed2fec4b8819,pron,hbowlc_pron_en,hbowlc,1,en,Transliteration (rules),
 hbowlc/hbowlc_pron_ko.lla,1334263,c15747dabe969ef23105034bdd60d2a0,pron,hbowlc_pron_ko,hbowlc,1,ko,Korean pronunciation (rules),
 hbowlc/hbowlc_strongs.lla,736256,6c6990ad5bb09141f8c34216359e97d1,strongs,hbowlc_strongs,hbowlc,1,und,Strong's numbers (OSHB),strongsh strongsh_en strongsh_ko
-commons/strongsg.lla,52683,4db051033a51752d6a51e5b5b7861fc4,dict,strongsg,,0,und,Strong's Greek (common),
-commons/strongsg_en.lla,184099,5ff6e8763236cd447ce5667c155b27e3,dict,strongsg_en,,0,en,Strong's Greek (English),
-commons/strongsg_ko.lla,207138,a931e9b0a1bba086254542708c5f8f3a,dict,strongsg_ko,,0,ko,Strong's Greek (Korean),
+commons/strongsg.lla,52920,d914b8169f7d7ad518ed1e782309938d,dict,strongsg,,0,und,Strong's Greek (common),
+commons/strongsg_en.lla,184851,a6b3370237417f89816f0303bdb01264,dict,strongsg_en,,0,en,Strong's Greek (English),
+commons/strongsg_ko.lla,207968,cef9295aba451a86856ed5e049d7a9df,dict,strongsg_ko,,0,ko,Strong's Greek (Korean),
 commons/strongsh.lla,71528,ce5c7732f8eb20b862406b67693742ce,dict,strongsh,,0,und,Strong's Hebrew (common),
 commons/strongsh_en.lla,320596,e54791a6250c49744f8aacfcb56a55da,dict,strongsh_en,,0,en,Strong's Hebrew (English),
 commons/strongsh_ko.lla,353325,60cdb4a5ee8bbecf52b4539176521760,dict,strongsh_ko,,0,ko,Strong's Hebrew (Korean),
