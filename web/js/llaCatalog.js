@@ -1,0 +1,173 @@
+// 원문 분해 파일 목록(https://lifovebible.github.io/odata/layerfilelist.txt) 읽기, 받은 층의 정렬·순서, 받을 것 고르기.
+// 앱의 LlaCatalog·LlaFolder·LlaOrder·LlaDownloader(deletionSet)를 옮겼다. 화면과 무관해서 node --test로 확인한다.
+//
+// 목록은 줄마다 파일 하나, 쉼표로 가른 칸(CRLF/LF 모두):
+//   경로,크기,MD5,종류,id,base,baseRev,언어,이름,needs,names
+//  - names: 언어별 이름 `ko=헬라어 신약|en=Greek NT`(BCP 47 키, 쉼표·| 금지). 없으면 이름 칸
+//  - 첫 빈 줄에서 읽기를 멈춘다(그 아래는 올려만 두고 아직 보이지 않는 파일)
+//  - 뒤쪽에 모르는 칸이 더 붙어도 무시한다. 읽을 수 없는 줄은 건너뛴다.
+//  - needs: 이 층을 쓸 때 같이 받으면 좋은 사전 id(공백 구분)
+
+import { pick, attachable, isText, isWordLayer } from './llaLayer.js';
+
+export const BASE_URL = 'https://lifovebible.github.io/odata/';
+export const LIST_URL = BASE_URL + 'layerfilelist.txt';
+
+/** 종류별 상태: 받지 않음 / 받았고 같음 / 받았지만 서버 파일이 다름(업데이트) */
+export const NOT_INSTALLED = 0, INSTALLED = 1, UPDATE = 2;
+
+const TYPES = ['text', 'strongs', 'morph', 'pron', 'gloss', 'dict'];
+
+/** 서버 경로가 상대 .lla 경로인지(.. , 절대 경로, 역슬래시, 쿼리 거부) */
+export function safePath(p) {
+  if (!p || !p.endsWith('.lla')) return false;
+  if (p.startsWith('/') || p.includes('\\') || p.includes('..') || p.includes('?') || p.includes('#')) return false;
+  return !p.includes('//');
+}
+
+function parseLine(line) {
+  const c = line.split(',');
+  if (c.length < 9) return null;
+  const path = c[0].trim(), id = c[4].trim(), type = c[3].trim();
+  if (!safePath(path) || !id || !TYPES.includes(type)) return null;
+  // 받은 파일 이름은 id.lla여야 한다
+  if (!path.endsWith('/' + id + '.lla') && path !== id + '.lla') return null;
+  const md5 = c[2].trim().toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(md5)) return null;
+  if (!/^\d+$/.test(c[1].trim()) || !/^-?\d+$/.test(c[6].trim())) return null;
+  const needs = c.length > 9 ? c[9].trim().split(/\s+/).filter(Boolean) : [];
+  const names = {};
+  if (c.length > 10) {
+    for (const p of c[10].trim().split('|')) {
+      const eq = p.indexOf('=');
+      if (eq > 0 && eq < p.length - 1) names[p.slice(0, eq).trim()] = p.slice(eq + 1).trim();
+    }
+  }
+  return {
+    path, size: Number(c[1].trim()), md5, type, id, base: c[5].trim(), baseRev: Number(c[6].trim()),
+    lang: c[7].trim(), name: c[8].trim(), needs, names, url: BASE_URL + path,
+  };
+}
+
+export function parseCatalog(text) {
+  const out = [];
+  if (text == null) return out;
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) break;
+    const e = parseLine(line);
+    if (e) out.push(e);
+  }
+  return out;
+}
+
+/** 앱 언어에 맞는 항목 이름. 없으면 기본 이름 */
+export const entryName = (e, tag) => pick(e.names, tag) ?? e.name;
+
+/** 원문 묶음들(목록 순서): [{baseId, text, layers[]}]. 사전은 넣지 않고, 얹을 원문을 모르는 층은 보이지 않는다 */
+export function groups(all) {
+  const map = new Map();
+  for (const e of all) {
+    if (e.type === 'dict') continue;
+    const k = e.type === 'text' ? e.id : e.base;
+    if (!k) continue;
+    if (!map.has(k)) map.set(k, { baseId: k, text: null, layers: [] });
+    const g = map.get(k);
+    if (e.type === 'text') g.text = e;
+    else g.layers.push(e);
+  }
+  return [...map.values()];
+}
+
+/** 공통(사전) 파일들 */
+export const commons = (all) => all.filter((e) => e.type === 'dict');
+export const findById = (all, id) => all.find((e) => e.id === id) || null;
+
+/** installed: 기기에 있는 파일의 id → MD5(없으면 맵에 없음) */
+export function state(e, installed) {
+  const have = installed.get(e.id);
+  if (have == null) return NOT_INSTALLED;
+  return have.toLowerCase() === e.md5 ? INSTALLED : UPDATE;
+}
+
+/** 층을 받을 수 있는지: 원문이 이미 기기에 있거나 이번에 같이 받는 경우. 사전과 원문 자신은 언제나 */
+export function selectable(e, installed, alsoSelected) {
+  if (e.type === 'text' || e.type === 'dict' || !e.base) return true;
+  return installed.has(e.base) || alsoSelected.includes(e.base);
+}
+
+/** selected(고른 id들)에 이어 받을 파일 전체: 고른 것 + 고른 층의 needs 사전. 이미 같은 판이 설치된 것은 뺀다. 목록 순서 */
+export function toDownload(all, selected, installed) {
+  const want = [...selected];
+  for (const id of selected) {
+    for (const n of findById(all, id)?.needs || []) if (!want.includes(n)) want.push(n);
+  }
+  return all.filter((e) => want.includes(e.id) && state(e, installed) !== INSTALLED);
+}
+
+// ---- 받은 층 목록 (앱 LlaFolder) ----
+
+const RANK = { text: 0, strongs: 1, morph: 2, pron: 3, gloss: 4, dict: 5 };
+
+/** 받은 층의 meta들을 본문 → 스트롱 → 문법 → 발음 → 뜻 → 사전 순(같은 종류는 id 순)으로 */
+export function sortMetas(metas) {
+  return [...metas].sort((a, b) => (RANK[a.type] ?? 6) - (RANK[b.type] ?? 6) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** 본문 text에 얹을 수 있는 층들(base와 baseRev가 맞는 것) */
+export const layersFor = (metas, text) => metas.filter((m) => attachable(text, m));
+export const textMetas = (metas) => metas.filter(isText);
+
+/**
+ * 설치된 id와, 그것이 원문이면 그 원문에 얹힌 층의 id들(원문 없이는 쓸 데가 없다).
+ * 사전은 원문과 무관하므로 따라 지워지지 않는다. 설치돼 있지 않으면 빈 목록
+ */
+export function deletionSet(metas, id) {
+  const target = metas.find((m) => m.id === id);
+  if (!target) return [];
+  const out = [id];
+  if (isText(target)) for (const m of metas) if (isWordLayer(m) && m.base === id) out.push(m.id);
+  return out;
+}
+
+// ---- 분해 항목 순서 (앱 LlaOrder) ----
+
+/** "a,b,c" → [a, b, c]. 비었거나 null이면 빈 목록 */
+export function parseOrder(s) {
+  const out = [];
+  for (const id of (s || '').split(',')) {
+    const t = id.trim();
+    if (t && !out.includes(t)) out.push(t);
+  }
+  return out;
+}
+
+/** 저장된 순서대로 정렬한 새 목록(metas). 순서에 없는 것은 원래 차례대로 뒤에 둔다 */
+export function applyOrder(metas, order) {
+  const pos = new Map(order.map((id, i) => [id, i]));
+  const known = metas.filter((m) => pos.has(m.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+  return [...known, ...metas.filter((m) => !pos.has(m.id))];
+}
+
+/** 이 원문에 얹는 층(shown)의 새 순서를 저장 순서(saved)에 합친다. 다른 원문의 층 기록은 그대로 둔다 */
+export function mergeOrder(saved, shown) {
+  const out = [];
+  let next = 0;
+  for (const id of saved) {
+    if (shown.includes(id)) {
+      if (next < shown.length) out.push(shown[next++]); // 이 원문의 층 자리는 새 순서로 채운다
+    } else out.push(id);
+  }
+  while (next < shown.length) out.push(shown[next++]);
+  return out;
+}
+
+/** list의 i번째를 delta(-1 위, +1 아래)만큼 옮긴 새 목록. 범위를 벗어나면 그대로 */
+export function moveItem(list, i, delta) {
+  const j = i + delta;
+  if (i < 0 || i >= list.length || j < 0 || j >= list.length) return list;
+  const out = [...list];
+  const [x] = out.splice(i, 1);
+  out.splice(j, 0, x);
+  return out;
+}

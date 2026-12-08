@@ -5,6 +5,33 @@
 const STRINGS = {
   ko: {
     listLoading: '목록 받는 중…',
+    ilMenu: '원문분해보기', // menu_interlinear
+    ilText: '원문 선택', // menu_interlinear_text
+    ilLayers: '분해 항목 선택', // menu_interlinear_layers
+    ilMoveUp: '위로', // interlinear_move_up
+    ilMoveDown: '아래로', // interlinear_move_down
+    ilParallel: '병행 역본', // menu_interlinear_parallel
+    ilEmpty: '원문 분해 데이터가 없습니다. 여기를 눌러 받으세요.', // text_interlinear_empty
+    ilNoMemo: '이 절은 본문 화면과 절 번호가 달라 여기서는 메모를 쓸 수 없습니다.', // text_interlinear_no_memo
+    ilNoDict: '사전이 없습니다. “원문·분해 항목 받기”에서 받으세요.', // text_interlinear_no_dict
+    ilFullscreen: '전체 화면', // text_interlinear_fullscreen
+    ilDownload: '원문·분해 항목 받기', // text_interlinear_download
+    ilCommons: '공통 (사전)', // text_interlinear_commons
+    ilGet: (n) => `받기 (${n})`, // text_interlinear_get
+    ilInstalled: '설치됨', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `기기에서 “${name}”을(를) 삭제할까요?`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `이 원문에 얹은 분해 항목 ${n}개도 함께 삭제됩니다.`, // text_interlinear_delete_with
+    ilDeleted: '삭제했습니다', // text_interlinear_deleted
+    ilUpdate: '업데이트 있음', // text_interlinear_update
+    ilNeedText: '원문을 함께 받아야 합니다', // text_interlinear_need_text
+    ilListFailed: (msg) => `목록을 받지 못했습니다: ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `${n}개를 받았습니다`, // text_interlinear_done
+    ilFailed: (msg) => `받지 못했습니다: ${msg}`, // text_interlinear_failed
+    ilLoading: '목록을 불러오는 중…', // text_interlinear_loading
+    ilDownloading: (i, n) => `받는 중 ${i}/${n}`, // text_interlinear_downloading
+    ilBack: '본문으로 돌아가기',
+    ilNoVerse: '이 절의 원문 분해 데이터가 없습니다',
+    ilStorage: '이 주소에서는 파일을 보관할 수 없어 받을 수 없습니다(https 주소에서만 됩니다).',
     listFailed: '역본 목록을 받지 못했습니다',
     downloading: '다운로드 중...', // text_downloading
     missingVerse: '(없음)', // text_not_exist_verses
@@ -379,6 +406,33 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
   },
   en: {
     listLoading: 'Loading list…',
+    ilMenu: 'Interlinear', // menu_interlinear
+    ilText: 'Original text', // menu_interlinear_text
+    ilLayers: 'Breakdown items', // menu_interlinear_layers
+    ilMoveUp: 'Move up', // interlinear_move_up
+    ilMoveDown: 'Move down', // interlinear_move_down
+    ilParallel: 'Parallel versions', // menu_interlinear_parallel
+    ilEmpty: 'No interlinear data yet. Tap here to get it.', // text_interlinear_empty
+    ilNoMemo: 'This verse is numbered differently from the reading screen, so a memo can’t be written here.', // text_interlinear_no_memo
+    ilNoDict: 'Dictionary not installed. Get it from “Get texts & breakdown items”.', // text_interlinear_no_dict
+    ilFullscreen: 'Full screen', // text_interlinear_fullscreen
+    ilDownload: 'Get texts & breakdown items', // text_interlinear_download
+    ilCommons: 'Common (dictionaries)', // text_interlinear_commons
+    ilGet: (n) => `Download (${n})`, // text_interlinear_get
+    ilInstalled: 'Installed', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `Delete “${name}” from this device?`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `${n} breakdown item(s) built on it will be deleted too.`, // text_interlinear_delete_with
+    ilDeleted: 'Deleted', // text_interlinear_deleted
+    ilUpdate: 'Update available', // text_interlinear_update
+    ilNeedText: 'Select the original text too', // text_interlinear_need_text
+    ilListFailed: (msg) => `Could not load the list: ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `Downloaded ${n} file(s)`, // text_interlinear_done
+    ilFailed: (msg) => `Download failed: ${msg}`, // text_interlinear_failed
+    ilLoading: 'Loading the list…', // text_interlinear_loading
+    ilDownloading: (i, n) => `Downloading ${i}/${n}`, // text_interlinear_downloading
+    ilBack: 'Back to the Bible text',
+    ilNoVerse: 'No interlinear data for this verse',
+    ilStorage: 'Files can’t be stored at this address, so they can’t be downloaded (https only).',
     listFailed: 'Could not load the Bible list',
     downloading: 'Downloading...',
     missingVerse: '(None)',
@@ -752,6 +806,33 @@ ${names}`,
   // 일본어. 앱 values-ja의 문구를 그대로 쓰고(형광펜은 앱처럼 '線', 목록은 'マイライン'), 앱에 없는 웹 문구는 새로 옮겼다
   ja: {
     listLoading: '一覧を読み込み中…',
+    ilMenu: '原語分解', // menu_interlinear
+    ilText: '原文の選択', // menu_interlinear_text
+    ilLayers: '分解項目の選択', // menu_interlinear_layers
+    ilMoveUp: '上へ', // interlinear_move_up
+    ilMoveDown: '下へ', // interlinear_move_down
+    ilParallel: '併記する訳', // menu_interlinear_parallel
+    ilEmpty: '原語分解のデータがまだありません。ここをタップして取得してください。', // text_interlinear_empty
+    ilNoMemo: 'この節は本文画面と節番号が異なるため、ここではメモを書けません。', // text_interlinear_no_memo
+    ilNoDict: '辞書がありません。「原文と分解項目を取得」から取得してください。', // text_interlinear_no_dict
+    ilFullscreen: '全画面', // text_interlinear_fullscreen
+    ilDownload: '原文と分解項目を取得', // text_interlinear_download
+    ilCommons: '共通（辞書）', // text_interlinear_commons
+    ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
+    ilInstalled: 'インストール済み', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `この端末から「${name}」を削除しますか？`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `これに基づく分解項目 ${n} 件も一緒に削除されます。`, // text_interlinear_delete_with
+    ilDeleted: '削除しました', // text_interlinear_deleted
+    ilUpdate: '更新あり', // text_interlinear_update
+    ilNeedText: '原文も一緒に選んでください', // text_interlinear_need_text
+    ilListFailed: (msg) => `一覧を取得できませんでした: ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `${n}件をダウンロードしました`, // text_interlinear_done
+    ilFailed: (msg) => `ダウンロードに失敗しました: ${msg}`, // text_interlinear_failed
+    ilLoading: '一覧を読み込み中…', // text_interlinear_loading
+    ilDownloading: (i, n) => `ダウンロード中 ${i}/${n}`, // text_interlinear_downloading
+    ilBack: '本文に戻る',
+    ilNoVerse: 'この節の原文分解データがありません',
+    ilStorage: 'このアドレスではファイルを保存できないためダウンロードできません（https のみ）。',
     listFailed: '聖書の一覧を読み込めませんでした',
     downloading: 'ダウンロード中…', // text_downloading
     missingVerse: '(なし)', // text_not_exist_verses
@@ -1127,6 +1208,33 @@ ${names}`,
   // 간체(zh-CN)는 이 블록에서 OpenCC t2s로 만든다
   zh: {
     listLoading: '正在載入清單…',
+    ilMenu: '原文分解', // menu_interlinear
+    ilText: '選擇原文', // menu_interlinear_text
+    ilLayers: '選擇分解項目', // menu_interlinear_layers
+    ilMoveUp: '上移', // interlinear_move_up
+    ilMoveDown: '下移', // interlinear_move_down
+    ilParallel: '並列譯本', // menu_interlinear_parallel
+    ilEmpty: '尚無原文分解資料。點此下載。', // text_interlinear_empty
+    ilNoMemo: '此經節的節號與閱讀畫面不同，無法在此寫備忘。', // text_interlinear_no_memo
+    ilNoDict: '尚未安裝字典。請從「下載原文與分解項目」下載。', // text_interlinear_no_dict
+    ilFullscreen: '全螢幕', // text_interlinear_fullscreen
+    ilDownload: '下載原文與分解項目', // text_interlinear_download
+    ilCommons: '共通（字典）', // text_interlinear_commons
+    ilGet: (n) => `下載（${n}）`, // text_interlinear_get
+    ilInstalled: '已安裝', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `要從此裝置刪除「${name}」嗎？`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `以此為基礎的 ${n} 個分解項目也會一併刪除。`, // text_interlinear_delete_with
+    ilDeleted: '已刪除', // text_interlinear_deleted
+    ilUpdate: '有更新', // text_interlinear_update
+    ilNeedText: '請一併選擇原文', // text_interlinear_need_text
+    ilListFailed: (msg) => `無法載入清單：${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `已下載 ${n} 個檔案`, // text_interlinear_done
+    ilFailed: (msg) => `下載失敗：${msg}`, // text_interlinear_failed
+    ilLoading: '正在載入清單…', // text_interlinear_loading
+    ilDownloading: (i, n) => `下載中 ${i}/${n}`, // text_interlinear_downloading
+    ilBack: '回到經文',
+    ilNoVerse: '這節沒有原文分解資料',
+    ilStorage: '這個網址無法保存檔案，所以不能下載（僅限 https）。',
     listFailed: '無法載入聖經清單',
     downloading: '下載中……', // text_downloading
     missingVerse: '（沒有）', // text_not_exist_verses
@@ -1502,6 +1610,33 @@ ${names}`,
   // 번체를 고치면 여기도 같이 고친다
   'zh-CN': {
     listLoading: '正在载入清单…',
+    ilMenu: '原文分解', // menu_interlinear
+    ilText: '选择原文', // menu_interlinear_text
+    ilLayers: '选择分解项目', // menu_interlinear_layers
+    ilMoveUp: '上移', // interlinear_move_up
+    ilMoveDown: '下移', // interlinear_move_down
+    ilParallel: '并列译本', // menu_interlinear_parallel
+    ilEmpty: '尚无原文分解资料。点此下载。', // text_interlinear_empty
+    ilNoMemo: '此经节的节号与阅读画面不同，无法在此写备忘。', // text_interlinear_no_memo
+    ilNoDict: '尚未安装字典。请从“下载原文与分解项目”下载。', // text_interlinear_no_dict
+    ilFullscreen: '全屏', // text_interlinear_fullscreen
+    ilDownload: '下载原文与分解项目', // text_interlinear_download
+    ilCommons: '共通（字典）', // text_interlinear_commons
+    ilGet: (n) => `下载（${n}）`, // text_interlinear_get
+    ilInstalled: '已安装', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `要从此设备删除“${name}”吗？`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `以此为基础的 ${n} 个分解项目也会一并删除。`, // text_interlinear_delete_with
+    ilDeleted: '已删除', // text_interlinear_deleted
+    ilUpdate: '有更新', // text_interlinear_update
+    ilNeedText: '请一并选择原文', // text_interlinear_need_text
+    ilListFailed: (msg) => `无法加载列表：${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `已下载 ${n} 个文件`, // text_interlinear_done
+    ilFailed: (msg) => `下载失败：${msg}`, // text_interlinear_failed
+    ilLoading: '正在加载列表…', // text_interlinear_loading
+    ilDownloading: (i, n) => `下载中 ${i}/${n}`, // text_interlinear_downloading
+    ilBack: '回到经文',
+    ilNoVerse: '这节没有原文分解资料',
+    ilStorage: '这个网址无法保存文件，所以不能下载（仅限 https）。',
     listFailed: '无法载入圣经清单',
     downloading: '下载中……', // text_downloading
     missingVerse: '（没有）', // text_not_exist_verses
@@ -1876,6 +2011,33 @@ ${names}`,
   // 스페인어. 앱 values-es의 문구를 그대로 쓰고(앱처럼 tú), 앱에 없는 웹 문구는 새로 옮겼다
   es: {
     listLoading: 'Cargando la lista…',
+    ilMenu: 'Interlineal', // menu_interlinear
+    ilText: 'Texto original', // menu_interlinear_text
+    ilLayers: 'Elementos de análisis', // menu_interlinear_layers
+    ilMoveUp: 'Subir', // interlinear_move_up
+    ilMoveDown: 'Bajar', // interlinear_move_down
+    ilParallel: 'Versiones paralelas', // menu_interlinear_parallel
+    ilEmpty: 'Aún no hay datos interlineales. Toca aquí para descargarlos.', // text_interlinear_empty
+    ilNoMemo: 'Este versículo tiene una numeración distinta a la de la pantalla de lectura, así que no se puede escribir una nota aquí.', // text_interlinear_no_memo
+    ilNoDict: 'Diccionario no instalado. Descárgalo en “Descargar textos y elementos de análisis”.', // text_interlinear_no_dict
+    ilFullscreen: 'Pantalla completa', // text_interlinear_fullscreen
+    ilDownload: 'Descargar textos y elementos de análisis', // text_interlinear_download
+    ilCommons: 'Común (diccionarios)', // text_interlinear_commons
+    ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
+    ilInstalled: 'Instalado', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `¿Eliminar “${name}” de este dispositivo?`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `También se eliminarán ${n} elemento(s) de análisis basados en él.`, // text_interlinear_delete_with
+    ilDeleted: 'Eliminado', // text_interlinear_deleted
+    ilUpdate: 'Actualización disponible', // text_interlinear_update
+    ilNeedText: 'Descarga también el texto original', // text_interlinear_need_text
+    ilListFailed: (msg) => `No se pudo cargar la lista: ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `${n} archivo(s) descargado(s)`, // text_interlinear_done
+    ilFailed: (msg) => `Error de descarga: ${msg}`, // text_interlinear_failed
+    ilLoading: 'Cargando la lista…', // text_interlinear_loading
+    ilDownloading: (i, n) => `Descargando ${i}/${n}`, // text_interlinear_downloading
+    ilBack: 'Volver al texto bíblico',
+    ilNoVerse: 'No hay datos de análisis del texto original para este versículo',
+    ilStorage: 'En esta dirección no se pueden guardar archivos, así que no se pueden descargar (solo https).',
     listFailed: 'No se pudo cargar la lista de Biblias',
     downloading: 'Descargando...', // text_downloading
     missingVerse: '(Ninguno)', // text_not_exist_verses
@@ -2250,6 +2412,33 @@ ${names}`,
   // 포르투갈어(브라질). 앱 values-pt의 문구를 그대로 쓰고(앱처럼 você), 앱에 없는 웹 문구는 새로 옮겼다
   pt: {
     listLoading: 'Carregando a lista…',
+    ilMenu: 'Interlinear', // menu_interlinear
+    ilText: 'Texto original', // menu_interlinear_text
+    ilLayers: 'Itens de análise', // menu_interlinear_layers
+    ilMoveUp: 'Mover para cima', // interlinear_move_up
+    ilMoveDown: 'Mover para baixo', // interlinear_move_down
+    ilParallel: 'Versões paralelas', // menu_interlinear_parallel
+    ilEmpty: 'Ainda não há dados interlineares. Toque aqui para baixar.', // text_interlinear_empty
+    ilNoMemo: 'Este versículo tem numeração diferente da tela de leitura, por isso não é possível escrever uma nota aqui.', // text_interlinear_no_memo
+    ilNoDict: 'Dicionário não instalado. Baixe-o em “Baixar textos e itens de análise”.', // text_interlinear_no_dict
+    ilFullscreen: 'Tela cheia', // text_interlinear_fullscreen
+    ilDownload: 'Baixar textos e itens de análise', // text_interlinear_download
+    ilCommons: 'Comum (dicionários)', // text_interlinear_commons
+    ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
+    ilInstalled: 'Instalado', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `Excluir “${name}” deste dispositivo?`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `${n} item(ns) de análise baseado(s) nele também será(ão) excluído(s).`, // text_interlinear_delete_with
+    ilDeleted: 'Excluído', // text_interlinear_deleted
+    ilUpdate: 'Atualização disponível', // text_interlinear_update
+    ilNeedText: 'Baixe também o texto original', // text_interlinear_need_text
+    ilListFailed: (msg) => `Não foi possível carregar a lista: ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `${n} arquivo(s) baixado(s)`, // text_interlinear_done
+    ilFailed: (msg) => `Falha no download: ${msg}`, // text_interlinear_failed
+    ilLoading: 'Carregando a lista…', // text_interlinear_loading
+    ilDownloading: (i, n) => `Baixando ${i}/${n}`, // text_interlinear_downloading
+    ilBack: 'Voltar ao texto bíblico',
+    ilNoVerse: 'Não há dados de análise do texto original para este versículo',
+    ilStorage: 'Neste endereço não é possível guardar arquivos, então não dá para baixar (somente https).',
     listFailed: 'Não foi possível carregar a lista de Bíblias',
     downloading: 'Baixando...', // text_downloading
     missingVerse: '(Nenhum)', // text_not_exist_verses
@@ -2625,6 +2814,33 @@ ${names}`,
   // ? ! : 앞은 프랑스어 띄어쓰기대로 줄바꿈 없는 공백( )이라 그 앞에서 줄이 끊기지 않는다. 존댓말(vous)
   fr: {
     listLoading: 'Chargement de la liste…',
+    ilMenu: 'Interlinéaire', // menu_interlinear
+    ilText: 'Texte original', // menu_interlinear_text
+    ilLayers: 'Éléments d’analyse', // menu_interlinear_layers
+    ilMoveUp: 'Monter', // interlinear_move_up
+    ilMoveDown: 'Descendre', // interlinear_move_down
+    ilParallel: 'Versions parallèles', // menu_interlinear_parallel
+    ilEmpty: 'Aucune donnée interlinéaire pour le moment. Touchez ici pour la télécharger.', // text_interlinear_empty
+    ilNoMemo: 'Ce verset est numéroté différemment de l’écran de lecture ; impossible d’y écrire un mémo ici.', // text_interlinear_no_memo
+    ilNoDict: 'Dictionnaire non installé. Téléchargez-le dans « Télécharger textes et éléments d’analyse ».', // text_interlinear_no_dict
+    ilFullscreen: 'Plein écran', // text_interlinear_fullscreen
+    ilDownload: 'Télécharger textes et éléments d’analyse', // text_interlinear_download
+    ilCommons: 'Commun (dictionnaires)', // text_interlinear_commons
+    ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
+    ilInstalled: 'Installé', // text_interlinear_installed
+    ilDeleteConfirm: (name) => `Supprimer « ${name} » de cet appareil ?`, // text_interlinear_delete_confirm
+    ilDeleteWith: (n) => `${n} élément(s) d’analyse basé(s) dessus sera/seront aussi supprimé(s).`, // text_interlinear_delete_with
+    ilDeleted: 'Supprimé', // text_interlinear_deleted
+    ilUpdate: 'Mise à jour disponible', // text_interlinear_update
+    ilNeedText: 'Sélectionnez aussi le texte original', // text_interlinear_need_text
+    ilListFailed: (msg) => `Impossible de charger la liste : ${msg}`, // text_interlinear_list_failed
+    ilDone: (n) => `${n} fichier(s) téléchargé(s)`, // text_interlinear_done
+    ilFailed: (msg) => `Échec du téléchargement : ${msg}`, // text_interlinear_failed
+    ilLoading: 'Chargement de la liste…', // text_interlinear_loading
+    ilDownloading: (i, n) => `Téléchargement ${i}/${n}`, // text_interlinear_downloading
+    ilBack: 'Retour au texte biblique',
+    ilNoVerse: 'Aucune donnée d’analyse du texte original pour ce verset',
+    ilStorage: 'Les fichiers ne peuvent pas être conservés à cette adresse, donc le téléchargement est impossible (https uniquement).',
     listFailed: 'Impossible de charger la liste des Bibles',
     downloading: 'Téléchargement...',
     missingVerse: '(Aucun)',
