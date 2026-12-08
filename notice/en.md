@@ -1,6 +1,6 @@
 <!-- 2026-12-08 -->
 
-## Version 7.8.0 has been released!
+## Version 7.8.1 has been released!
 
 - New Interlinear view (book list menu ≡): read the Greek NT and Hebrew OT word by word with Strong's numbers, pronunciations and Korean meanings (data downloads first)
 - Tap a word for the Strong's dictionary; choose and reorder items, show parallel translations and memos
