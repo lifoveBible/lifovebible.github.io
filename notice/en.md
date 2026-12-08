@@ -1,8 +1,11 @@
-<!-- 2026-12-04 -->
+<!-- 2026-12-08 -->
 
-## Version 7.7.2 has been released!
+## Version 7.8.0 has been released!
 
-Please check Whats's New!
+- New Interlinear view (book list menu ≡): read the Greek NT and Hebrew OT word by word with Strong's numbers, pronunciations and Korean meanings (data downloads first)
+- Tap a word for the Strong's dictionary; choose and reorder items, show parallel translations and memos
+- Long-press a New Testament verse in the reading screen and choose Interlinear to see its original text in a popup
+- Pronunciations and Korean meanings were made by rules and AI, not reviewed by people, and may contain errors
 
 ## New commentaries and cross-references
 
@@ -67,7 +70,7 @@ The text is the Westminster Leningrad Codex (WLC), which is in the public domain
 
 **Strong's dictionaries (English and Korean)**
 
-*Strong's Greek Dictionary* (James Strong, 1890) and *A Concise Dictionary of the Words in the Hebrew Bible* (James Strong, 1894). The originals are in the public domain; the edition used is the JSON edition by Open Scriptures, licensed under [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/). The Korean dictionary is a translation made for Lifove Bible and is distributed under the same CC BY-SA license. The original authors do not necessarily endorse the translation.
+_Strong's Greek Dictionary_ (James Strong, 1890) and _A Concise Dictionary of the Words in the Hebrew Bible_ (James Strong, 1894). The originals are in the public domain; the edition used is the JSON edition by Open Scriptures, licensed under [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/). The Korean dictionary is a translation made for Lifove Bible and is distributed under the same CC BY-SA license. The original authors do not necessarily endorse the translation.
 
 **KJV verse-number mapping**
 

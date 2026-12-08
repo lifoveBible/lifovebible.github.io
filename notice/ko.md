@@ -1,13 +1,11 @@
-<!-- 2026-12-06 -->
+<!-- 2026-12-08 -->
 
-## 7.7.2 버전이 릴리즈 됐습니다.
+## 7.8.0 버전이 릴리즈 됐습니다.
 
-- 음성(TTS) 읽기가 음성 파일을 만들지 않고 바로 시작되며, 막대에 읽는 절 수가 표시됨(이전 방식은 설정에서 선택)
-- 음성 읽기 중 알림음이 나면 소리를 줄이지 않고 잠깐 멈췄다가 이어서 재생
-- 읽는 절 표시 방식 선택: 번호 형광펜 모양, 절 전체 배경색, 표시 안 함
-- 본문 색 테마 7종과 새 '테마와 글자' 설정 화면
-- 상태바와 내비게이션 바가 테마 배경색과 같은 색으로 바뀜
-- 메모 모드: 메뉴(≡)에서 켜면 메모가 보이고 절을 짧게 눌러 바로 메모 작성
+- 새 기능 '원문분해보기': 책 목록 메뉴(≡)에서 열면 헬라어 신약·히브리어 구약을 단어마다 스트롱 번호, 한글·로마자 발음, 한국어 문맥 뜻과 함께 볼 수 있음(처음엔 자료 받기 필요)
+- 단어를 누르면 스트롱 사전이 열리고, 보이는 항목 선택·순서 변경, 병행 역본 표시, 메모 보이기/숨기기 가능
+- 본문에서 신약 절을 길게 눌러 '원문분해보기'를 고르면 그 절의 원문을 팝업으로 볼 수 있음
+- 발음과 한국어 문맥 뜻은 규칙과 AI로 만들어 사람이 검수하지 않았으니 틀린 곳이 있을 수 있음
 
 ## 성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.
 
@@ -84,7 +82,7 @@ Statistical Restoration Greek New Testament(StatResGNT), edited by Alan Bunning,
 
 **스트롱 사전 (영어·한국어)**
 
-James Strong의 *Strong's Greek Dictionary*(1890)와 *A Concise Dictionary of the Words in the Hebrew Bible*(1894)입니다. 원전은 퍼블릭 도메인이며, 사용한 것은 Open Scriptures의 JSON판으로 [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/) 라이선스입니다. 한국어 사전은 이를 Lifove Bible에서 번역한 것이며 같은 CC BY-SA로 배포합니다. 번역은 원 저작자가 보증한 것이 아닙니다.
+James Strong의 _Strong's Greek Dictionary_(1890)와 _A Concise Dictionary of the Words in the Hebrew Bible_(1894)입니다. 원전은 퍼블릭 도메인이며, 사용한 것은 Open Scriptures의 JSON판으로 [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/) 라이선스입니다. 한국어 사전은 이를 Lifove Bible에서 번역한 것이며 같은 CC BY-SA로 배포합니다. 번역은 원 저작자가 보증한 것이 아닙니다.
 
 **KJV 절 번호 대응표**
 
