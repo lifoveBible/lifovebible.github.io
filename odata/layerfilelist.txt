@@ -1,5 +1,6 @@
 grcstat/grcstat.lla,624750,e8d18bedab7a711abf65968211d76afc,text,grcstat,,0,grc,Greek NT (StatResGNT),,en=Greek NT (StatResGNT)|ko=헬라어 신약(StatResGNT)
 grcstat/grcstat_gloss_ko.lla,536746,bb8f69d3d2a8763f6e5364f365acdbb4,gloss,grcstat_gloss_ko,grcstat,1,ko,Korean contextual meanings,,en=Korean contextual meanings|ko=한국어 문맥 뜻
+grcstat/grcstat_morph.lla,291279,1ba5055b876e2127ade5f47aba338a4b,morph,grcstat_morph,grcstat,1,und,Grammar codes (TAGNT),morphg_en morphg_ko,en=Grammar codes (TAGNT)|ko=문법 코드(TAGNT)
 grcstat/grcstat_pron_en.lla,435998,ae51f5265cbef110994cafe8787d16d5,pron,grcstat_pron_en,grcstat,1,en,Transliteration (rules),,en=Transliteration (rules)|ko=로마자 음역(규칙 변환)
 grcstat/grcstat_pron_ko.lla,524963,df09cad86473fc2bef4dc42a0b39ddee,pron,grcstat_pron_ko,grcstat,1,ko,Korean pronunciation (rules),,en=Korean pronunciation (rules)|ko=한글 발음(규칙 변환)
 grcstat/grcstat_strongs.lla,288264,0fcfcd703d952daea10acdc0c977a2a6,strongs,grcstat_strongs,grcstat,1,und,Strong's numbers (StatResGNT),strongsg strongsg_en strongsg_ko,en=Strong's numbers (StatResGNT)|ko=스트롱 번호(StatResGNT)
@@ -8,6 +9,8 @@ hbowlc/hbowlc_morph.lla,753776,b09598ca1950d4bd2cdbdd4932b48829,morph,hbowlc_mor
 hbowlc/hbowlc_pron_en.lla,1232051,23b36a5839dac13c24f1ed2fec4b8819,pron,hbowlc_pron_en,hbowlc,1,en,Transliteration (rules),,en=Transliteration (rules)|ko=로마자 음역(규칙 변환)
 hbowlc/hbowlc_pron_ko.lla,1334263,c15747dabe969ef23105034bdd60d2a0,pron,hbowlc_pron_ko,hbowlc,1,ko,Korean pronunciation (rules),,en=Korean pronunciation (rules)|ko=한글 발음(규칙 변환)
 hbowlc/hbowlc_strongs.lla,736256,6c6990ad5bb09141f8c34216359e97d1,strongs,hbowlc_strongs,hbowlc,1,und,Strong's numbers (OSHB),strongsh strongsh_en strongsh_ko,en=Strong's numbers (OSHB)|ko=스트롱 번호(OSHB)
+commons/morphg_en.lla,8466,9015e3af754c268600aeb3c3ef5c20e6,dict,morphg_en,,0,en,Greek grammar codes (English),,en=Greek grammar codes (English)|ko=헬라어 문법 코드 풀이(영어)
+commons/morphg_ko.lla,8462,c1bb5013002f76d3b97ad826855fe30b,dict,morphg_ko,,0,ko,Greek grammar codes (Korean),,en=Greek grammar codes (Korean)|ko=헬라어 문법 코드 풀이
 commons/morphh_en.lla,7177,630c83eba18ce390109c61e847b7f12c,dict,morphh_en,,0,en,Hebrew grammar codes (English),,en=Hebrew grammar codes (English)|ko=히브리어 문법 코드 풀이(영어)
 commons/morphh_ko.lla,7620,f066839d7a2c4f796d34eb4991a54d63,dict,morphh_ko,,0,ko,Hebrew grammar codes (Korean),,en=Hebrew grammar codes (Korean)|ko=히브리어 문법 코드 풀이
 commons/strongsg.lla,52920,d914b8169f7d7ad518ed1e782309938d,dict,strongsg,,0,und,Strong's Greek (common),,en=Strong's Greek (common)|ko=스트롱 헬라어(공통)
