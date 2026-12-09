@@ -878,15 +878,19 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 .il-par-line b { color: var(--page-muted); font-weight: 600; }
 #verses.il .memo { padding: 0 0.2em; }
 #verses .memo-rtl { text-align: right; } /* 병행 역본(.il-par-rtl)과 같이 정렬만 */
-/* 히브리어 줄: 단어 칸(왼쪽)과 번호 칸(오른쪽)의 2칸 격자. 번역문·메모는 단어 칸 아래에 놓아
-   번호 칸 밑은 늘 비고 글이 히브리어 줄과 같은 폭에 맞는다. .il-flow는 display: contents로 풀어
-   번호·단어를 격자 칸에 바로 놓는다(dir=rtl은 상속되어 단어 흐름은 그대로). 번호 폭이 절마다 달라도 칸이 알아서 맞는다 */
-#verses.il li.il-rtl { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.7em; }
-#verses.il li.il-rtl > .il-flow { display: contents; }
-#verses.il li.il-rtl .il-words { grid-column: 1; grid-row: 1; }
-#verses.il li.il-rtl .il-num { grid-column: 2; grid-row: 1; }
-#verses.il li.il-rtl > .il-par { grid-column: 1; grid-row: 2; }
-#verses.il li.il-rtl > .memo { grid-column: 1; grid-row: 3; } /* 번역문과 겹치지 않게 그 아래 줄 */
+/* 원문 줄은 번호 칸과 단어 칸의 2칸 격자. 번역문·메모는 단어 칸 아래에 놓아 번호 칸 밑은 늘 비고
+   글이 원문 줄과 같은 폭에 맞는다. .il-flow는 display: contents로 풀어 번호·단어를 격자 칸에 바로 놓는다
+   (dir=rtl은 상속되어 단어 흐름은 그대로). 번호 폭이 절마다 달라도 칸이 알아서 맞는다.
+   그리스어 등 왼쪽→오른쪽은 번호가 1열(왼쪽), 히브리어(.il-rtl)는 번호가 2열(오른쪽)이라 칸 순서만 거꾸로다 */
+#verses.il li.il-verse { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7em; }
+#verses.il li.il-rtl { grid-template-columns: minmax(0, 1fr) auto; }
+#verses.il li.il-verse > .il-flow { display: contents; }
+#verses.il li.il-verse .il-num { grid-column: 1; grid-row: 1; }
+#verses.il li.il-verse .il-words { grid-column: 2; grid-row: 1; }
+#verses.il li.il-verse > .il-par { grid-column: 2; grid-row: 2; }
+#verses.il li.il-verse > .memo { grid-column: 2; grid-row: 3; } /* 번역문과 겹치지 않게 그 아래 줄 */
+#verses.il li.il-rtl .il-num { grid-column: 2; }
+#verses.il li.il-rtl .il-words, #verses.il li.il-rtl > .il-par, #verses.il li.il-rtl > .memo { grid-column: 1; }
 /* 팝업·사전·고르기 창 */
 .il-popup-flow { padding: 0.4em 0.2em; font-size: var(--verse-size); }
 .il-ref { color: var(--page-muted); font-size: 0.8rem; padding-top: 0.4em; }
