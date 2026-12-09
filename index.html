@@ -125,11 +125,14 @@ h1 em { font-style: normal; color: var(--red); }
 }
 /* real app screenshots, shown one after another */
 .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone img + img { opacity: 0; animation: shot2 15s infinite; }
-.phone img + img + img { animation-name: shot3; }
-@keyframes shot2 { 0%, 30% { opacity: 0; } 33%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
-@keyframes shot3 { 0%, 63% { opacity: 0; } 66%, 97% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .phone img + img { animation: none; } }
+.phone img { opacity: 0; animation: shot 36s infinite; }
+.phone img:nth-child(2) { animation-delay: 6s; }
+.phone img:nth-child(3) { animation-delay: 12s; }
+.phone img:nth-child(4) { animation-delay: 18s; }
+.phone img:nth-child(5) { animation-delay: 24s; }
+.phone img:nth-child(6) { animation-delay: 30s; }
+@keyframes shot { 0% { opacity: 0; } 1.5%, 16% { opacity: 1; } 17.5%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .phone img { animation: none; } .phone img:first-child { opacity: 1; } }
 
 /* sections */
 section { padding: 64px 0; }
@@ -310,6 +313,9 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
         <img src="img/android-parallel.webp" alt="" width="648" height="1268">
         <img src="img/web-highlight.webp" alt="" width="648" height="1268">
         <img src="img/android-stats.webp" alt="" width="648" height="1268">
+        <img src="img/android-interlinear1.webp" alt="" width="648" height="1268">
+        <img src="img/android-interlinear2.webp" alt="" width="648" height="1268">
+        <img src="img/android-interlinear3.webp" alt="" width="648" height="1268">
       </div>
     </div>
   </div>
