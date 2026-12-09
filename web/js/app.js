@@ -1043,9 +1043,9 @@ function memoOptionIcon(i, on) {
   return svg;
 }
 
-// 입력판에서 바로 바꾸는 옵션은 둘뿐: 저장하면 다음 절로(0), 엔터를 누르면 저장(3). 건너뛰기·다음 장은 세부 설정이라
-// 메모책 고치기 창에서만(앱 PANEL_OPTIONS. 제목 줄이 붐비고 헷갈려서 앱도 줄였다)
-const PANEL_OPTIONS = [0, 3];
+// 입력판에서 바로 바꾸는 옵션: 저장하면 다음 절로(0), 장 끝에서 다음 장으로(2), 엔터를 누르면 저장(3).
+// 앱 PANEL_OPTIONS는 0·3뿐이지만(제목 줄이 붐벼서) 웹은 사용자 요청으로 2를 더했다. 건너뛰기(1)는 메모책 고치기 창에서만
+const PANEL_OPTIONS = [0, 2, 3];
 
 /** 입력판의 아이콘 모양과 엔터 방식을 지금 옵션에 맞춘다(앱 bindOptions, applyEnter) */
 function showMemoOptions() {
@@ -1055,6 +1055,8 @@ function showMemoOptions() {
     btn.replaceChildren(memoOptionIcon(i, on));
     btn.setAttribute('aria-pressed', String(on));
     label(btn, S.memoOptions[i]);
+    // 다음 장은 연속 입력이 켜져 있어야 뜻이 있다(고치기 창과 같다. 값은 그대로 남는다)
+    if (i === 2) btn.disabled = !memoAt.opts.continuous;
   }
   // 엔터 저장이면 폰 키보드의 엔터 자리에 다음(연속 입력)·완료가 오게. 글 칸은 여러 줄 그대로(긴 글은 줄을 넘겨 보인다)
   if (memoAt.opts.enterSaves) $memoText.enterKeyHint = memoAt.opts.continuous ? 'next' : 'done';

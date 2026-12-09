@@ -82,9 +82,10 @@
     <div class="memo-head">
       <!-- 메모책이 둘 이상이면 "참조 · 메모책 ▾"로 보이고 눌러서 바꾼다(앱 MemoPanel.bind). 하나뿐이면 꺼 두어 글자처럼 -->
       <button id="memoTitle" type="button" class="book-pick" disabled></button>
-      <!-- 입력 방식 아이콘: 저장하면 다음 절로, 엔터를 누르면 저장. 굵으면 켜짐, 눌러서 바로 바꾼다(앱 PANEL_OPTIONS).
-           건너뛰기·장 끝에서 다음 장은 세부 설정이라 메모책 고치기 창에서만(앱과 같다) -->
+      <!-- 입력 방식 아이콘: 저장하면 다음 절로, 장 끝에서 다음 장으로(웹만. 사용자 요청), 엔터를 누르면 저장.
+           굵으면 켜짐, 눌러서 바로 바꾼다(앱 PANEL_OPTIONS). 건너뛰기는 메모책 고치기 창에서만 -->
       <button id="memoOpt0" type="button" class="memo-opt icon" aria-pressed="false"></button>
+      <button id="memoOpt2" type="button" class="memo-opt icon" aria-pressed="false"></button>
       <button id="memoOpt3" type="button" class="memo-opt icon" aria-pressed="false"></button>
     </div>
     <textarea id="memoText" rows="3"></textarea>
