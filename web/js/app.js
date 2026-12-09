@@ -845,7 +845,7 @@ $('memoAskCancel').textContent = S.cancel;
 
 // 메모 모드(앱 7.7.2 Util.gMemoMode): 켜면 메모를 늘 보이고 절을 누르면 바로 그 절의 입력판이 열린다.
 // 설정에 저장하지 않는다(새로고침하면 꺼짐): 메모창이 뜨는 걸 잊은 채 읽는 일을 막으려고. 앱은 뒤로 가기로 본문을 나갈 때 꺼진다
-let memoMode = false;
+let memoMode = prefs.memoMode === true; // 설정으로 남겨 새로 열어도 유지한다
 const memoShown = () => memoMode || prefs.memoShown !== false;
 
 /** 메모책 목록을 다시 읽고 지금 메모책을 맞춘다. 고른 메모책이 없어졌으면 기본으로(앱 MemoBookList.current) */
@@ -956,6 +956,8 @@ function toggleMemos() {
 /** 메모 모드 켜기/끄기. 켜면 고른 절을 풀고(절 하나를 눌러 메모를 여는 방식이라) 메모를 보인다. 끄면 설정대로 */
 function toggleMemoMode() {
   memoMode = !memoMode;
+  prefs.memoMode = memoMode;
+  savePrefs();
   if (memoMode) clearSelection();
   paintMemos();
   showToast(memoMode ? S.memoModeOnToast : S.memoModeOffToast);
