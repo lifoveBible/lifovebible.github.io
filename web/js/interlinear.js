@@ -335,7 +335,7 @@ export function createInterlinear(ctx) {
     const rtl = il.text.meta.dir === 'rtl';
     const lang = langAttr(il.text.meta);
     const items = verses.map((verse) => {
-      const li = el('li', 'il-verse');
+      const li = el('li', rtl ? 'il-verse il-rtl' : 'il-verse');
       li.id = 'v' + verse.number;
       li.dataset.mv = memoVerses.get(verse.number);
       li.append(flowOf(verse, rtl, rowsShown(verse, il.layers.length), lang));

@@ -931,7 +931,7 @@ function paintMemos() {
     if (text == null) continue;
     if (shownMode) {
       const m = document.createElement('div');
-      m.className = 'memo';
+      m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
       m.textContent = text; // 사용자 글도 textContent로만
       li.append(m);
     } else if (!il.on) { // 원문분해 줄은 단어 열이 길어 ★ 한 줄도 자리를 차지하므로 숨기면 ★도 없다(앱과 같다)
