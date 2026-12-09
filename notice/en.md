@@ -1,11 +1,11 @@
-<!-- 2026-12-08 -->
+<!-- 2026-12-10 -->
 
-## Version 7.8.1 has been released!
+## Version 7.8.2 has been released! Please update from the Play Store.
 
-- New Interlinear view (book list menu ≡): read the Greek NT and Hebrew OT word by word with Strong's numbers, pronunciations and Korean meanings (data downloads first)
-- Tap a word for the Strong's dictionary; choose and reorder items, show parallel translations and memos
-- Long-press a New Testament verse in the reading screen and choose Interlinear to see its original text in a popup
-- Pronunciations and Korean meanings were made by rules and AI, not reviewed by people, and may contain errors
+• Interlinear: pinch with two fingers to change the text size (shared with the reading screen)
+• The Strong's dictionary and the verse Interlinear window now open at the bottom without dimming the text. While open, tap another word or scroll the text
+• Interlinear: parallel versions and memos are right-aligned for Hebrew, and choosing layers again keeps your verse
+• Fixed rare crashes during search and when connecting the previous data folder
 
 ## New commentaries and cross-references
 
