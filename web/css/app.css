@@ -843,6 +843,7 @@ dialog.ask .ask-title { margin: 0 0 10px; font-size: 1.05rem; }
 .memo-head { display: flex; align-items: center; gap: 2px; }
 .memo-head #memoTitle { flex: 1; min-width: 0; }
 .memo-opt { flex: none; min-width: 32px; min-height: 32px; padding: 4px; border: 0; background: none; color: var(--fg); }
+.memo-opt:disabled { opacity: 0.35; }
 .opt-icon { width: 18px; height: 18px; display: block; flex: none; }
 .opt-icon.off { opacity: 0.6; }
 .mb-opts { display: flex; flex-direction: column; margin: -6px 0 12px; }
