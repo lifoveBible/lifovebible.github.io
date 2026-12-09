@@ -1043,9 +1043,9 @@ function memoOptionIcon(i, on) {
   return svg;
 }
 
-// 입력판에서 바로 바꾸는 옵션: 저장하면 다음 절로(0), 장 끝에서 다음 장으로(2), 엔터를 누르면 저장(3).
+// 입력판에서 바로 바꾸는 옵션: 저장하면 다음 절로(0), 엔터를 누르면 저장(3), 장 끝에서 다음 장으로(2).
 // 앱 PANEL_OPTIONS는 0·3뿐이지만(제목 줄이 붐벼서) 웹은 사용자 요청으로 2를 더했다. 건너뛰기(1)는 메모책 고치기 창에서만
-const PANEL_OPTIONS = [0, 2, 3];
+const PANEL_OPTIONS = [0, 3, 2]; // 화면 차례. 새 2를 맨 끝에 두어 기존 아이콘 자리가 밀리지 않게
 
 /** 입력판의 아이콘 모양과 엔터 방식을 지금 옵션에 맞춘다(앱 bindOptions, applyEnter) */
 function showMemoOptions() {
