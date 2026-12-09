@@ -864,8 +864,9 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 #ilEmpty[hidden] { display: none; }
 #verses.il li { display: block; padding: 0.35em 0.2em; border-bottom: 1px solid var(--line); cursor: default; }
 /* 단어마다 칸(윗줄 원문, 아래로 켠 층의 값). 칸 단위로 줄이 바뀌고 히브리어(dir=rtl)는 오른쪽에서 왼쪽으로 흐른다 */
-.il-flow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.1em 0.7em; word-break: normal; overflow-wrap: normal; }
-.il-num { color: var(--page-muted); font-size: 0.6em; padding-top: 0.55em; min-width: 1.6em; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.il-flow { display: flex; align-items: flex-start; gap: 0 0.7em; word-break: normal; overflow-wrap: normal; }
+.il-words { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.1em 0.7em; }
+.il-num { flex: none; color: var(--page-muted); font-size: 0.6em; padding-top: 0.55em; min-width: 1.6em; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .il-w { display: inline-flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .il-w:hover .il-t { color: var(--accent); }
 .il-t { line-height: 1.35; white-space: nowrap; }

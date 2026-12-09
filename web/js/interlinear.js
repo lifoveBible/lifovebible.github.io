@@ -222,7 +222,9 @@ export function createInterlinear(ctx) {
     if (lang) flow.lang = lang;
     const num = el('span', 'il-num', verse.number);
     num.title = S.memoVerse; // 번호를 누르면 메모(앱은 절 길게 누르기)
-    flow.append(num);
+    // 단어는 번호 옆 별도 칸에 담는다. 번호와 단어가 한 flex-wrap 줄이면 긴 절이 넘칠 때 둘째 줄이 번호 밑에서 시작했다
+    const words = el('div', 'il-words');
+    flow.append(num, words);
     verse.words.forEach((w, i) => {
       const cell = el('span', 'il-w');
       cell.dataset.i = i;
@@ -230,7 +232,7 @@ export function createInterlinear(ctx) {
       w.values.forEach((v, k) => {
         if (rowShown[k]) cell.append(el('span', 'il-s', v ?? '​'));
       });
-      flow.append(cell);
+      words.append(cell);
     });
     return flow;
   }
@@ -660,6 +662,12 @@ export function createInterlinear(ctx) {
       radio.addEventListener('change', () => {
         $('ilBox').close();
         put('text', m.id);
+        // 지금 보는 책이 고른 원문에 없으면 그 원문의 첫 책으로 옮긴다. 안 옮기면 loadData의 hasBook이
+        // 고른 원문을 건너뛰고 구약 원문으로 되돌려, 신약 원문을 고를 수 없었다
+        if (m.books.length && !m.books.some((b) => b.n === il.book)) {
+          il.book = m.books[0].n;
+          il.chapter = 1;
+        }
         render();
       });
       label.append(radio, ' ', displayName(m, tag));
