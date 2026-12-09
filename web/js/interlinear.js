@@ -341,7 +341,7 @@ export function createInterlinear(ctx) {
       li.append(flowOf(verse, rtl, rowsShown(verse, il.layers.length), lang));
       const par = parallel.get(verse.number);
       if (par) {
-        const box = el('div', 'il-par');
+        const box = el('div', rtl ? 'il-par il-par-rtl' : 'il-par');
         for (const p of par) {
           const line = el('div', 'il-par-line');
           if (p.lang) line.lang = p.lang;

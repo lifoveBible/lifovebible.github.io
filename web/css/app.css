@@ -873,6 +873,8 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 .il-s { font-size: 0.7em; line-height: 1.35; color: var(--page-muted); white-space: nowrap; }
 /* 병행 역본: 원문 단어 열 아래에 그 절의 번역문 */
 .il-par { margin-top: 0.15em; padding: 0 0.2em; }
+/* 원문이 히브리어(rtl)면 번역문도 오른쪽에 붙인다. dir은 바꾸지 않고(한글·영어 문장부호가 뒤집힌다) 정렬만 */
+.il-par-rtl { text-align: right; }
 .il-par-line b { color: var(--page-muted); font-weight: 600; }
 #verses.il .memo { padding: 0 0.2em; }
 /* 팝업·사전·고르기 창 */
