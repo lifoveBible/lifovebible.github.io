@@ -1,11 +1,11 @@
-<!-- 2026-12-10 -->
+<!-- 2026-12-11 -->
 
-## Version 7.8.2 has been released! Please update from the Play Store.
+## Version 7.8.3 has been released! Please update from the Play Store.
 
-• Interlinear: pinch with two fingers to change the text size (shared with the reading screen)
-• The Strong's dictionary and the verse Interlinear window now open at the bottom without dimming the text. While open, tap another word or scroll the text
-• Interlinear: parallel versions and memos are right-aligned for Hebrew, and choosing layers again keeps your verse
-• Fixed rare crashes during search and when connecting the previous data folder
+• The reading screen shows new notices and available data updates in a popup. Data updates are checked weekly, including interlinear data
+• Fixed downloading Bible data, notices and help on Android 7.0 and earlier (server certificate error)
+• The interlinear popup has less empty space, and the dictionary window closes with an ✕ on its top line
+• The interlinear popup closes by itself when you move to another chapter
 
 ## New commentaries and cross-references
 
