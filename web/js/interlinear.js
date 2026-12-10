@@ -875,7 +875,7 @@ export function createInterlinear(ctx) {
       try {
         await downloadLla(todo[i], (got, total) => {
           $('ilDlStatus').textContent = S.ilDownloading(i + 1, todo.length) + ` · ${Math.floor((got / total) * 100)}%`;
-        });
+        }, { update: installed.has(todo[i].id) }); // 받아 둔 층을 다시 받으면 업데이트(집계 web-update)
         done++;
       } catch (e) {
         error = entryName(todo[i], tag) + ': ' + e.message;

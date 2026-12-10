@@ -9,7 +9,7 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName } from './lfaStore.js';
+import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, outdatedUrls, parseUpdateList } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
 import { detectPlatform, isStandalone } from './platform.js';
@@ -140,6 +140,9 @@ let cacheOk = true; // 받아 둘 수 있는 주소인가(Cache Storage)
 // 역본 순서·색(ver_setting, 동기화로 받은 앱 설정): 코드 → { index, color }. 비었으면 웹의 예전 순서(고른 순서, 언어 묶음)
 let verOrder = new Map();
 let listOld = false; // 서버 목록을 새로 받지 못해 전에 받은 목록을 쓰는 중
+let serverMd5 = new Map(); // 서버 updatelist.txt: 파일 이름(소문자) → MD5
+let outdatedSet = new Set(); // 업데이트가 있는 보관본 주소(성경다운로드 창에 '업데이트 있음')
+let updateCheck = null; // 업데이트 확인 중이면 그 Promise(창을 열 때 기다린다)
 const opened = new Map(); // url → LfaFile. 지금 고른 역본만 메모리에 둔다
 const opening = new Map(); // url → Promise<LfaFile>. 받는 중(같은 파일을 두 번 받지 않게)
 const downloads = new Map(); // url → {name, got, total}. 받는 중 진행률 표시
@@ -279,10 +282,31 @@ async function loadVersionList() {
   await refreshCached();
   // 고른 역본을 목록 기준으로 고친다(서버에서 주소·이름이 바뀌었을 수 있다). 목록에서 빠진 것은 뺀다
   syncPrefsVersions();
+  // 업데이트 확인은 기다리지 않는다(본문 보기를 늦추지 않게). 오프라인 목록이면 하지 않는다
+  if (!old && list.length) updateCheck = checkUpdates();
 }
 
 async function refreshCached() {
   cachedSet = await cachedUrls();
+}
+
+/**
+ * 받아 둔 역본 중 서버 파일이 바뀐 것을 찾는다(앱 7.7.3 UpdateList와 같은 비교: 파일 MD5 ↔ 서버 updatelist.txt).
+ * biblelist.txt의 크기 비교는 하지 않는다(MD5로 충분하고, 웹은 크기를 따로 적어 두지 않는다)
+ */
+async function checkUpdates() {
+  try {
+    const res = await fetch(DATA_ROOT + 'updatelist.txt', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    serverMd5 = parseUpdateList(await res.text());
+    await refreshOutdated();
+  } catch (e) {
+    console.warn('update check failed', e); // 못 받으면 업데이트 표시만 없다
+  }
+}
+
+async function refreshOutdated() {
+  outdatedSet = await outdatedUrls(serverMd5);
 }
 
 /**
@@ -3719,6 +3743,7 @@ async function openDownload(preselect = []) {
   $dlList.replaceChildren();
   $dlBox.showModal();
   await refreshCached();
+  await updateCheck; // 처음 한 번은 받아 둔 파일의 MD5를 계산한다(파일마다 수십 ms)
   drawDownload();
 }
 
@@ -3738,32 +3763,41 @@ function dlRow(v) {
     // 같은 코드의 파일을 직접 넣었다. 그 파일로 읽으므로 받지 않는다
     li.append(nameLabel(v), badgeEl(S.localBadge));
   } else if (cacheOk && isCached(v, cachedSet)) {
-    li.append(nameLabel(v), badgeEl(S.downloaded), deleteButton(v.name, async () => {
+    // 업데이트가 있으면 받지 않은 역본처럼 체크해서 다시 받는다
+    const upd = isCached(v, outdatedSet);
+    li.append(upd ? dlCheck(v) : nameLabel(v), badgeEl(upd ? S.dlUpdate : S.downloaded), deleteButton(v.name, async () => {
       if (!confirm(S.deleteConfirm(v.name))) return;
       await deleteLfa(v.url);
       opened.delete(v.url);
+      dlChecked.delete(v.code);
       await refreshCached();
+      await refreshOutdated();
       drawDownload();
       dropFromSelection(v.code);
     }));
   } else {
-    const lab = document.createElement('label');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = dlChecked.has(v.code) || !!dlRun?.codes.includes(v.code);
-    box.disabled = !!dlRun;
-    box.addEventListener('change', () => {
-      if (box.checked) dlChecked.add(v.code);
-      else dlChecked.delete(v.code);
-      updateDownloadFoot();
-    });
-    const name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = v.name;
-    lab.append(box, name);
-    li.append(lab);
+    li.append(dlCheck(v));
   }
   return li;
+}
+
+/** 받을 역본 체크 칸(받지 않은 역본, 업데이트가 있는 역본) */
+function dlCheck(v) {
+  const lab = document.createElement('label');
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.checked = dlChecked.has(v.code) || !!dlRun?.codes.includes(v.code);
+  box.disabled = !!dlRun;
+  box.addEventListener('change', () => {
+    if (box.checked) dlChecked.add(v.code);
+    else dlChecked.delete(v.code);
+    updateDownloadFoot();
+  });
+  const name = document.createElement('span');
+  name.className = 'name';
+  name.textContent = v.name;
+  lab.append(box, name);
+  return lab;
 }
 
 function updateDownloadFoot() {
@@ -3791,17 +3825,23 @@ async function runDownload() {
   dlChecked = new Set();
   dlResult = '';
   drawDownload();
+  let updated = false;
   for (const v of todo) {
     dlRun.now = { name: v.name, got: 0, total: 0 };
     updateDownloadFoot();
     try {
+      const update = isCached(v, outdatedSet);
       // 본문 화면이 같은 역본을 받는 중이면 그것을 기다린다(두 번 받지 않게)
-      if (opening.has(v.url)) await opening.get(v.url);
+      if (opening.has(v.url) && !update) await opening.get(v.url);
       else {
         await getLfa(v.url, (got, total) => {
           dlRun.now = { name: v.name, got, total };
           updateDownloadFoot();
-        });
+        }, { update });
+        if (update) {
+          opened.delete(v.url); // 메모리의 예전 본문을 버린다(다시 그릴 때 새 파일로 연다)
+          updated = true;
+        }
       }
     } catch (e) {
       console.warn('download failed', v.code, e);
@@ -3813,11 +3853,14 @@ async function runDownload() {
   dlRun = null;
   dlResult = failed.length ? S.downloadFailed(failed.join(', ')) : S.downloadDone;
   await refreshCached();
+  await refreshOutdated();
   if ($dlBox.open) drawDownload();
   // 읽을 역본이 없던 사람이면 받은 역본으로 바로 본다
   if (!prefs.versions.length) {
     syncPrefsVersions();
     render();
+  } else if (updated) {
+    render(); // 보고 있는 역본이 바뀌었을 수 있다
   }
 }
 
