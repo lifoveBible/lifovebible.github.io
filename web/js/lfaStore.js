@@ -4,22 +4,28 @@
 // Cache Storage는 https나 localhost에서만 있다. 없으면 보관 없이 받기만 한다.
 
 import { readBlobEntry } from './zip.js';
+import { md5 } from './md5.js';
 
 const CACHE_NAME = 'lfa-v1';
+// 받아 둔 파일의 MD5. 파일 이름(소문자) → MD5. 주소가 아니라 이름을 키로: pruneLfa가 주소만 옮겨도 그대로 맞게.
+// 서버 updatelist.txt와 비교해 업데이트를 찾는다(앱 UpdateList와 같은 비교). 지워져도 파일에서 다시 계산하면 된다
+const MD5_KEY = 'lifove.lfa.md5';
 
 /**
  * .lfa를 보관본에서 꺼내거나, 없으면 받아서 보관한다.
  * @param {string} url
  * @param {(got: number, total: number) => void} [onProgress] 받는 중일 때만 불린다
+ * @param {{update?: boolean}} [opt] update: 보관본이 있어도 서버에서 다시 받아 바꾼다(업데이트)
  * @returns {Promise<ArrayBuffer>}
  */
-export async function getLfa(url, onProgress) {
+export async function getLfa(url, onProgress, { update = false } = {}) {
   const cache = await openCache();
-  if (cache) {
+  if (cache && !update) {
     const hit = await cache.match(url);
     if (hit) return hit.arrayBuffer();
   }
-  const buf = await download(url, onProgress);
+  const buf = await download(update ? updateUrl(url) : url, onProgress, update);
+  setMd5(url, md5(buf));
   if (cache) {
     try {
       await cache.put(url, new Response(buf, { headers: { 'Content-Type': 'application/zip' } }));
@@ -60,6 +66,97 @@ export async function cachedBibleName(url) {
 export async function deleteLfa(url) {
   const cache = await openCache();
   if (cache) await cache.delete(url);
+  setMd5(url, null);
+}
+
+/**
+ * 업데이트로 받을 주소. 집계 Worker가 끝의 ?update=1을 보고 web-update로 센다(앱은 헤더 X-Lifove-Update를 쓰지만
+ * 브라우저에서 헤더를 붙이면 preflight가 따로 나간다). Worker는 원본에 경로만 넘기므로 받는 파일은 같다
+ */
+export function updateUrl(url) {
+  const u = new URL(url);
+  u.searchParams.set('update', '1');
+  return u.href;
+}
+
+/**
+ * 서버 MD5와 다른 보관본(업데이트할 것)의 주소들. 이 기능 전에 받아 둔 파일은 MD5를 처음 한 번 계산해 적어 둔다
+ * (2MB에 수십 ms). 서버 목록에 없는 파일은 비교하지 않는다
+ * @param {Map<string, string>} serverMd5 parseUpdateList 결과
+ * @returns {Promise<Set<string>>}
+ */
+export async function outdatedUrls(serverMd5) {
+  const cache = await openCache();
+  if (!cache || !serverMd5.size) return new Set();
+  const known = readMd5();
+  const entries = [];
+  for (const req of await cache.keys()) {
+    const name = fileName(req.url);
+    if (!serverMd5.has(baseName(name))) continue;
+    let h = known[name];
+    if (!h) {
+      try {
+        const res = await cache.match(req.url);
+        if (!res) continue;
+        h = md5(await res.arrayBuffer());
+        setMd5(req.url, h);
+      } catch (e) {
+        console.warn('md5 failed', req.url, e);
+        continue;
+      }
+    }
+    entries.push([req.url, h]);
+  }
+  return outdatedOf(entries, serverMd5);
+}
+
+/**
+ * 계산만(테스트 대상). entries: [보관 주소, 그 파일의 MD5]
+ * @returns {Set<string>} 서버 MD5가 있고 그것과 다른 주소
+ */
+export function outdatedOf(entries, serverMd5) {
+  const out = new Set();
+  for (const [url, h] of entries) {
+    const want = serverMd5.get(baseName(fileName(url)));
+    if (want && want !== h) out.add(url);
+  }
+  return out;
+}
+
+/**
+ * 서버 data/updatelist.txt: 한 줄에 "파일 이름(.lfa 뺀 것, 대소문자 그대로),MD5", CRLF(서버 tools/make-updatelist.py).
+ * 파일 이름은 소문자로 비교한다(korHKJV.lfa)
+ * @returns {Map<string, string>} 소문자 이름 → 소문자 MD5
+ */
+export function parseUpdateList(text) {
+  const out = new Map();
+  for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const m = /^([^,]+),([0-9a-fA-F]{32})\s*$/.exec(line.trim());
+    if (m) out.set(m[1].trim().toLowerCase(), m[2].toLowerCase());
+  }
+  return out;
+}
+
+const baseName = (name) => name.replace(/\.lfa$/, '');
+
+function readMd5() {
+  try {
+    return JSON.parse(localStorage.getItem(MD5_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+/** h가 null이면 지운다 */
+function setMd5(url, h) {
+  if (typeof localStorage === 'undefined') return;
+  const map = readMd5();
+  const name = fileName(url);
+  if (!name) return;
+  if (h) map[name] = h; else delete map[name];
+  try {
+    localStorage.setItem(MD5_KEY, JSON.stringify(map));
+  } catch { /* 못 적어도 읽기는 된다(다음에 다시 계산) */ }
 }
 
 /**
@@ -129,9 +226,12 @@ async function openCache() {
   }
 }
 
-/** 받으면서 진행률을 알린다. Content-Length가 없으면 total은 0 */
-async function download(url, onProgress) {
-  const res = await fetch(url);
+/**
+ * 받으면서 진행률을 알린다. Content-Length가 없으면 total은 0.
+ * fresh: 브라우저 HTTP 캐시를 쓰지 않는다(업데이트인데 예전 파일이 나오지 않게)
+ */
+async function download(url, onProgress, fresh = false) {
+  const res = await fetch(url, fresh ? { cache: 'no-store' } : undefined);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const total = Number(res.headers.get('Content-Length')) || 0;
   const reader = res.body.getReader();

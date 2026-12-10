@@ -23,6 +23,7 @@ const STRINGS = {
     ilDeleteWith: (n) => `이 원문에 얹은 분해 항목 ${n}개도 함께 삭제됩니다.`, // text_interlinear_delete_with
     ilDeleted: '삭제했습니다', // text_interlinear_deleted
     ilUpdate: '업데이트 있음', // text_interlinear_update
+    dlUpdate: '업데이트 있음', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: '원문을 함께 받아야 합니다', // text_interlinear_need_text
     ilListFailed: (msg) => `목록을 받지 못했습니다: ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `${n}개를 받았습니다`, // text_interlinear_done
@@ -424,6 +425,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     ilDeleteWith: (n) => `${n} breakdown item(s) built on it will be deleted too.`, // text_interlinear_delete_with
     ilDeleted: 'Deleted', // text_interlinear_deleted
     ilUpdate: 'Update available', // text_interlinear_update
+    dlUpdate: 'Update available', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: 'Select the original text too', // text_interlinear_need_text
     ilListFailed: (msg) => `Could not load the list: ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `Downloaded ${n} file(s)`, // text_interlinear_done
@@ -824,6 +826,7 @@ ${names}`,
     ilDeleteWith: (n) => `これに基づく分解項目 ${n} 件も一緒に削除されます。`, // text_interlinear_delete_with
     ilDeleted: '削除しました', // text_interlinear_deleted
     ilUpdate: '更新あり', // text_interlinear_update
+    dlUpdate: '更新あり', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: '原文も一緒に選んでください', // text_interlinear_need_text
     ilListFailed: (msg) => `一覧を取得できませんでした: ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `${n}件をダウンロードしました`, // text_interlinear_done
@@ -1226,6 +1229,7 @@ ${names}`,
     ilDeleteWith: (n) => `以此為基礎的 ${n} 個分解項目也會一併刪除。`, // text_interlinear_delete_with
     ilDeleted: '已刪除', // text_interlinear_deleted
     ilUpdate: '有更新', // text_interlinear_update
+    dlUpdate: '有更新', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: '請一併選擇原文', // text_interlinear_need_text
     ilListFailed: (msg) => `無法載入清單：${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `已下載 ${n} 個檔案`, // text_interlinear_done
@@ -1628,6 +1632,7 @@ ${names}`,
     ilDeleteWith: (n) => `以此为基础的 ${n} 个分解项目也会一并删除。`, // text_interlinear_delete_with
     ilDeleted: '已删除', // text_interlinear_deleted
     ilUpdate: '有更新', // text_interlinear_update
+    dlUpdate: '有更新', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: '请一并选择原文', // text_interlinear_need_text
     ilListFailed: (msg) => `无法加载列表：${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `已下载 ${n} 个文件`, // text_interlinear_done
@@ -2029,6 +2034,7 @@ ${names}`,
     ilDeleteWith: (n) => `También se eliminarán ${n} elemento(s) de análisis basados en él.`, // text_interlinear_delete_with
     ilDeleted: 'Eliminado', // text_interlinear_deleted
     ilUpdate: 'Actualización disponible', // text_interlinear_update
+    dlUpdate: 'Actualización disponible', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: 'Descarga también el texto original', // text_interlinear_need_text
     ilListFailed: (msg) => `No se pudo cargar la lista: ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `${n} archivo(s) descargado(s)`, // text_interlinear_done
@@ -2430,6 +2436,7 @@ ${names}`,
     ilDeleteWith: (n) => `${n} item(ns) de análise baseado(s) nele também será(ão) excluído(s).`, // text_interlinear_delete_with
     ilDeleted: 'Excluído', // text_interlinear_deleted
     ilUpdate: 'Atualização disponível', // text_interlinear_update
+    dlUpdate: 'Atualização disponível', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: 'Baixe também o texto original', // text_interlinear_need_text
     ilListFailed: (msg) => `Não foi possível carregar a lista: ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `${n} arquivo(s) baixado(s)`, // text_interlinear_done
@@ -2832,6 +2839,7 @@ ${names}`,
     ilDeleteWith: (n) => `${n} élément(s) d’analyse basé(s) dessus sera/seront aussi supprimé(s).`, // text_interlinear_delete_with
     ilDeleted: 'Supprimé', // text_interlinear_deleted
     ilUpdate: 'Mise à jour disponible', // text_interlinear_update
+    dlUpdate: 'Mise à jour disponible', // 성경다운로드의 받아 둔 역본 업데이트(원문분해 ilUpdate와 같은 문구)
     ilNeedText: 'Sélectionnez aussi le texte original', // text_interlinear_need_text
     ilListFailed: (msg) => `Impossible de charger la liste : ${msg}`, // text_interlinear_list_failed
     ilDone: (n) => `${n} fichier(s) téléchargé(s)`, // text_interlinear_done
