@@ -11,6 +11,7 @@ korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성
 kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko
 tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko
+korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN
