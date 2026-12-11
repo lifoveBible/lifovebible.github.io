@@ -15,3 +15,18 @@ The [web app](https://lifovebible.github.io/web) also syncs with the Android app
 ### The app icon has changed
 
 Starting with 7.5.2, the app icon is a book with a bookmark. The name is still Lifove Bible, so if you can't find it on your home screen, search for it by name.
+
+### Why don't the commentaries cover the whole Bible?
+
+Each commentary author covered a different range, and Lifove Bible only distributes material that is free of copyright concerns or used with permission. So the books covered differ from one commentary to the next. Here is what we offer now (you can get them from Download Bibles and Commentaries):
+
+- **Matthew Henry's Concise Commentary**: all 66 books. A condensed version of Matthew Henry's (1662-1714) large *Exposition* (1706-1721), with short, devotional explanations. The Korean edition was translated by AI and has not been reviewed by a person.
+- **Clarke's Commentary**: all 66 books. By the Methodist scholar Adam Clarke, published 1810-1826; strong on original-language words and historical background.
+- **Treasury of Scripture Knowledge**: all 66 books. A 19th-century collection of cross-references listed verse by verse. The Korean NKRV and KJV근본역 versions link the same references to Korean Bibles.
+- **Geneva Bible Notes (1599)**: 63 books (no notes for Judges, Jonah, Philemon). The short marginal notes added by the Reformers to the 1560 Geneva Bible, in the 1599 edition. The Korean edition is an AI translation and has not been reviewed.
+- **Calvin's Commentaries**: 48 books. John Calvin's (1509-1564) expositions in a 19th-century English translation. Books Calvin did not comment on (Judges to Esther, Job, Proverbs, Ecclesiastes, Song of Songs, 2-3 John, Revelation) are absent, and Isaiah 49 onward, Ezekiel 22 onward, Jeremiah 52 and Psalms 53, 70 and 108 are missing from the source.
+- **Barnes' Notes (NT)**: the 27 New Testament books. By the American Presbyterian pastor Albert Barnes, published 1832-1851; known for plain language.
+- **Robertson's Word Pictures in the New Testament**: the 27 New Testament books. Greek word studies by A. T. Robertson, published 1930-1933.
+- **Catena Aurea**: the four Gospels. Thomas Aquinas compiled the Church Fathers' comments on the Gospels verse by verse in the 1260s. The Korean edition is an AI translation and has not been reviewed.
+
+AI-translated Korean commentaries can contain mistakes, so please check important points against the Bible text. If there is a commentary you would like us to add, let us know.
