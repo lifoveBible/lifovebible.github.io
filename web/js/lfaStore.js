@@ -62,6 +62,15 @@ export async function cachedBibleName(url) {
   return bytes ? new TextDecoder().decode(bytes) : null;
 }
 
+/**
+ * 보관본을 Blob으로(없으면 null). 주석 팝업이 파일 전체를 메모리에 올리지 않고 필요한 항목만 잘라 읽는다(zip.BlobZip)
+ */
+export async function cachedBlob(url) {
+  const cache = await openCache();
+  const res = cache && await cache.match(url);
+  return res ? res.blob() : null;
+}
+
 /** 보관본을 지운다(앱 설정의 역본 삭제에 해당). 다시 읽으려면 성경다운로드에서 받는다 */
 export async function deleteLfa(url) {
   const cache = await openCache();
