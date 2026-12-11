@@ -1,7 +1,7 @@
 albanian,5e9f4a39ebfd1d8c79f4d6b3dc9d7efc
 amharic,7d7e80d5d605af067ef5ca5b4d73bd5f
 arabic,ebae973d52eaf364ce27a33d040fbdd1
-barnesnt,7836162122e95c5ccac755b3e8e33120
+barnesnt,20b7240a86f2955389927e9fe0be2efc
 bengali,865cbc2059ed0f40ee2e8fa1182dc3ec
 bulgarian,7b66867be72f17b33712a97f35d34a0d
 calvin,088263c8ec21c8874c8e118221cdd0c6
