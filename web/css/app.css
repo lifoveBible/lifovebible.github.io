@@ -593,15 +593,23 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
   margin-top: 0.15em;
 }
 #verses li > .memo { grid-column: 2; } /* 단일 보기: 본문 칸 밑에 */
-/* 메모를 숨겼을 때 본문 앞의 ★(누르면 입력판) */
-#verses .memo-star {
+/* 메모를 숨겼을 때 본문 앞의 연필(누르면 입력판). 앱 7.8.5처럼 메모 글과 같은 색(예전엔 ★ 글자).
+   글자 ✎ 대신 SVG: 글꼴마다 모양이 달라서(앱도 그림으로 바꿈). 크기는 글자 크기를 따른다 */
+#verses .memo-mark {
   min-height: 0;
   padding: 0 0.1em;
   border: 0;
   background: none;
   color: var(--page-muted);
   font: inherit;
+  line-height: 1;
   cursor: pointer;
+}
+#verses .memo-mark svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
+  vertical-align: -0.05em;
 }
 
 /* 입력판(앱 MemoPanel). 책·장 바 바로 위(바가 위면 화면 맨 아래)에 떠 있다.

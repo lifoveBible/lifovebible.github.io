@@ -660,7 +660,7 @@ $verses.addEventListener('click', (e) => {
   const li = e.target.closest('#verses > li');
   if (!li) return;
   const verse = Number(li.id.slice(1));
-  if (e.target.closest('.memo-star')) { // 숨긴 메모의 ★: 고르지 않고 입력판(앱 메모 아이콘)
+  if (e.target.closest('.memo-mark')) { // 숨긴 메모의 연필: 고르지 않고 입력판(앱 메모 아이콘)
     openMemo(verse);
     return;
   }
@@ -873,7 +873,7 @@ new ResizeObserver(([e]) => {
 
 // ---- 메모 ----
 // 앱 my_memo. 지금 메모책의 메모만 보인다. 절 아래에 메모 글을 작게 보인다(앱 directmemo_preferences, 기본 켬).
-// 숨기면 본문 앞에 ★만(앱과 같다), ★를 누르면 입력판. 쓰기는 화면 아래에 붙는 입력판(앱 MemoPanel).
+// 숨기면 본문 앞에 메모색 연필만(앱 7.8.5, 예전엔 ★. 설정으로 끌 수 있다), 연필을 누르면 입력판. 쓰기는 화면 아래에 붙는 입력판(앱 MemoPanel).
 // 입력 방식(저장하면 다음 절로 등)은 메모책마다(앱 MemoInput, 메모책 설정). 입력판 제목 줄 아이콘으로 둘을 바로 바꾼다
 const $memoPanel = $('memoPanel'), $memoText = $('memoText'), $memoAsk = $('memoAsk');
 let memos = new Map(); // 지금 장의 메모: 절 번호 → 글(memo.memoMap)
@@ -974,14 +974,14 @@ function waitMemos(book, chapter) {
 }
 
 /**
- * 절마다 메모를 맞춘다. 보이기면 절 끝에 메모 글(.memo), 숨기기면 본문 앞에 ★(.memo-star).
- * 대조 보기는 앱처럼 한 절에 한 번(첫 역본 칸에 ★, 메모 글은 절 맨 아래)
+ * 절마다 메모를 맞춘다. 보이기면 절 끝에 메모 글(.memo), 숨기기면 본문 앞에 연필(.memo-mark, 설정 memoMarkHidden이 꺼지면 없음).
+ * 대조 보기는 앱처럼 한 절에 한 번(첫 역본 칸에 연필, 메모 글은 절 맨 아래)
  */
 function paintMemos() {
   const shownMode = memoShown();
   for (const li of $verses.children) {
     li.querySelector(':scope > .memo')?.remove();
-    li.querySelector('.memo-star')?.remove();
+    li.querySelector('.memo-mark')?.remove();
     // 원문분해 줄은 원문 절 번호가 id이고 메모가 붙는 KJV 절 번호는 data-mv에 있다(없으면 ''→0)
     const verse = li.dataset.mv !== undefined ? Number(li.dataset.mv) : Number(li.id.slice(1));
     const text = memos.get(verse);
@@ -991,16 +991,28 @@ function paintMemos() {
       m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
       m.textContent = text; // 사용자 글도 textContent로만
       li.append(m);
-    } else if (!il.on) { // 원문분해 줄은 단어 열이 길어 ★ 한 줄도 자리를 차지하므로 숨기면 ★도 없다(앱과 같다)
-      const star = document.createElement('button');
-      star.type = 'button';
-      star.className = 'memo-star';
-      star.textContent = '★';
-      label(star, S.memoOpen(S.verseRef(NAMES[pos.book], pos.chapter, verse)));
+    } else if (!il.on && prefs.memoMarkHidden !== false) { // 원문분해 줄은 단어 열이 길어 연필 한 줄도 자리를 차지하므로 숨기면 연필도 없다(앱과 같다)
+      const mark = document.createElement('button');
+      mark.type = 'button';
+      mark.className = 'memo-mark';
+      mark.append(pencilIcon());
+      label(mark, S.memoOpen(S.verseRef(NAMES[pos.book], pos.chapter, verse)));
       // 단일 보기의 li는 번호·본문 두 칸 격자라 칸을 늘리지 않게 본문(.text) 안 맨 앞에 넣는다
-      li.querySelector('.text')?.prepend(star, ' ');
+      li.querySelector('.text')?.prepend(mark, ' ');
     }
   }
+}
+
+/** 숨긴 메모 표시 연필. 앱 drawable/ic_memo_mark(머티리얼 아이콘 edit, Apache License 2.0)의 경로 그대로 */
+function pencilIcon() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', 'M3,17.25V21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z');
+  svg.append(path);
+  return svg;
 }
 
 /** 메모 보이기/숨기기(앱 toggleMemoDisplay). 앱처럼 설정으로 남는다 */
@@ -2886,6 +2898,8 @@ $('setOneColumnLabel').textContent = S.oneColumn;
 $('setOneColumnHint').textContent = S.oneColumnHint;
 $('setVerNameLabel').textContent = S.showVerName;
 $('setVerNameHint').textContent = S.showVerNameHint;
+$('setMemoMarkLabel').textContent = S.memoMarkHidden;
+$('setMemoMarkHint').textContent = S.memoMarkHiddenHint;
 $('fontColorLabel').textContent = S.fontColor;
 $('bgColorLabel').textContent = S.bgColor;
 $('colorSample').textContent = S.colorSample;
@@ -2969,6 +2983,7 @@ function openSettings() {
   $('setUpdateNotice').checked = prefs.updateNotice !== false;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
+  $('setMemoMark').checked = prefs.memoMarkHidden !== false;
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
   $('setNavUnit').value = NAV_UNITS.includes(prefs.navUnit) ? prefs.navUnit : NAV_UNIT_DEFAULT;
   $('setNavPos').value = navPosition(prefs.navPos);
@@ -3015,6 +3030,11 @@ $('setBarBottom').addEventListener('change', (e) => {
 $('setUpdateNotice').addEventListener('change', (e) => {
   prefs.updateNotice = e.target.checked;
   savePrefs();
+});
+$('setMemoMark').addEventListener('change', (e) => {
+  prefs.memoMarkHidden = e.target.checked; // 앱 memo_mark_hidden_preference, 기본 켬
+  savePrefs();
+  paintMemos();
 });
 $('setVerseAfterBook').addEventListener('change', (e) => {
   prefs.verseAfterBook = e.target.checked;
