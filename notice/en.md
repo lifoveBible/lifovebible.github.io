@@ -1,23 +1,20 @@
-<!-- 2026-12-11 7.8.4 -->
+<!-- 2026-12-11 7.8.5 -->
 
-## Version 7.8.4 has been released! Please update from the Play Store.
+## Version 7.8.5 has been released! Please update from the Play Store.
 
-• The interlinear popup is docked at the bottom with the text scrolling above it (the old separate layout is in Settings)
-• Smaller interlinear popup: tap the text name for full screen, ✕ to close. Up to two lines of text and four lines of dictionary; dictionary text follows the text size
-• While writing a memo, the popup and dictionary sit right above the memo editor. Long-press dictionary text to copy it
-• Swiping to change chapters no longer triggers on a tiny movement
+• Commentary popup: long-press a verse, then Commentary. Intro tabs, ◀ ▶, reference previews and ranges like '1:3-6'
+• Korean commentaries and cross-references, translated or made with AI and not reviewed by a person
+• ◀ ▶ in the interlinear popup, and switch between commentary and interlinear. Menu items in Settings > Menu Setting
+• Hidden memos show a pencil (✎), optional. Fixed a missing last line and the verse number after a fast scroll
 
-## New commentaries and cross-references
+## Commentaries and cross-references
 
-You can now download the following English commentaries and cross-reference data from Menu (≡) > Settings > Data Management > Bible Data Download, and read them alongside the Bible text in the Parallel Viewer.
+You can download the following commentaries and cross-references from Menu (≡) > Settings > Data Management > Download Bibles and Commentaries. From 7.8.5, long-press a verse and choose Commentary to read its notes in a popup at the bottom of the screen.
 
-- Barnes’ Notes (NT)
-- Clarke’s Commentary
-- Calvin’s Commentaries
-- Treasury of Scripture Knowledge
-- Geneva Bible Notes (1599)
-- Catena Aurea (Aquinas) (Gospels)
-- Robertson’s Word Pictures (NT)
+- English: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
+- Korean: 매튜 헨리 요약 주석 (Matthew Henry), 제네바 성경 난외주 (Geneva Bible Notes, 1599), 관주(개역개정), 관주(KJV근본역)
+
+The English commentaries are converted from the SWORD modules of the CrossWire Bible Society. Volumes 5 and 6 of Robertson’s Word Pictures are used by permission of Broadman Press for free non-commercial distribution only. The Korean commentaries and cross-references were translated from English with AI (Claude), or their headwords were picked by AI, and they have not been reviewed by a person. They may contain mistakes, so please check them against the Bible text. Full sources are in the app under Help > About.
 
 ## Bible data licenses
 
