@@ -1,11 +1,11 @@
-<!-- 2026-12-11 -->
+<!-- 2026-12-11 7.8.4 -->
 
-## Version 7.8.3 has been released! Please update from the Play Store.
+## Version 7.8.4 has been released! Please update from the Play Store.
 
-• The reading screen shows new notices and available data updates in a popup. Data updates are checked weekly, including interlinear data
-• Fixed downloading Bible data, notices and help on Android 7.0 and earlier (server certificate error)
-• The interlinear popup has less empty space, and the dictionary window closes with an ✕ on its top line
-• The interlinear popup closes by itself when you move to another chapter
+• The interlinear popup is docked at the bottom with the text scrolling above it (the old separate layout is in Settings)
+• Smaller interlinear popup: tap the text name for full screen, ✕ to close. Up to two lines of text and four lines of dictionary; dictionary text follows the text size
+• While writing a memo, the popup and dictionary sit right above the memo editor. Long-press dictionary text to copy it
+• Swiping to change chapters no longer triggers on a tiny movement
 
 ## New commentaries and cross-references
 
