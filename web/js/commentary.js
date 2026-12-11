@@ -21,6 +21,22 @@ export function isCommentary(biblename) {
   return lines.length >= 3 && lines[2].trim().toLowerCase() === KIND;
 }
 
+/**
+ * 팝업을 열 주석을 고른다(앱 CommentaryPopup.show). prefers는 앞선 것부터: 켜져 있고(codes에 있고) 이 절 주석이 있으면 그것.
+ * 하나도 안 되면 설정 차례에서 이 절 주석이 있는 첫 주석, 모두 없으면 맨 위(장 개요·책 서문 탭을 보이려고).
+ * hasNote(code)는 Promise를 줘도 된다. codes가 비면 null
+ */
+export async function pickOpen(codes, prefers, hasNote) {
+  if (!codes.length) return null;
+  for (const p of prefers) {
+    if (!p) continue;
+    const c = codes.find((x) => x.toLowerCase() === String(p).toLowerCase());
+    if (c && await hasNote(c)) return c;
+  }
+  for (const c of codes) if (await hasNote(c)) return c;
+  return codes[0];
+}
+
 /** 이 절에 주석이 없는지: 줄이 없거나 비었거나 "-" 한 글자 */
 export function isNone(text) {
   if (text == null) return true;

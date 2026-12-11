@@ -736,8 +736,11 @@ export function createInterlinear(ctx) {
   }
 
   // ---- 본문 화면에서 여는 팝업 (앱 InterlinearPopup.show) ----
-  /** textId를 주면 그 원문으로(◀ ▶로 옮길 때 같은 원문을 쓴다), 없으면 저장한 원문부터 찾는다 */
-  async function showPopup(book0, chapter, verse, appVerseCount, textId) {
+  /**
+   * textId를 주면 그 원문으로(◀ ▶로 옮길 때 같은 원문을 쓴다), 없으면 저장한 원문부터 찾는다.
+   * backCode: 주석 팝업의 '원문' 탭에서 왔을 때 보던 주석 코드. [주석] 단추가 그 주석으로 돌아가고 ◀ ▶도 그대로 넘긴다(앱 7.8.6)
+   */
+  async function showPopup(book0, chapter, verse, appVerseCount, textId, backCode) {
     const seq = ++popSeq;
     if (!metas.length) await refreshInstalled();
     let hit = null;
@@ -799,12 +802,12 @@ export function createInterlinear(ctx) {
       const b = $(id);
       b.disabled = !to;
       b.setAttribute('aria-label', to ? `${chapter}:${to}` : '');
-      b.onclick = to ? () => showPopup(book0, chapter, to, appVerseCount, t.id) : null;
+      b.onclick = to ? () => showPopup(book0, chapter, to, appVerseCount, t.id, backCode) : null;
     }
     // 주석 단추(앱 7.8.5): 같은 자리의 주석 팝업으로 바꿔 끼운다(주석 팝업이 이 팝업을 닫는다). 켠 주석이 있을 때만
     const $cmt = $('ilPopupCmt');
     $cmt.hidden = !ctx.commentaryAvailable?.();
-    $cmt.onclick = () => ctx.showCommentary?.(book0, chapter, verse);
+    $cmt.onclick = () => ctx.showCommentary?.(book0, chapter, verse, backCode);
     $('ilPopupBody').replaceChildren(...column);
     $('ilPopupBody').scrollTop = 0;
     popVerse = verse;
