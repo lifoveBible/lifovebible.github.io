@@ -5,6 +5,7 @@
 
 import {
   isNone, paragraphBounds, boldEnd, NONE, ordered, enabled, hasNew, key, isCommentary, CommentaryFile, places, placeContains, placeLabel,
+  pickOpen,
 } from './commentary.js';
 import { BlobZip } from './zip.js';
 
