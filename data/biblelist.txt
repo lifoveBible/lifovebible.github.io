@@ -8,6 +8,9 @@ korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko
 korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko
+kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko
+tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko
+tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN
@@ -33,9 +36,6 @@ geneva,https://lifove-dl.lifovebible.workers.dev/data/geneva.lfa,Geneva Bible No
 catena,https://lifove-dl.lifovebible.workers.dev/data/catena.lfa,Catena Aurea (Aquinas),en
 rwp,https://lifove-dl.lifovebible.workers.dev/data/rwp.lfa,Robertson's Word Pictures (NT),en
 mhcc,https://lifove-dl.lifovebible.workers.dev/data/mhcc.lfa,Matthew Henry's Concise Commentary,en
-kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko
-tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko
-tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko
 arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,رض المقدسة(Arabic),ar
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Albanian(Bibla e Shenjtë),sq
 bulgarian,https://lifove-dl.lifovebible.workers.dev/data/bulgarian.lfa,Bulgarian (БЪЛГАРСКА БИБЛИЯ),bg
