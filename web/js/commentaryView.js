@@ -155,22 +155,16 @@ export function createCommentary(ctx) {
   }
 
   /**
-   * 팝업을 연다. book0은 0부터, chapter·verse는 1부터. code를 주지 않으면 설정 차례에서 이 절 주석이 있는 첫 주석
+   * 팝업을 연다. book0은 0부터, chapter·verse는 1부터. code를 주지 않으면 pickOpen이 고른다: prefer(원문 탭에서 돌아올 때
+   * 보던 주석, 앱 7.8.6)가 켜져 있고 이 절에 주석이 있으면 그것, 아니면 설정 차례에서 이 절 주석이 있는 첫 주석
    * (모두 없으면 맨 위 주석을 열어 '주석 없음'과 장 개요·책 서문 탭)
    */
-  async function show(book0, chapter, verse, code) {
+  async function show(book0, chapter, verse, code, prefer) {
     const seq = ++popSeq;
     const codes = on.map((v) => v.code);
     if (!codes.length) return;
-    if (!code) {
-      code = codes[0];
-      for (const c of codes) {
-        if (await hasNote(c, book0, chapter, verse)) {
-          code = c;
-          break;
-        }
-      }
-    }
+    // 순서: 원문 탭에서 돌아올 때 보던 주석 → 마지막에 고른 주석(앱 7.8.6) → 설정 차례의 첫 주석
+    if (!code) code = await pickOpen(codes, [prefer, P().last], (c) => hasNote(c, book0, chapter, verse));
     const f = await fileFor(code);
     if (!f) return;
     let t;
@@ -225,7 +219,7 @@ export function createCommentary(ctx) {
         // 이 글 칸 안에 넣지 않고 팝업째 바꿔 끼운다. 돌아오는 길은 원문분해 팝업 제목 줄의 [주석] 단추(앱과 같다)
         const b = el('button', 'cmt-tab cmt-orig', S.cmtOriginal);
         b.type = 'button';
-        b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse));
+        b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse, code)); // 보던 주석을 넘겨 돌아올 때 그것으로 연다(앱 7.8.6)
         tabs.append(b);
       }
     }
@@ -317,7 +311,7 @@ export function createCommentary(ctx) {
     });
   }
 
-  /** 제목의 주석 이름을 눌렀을 때: 이 절 주석이 있는 것 중에서 골라 같은 절로 다시 연다(고른 것은 이번에만) */
+  /** 제목의 주석 이름을 눌렀을 때: 이 절 주석이 있는 것 중에서 골라 같은 절로 다시 연다. 고른 것은 기억해 다음에 열 때도 먼저 보인다(앱 7.8.6, 예전엔 이번에만) */
   function choose(code, shown, book0, chapter, verse) {
     const list = el('div', 'il-list');
     for (const c of shown) {
@@ -328,6 +322,8 @@ export function createCommentary(ctx) {
       radio.checked = c === code;
       radio.addEventListener('change', () => {
         ctx.closeBox();
+        P().last = c;
+        savePrefs();
         show(book0, chapter, verse, c);
       });
       label.append(radio, ' ', installed.find((v) => v.code === c)?.name || c);

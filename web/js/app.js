@@ -163,7 +163,7 @@ const il = createInterlinear({
   openMemo, memoMode: () => memoMode, placeVerseAbove,
   closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
-  showCommentary: (book0, chapter, verse) => cmt.show(book0, chapter, verse),
+  showCommentary: (book0, chapter, verse, prefer) => cmt.show(book0, chapter, verse, undefined, prefer),
   // 병행 역본: 받아 둔(또는 넣은) 역본을 설정의 역본 순서대로
   installedVersions: async () => {
     await refreshCached(); // 방금 받은 역본도 보이게(역본대조보기 창과 같다)
@@ -185,7 +185,7 @@ const cmt = createCommentary({
   closeInterlinear: () => il.closePopup(),
   // 원문 탭: 주석 팝업은 본문 화면에서만 열리므로 절 수는 지금 본문의 것(원문분해 팝업과 같다)
   hasOriginal: (book0, chapter, verse) => il.hasOriginal(book0, chapter, verse, $verses.childElementCount),
-  showOriginal: (book0, chapter, verse) => il.showPopup(book0, chapter, verse, $verses.childElementCount),
+  showOriginal: (book0, chapter, verse, backCode) => il.showPopup(book0, chapter, verse, $verses.childElementCount, undefined, backCode),
   openBox: (o) => il.openBox(o),
   closeBox: () => il.closeBox(),
   onChange: () => { updateSelBar(); updateCmtSetting(); },
