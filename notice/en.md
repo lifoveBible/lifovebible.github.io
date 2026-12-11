@@ -4,7 +4,8 @@
 
 • Commentary popup: long-press a verse, then Commentary. Intro tabs, ◀ ▶, reference previews and ranges like '1:3-6'
 • Korean commentaries and cross-references, translated or made with AI and not reviewed by a person
-• ◀ ▶ in the interlinear popup, and switch between commentary and interlinear. Menu items in Settings > Menu Setting
+• ◀ ▶ in the interlinear popup, and switch between commentary and interlinear
+• Choose and reorder the long-press and ⋮ menu items in Settings > Menu Setting
 • Hidden memos show a pencil (✎), optional. Fixed a missing last line and the verse number after a fast scroll
 
 ## Commentaries and cross-references
