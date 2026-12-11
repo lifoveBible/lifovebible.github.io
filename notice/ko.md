@@ -74,9 +74,17 @@ This adapted text is licensed under the [Creative Commons Attribution-ShareAlike
 
 Statistical Restoration Greek New Testament(StatResGNT), edited by Alan Bunning, Center for New Testament Restoration (https://github.com/Center-for-New-Testament-Restoration/SR). 이 자료는 [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)로 배포됩니다. Lifove Bible에서 문단 표시와 기호를 빼는 등 가공했고, 단어별 분해 항목은 이를 바탕으로 만들었습니다. 이 변경은 원 저작자가 보증한 것이 아닙니다.
 
+**헬라어 신약 SBLGNT**
+
+The Greek New Testament: SBL Edition, Michael W. Holmes 편, © 2010 Society of Biblical Literature and Logos Bible Software, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://sblgnt.com . 단어별 분해 항목은 MACULA Greek(SBLGNT, Biblica, Inc.·Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ )을 바탕으로 만들었고 스트롱 번호 일부를 사전 표제어 번호로 바꿨습니다. SBLGNT의 한국어 문맥 뜻은 StatResGNT용 뜻을 단어 대응으로 옮기고 나머지를 AI가 새로 썼으며 사람이 검수하지 않았습니다. 이 변경은 원 저작자가 보증한 것이 아닙니다.
+
 **히브리어 구약 본문과 스트롱 번호**
 
 본문은 Westminster Leningrad Codex(WLC)이며 퍼블릭 도메인입니다. 스트롱 번호는 Open Scriptures Hebrew Bible(OSHB)의 것이며 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 배포됩니다. "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb".
+
+**문법 코드**
+
+히브리어는 OSHB([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), 헬라어는 STEPBible TAGNT(Tyndale House·STEPBible.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))의 것입니다. 자료 출처: https://STEPBible.github.io/STEPBible-Data . 문법 풀이문은 코드표로 자동 생성했고 본문에 맞춰 가공했습니다.
 
 **스트롱 사전 (영어·한국어)**
 
@@ -89,3 +97,18 @@ James Strong의 _Strong's Greek Dictionary_(1890)와 _A Concise Dictionary of th
 **발음과 한국어 문맥 뜻**
 
 한글·로마자 발음과 한국어 문맥 뜻은 Lifove Bible을 위해 규칙과 AI로 만들었습니다. 사람이 검수하지 않아 틀린 곳이 있을 수 있습니다.
+
+**영어 문맥 뜻**
+
+MACULA Greek(SBLGNT판)·MACULA Hebrew, Biblica, Inc.·Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ 와 https://github.com/Clear-Bible/macula-hebrew/ . 뜻풀이는 Andi Wu(Cherith Analytics)의 Cherith Glosses([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))이고, 헬라어 일부는 Berean Interlinear Bible(퍼블릭 도메인)에서 왔습니다. 위 원문 단어에 하나씩 다시 맞추고 형식을 바꾸는 등 가공했습니다. 자료가 맞지 않은 헬라어 단어 약 0.6%, 히브리어 단어 약 0.4%는 AI가 채웠으며 사람이 검수하지 않아 틀린 곳이 있을 수 있습니다.
+
+### 주석 자료
+
+주석은 따로 내려받으며, CrossWire Bible Society의 SWORD 모듈(https://crosswire.org/sword/ )을 원본으로 Lifove Bible이 절별로 나누고 책 서문·장 개요를 떼어 내는 등 형식을 바꾸고 원본의 표시 오류 일부를 고쳤습니다.
+
+- Calvin's Commentaries(칼빈), Clarke's Commentary(애덤 클라크), Barnes' Notes(앨버트 반스), Matthew Henry's Concise Commentary(매튜 헨리), Treasury of Scripture Knowledge, Catena Aurea(토마스 아퀴나스): 퍼블릭 도메인.
+- Geneva Bible Notes(1599): 1599년 제네바 성경의 난외주, 원전은 퍼블릭 도메인.
+- Robertson's Word Pictures in the New Testament(A. T. Robertson): 1~4권은 퍼블릭 도메인, 5권 © 1932·6권 © 1933 Broadman Press(1960 갱신), 허락을 받아 사용. 비상업 무료 배포만 허용됩니다.
+- 한국어 '매튜 헨리 요약 주석'과 '제네바 성경 난외주(1599)'는 위 영어 원문을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 성경 인용과 난외주가 가리키는 낱말은 KJV근본역을 따랐습니다.
+- 한국어 '관주(개역개정)'와 '관주(KJV근본역)'는 Treasury of Scripture Knowledge의 참조를 그대로 쓰고, 표제어는 AI(Claude)가 그 역본의 절 본문에서 고른 낱말이며, 장 개요와 맺음 글은 AI가 번역했습니다. 사람이 검수하지 않았습니다. 표제어 낱말의 저작권은 각 역본에 있습니다(개역개정판 © 대한성서공회).
+- AI로 번역하거나 만든 내용에는 틀린 곳이 있을 수 있으니 성경 본문과 함께 확인해 주세요.
