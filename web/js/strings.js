@@ -120,7 +120,7 @@ const STRINGS = {
     verseAfterBook: '책을 고른 뒤 절까지 선택', // text_pref_verse_after_book
     verseAfterBookHint: '책 버튼으로 책과 장을 고른 뒤 절 선택창도 이어서 엽니다', // text_pref_verse_after_book_summary
     newsUpdateTitle: '데이터 업데이트', // text_news_update_title
-    newsBibleUpdates: (n) => `성경 데이터 업데이트 ${n}개`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `성경·주석 업데이트 ${n}개`, // text_news_bible_updates
     newsLayerUpdates: (n) => `원문분해 데이터 업데이트 ${n}개`, // text_news_layer_updates
     updateNotice: '데이터 업데이트 안내', // text_pref_update_notice
     updateNoticeHint: '앱을 열 때 일주일에 한 번 확인해서 업데이트할 성경·원문분해 데이터가 있으면 본문 화면에서 알려 줍니다', // text_pref_update_notice_summary
@@ -158,18 +158,18 @@ const STRINGS = {
     cancel: '취소', // alert_dialog_cancel
     delete: '삭제', // menu_delete
     downloaded: '받음',
-    deleteConfirm: (name) => `받아 둔 "${name}"을(를) 지울까요? 다시 읽으려면 성경다운로드에서 다시 받아야 합니다.`,
+    deleteConfirm: (name) => `받아 둔 "${name}"을(를) 지울까요? 다시 읽으려면 성경·주석 다운로드에서 다시 받아야 합니다.`,
     menu: '메뉴',
     help: '도움말', // menu_help
     helpFailed: '도움말을 불러오지 못했습니다',
-    download: '성경다운로드', // menu_download
+    download: '성경·주석 다운로드', // menu_download
     downloadHint: '받을 역본을 고르고 다운로드를 누르세요. 받은 역본은 인터넷 없이도 읽을 수 있고, 역본대조보기에서 고를 수 있습니다.',
     downloadAll: (i, n) => `다운로드 중... (${i}/${n})`,
     downloadDone: '다운로드를 완료하였습니다.',
     downloadFailed: (names) => `받지 못했습니다: ${names}. 인터넷이 연결되어 있는지 확인 후, 다시 시도해 주세요.`, // txt_check_internet 앞부분
     noCache: '이 주소에서는 역본을 받아 둘 수 없어 읽을 때마다 받습니다.',
-    moreVersions: '다른 역본 받기 (성경다운로드) ›',
-    noVersions: '받은 성경이 없습니다. 성경다운로드에서 읽을 역본을 받으세요.',
+    moreVersions: '다른 역본 받기 (성경·주석 다운로드) ›',
+    noVersions: '받은 성경이 없습니다. 성경·주석 다운로드에서 읽을 역본을 받으세요.',
     importTitle: '성경 파일 넣기 및 관리',
     noLocal: '직접 넣은 역본이 없습니다.',
     listOld: '역본 목록을 새로 받지 못해 전에 받은 목록을 보입니다',
@@ -262,7 +262,7 @@ const STRINGS = {
     hlDelete: (ref) => `${ref} 형광펜 지우기`,
     hlDeleteConfirm: (ref) => `${ref}의 형광펜을 지울까요?`,
     hlLoadFailed: '형광펜을 읽지 못했습니다',
-    noSuchVersion: (name) => `${name} 역본을 찾을 수 없습니다. 성경다운로드나 성경 파일 넣기 및 관리로 다시 넣어 주세요.`,
+    noSuchVersion: (name) => `${name} 역본을 찾을 수 없습니다. 성경·주석 다운로드나 성경 파일 넣기 및 관리로 다시 넣어 주세요.`,
     addBookmark: '책갈피 추가', // menu_add_bookmark
     copyChapter: '장 전체 복사', // menu_copy_chapter
     sendChapter: '장 전체 전송', // menu_chapter_send
@@ -309,6 +309,8 @@ const STRINGS = {
     groupMemo: '메모', // pref_group_memo
     memoBooks: '메모책', // text_memo_books
     memoBooksHint: '메모책을 추가하거나 이름·순서·입력 방식을 바꿉니다', // text_memo_books_summary
+    memoMarkHidden: '숨긴 메모 연필 표시', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: '메모를 숨겼을 때 메모가 있는 절에 연필(✎)을 표시합니다.', // text_pref_memo_mark_hidden_summary
     memoOptions: ['저장하면 다음 절로', '메모 있는 절 건너뛰기', '장 끝에서 다음 장으로', '엔터를 누르면 저장'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves(memoBook.MEMO_OPTIONS 차례)
     memoOptionOn: (name) => `${name}: 켜짐`, // text_memo_option_on
     memoOptionOff: (name) => `${name}: 꺼짐`, // text_memo_option_off
@@ -539,7 +541,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     verseAfterBook: 'Choose verse after book', // text_pref_verse_after_book
     verseAfterBookHint: 'After picking a book and chapter with the book button, also open the verse picker', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Data updates', // text_news_update_title
-    newsBibleUpdates: (n) => `Bible data updates: ${n}`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `Bible and commentary updates: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Interlinear data updates: ${n}`, // text_news_layer_updates
     updateNotice: 'Data update notice', // text_pref_update_notice
     updateNoticeHint: 'Checks once a week when the app opens and tells you on the reading screen if there are Bible or interlinear data to update', // text_pref_update_notice_summary
@@ -728,6 +730,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     groupMemo: 'Memos', // pref_group_memo
     memoBooks: 'Memo books', // text_memo_books
     memoBooksHint: 'Add memo books, or change their names, order and how you write in them', // text_memo_books_summary
+    memoMarkHidden: 'Pencil mark for hidden memos', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: 'When memos are hidden, show a pencil (✎) on verses that have a memo.', // text_pref_memo_mark_hidden_summary
     memoOptions: ['Go to the next verse after saving', 'Skip verses that already have a memo', 'At the end of a chapter, go to the next chapter', 'Save with the Enter key'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}: on`, // text_memo_option_on
     memoOptionOff: (name) => `${name}: off`, // text_memo_option_off
@@ -957,7 +961,7 @@ ${names}`,
     verseAfterBook: '書名のあとに節も選ぶ', // text_pref_verse_after_book
     verseAfterBookHint: '書名ボタンで書と章を選んだあと、節の選択画面も続けて開きます', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'データの更新', // text_news_update_title
-    newsBibleUpdates: (n) => `聖書データの更新 ${n}件`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `聖書・注解の更新 ${n}件`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解データの更新 ${n}件`, // text_news_layer_updates
     updateNotice: 'データ更新のお知らせ', // text_pref_update_notice
     updateNoticeHint: 'アプリを開いたときに週に一度確認し、更新できる聖書・原文分解データがあれば本文画面でお知らせします', // text_pref_update_notice_summary
@@ -1146,6 +1150,8 @@ ${names}`,
     groupMemo: 'メモ', // pref_group_memo
     memoBooks: 'メモ帳', // text_memo_books
     memoBooksHint: 'メモ帳の追加、名前・順番・入力方法の変更', // text_memo_books_summary
+    memoMarkHidden: '隠したメモの鉛筆表示', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: 'メモを隠したとき、メモのある節に鉛筆(✎)を表示します。', // text_pref_memo_mark_hidden_summary
     memoOptions: ['保存したら次の節へ', 'メモのある節を飛ばす', '章の終わりで次の章へ', 'Enterキーで保存'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}: オン`, // text_memo_option_on
     memoOptionOff: (name) => `${name}: オフ`, // text_memo_option_off
@@ -1377,7 +1383,7 @@ ${names}`,
     verseAfterBook: '選書後接著選節', // text_pref_verse_after_book
     verseAfterBookHint: '以書卷按鈕選好書卷與章後，接著開啟節選擇視窗', // text_pref_verse_after_book_summary
     newsUpdateTitle: '資料更新', // text_news_update_title
-    newsBibleUpdates: (n) => `聖經資料更新 ${n} 項`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `聖經與註釋更新 ${n} 項`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解資料更新 ${n} 項`, // text_news_layer_updates
     updateNotice: '資料更新提示', // text_pref_update_notice
     updateNoticeHint: '開啟應用程式時每週檢查一次，若有可更新的聖經或原文分解資料，就在閱讀畫面告訴您', // text_pref_update_notice_summary
@@ -1566,6 +1572,8 @@ ${names}`,
     groupMemo: '備忘', // pref_group_memo
     memoBooks: '備忘冊', // text_memo_books
     memoBooksHint: '新增備忘冊，或變更名稱、順序與輸入方式', // text_memo_books_summary
+    memoMarkHidden: '隱藏備忘時顯示鉛筆', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: '隱藏備忘時，在有備忘的經節顯示鉛筆（✎）。', // text_pref_memo_mark_hidden_summary
     memoOptions: ['儲存後跳到下一節', '略過已有備忘的經節', '章末時跳到下一章', '按 Enter 鍵儲存'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}：開啟`, // text_memo_option_on
     memoOptionOff: (name) => `${name}：關閉`, // text_memo_option_off
@@ -1797,7 +1805,7 @@ ${names}`,
     verseAfterBook: '选书后接着选节', // text_pref_verse_after_book
     verseAfterBookHint: '用书卷按钮选好书卷与章后，接着打开节选择窗口', // text_pref_verse_after_book_summary
     newsUpdateTitle: '资料更新', // text_news_update_title
-    newsBibleUpdates: (n) => `圣经资料更新 ${n} 项`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `圣经与注释更新 ${n} 项`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解资料更新 ${n} 项`, // text_news_layer_updates
     updateNotice: '资料更新提示', // text_pref_update_notice
     updateNoticeHint: '打开应用时每周检查一次，如有可更新的圣经或原文分解资料，就在阅读画面告诉您', // text_pref_update_notice_summary
@@ -1986,6 +1994,8 @@ ${names}`,
     groupMemo: '备忘', // pref_group_memo
     memoBooks: '备忘册', // text_memo_books
     memoBooksHint: '新增备忘册，或变更名称、顺序与输入方式', // text_memo_books_summary
+    memoMarkHidden: '隐藏备忘时显示铅笔', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: '隐藏备忘时，在有备忘的经节显示铅笔（✎）。', // text_pref_memo_mark_hidden_summary
     memoOptions: ['储存后跳到下一节', '略过已有备忘的经节', '章末时跳到下一章', '按 Enter 键储存'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}：开启`, // text_memo_option_on
     memoOptionOff: (name) => `${name}：关闭`, // text_memo_option_off
@@ -2216,7 +2226,7 @@ ${names}`,
     verseAfterBook: 'Elegir versículo tras el libro', // text_pref_verse_after_book
     verseAfterBookHint: 'Tras elegir libro y capítulo con el botón del libro, abre también el selector de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Actualizaciones de datos', // text_news_update_title
-    newsBibleUpdates: (n) => `Actualizaciones de datos bíblicos: ${n}`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `Actualizaciones de Biblias y comentarios: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Actualizaciones de datos interlineales: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de actualización de datos', // text_pref_update_notice
     updateNoticeHint: 'Comprueba una vez por semana al abrir la app y avisa en la pantalla de lectura si hay datos bíblicos o interlineales que actualizar', // text_pref_update_notice_summary
@@ -2405,6 +2415,8 @@ ${names}`,
     groupMemo: 'Notas', // pref_group_memo
     memoBooks: 'Cuadernos de notas', // text_memo_books
     memoBooksHint: 'Añade cuadernos de notas o cambia su nombre, su orden y la forma de escribir', // text_memo_books_summary
+    memoMarkHidden: 'Lápiz en las notas ocultas', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: 'Con las notas ocultas, muestra un lápiz (✎) en los versículos que tienen nota.', // text_pref_memo_mark_hidden_summary
     memoOptions: ['Ir al siguiente versículo al guardar', 'Saltar versículos que ya tienen nota', 'Al final del capítulo, pasar al siguiente', 'Guardar con la tecla Intro'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}: activado`, // text_memo_option_on
     memoOptionOff: (name) => `${name}: desactivado`, // text_memo_option_off
@@ -2635,7 +2647,7 @@ ${names}`,
     verseAfterBook: 'Escolher versículo após o livro', // text_pref_verse_after_book
     verseAfterBookHint: 'Depois de escolher livro e capítulo pelo botão do livro, abre também a seleção de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Atualizações de dados', // text_news_update_title
-    newsBibleUpdates: (n) => `Atualizações de dados bíblicos: ${n}`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `Atualizações de Bíblias e comentários: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Atualizações de dados interlineares: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de atualização de dados', // text_pref_update_notice
     updateNoticeHint: 'Verifica uma vez por semana ao abrir o app e avisa na tela de leitura se houver dados bíblicos ou interlineares para atualizar', // text_pref_update_notice_summary
@@ -2824,6 +2836,8 @@ ${names}`,
     groupMemo: 'Notas', // pref_group_memo
     memoBooks: 'Cadernos de notas', // text_memo_books
     memoBooksHint: 'Adicione cadernos de notas ou mude o nome, a ordem e o modo de escrever', // text_memo_books_summary
+    memoMarkHidden: 'Lápis nas notas ocultas', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: 'Com as notas ocultas, mostra um lápis (✎) nos versículos que têm nota.', // text_pref_memo_mark_hidden_summary
     memoOptions: ['Ir para o próximo versículo ao salvar', 'Pular versículos que já têm nota', 'No fim do capítulo, ir para o próximo', 'Salvar com a tecla Enter'], // text_memo_book_continuous, _skip_filled, _next_chapter, _enter_saves
     memoOptionOn: (name) => `${name}: ativado`, // text_memo_option_on
     memoOptionOff: (name) => `${name}: desativado`, // text_memo_option_off
@@ -3055,7 +3069,7 @@ ${names}`,
     verseAfterBook: 'Choisir le verset après le livre', // text_pref_verse_after_book
     verseAfterBookHint: 'Après avoir choisi un livre et un chapitre avec le bouton du livre, ouvre aussi la sélection du verset', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Mises à jour des données', // text_news_update_title
-    newsBibleUpdates: (n) => `Mises à jour des données bibliques : ${n}`, // text_news_bible_updates
+    newsBibleUpdates: (n) => `Mises à jour des Bibles et commentaires : ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Mises à jour des données interlinéaires : ${n}`, // text_news_layer_updates
     updateNotice: 'Avis de mise à jour des données', // text_pref_update_notice
     updateNoticeHint: 'Vérifie une fois par semaine à l’ouverture de l’application et vous prévient dans l’écran de lecture s’il y a des données bibliques ou interlinéaires à mettre à jour', // text_pref_update_notice_summary
@@ -3244,6 +3258,8 @@ ${names}`,
     groupMemo: 'Notes',
     memoBooks: 'Carnets de notes',
     memoBooksHint: "Ajoutez des carnets, ou changez leur nom, leur ordre et la façon d'y écrire",
+    memoMarkHidden: 'Crayon pour les notes masquées', // text_pref_memo_mark_hidden
+    memoMarkHiddenHint: 'Quand les notes sont masquées, affiche un crayon (✎) sur les versets qui ont une note.', // text_pref_memo_mark_hidden_summary
     memoOptions: ["Passer au verset suivant après l'enregistrement", 'Sauter les versets qui ont déjà une note', 'À la fin du chapitre, passer au chapitre suivant', 'Enregistrer avec la touche Entrée'],
     memoOptionOn: (name) => `${name} : activé`,
     memoOptionOff: (name) => `${name} : désactivé`,

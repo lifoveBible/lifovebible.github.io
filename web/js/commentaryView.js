@@ -189,7 +189,9 @@ export function createCommentary(ctx) {
 
     ctx.closeInterlinear(); // 같은 자리의 원문분해 팝업·사전 칸
     const v = installed.find((x) => x.code === code);
-    $('cmtRef').textContent = `${NAMES[book0]} ${chapter}:${verse} ·`;
+    // 여러 절을 묶은 주석이면 범위로 "1:3-6"(앱 7.8.5). 탭 줄이 없을 수도 있어 제목과 절 탭 모두에
+    const verseSpan = `${chapter}:${verse}${t.last > verse ? `-${t.last}` : ''}`;
+    $('cmtRef').textContent = `${NAMES[book0]} ${verseSpan} ·`;
     const $name = $('cmtName');
     $name.textContent = v.name;
     // 여럿이면 밑줄을 긋고 눌러 바꾼다(원문분해 팝업의 원어 이름처럼 누를 수 있는 표시)
@@ -198,7 +200,7 @@ export function createCommentary(ctx) {
 
     // 탭 줄: 절 · 장 개요 · 책 서문(개요나 서문이 있을 때만), 오른쪽 끝에 이전·다음 주석(같은 장에서 자기 주석이 있는 절로만)
     const contents = [null, t.chapter, t.book];
-    const labels = [`${chapter}:${verse}`, S.cmtChapter, S.cmtBook];
+    const labels = [verseSpan, S.cmtChapter, S.cmtBook];
     const tabs = $('cmtTabs');
     tabs.replaceChildren();
     const tabButtons = [];

@@ -91,6 +91,31 @@ export function target(table, book1, chapter, verse) {
   return verse;
 }
 
+/**
+ * first절의 주석이 덮는 마지막 절(같은 장). 절 표에서 값이 first인 칸 가운데 가장 뒤 절, 없으면 first.
+ * 주석 팝업의 제목·절 탭을 "1:3-6"처럼 보이려고(앱 CommentaryText.rangeEnd, 7.8.5). 표가 없는 옛 파일은 first
+ */
+export function rangeEnd(table, book1, chapter, first) {
+  if (table == null) return first;
+  const key = String(book1).padStart(2, '0') + '_' + chapter;
+  const want = String(first);
+  let last = first;
+  for (const line of table.split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 2 || parts[0] !== key) continue;
+    for (const t of parts.slice(1)) {
+      const eq = t.indexOf('=');
+      if (eq <= 0 || t.slice(eq + 1) !== want) continue;
+      const m = /^(\d+)(?:-(\d+))?$/.exec(t.slice(0, eq));
+      if (!m) continue; // 모르는 꼴의 칸은 건너뛴다(target과 같음)
+      const to = Number(m[2] ?? m[1]);
+      if (to > last) last = to;
+    }
+    break; // 한 장은 한 줄
+  }
+  return last;
+}
+
 /** 장 개요 항목 이름: 그 장의 .lfb 항목 "calvin19_2.lfb" → "calvin19_2.lfi" */
 export const chapterIntroEntry = (lfbEntry) => lfbEntry.replace(/\.lfb$/i, '.lfi');
 /** 책 서문 항목 이름: "calvin01_1.lfb" → "calvin01.lfi" */
@@ -325,7 +350,8 @@ export class CommentaryFile {
   }
 
   /**
-   * 팝업에 쓸 글들(앱 CommentaryPopup.load): 절 줄, 절 표의 값(target), 장 개요·책 서문(없으면 null),
+   * 팝업에 쓸 글들(앱 CommentaryPopup.load): 절 줄, 절 표의 값(target), 범위 끝 절(last: 이 절이 범위 주석의
+   * 첫 절이면 rangeEnd, 범위의 다른 절이면 그 절), 장 개요·책 서문(없으면 null),
    * 같은 장에서 앞·뒤로 자기 주석이 있는 절(prev·next, 없으면 0), 성경 참조 링크 자리(verseRefs·chapterRefs·bookRefs,
    * 위치는 각각 verse·chapter·book 글 기준)
    */
@@ -340,12 +366,15 @@ export class CommentaryFile {
     ]);
     const rows = parseRefs(chapterLfr);
     const verseText = texts[verse] ?? null;
+    const tgt = target(table, book0 + 1, chapter, verse);
     return {
       verse: verseText,
       verseRefs: locate(verseText, rows.get(String(verse))),
       chapterRefs: introSpans(chapterLfi, rows, 'c'),
       bookRefs: introSpans(bookLfi, parseRefs(bookLfr), 'b'),
-      target: target(table, book0 + 1, chapter, verse),
+      target: tgt,
+      // 범위의 다른 절(본문이 "(See vv. 3-6)" 가리킴)은 그 절 번호만 보인다(앱과 같다)
+      last: tgt === verse ? rangeEnd(table, book0 + 1, chapter, verse) : verse,
       chapter: introText(chapterLfi),
       book: introText(bookLfi),
       chapterLfi,
