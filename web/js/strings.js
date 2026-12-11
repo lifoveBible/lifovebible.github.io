@@ -19,7 +19,7 @@ const STRINGS = {
     cmtButton: '주석', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: '이 절에는 주석이 없습니다.', // text_commentary_none
     cmtChapter: '장 개요', // text_commentary_chapter_intro
-    cmtBook: '책 서문', // text_commentary_book_intro
+    cmtBook: '책 해설', // text_commentary_book_intro
     cmtPref: '주석', // text_pref_commentary
     cmtPrefNone: '선택한 주석 없음', // text_pref_commentary_none
     cmtPrefDialog: '팝업에 보일 주석 (위에 있는 것부터)', // text_pref_commentary_dialog
@@ -440,7 +440,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     cmtButton: 'Commentary', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: 'There is no commentary on this verse.', // text_commentary_none
     cmtChapter: 'Chapter intro', // text_commentary_chapter_intro
-    cmtBook: 'Book intro', // text_commentary_book_intro
+    cmtBook: 'Book notes', // text_commentary_book_intro
     cmtPref: 'Commentaries', // text_pref_commentary
     cmtPrefNone: 'None selected', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaries in the popup (top one first)', // text_pref_commentary_dialog
@@ -860,7 +860,7 @@ ${names}`,
     cmtButton: '注解', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: 'この節には注解がありません。', // text_commentary_none
     cmtChapter: '章の概要', // text_commentary_chapter_intro
-    cmtBook: '書の序文', // text_commentary_book_intro
+    cmtBook: '書の解説', // text_commentary_book_intro
     cmtPref: '注解', // text_pref_commentary
     cmtPrefNone: '選択なし', // text_pref_commentary_none
     cmtPrefDialog: 'ポップアップに表示する注解（上から優先）', // text_pref_commentary_dialog
@@ -1282,7 +1282,7 @@ ${names}`,
     cmtButton: '註釋', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: '此節沒有註釋。', // text_commentary_none
     cmtChapter: '本章概要', // text_commentary_chapter_intro
-    cmtBook: '書卷序言', // text_commentary_book_intro
+    cmtBook: '書卷解說', // text_commentary_book_intro
     cmtPref: '註釋', // text_pref_commentary
     cmtPrefNone: '未選擇', // text_pref_commentary_none
     cmtPrefDialog: '在彈出視窗顯示的註釋（上方優先）', // text_pref_commentary_dialog
@@ -1704,7 +1704,7 @@ ${names}`,
     cmtButton: '注释', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: '此节没有注释。', // text_commentary_none
     cmtChapter: '本章概要', // text_commentary_chapter_intro
-    cmtBook: '书卷序言', // text_commentary_book_intro
+    cmtBook: '书卷解说', // text_commentary_book_intro
     cmtPref: '注释', // text_pref_commentary
     cmtPrefNone: '未选择', // text_pref_commentary_none
     cmtPrefDialog: '在弹出视窗显示的注释（上方优先）', // text_pref_commentary_dialog
@@ -2125,7 +2125,7 @@ ${names}`,
     cmtButton: 'Comentario', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: 'No hay comentario para este versículo.', // text_commentary_none
     cmtChapter: 'Introducción del capítulo', // text_commentary_chapter_intro
-    cmtBook: 'Introducción del libro', // text_commentary_book_intro
+    cmtBook: 'Notas del libro', // text_commentary_book_intro
     cmtPref: 'Comentarios', // text_pref_commentary
     cmtPrefNone: 'Ninguno seleccionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentarios en la ventana (el de arriba primero)', // text_pref_commentary_dialog
@@ -2546,7 +2546,7 @@ ${names}`,
     cmtButton: 'Comentário', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: 'Não há comentário para este versículo.', // text_commentary_none
     cmtChapter: 'Introdução do capítulo', // text_commentary_chapter_intro
-    cmtBook: 'Introdução do livro', // text_commentary_book_intro
+    cmtBook: 'Notas do livro', // text_commentary_book_intro
     cmtPref: 'Comentários', // text_pref_commentary
     cmtPrefNone: 'Nenhum selecionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentários no pop-up (o de cima primeiro)', // text_pref_commentary_dialog
@@ -2968,7 +2968,7 @@ ${names}`,
     cmtButton: 'Commentaire', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
     cmtNone: 'Aucun commentaire pour ce verset.', // text_commentary_none
     cmtChapter: 'Introduction du chapitre', // text_commentary_chapter_intro
-    cmtBook: 'Introduction du livre', // text_commentary_book_intro
+    cmtBook: 'Notes sur le livre', // text_commentary_book_intro
     cmtPref: 'Commentaires', // text_pref_commentary
     cmtPrefNone: 'Aucun sélectionné', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaires dans la fenêtre (celui du haut en premier)', // text_pref_commentary_dialog
