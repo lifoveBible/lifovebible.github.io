@@ -62,9 +62,17 @@ The interlinear (word-by-word) data are downloaded separately from the menu, and
 
 Statistical Restoration Greek New Testament (StatResGNT), edited by Alan Bunning, Center for New Testament Restoration (https://github.com/Center-for-New-Testament-Restoration/SR). Licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Changes made for Lifove Bible: paragraph marks and markers removed; the word-by-word items are derived from this text. The original author does not necessarily endorse these changes.
 
+**Greek New Testament SBLGNT**
+
+The Greek New Testament: SBL Edition, edited by Michael W. Holmes, © 2010 Society of Biblical Literature and Logos Bible Software, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://sblgnt.com . The word-by-word layers are based on MACULA Greek (SBLGNT, Biblica, Inc. and Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ ); some Strong's numbers were changed to dictionary headword numbers. The Korean contextual meanings for the SBLGNT were carried over from the StatResGNT meanings by word, and the rest were written by AI and not reviewed by a person. The original authors do not necessarily endorse these changes.
+
 **Hebrew Old Testament text and Strong's numbers**
 
 The text is the Westminster Leningrad Codex (WLC), which is in the public domain. The Strong's numbers are from the Open Scriptures Hebrew Bible (OSHB), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb".
+
+**Grammar codes**
+
+Hebrew from OSHB ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), Greek from STEPBible TAGNT (Tyndale House and STEPBible.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Source: https://STEPBible.github.io/STEPBible-Data . The grammar explanations were generated from the code tables, and the data was adapted to match the text.
 
 **Strong's dictionaries (English and Korean)**
 
@@ -77,3 +85,18 @@ The table that maps Hebrew verse numbers to KJV numbering is based on STEPBible'
 **Pronunciations and Korean contextual meanings**
 
 The pronunciations (Korean and Latin letters) and the Korean contextual meanings were made for Lifove Bible by rules and by AI. They have not been reviewed by people and may contain errors.
+
+**English contextual meanings**
+
+MACULA Greek (SBLGNT edition) and MACULA Hebrew Linguistic Datasets, Biblica, Inc. / Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ and https://github.com/Clear-Bible/macula-hebrew/ . The glosses are the Cherith Glosses by Andi Wu (Cherith Analytics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); some Greek ones come from the Berean Interlinear Bible (public domain). Modified: re-aligned word by word to the texts above and reformatted. About 0.6% of the Greek words and 0.4% of the Hebrew words, where the sources did not match, were filled in by AI; these have not been reviewed by people and may contain errors.
+
+### Commentaries
+
+Commentaries are downloaded separately. They come from the SWORD modules of the CrossWire Bible Society (https://crosswire.org/sword/ ); Lifove Bible split them by verse, separated book and chapter introductions, and fixed some markup errors in the originals.
+
+- Calvin's Commentaries, Clarke's Commentary (Adam Clarke), Barnes' Notes (Albert Barnes), Matthew Henry's Concise Commentary, Treasury of Scripture Knowledge, Catena Aurea (Thomas Aquinas): public domain.
+- Geneva Bible Notes (1599): the marginal notes of the 1599 Geneva Bible; the original is in the public domain.
+- Robertson's Word Pictures in the New Testament (A. T. Robertson): volumes 1–4 public domain; volume 5 © 1932 and volume 6 © 1933 Broadman Press (renewed 1960), used by permission. Free non-commercial distribution only.
+- The Korean 'Matthew Henry's Concise Commentary' (매튜 헨리 요약 주석) and 'Geneva Bible Notes (1599)' (제네바 성경 난외주) are Lifove Bible's AI (Claude) translations of the English texts above and have not been reviewed by a person. Bible quotations and the words the Geneva notes point to follow the KJV근본역 (a Korean translation of the KJV).
+- The Korean cross-references 관주(개역개정) and 관주(KJV근본역) keep the references of the Treasury of Scripture Knowledge. Their headwords are words that AI (Claude) picked from the verse text of each Korean version, and their chapter outlines and closing remarks are AI translations. They have not been reviewed by a person. The headwords remain under the copyright of each version (개역개정 © Korean Bible Society).
+- Content translated or made by AI may contain mistakes; please check it against the Bible text.
