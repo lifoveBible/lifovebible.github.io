@@ -15,3 +15,18 @@ La [app web](https://lifovebible.github.io/web) también se sincroniza con la ap
 ### El icono de la aplicación ha cambiado
 
 Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue siendo Lifove Bible; si no lo encuentras en la pantalla de inicio, búscalo por su nombre.
+
+### ¿Por qué los comentarios no cubren toda la Biblia?
+
+Cada autor de comentarios cubrió una parte distinta, y Lifove Bible solo distribuye material sin problemas de derechos de autor o usado con permiso. Por eso los libros cubiertos cambian de un comentario a otro. Esto es lo que ofrecemos ahora (puede descargarlos en Descargar Biblias y comentarios):
+
+- **Matthew Henry's Concise Commentary**: los 66 libros. Versión resumida de la gran *Exposición* de Matthew Henry (1662-1714; 1706-1721), con explicaciones breves y devocionales. La edición coreana fue traducida por IA y no ha sido revisada por una persona.
+- **Clarke's Commentary**: los 66 libros. Del erudito metodista Adam Clarke, publicado en 1810-1826; destaca por las palabras de los idiomas originales y el contexto histórico.
+- **Treasury of Scripture Knowledge**: los 66 libros. Colección del siglo XIX de referencias cruzadas, versículo por versículo. Las versiones coreanas NKRV y KJV근본역 enlazan las mismas referencias con las Biblias coreanas.
+- **Geneva Bible Notes (1599)**: 63 libros (sin notas para Jueces, Jonás y Filemón). Las breves notas marginales que los reformadores añadieron a la Biblia de Ginebra de 1560, en la edición de 1599. La edición coreana es una traducción por IA y no ha sido revisada.
+- **Calvin's Commentaries**: 48 libros. Las exposiciones de Juan Calvino (1509-1564) en una traducción inglesa del siglo XIX. Faltan los libros que Calvino no comentó (de Jueces a Ester, Job, Proverbios, Eclesiastés, Cantares, 2 y 3 Juan, Apocalipsis), y en la fuente no figuran Isaías desde el cap. 49, Ezequiel desde el 22, Jeremías 52 ni los Salmos 53, 70 y 108.
+- **Barnes' Notes (NT)**: los 27 libros del Nuevo Testamento. Del pastor presbiteriano estadounidense Albert Barnes, publicado en 1832-1851; conocido por su lenguaje sencillo.
+- **Robertson's Word Pictures in the New Testament**: los 27 libros del Nuevo Testamento. Estudios de palabras griegas de A. T. Robertson, publicados en 1930-1933.
+- **Catena Aurea**: los cuatro Evangelios. Tomás de Aquino reunió en la década de 1260 los comentarios de los Padres de la Iglesia sobre los Evangelios, versículo por versículo. La edición coreana es una traducción por IA y no ha sido revisada.
+
+Los comentarios coreanos traducidos por IA pueden contener errores; compruebe lo importante con el texto bíblico. Si desea que añadamos algún comentario, háganoslo saber.

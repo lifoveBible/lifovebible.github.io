@@ -15,3 +15,18 @@ O [app web](https://lifovebible.github.io/web) também sincroniza com o app Andr
 ### O ícone do aplicativo mudou
 
 A partir da versão 7.5.2, o ícone do aplicativo é um livro com marcador. O nome continua sendo Lifove Bible; se não o encontrar na tela inicial, procure pelo nome.
+
+### Por que os comentários não cobrem toda a Bíblia?
+
+Cada autor de comentário tratou um trecho diferente, e o Lifove Bible só distribui material sem problemas de direitos autorais ou usado com permissão. Por isso os livros cobertos variam de um comentário para outro. Veja o que oferecemos agora (você pode baixá-los em Baixar Bíblias e comentários):
+
+- **Matthew Henry's Concise Commentary**: os 66 livros. Versão resumida da grande *Exposição* de Matthew Henry (1662-1714; 1706-1721), com explicações curtas e devocionais. A edição coreana foi traduzida por IA e não foi revisada por uma pessoa.
+- **Clarke's Commentary**: os 66 livros. Do estudioso metodista Adam Clarke, publicado em 1810-1826; forte em palavras dos idiomas originais e contexto histórico.
+- **Treasury of Scripture Knowledge**: os 66 livros. Coleção do século XIX de referências cruzadas, verso por verso. As versões coreanas NKRV e KJV근본역 ligam as mesmas referências às Bíblias coreanas.
+- **Geneva Bible Notes (1599)**: 63 livros (sem notas para Juízes, Jonas e Filemom). As breves notas marginais que os reformadores acrescentaram à Bíblia de Genebra de 1560, na edição de 1599. A edição coreana é uma tradução por IA e não foi revisada.
+- **Calvin's Commentaries**: 48 livros. As exposições de João Calvino (1509-1564) numa tradução inglesa do século XIX. Os livros sobre os quais Calvino não comentou (Juízes a Ester, Jó, Provérbios, Eclesiastes, Cântico dos Cânticos, 2 e 3 João, Apocalipse) não estão presentes, e Isaías 49 em diante, Ezequiel 22 em diante, Jeremias 52 e os Salmos 53, 70 e 108 faltam na fonte.
+- **Barnes' Notes (NT)**: os 27 livros do Novo Testamento. Do pastor presbiteriano americano Albert Barnes, publicado em 1832-1851; conhecido pela linguagem simples.
+- **Robertson's Word Pictures in the New Testament**: os 27 livros do Novo Testamento. Estudos de palavras gregas de A. T. Robertson, publicados em 1930-1933.
+- **Catena Aurea**: os quatro Evangelhos. Tomás de Aquino reuniu, na década de 1260, os comentários dos Pais da Igreja sobre os Evangelhos, verso por verso. A edição coreana é uma tradução por IA e não foi revisada.
+
+Comentários coreanos traduzidos por IA podem conter erros; confira os pontos importantes com o texto bíblico. Se houver um comentário que você gostaria que acrescentássemos, avise-nos.
