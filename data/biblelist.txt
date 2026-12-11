@@ -34,6 +34,7 @@ catena,https://lifove-dl.lifovebible.workers.dev/data/catena.lfa,Catena Aurea (A
 rwp,https://lifove-dl.lifovebible.workers.dev/data/rwp.lfa,Robertson's Word Pictures (NT),en
 mhcc,https://lifove-dl.lifovebible.workers.dev/data/mhcc.lfa,Matthew Henry's Concise Commentary,en
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko
+tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko
 arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,رض المقدسة(Arabic),ar
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Albanian(Bibla e Shenjtë),sq
 bulgarian,https://lifove-dl.lifovebible.workers.dev/data/bulgarian.lfa,Bulgarian (БЪЛГАРСКА БИБЛИЯ),bg
