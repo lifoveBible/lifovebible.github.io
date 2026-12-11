@@ -85,6 +85,47 @@ export async function readBlobEntry(blob, name) {
   return inflate(data, entry.method);
 }
 
+/**
+ * Blob에서 여러 항목을 골라 읽는 zip. 목록(중앙 디렉터리)은 한 번만 읽고, 항목은 그때그때 잘라 읽는다.
+ * 주석 파일(칼빈 17MB 등)의 한 장·개요·절 표만 읽으려고 만들었다(readBlobEntry는 부를 때마다 목록을 다시 읽는다)
+ */
+export class BlobZip {
+  /** @param {Blob} blob @param {{name: string}[]} entries */
+  constructor(blob, entries) {
+    this.blob = blob;
+    this.entries = entries;
+    this.byName = new Map(entries.map((e) => [e.name, e]));
+  }
+
+  /** @param {Blob} blob */
+  static async open(blob) {
+    const tailStart = Math.max(0, blob.size - 22 - 0xffff);
+    const tail = new DataView(await blob.slice(tailStart).arrayBuffer());
+    const eocd = findEocd(tail);
+    const count = tail.getUint16(eocd + 10, true);
+    const cenSize = tail.getUint32(eocd + 12, true);
+    const cenStart = tail.getUint32(eocd + 16, true);
+    const cen = await blob.slice(cenStart, cenStart + cenSize).arrayBuffer();
+    return new BlobZip(blob, readCentral(cen, 0, count));
+  }
+
+  /** 이름이 name인 항목의 내용. 없으면 null */
+  async read(name) {
+    const entry = this.byName.get(name);
+    if (!entry) return null;
+    const loc = new DataView(await this.blob.slice(entry.offset, entry.offset + 30).arrayBuffer());
+    if (loc.byteLength < 30 || loc.getUint32(0, true) !== LOC_SIG) throw new Error('zip: bad local header');
+    const start = entry.offset + 30 + loc.getUint16(26, true) + loc.getUint16(28, true);
+    return inflate(new Uint8Array(await this.blob.slice(start, start + entry.compSize).arrayBuffer()), entry.method);
+  }
+
+  /** UTF-8 글로. 없으면 null */
+  async text(name) {
+    const bytes = await this.read(name);
+    return bytes ? new TextDecoder('utf-8').decode(bytes) : null;
+  }
+}
+
 async function inflate(data, method) {
   if (method === 0) return data.slice();
   if (method !== 8) throw new Error('zip: unsupported method ' + method);

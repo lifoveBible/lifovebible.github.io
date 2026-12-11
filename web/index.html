@@ -71,6 +71,7 @@
     <button id="selHlOff"></button>
     <button id="selMemo"></button>
     <button id="selIl" hidden></button>
+    <button id="selCmt" hidden></button>
     <button id="selCopy"></button>
     <button id="selShare"></button>
     <button id="selClear" class="icon">✕</button>
@@ -94,6 +95,42 @@
       <span class="spacer"></span>
       <button id="memoClose"></button>
       <button id="memoSave" class="primary"></button>
+    </div>
+  </section>
+  <!-- 원문분해 사전 칸(앱 DictPopup)과 본문 절 팝업(앱 InterlinearPopup)을 담는 판. 메모 입력판 바로 위에 붙고
+       본문은 그 위에서 스크롤된다(앱 7.8.2~7.8.4 '아래에 고정'). 예전에는 둘 다 창(dialog)이라 본문이 어두워지고
+       연 채로 다른 단어를 누르거나 본문을 스크롤할 수 없었다. 사전 칸은 원문분해 보기에서도 여기에 뜬다 -->
+  <section id="ilDock" hidden>
+    <div id="ilDict" hidden>
+      <div class="dock-head">
+        <h2 id="ilDictTitle"></h2>
+        <button id="ilDictClose" class="icon">✕</button>
+      </div>
+      <div id="ilDictBody"></div>
+    </div>
+    <div id="ilPopup" hidden>
+      <!-- 절 이름 · 원어 이름(밑줄, 누르면 전체 화면) [주석] ◀ ▶ ✕. 예전 아래 단추 줄(전체 화면)은 본문을 많이 가려 없앴다(앱과 같다).
+           [주석]은 주석 팝업의 '원문' 탭에서 돌아오는 길(켠 주석이 있을 때만) -->
+      <div class="dock-head">
+        <h2 id="ilPopupRef"></h2>
+        <button id="ilPopupName" type="button"></button>
+        <button id="ilPopupCmt" type="button" hidden></button>
+        <button id="ilPopupPrev" class="icon">◀</button>
+        <button id="ilPopupNext" class="icon">▶</button>
+        <button id="ilPopupClose" class="icon">✕</button>
+      </div>
+      <div id="ilPopupBody"></div>
+    </div>
+    <!-- 주석 팝업(앱 7.8.5 CommentaryPopup). 원문분해 팝업과 같은 자리·같은 제목 줄이라 둘은 한 번에 하나.
+         절 이름 · 주석 이름(여럿이면 밑줄, 눌러 바꿈) ✕, 그 아래 탭(절 · 장 개요 · 책 서문)과 ◀ ▶ -->
+    <div id="cmtPopup" hidden>
+      <div class="dock-head">
+        <h2 id="cmtRef"></h2>
+        <button id="cmtName" type="button"></button>
+        <button id="cmtClose" class="icon">✕</button>
+      </div>
+      <div id="cmtTabs" role="tablist"></div>
+      <div id="cmtBody"></div>
     </div>
   </section>
   <!-- 바뀐 메모를 저장할지 묻기(앱 MemoPanel.closeOrAsk: 저장 / 저장 안 함 / 취소) -->
@@ -321,10 +358,16 @@
     <div class="scroll settings">
       <h3 id="groupScreen"></h3>
       <label class="setting"><input type="checkbox" id="setBarBottom"> <span id="setBarBottomLabel"></span></label>
+      <!-- 앱 7.8.1 verse_after_book_preference(기본 끔): 책 단추로 책·장을 고른 뒤 절 고르기도 이어서 -->
+      <label class="setting"><input type="checkbox" id="setVerseAfterBook">
+        <span><span id="setVerseAfterBookLabel"></span><small id="setVerseAfterBookHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setOneColumn">
         <span><span id="setOneColumnLabel"></span><small id="setOneColumnHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setVerName">
         <span><span id="setVerNameLabel"></span><small id="setVerNameHint"></small></span></label>
+      <!-- 앱 설정 > 본문화면설정 > 주석(받은 주석이 있을 때만). 요약은 켠 주석 이름을 한 줄에 하나 -->
+      <button id="setCmt" type="button" class="setting nav" hidden>
+        <span><span id="setCmtLabel"></span><small id="setCmtHint"></small></span></button>
       <!-- 앱은 "글자"(글자 크기)와 "색"이 따로지만, 미리보기 하나로 크기와 색을 함께 보게 한 묶음으로 -->
       <h3 id="groupColors"></h3>
       <div class="setting color">
@@ -371,6 +414,10 @@
       <h3 id="groupMemo"></h3>
       <button id="setMemoBooks" type="button" class="setting nav">
         <span><span id="setMemoBooksLabel"></span><small id="setMemoBooksHint"></small></span></button>
+      <!-- 앱 성경 데이터 관리의 '데이터 업데이트 안내'(update_notice_preference, 기본 켬) -->
+      <h3 id="groupUpdate"></h3>
+      <label class="setting"><input type="checkbox" id="setUpdateNotice">
+        <span><span id="setUpdateNoticeLabel"></span><small id="setUpdateNoticeHint"></small></span></label>
     </div>
   </dialog>
 
@@ -440,28 +487,6 @@
       <span class="spacer"></span>
       <button id="ilBoxCancel"></button>
       <button id="ilBoxOk" class="primary"></button>
-    </div>
-  </dialog>
-
-  <!-- 원문분해: 사전 창(앱 DictPopup). 어근 번호를 누르면 그 항목으로 바뀐다 -->
-  <dialog id="ilDict">
-    <div class="picker-head">
-      <h2 id="ilDictTitle"></h2>
-      <button id="ilDictClose" class="icon">✕</button>
-    </div>
-    <div id="ilDictBody" class="scroll"></div>
-  </dialog>
-
-  <!-- 원문분해: 본문에서 절을 골라 여는 팝업(앱 InterlinearPopup). 전체 화면은 원문분해 보기로 -->
-  <dialog id="ilPopup">
-    <div class="picker-head">
-      <h2 id="ilPopupTitle"></h2>
-      <button id="ilPopupClose" class="icon">✕</button>
-    </div>
-    <div id="ilPopupBody" class="scroll"></div>
-    <div class="picker-foot">
-      <span class="spacer"></span>
-      <button id="ilPopupFull" class="primary"></button>
     </div>
   </dialog>
 

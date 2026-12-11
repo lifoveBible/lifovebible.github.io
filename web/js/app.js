@@ -9,9 +9,11 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, outdatedUrls, parseUpdateList } from './lfaStore.js';
+import { isDue, signature, shouldNotify } from './updateNotice.js';
+import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
+import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
   alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions,
@@ -148,6 +150,7 @@ const opening = new Map(); // url → Promise<LfaFile>. 받는 중(같은 파일
 const downloads = new Map(); // url → {name, got, total}. 받는 중 진행률 표시
 let renderSeq = 0; // 빠르게 장을 넘길 때 늦게 끝난 옛 결과를 버리려고
 let pendingVerse = null; // 검색 결과에서 왔을 때 그린 뒤 보여 줄 절 {book, chapter, verse}
+let versesAfterPick = null; // 그린 뒤 절 고르기를 열 장(설정 '책을 고른 뒤 절까지 선택', pick)
 let slideDir = null; // 'next'|'prev'. 이전/다음 장으로 왔으면 그린 뒤 그쪽에서 들어오게(playSlide)
 // 화면에 그린 장(복사·공유할 글을 만들 때). rows는 verseCopy.formatVerses 꼴, names는 역본 이름
 let shown = { rows: [], names: [] };
@@ -157,7 +160,10 @@ let shown = { rows: [], names: [] };
 const il = createInterlinear({
   S, lang, NAMES, prefs, savePrefs, $verses, $main, $ref, $chapterBtn, $verseBtn, $picker, $pickerTitle, $pickerBody, $pickerBack,
   setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn,
-  openMemo, memoMode: () => memoMode,
+  openMemo, memoMode: () => memoMode, placeVerseAbove,
+  closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
+  commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
+  showCommentary: (book0, chapter, verse) => cmt.show(book0, chapter, verse),
   // 병행 역본: 받아 둔(또는 넣은) 역본을 설정의 역본 순서대로
   installedVersions: async () => {
     await refreshCached(); // 방금 받은 역본도 보이게(역본대조보기 창과 같다)
@@ -168,6 +174,21 @@ const il = createInterlinear({
   takeSlide: () => { const d = slideDir; slideDir = null; return d; },
   setSlide: (dir) => { slideDir = dir; },
   afterRender: (slide) => { updateSideNav(); loadMemos(); playSlide(slide); updateVerseBtn(); },
+  onOpenDownload: () => markUpdateNewsShown(),
+});
+// ---- 주석 팝업(앱 7.8.5) ----
+// 받아 둔 역본 중 biblename 셋째 줄이 commentary인 것. 팝업은 원문분해 팝업과 같은 자리(#ilDock)
+const cmt = createCommentary({
+  S, NAMES, prefs, savePrefs, label, showToast, placeVerseAbove, cachedBlob, getLocal, chapterRows, jumpTo,
+  versions: async () => pickableVersions(versionList, cachedSet, [], cacheOk),
+  readingVersions: () => prefs.versions, // 참조 미리 보기에 쓸 역본(주석은 거기서 뺀다)
+  closeInterlinear: () => il.closePopup(),
+  // 원문 탭: 주석 팝업은 본문 화면에서만 열리므로 절 수는 지금 본문의 것(원문분해 팝업과 같다)
+  hasOriginal: (book0, chapter, verse) => il.hasOriginal(book0, chapter, verse, $verses.childElementCount),
+  showOriginal: (book0, chapter, verse) => il.showPopup(book0, chapter, verse, $verses.childElementCount),
+  openBox: (o) => il.openBox(o),
+  closeBox: () => il.closeBox(),
+  onChange: () => { updateSelBar(); updateCmtSetting(); },
 });
 const selected = new Set(); // 고른 절 번호. 장을 다시 그리면 비운다
 let marks = new Map(); // 지금 장의 형광펜: 역본 코드 → 칠한 절 번호(highlight.highlightMap)
@@ -288,6 +309,8 @@ async function loadVersionList() {
 
 async function refreshCached() {
   cachedSet = await cachedUrls();
+  // 받거나 지운 역본에 주석이 있는지 다시 본다(기다리지 않는다: 본문 보기를 늦추지 않게)
+  cmt.refresh().catch((e) => console.warn('commentary check failed', e));
 }
 
 /**
@@ -300,8 +323,10 @@ async function checkUpdates() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     serverMd5 = parseUpdateList(await res.text());
     await refreshOutdated();
+    return true;
   } catch (e) {
     console.warn('update check failed', e); // 못 받으면 업데이트 표시만 없다
+    return false;
   }
 }
 
@@ -324,6 +349,7 @@ function syncPrefsVersions() {
 
 /** 넣거나 지운 뒤 목록을 다시 만든다. 지금 보는 역본의 읽을 곳이 바뀌었으면 true(다시 그려야 함) */
 async function reloadLocal() {
+  cmt.forget(); // 넣은 파일은 주소가 같아도 내용이 바뀐다
   localList = await listLocal();
   await fillLocalLangs();
   versionList = mergeLocal(serverList, localList, lang);
@@ -499,6 +525,7 @@ async function render() {
   showPendingVerse();
   ttsAfterRender(); // 맨 위로 스크롤한 뒤에(읽는 절로 스크롤한 것이 덮이지 않게)
   updateVerseBtn(); // 스크롤이 그대로(맨 위)면 scroll 이벤트가 오지 않아서 직접
+  openVersesAfterPick();
 }
 
 /**
@@ -664,6 +691,7 @@ function updateSelBar() {
   $('selHlOff').hidden = !can.remove;
   $('selMemo').hidden = n !== 1; // 메모는 한 절에 하나라 한 절만 골랐을 때
   $('selIl').hidden = n !== 1 || !il.hasTexts(); // 원문분해 팝업도 한 절, 받아 둔 원문이 있을 때만
+  $('selCmt').hidden = n !== 1 || !cmt.available(); // 주석도 한 절, 켠 주석이 있을 때만(앱 절 메뉴 '주석 보기')
   // 단추가 다 보인 뒤 잰다. 폰 폭에서 단추 글이 긴 언어(스페인어 등)는 "1 versículo"가 "1.."로 잘려서,
   // 다 들어가지 않으면 숫자만 보인다(전체 문구는 title·aria-label로)
   const $count = $('selCount');
@@ -671,7 +699,12 @@ function updateSelBar() {
   $count.textContent = full;
   $count.title = full;
   $count.setAttribute('aria-label', full);
+  $selBar.classList.remove('wrap');
   if ($count.scrollWidth > $count.clientWidth) $count.textContent = String(n);
+  // 그래도 단추 글이 잘리면 두 줄로 놓는다: 원문분해·주석 단추까지 나오는 폰 폭(360px)에서 단추가 모두 "형…"처럼
+  // 한 글자만 남아 알아볼 수 없었다. 높이는 --sel-h로 재므로 본문 여백·이동 버튼이 따라간다
+  const cut = [...$selBar.querySelectorAll('button:not([hidden])')].some((b) => b.scrollWidth > b.clientWidth + 1);
+  $selBar.classList.toggle('wrap', cut);
 }
 
 function clearSelection() {
@@ -1351,6 +1384,10 @@ new ResizeObserver(([e]) => {
   document.documentElement.style.setProperty('--memo-h', `${Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight)}px`);
   if (performance.now() < memoPinUntil) requestAnimationFrame(revealMemoVerse);
 }).observe($memoPanel);
+// 원문분해 사전·팝업 판의 높이도 같은 식으로 --dock-h에(판이 입력판 바로 위에 쌓이므로 동작 바·이동 버튼·알림은 그 위로)
+new ResizeObserver(([e]) => {
+  document.documentElement.style.setProperty('--dock-h', `${Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight)}px`);
+}).observe($('ilDock'));
 
 // 화면 키보드. 안드로이드 크롬은 viewport의 interactive-widget=resizes-content로 화면이 줄어 따로 할 일이 없다.
 // 아이폰 사파리는 화면이 줄지 않고 키보드가 아래를 덮어서, 덮인 높이(--kb)만큼 입력판을 올린다
@@ -1401,7 +1438,8 @@ function playSlide(dir) {
 let touchStart = null;
 $main.addEventListener('touchstart', (e) => {
   // 두 손가락(확대)이면 이번 터치는 장을 넘기지 않는다
-  touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  // 시각은 튕기기(빠르게 짧게 밀기) 판정에 쓴다
+  touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp } : null;
 }, { passive: true });
 $main.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 $main.addEventListener('touchend', (e) => {
@@ -1412,7 +1450,7 @@ $main.addEventListener('touchend', (e) => {
   if (!window.getSelection()?.isCollapsed) return;
   if ((window.visualViewport?.scale ?? 1) > 1.01) return;
   const t = e.changedTouches[0];
-  const dir = swipeDirection(start, { x: t.clientX, y: t.clientY }, window.innerWidth);
+  const dir = swipeDirection(start, { x: t.clientX, y: t.clientY, t: e.timeStamp }, window.innerWidth);
   if (dir) goChapter(dir);
 }, { passive: true });
 
@@ -1470,8 +1508,8 @@ function showBooks() {
       if (b === pos.book) btn.className = 'current';
       btn.addEventListener('click', () => {
         // 한 장짜리 책(오바댜, 빌레몬서, 요한2·3서, 유다서)은 바로 연다
-        if (CHAPTERS[b] === 1) pick({ book: b, chapter: 1 });
-        else showChapters(b);
+        if (CHAPTERS[b] === 1) pick({ book: b, chapter: 1 }, true);
+        else showChapters(b, true);
       });
       grid.append(btn);
     }
@@ -1483,7 +1521,8 @@ function showBooks() {
   $pickerBody.querySelector('.current')?.scrollIntoView({ block: 'center' });
 }
 
-function showChapters(book) {
+/** fromBook: 책 단추 → 책 고르기에서 온 것(설정 '책을 고른 뒤 절까지 선택'은 이때만. 장 단추로 연 것은 아니다, 앱과 같다) */
+function showChapters(book, fromBook = false) {
   if (il.on) return il.showChapters(book);
   $pickerTitle.textContent = NAMES[book];
   $pickerBack.hidden = false;
@@ -1493,7 +1532,7 @@ function showChapters(book) {
     const btn = document.createElement('button');
     btn.textContent = c;
     if (book === pos.book && c === pos.chapter) btn.className = 'current';
-    btn.addEventListener('click', () => pick({ book, chapter: c }));
+    btn.addEventListener('click', () => pick({ book, chapter: c }, fromBook));
     grid.append(btn);
   }
   $pickerBody.replaceChildren(grid);
@@ -1511,9 +1550,18 @@ function showChapters(book) {
   }).catch((e) => console.warn('read checks unavailable', e));
 }
 
-function pick(p) {
+function pick(p, fromBook = false) {
   $picker.close();
+  // 새 장을 다 그린 뒤에 절 고르기를 연다(그려야 절 수를 안다. 앱도 같다)
+  versesAfterPick = fromBook && prefs.verseAfterBook ? p : null;
   jumpTo(p);
+}
+
+/** render 끝에서: 고른 장을 그렸으면 절 고르기를 연다. 다른 장이 그려졌으면(그 사이 뒤로 가기 등) 버린다 */
+function openVersesAfterPick() {
+  const p = versesAfterPick;
+  versesAfterPick = null;
+  if (p && p.book === pos.book && p.chapter === pos.chapter && $verses.childElementCount && !$picker.open) openPicker(showVerses);
 }
 
 /** 지금 장의 절 번호. 누르면 그 절을 맨 위로(앱 DialogVerseSelectionTable). 같은 장이라 최근목록은 그대로 */
@@ -2649,6 +2697,21 @@ $mbEdit.addEventListener('close', () => { mbEditing = null; });
 $('mbClose').addEventListener('click', () => $mbBox.close());
 $mbBox.addEventListener('click', (e) => { if (e.target === $mbBox) $mbBox.close(); });
 $('setMemoBooks').addEventListener('click', openMemoBooks);
+// 설정 > 주석(앱 본문화면설정 > 주석): 받은 주석이 있을 때만 보이고, 요약은 켠 주석 이름을 한 줄에 하나
+$('setCmtLabel').textContent = S.cmtPref;
+function updateCmtSetting() {
+  $('setCmt').hidden = !cmt.hasInstalled();
+  $('setCmtHint').textContent = cmt.summary();
+}
+$('setCmt').addEventListener('click', () => cmt.openSettings());
+$('selCmt').textContent = S.cmtButton; // 동작 바는 좁아 짧은 이름(앱 원문분해 팝업의 '주석' 단추 문구)
+label($('selCmt'), S.cmtMenu);
+$('selCmt').addEventListener('click', () => {
+  const verse = [...selected][0];
+  if (!verse) return;
+  clearSelection();
+  cmt.show(pos.book, pos.chapter, verse);
+});
 // 다른 기기에서 읽던 곳 제안 켜고 끄기(앱 9zv: 기기마다 따로, 끄면 묻지 않기만 하고 바로 옮기지는 않는다)
 $('syncAskPosLabel').textContent = S.syncAskPos;
 $('syncAskPos').checked = prefs.syncAskPos !== false;
@@ -2814,6 +2877,11 @@ label($('settingsClose'), S.close);
 $('groupScreen').textContent = S.groupScreen;
 $('groupColors').textContent = S.groupColors;
 $('setBarBottomLabel').textContent = S.barBottom;
+$('setVerseAfterBookLabel').textContent = S.verseAfterBook;
+$('groupUpdate').textContent = S.newsUpdateTitle;
+$('setUpdateNoticeLabel').textContent = S.updateNotice;
+$('setUpdateNoticeHint').textContent = S.updateNoticeHint;
+$('setVerseAfterBookHint').textContent = S.verseAfterBookHint;
 $('setOneColumnLabel').textContent = S.oneColumn;
 $('setOneColumnHint').textContent = S.oneColumnHint;
 $('setVerNameLabel').textContent = S.showVerName;
@@ -2897,6 +2965,8 @@ $('hlReset').addEventListener('click', () => {
 function openSettings() {
   $('hlNeedOne').hidden = true;
   $('setBarBottom').checked = !prefs.barTop;
+  $('setVerseAfterBook').checked = !!prefs.verseAfterBook;
+  $('setUpdateNotice').checked = prefs.updateNotice !== false;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
@@ -2941,6 +3011,14 @@ $('setBarBottom').addEventListener('change', (e) => {
   prefs.barTop = !e.target.checked;
   savePrefs();
   applyView();
+});
+$('setUpdateNotice').addEventListener('change', (e) => {
+  prefs.updateNotice = e.target.checked;
+  savePrefs();
+});
+$('setVerseAfterBook').addEventListener('change', (e) => {
+  prefs.verseAfterBook = e.target.checked;
+  savePrefs();
 });
 $('setOneColumn').addEventListener('change', (e) => {
   prefs.oneColumn = e.target.checked;
@@ -3736,6 +3814,7 @@ let dlResult = ''; // 마지막 받기 결과 문구
 
 /** @param preselect 처음부터 체크해 둘 코드(동기화의 "없는 역본을 받을까요?"에서 예) */
 async function openDownload(preselect = []) {
+  markUpdateNewsShown(); // 받기 창을 직접 열어도 업데이트 안내를 본 것으로(확인과 안내 사이에 받은 것을 또 안내하지 않게, 앱과 같다)
   if (!dlRun) {
     dlChecked = new Set(Array.isArray(preselect) ? preselect : []);
     dlResult = '';
@@ -4341,14 +4420,23 @@ function saveHistory(h) {
 function viewArea() {
   const r = document.querySelector('.bar').getBoundingClientRect();
   const area = prefs.barTop ? { top: r.bottom, bottom: innerHeight } : { top: 0, bottom: r.top };
-  // 떠 있는 메모 입력판·동작 바가 가리는 곳도 뺀다
-  for (const el of [$('memoPanel'), $('selBar')]) {
+  // 떠 있는 메모 입력판·동작 바·원문분해 판이 가리는 곳도 뺀다
+  for (const el of [$('memoPanel'), $('selBar'), $('ilDock')]) {
     if (el.hidden) continue;
     const b = el.getBoundingClientRect();
     if (b.top > area.top + 1) area.bottom = Math.min(area.bottom, b.top);
     else area.top = Math.max(area.top, b.bottom); // 바가 위쪽이면 동작 바는 바 아래에 붙는다
   }
   return area;
+}
+
+/** 원문분해 팝업의 절을 판 바로 위에 붙인다(앱 placeVerseAbove: 가려졌을 때만이 아니라 늘). 보이는 곳보다 긴 절은 처음을 맞춘다 */
+function placeVerseAbove(verse) {
+  const li = il.on ? null : $('v' + verse);
+  if (!li) return;
+  const area = viewArea();
+  const r = li.getBoundingClientRect();
+  window.scrollBy(0, Math.min(r.bottom - area.bottom, r.top - area.top));
 }
 
 /** 절을 보이는 곳 맨 위에 맞춘다 */
@@ -4550,6 +4638,7 @@ $('larger').addEventListener('click', () => changeFont(FONT_STEP));
 document.addEventListener('keydown', (e) => {
   if (anyDialogOpen() || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'Escape' && selected.size) {
+    e.preventDefault(); // 원문분해 판(CloseWatcher)까지 한 번에 닫히지 않게
     clearSelection();
     return;
   }
@@ -4576,8 +4665,9 @@ label($('selIl'), S.ilMenu);
 label($('ilBoxClose'), S.close);
 label($('ilDictClose'), S.close);
 label($('ilPopupClose'), S.close);
+$('ilPopupCmt').textContent = S.cmtButton;
+label($('ilPopupCmt'), S.cmtMenu);
 label($('ilDlClose'), S.close);
-$('ilPopupFull').textContent = S.ilFullscreen;
 
 // ---- 시작 ----
 async function start() {
@@ -4712,7 +4802,80 @@ async function maybeReportOwned() {
   }
 }
 
+// ---- 데이터 업데이트 안내(앱 7.8.3 NewsPopup의 업데이트 부분) ----
+// 일주일에 한 번 받아 둔 성경 역본(updatelist.txt MD5)과 원문분해 데이터(layerfilelist.txt MD5)를 확인해 결과를 저장하고,
+// 지난번에 안내한 목록과 다르면 본문 화면에 창을 띄운다(updateNotice.js). 웹은 앱의 공지 팝업은 두지 않는다(JC 2026-12-11).
+// 역본 업데이트 표시는 예전처럼 성경다운로드 창에도 늘 보인다(그 확인은 열 때마다 한다)
+const UPDATE_NEWS_KEY = 'lifove.updateNews';
+function updateNewsState() {
+  try { return JSON.parse(localStorage.getItem(UPDATE_NEWS_KEY)) || {}; } catch { return {}; }
+}
+function saveUpdateNewsState(st) {
+  try { localStorage.setItem(UPDATE_NEWS_KEY, JSON.stringify(st)); } catch { /* 없어도 된다(다음에 다시 확인) */ }
+}
+/** 안내한 것으로 표시한다(창을 어떻게 닫든, 받기 창을 직접 열어도) */
+function markUpdateNewsShown() {
+  const st = updateNewsState();
+  if (st.pending?.sig && st.shown !== st.pending.sig) saveUpdateNewsState({ ...st, shown: st.pending.sig });
+}
+
+async function checkUpdateNews() {
+  if (prefs.updateNotice === false) return; // 설정 '데이터 업데이트 안내'(앱 update_notice_preference, 기본 켬)
+  const st = updateNewsState();
+  const now = Date.now();
+  if (isDue(now, st.checkedAt)) {
+    // 목록을 못 받으면 확인하지 않은 것으로 친다(다음에 열 때 다시)
+    if (!(await updateCheck)) return;
+    let layers;
+    try {
+      layers = await il.updateIds();
+    } catch (e) {
+      console.warn('interlinear update check failed', e);
+      return;
+    }
+    const bibles = versionList.filter((v) => !v.local && isCached(v, outdatedSet)).map((v) => v.code);
+    saveUpdateNewsState({
+      ...updateNewsState(), checkedAt: now,
+      pending: { sig: signature(bibles, layers), bibles, layers: layers.length },
+    });
+  }
+  showUpdateNews();
+}
+
+/** 저장해 둔 안내할 것이 있으면 창을 띄운다. 다른 창이 떠 있으면 그 창이 닫힌 뒤에(앱은 다음 화면 복귀 때) */
+function showUpdateNews() {
+  const st = updateNewsState();
+  const p = st.pending;
+  if (prefs.updateNotice === false || !p || !shouldNotify(p.sig, st.shown)) return;
+  if (anyDialogOpen()) {
+    // dialog의 close는 올라오지 않지만 document에서 잡기 단계로는 받는다
+    document.addEventListener('close', () => setTimeout(showUpdateNews, 600), { capture: true, once: true });
+    return;
+  }
+  const body = document.createElement('div');
+  body.className = 'news-rows';
+  const row = (text, open) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'news-row';
+    const t = document.createElement('span'); // 밑줄은 글에만(앱과 같다)
+    t.textContent = text;
+    b.append(t, ' ›');
+    b.addEventListener('click', () => {
+      il.closeBox();
+      open();
+    });
+    body.append(b);
+  };
+  if (p.bibles.length) row(S.newsBibleUpdates(p.bibles.length), () => openDownload(p.bibles)); // 업데이트할 역본을 체크해 둔다
+  if (p.layers) row(S.newsLayerUpdates(p.layers), () => il.openDownload());
+  il.openBox({ title: S.newsUpdateTitle, body });
+  $('ilBox').addEventListener('close', markUpdateNewsShown, { once: true });
+}
+
 const started = start();
+// 본문을 다 그린 뒤 조금 기다렸다가(앱 600ms). 기다리지 않으면 첫 화면보다 먼저 뜬다
+started.then(() => setTimeout(() => checkUpdateNews().catch((e) => console.warn('update news', e)), 600));
 setTimeout(checkBackupReminder, 3000);
 setTimeout(maybeReportOwned, 5000);
 document.addEventListener('visibilitychange', () => {

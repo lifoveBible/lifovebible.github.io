@@ -554,8 +554,9 @@ export function createInterlinear(ctx) {
     if (!nums.length && !grammar.length) return;
     $('ilDictTitle').textContent = word.text;
     renderDict(nums, grammar, dicts);
-    const box = $('ilDict');
-    if (!box.open) box.showModal();
+    $dict.hidden = false;
+    watchClose('dict', closeDict);
+    updateDock(true);
     $('ilDictBody').scrollTop = 0;
   }
 
@@ -591,10 +592,164 @@ export function createInterlinear(ctx) {
     body.replaceChildren(...parts);
   }
 
+  // ---- 아래 고정 판: 사전 칸과 본문 절 팝업 (앱 InterlinearPopup '아래에 고정', DictPopup) ----
+  const $dock = $('ilDock'), $dict = $('ilDict'), $pop = $('ilPopup'), $memoPanel = $('memoPanel');
+  const POPUP_LINES = 2; // 원문 칸은 단어 줄 두 줄까지(앱 VERSE_LINES)
+  const TYPING_LINES = 1; // 메모를 쓰는 중이면 한 줄(앱 KEYBOARD_VERSE_LINES)
+  const PANEL_MAX = 0.5; // 판은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX)
+  let popSeq = 0; // 화살표를 빨리 눌러도 마지막 것만 그린다
+  let popVerse = 0; // 팝업에 열린 본문 절(0이면 닫힘)
+  const watchers = { dict: null, pop: null };
+
+  /**
+   * 안드로이드 뒤로 가기·Esc로 사전 칸부터 닫는다(앱 onBack). 창(dialog)이 아니라서 브라우저가 대신 해 주지 않는다.
+   * CloseWatcher가 없는 브라우저는 아래 keydown의 Esc만 된다
+   */
+  function watchClose(key, onClose) {
+    if (watchers[key] || !('CloseWatcher' in window)) return;
+    try {
+      const w = new CloseWatcher();
+      w.onclose = () => { watchers[key] = null; onClose(); };
+      watchers[key] = w;
+    } catch { /* 만들 수 없으면 Esc 키만 */ }
+  }
+  function unwatch(key) {
+    const w = watchers[key];
+    watchers[key] = null;
+    w?.destroy();
+  }
+
+  const memoOpen = () => !$memoPanel.hidden;
+  const typingMemo = () => memoOpen() && document.activeElement === $('memoText');
+
+  /** 판을 보이거나 숨기고, 겹치기(cover)와 원문 칸 높이를 다시 정한다. reveal이면 팝업의 절을 판 바로 위에 다시 붙인다 */
+  function updateDock(reveal) {
+    $dock.hidden = [...$dock.children].every((c) => c.hidden); // 주석 팝업(commentaryView)도 같은 판에 있다
+    $dock.classList.toggle('cover', !$dict.hidden && !$pop.hidden && memoOpen());
+    fitPopup();
+    fitDict();
+    if (reveal && popVerse) revealPopupVerse();
+  }
+
+  function closeDict() {
+    unwatch('dict');
+    if ($dict.hidden) return;
+    $dict.hidden = true;
+    updateDock(true); // 사전 칸이 닫혀 판이 낮아지면 절을 다시 판 위에
+  }
+
+  function closePopup() {
+    unwatch('pop');
+    popSeq++;
+    popVerse = 0;
+    $pop.hidden = true;
+    $('ilPopupBody').replaceChildren();
+    closeDict(); // 팝업 단어에서 연 사전도 같이(앱 Panel.close)
+    updateDock(false);
+  }
+
+  /** 다른 장으로 가거나 본문↔원문분해 보기를 오가면(주소가 바뀜) 판을 닫는다(앱 7.8.3: 이전 절의 원문이 남아 있었다) */
+  window.addEventListener('hashchange', () => {
+    closePopup();
+    closeDict();
+  });
+  if (!('CloseWatcher' in window)) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
+      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
+      if (!$dict.hidden) closeDict();
+      else if (!$pop.hidden) closePopup();
+    });
+  }
+  // 메모 입력판이 열리고 닫히거나 입력 칸에 들어가고 나오면(키보드) 겹치기와 원문 칸 줄 수가 바뀐다
+  new ResizeObserver(() => updateDock(false)).observe($memoPanel);
+  $('memoText').addEventListener('focus', () => updateDock(false));
+  $('memoText').addEventListener('blur', () => updateDock(false));
+  window.addEventListener('resize', () => updateDock(false));
+
+  /** 원문 칸 첫 n줄의 높이(위 여백부터 n번째 단어 줄의 아래까지). 단어 칸의 위치로 줄을 센다 */
+  function popupLinesHeight(body, n) {
+    const top = body.getBoundingClientRect().top - body.scrollTop;
+    const tops = [];
+    let bottom = 0;
+    for (const w of body.querySelectorAll('.il-w')) {
+      const r = w.getBoundingClientRect();
+      const t = Math.round(r.top);
+      if (!tops.includes(t)) {
+        if (tops.length === n) break;
+        tops.push(t);
+      }
+      bottom = Math.max(bottom, r.bottom);
+    }
+    return bottom ? Math.ceil(bottom - top) + 8 : body.scrollHeight;
+  }
+
+  /**
+   * 원문 칸은 내용만큼, 단어 줄 두 줄까지(메모를 쓰는 중이면 한 줄) 늘고 넘치면 스크롤.
+   * 메모 입력판·제목 줄과 합쳐 화면 절반을 넘으면 그만큼 줄인다(한 줄까지). 앱처럼 화면 비율이 아니라 줄 수로 정한다
+   * (앱은 비율로 했다가 폰·글자 크기마다 보이는 양이 달라 줄 수로 바꿨다)
+   */
+  function fitPopup() {
+    if ($pop.hidden) return;
+    const body = $('ilPopupBody');
+    body.style.maxHeight = '';
+    const want = popupLinesHeight(body, typingMemo() ? TYPING_LINES : POPUP_LINES);
+    const memoH = memoOpen() ? $memoPanel.offsetHeight : 0;
+    const room = innerHeight * PANEL_MAX - memoH - $pop.querySelector('.dock-head').offsetHeight;
+    body.style.maxHeight = Math.max(popupLinesHeight(body, 1), Math.min(want, room)) + 'px';
+  }
+
+  /**
+   * 겹쳐 있으면(메모 입력 중) 사전 칸이 팝업보다 높지 않게 한다(앱 dictCap). 안 그러면 원문 한 줄짜리 팝업이
+   * 다 가려져 사라진 것처럼 보였다. 뜻풀이 한 줄은 늘 보인다. 겹치지 않으면 CSS의 다섯 줄
+   */
+  function fitDict() {
+    const body = $('ilDictBody');
+    if (!$dock.classList.contains('cover')) {
+      body.style.maxHeight = '';
+      return;
+    }
+    const line = parseFloat(getComputedStyle(body).lineHeight) || 24;
+    const room = $pop.offsetHeight - $dict.querySelector('.dock-head').offsetHeight - 1;
+    body.style.maxHeight = Math.max(line + 6, room) + 'px';
+  }
+
+  /** 팝업의 절을 판 바로 위에 붙인다(앱 placeVerseAbove). 판 높이가 본문 아래 여백(--dock-h)에 들어간 뒤라 두 번 기다린다 */
+  function revealPopupVerse() {
+    const v = popVerse;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (v && v === popVerse) ctx.placeVerseAbove?.(v);
+    }));
+  }
+
+  /** 같은 장에서 verse 앞(-1)·뒤(1)로 이 원문에 대응 절이 있는 가장 가까운 절. 없으면 0(앱 neighbor. 원문에 없는 절은 건너뛴다) */
+  async function neighborVerse(layer, book0, chapter, verse, dir, appVerseCount) {
+    const map = await verseMapOf(layer);
+    for (let v = verse + dir; v >= 1 && v <= appVerseCount; v += dir) {
+      try {
+        if ((await originals(layer, map, book0, chapter, v, appVerseCount)).length) return v;
+      } catch {
+        return 0;
+      }
+    }
+    return 0;
+  }
+
   // ---- 본문 화면에서 여는 팝업 (앱 InterlinearPopup.show) ----
-  async function showPopup(book0, chapter, verse, appVerseCount) {
+  /** textId를 주면 그 원문으로(◀ ▶로 옮길 때 같은 원문을 쓴다), 없으면 저장한 원문부터 찾는다 */
+  async function showPopup(book0, chapter, verse, appVerseCount, textId) {
+    const seq = ++popSeq;
     if (!metas.length) await refreshInstalled();
-    const hit = await findText(book0, chapter, verse, appVerseCount);
+    let hit = null;
+    if (textId) {
+      try {
+        const layer = await getLayer(textId);
+        const refs = await originals(layer, await verseMapOf(layer), book0, chapter, verse, appVerseCount);
+        if (refs.length) hit = { layer, refs };
+      } catch { /* 아래에서 다시 찾는다 */ }
+    }
+    hit ||= await findText(book0, chapter, verse, appVerseCount);
+    if (seq !== popSeq) return;
     if (!hit) {
       ctx.showToast(S.ilNoVerse);
       return;
@@ -623,25 +778,58 @@ export function createInterlinear(ctx) {
       });
       column.push(flow);
     }
-    $('ilPopupTitle').textContent = `${NAMES[book0]} ${chapter}:${verse} · ${displayName(t, tag)}`;
-    $('ilPopupBody').replaceChildren(...column);
+    const prev = await neighborVerse(layer, book0, chapter, verse, -1, appVerseCount);
+    const next = await neighborVerse(layer, book0, chapter, verse, 1, appVerseCount);
+    if (seq !== popSeq) return;
+    closeDict(); // 다른 절의 단어 사전이 남지 않게(앱은 팝업을 다시 열어 사전 칸이 닫힌다)
+    ctx.closeCommentary?.(); // 같은 자리의 주석 팝업(두 팝업은 한 번에 하나)
+    $('ilPopupRef').textContent = `${NAMES[book0]} ${chapter}:${verse} ·`;
+    const $name = $('ilPopupName');
+    $name.textContent = displayName(t, tag);
+    $name.title = S.ilFullscreen;
     const [fc, fv] = refs[0];
-    $('ilPopupFull').onclick = () => {
-      $('ilPopup').close();
+    $name.onclick = () => {
+      closePopup();
       put('text', t.id);
       il.pendingVerse = fv;
       location.hash = formatIlHash(book0 + 1, fc);
     };
-    $('ilPopup').showModal();
+    // 이전·다음 절(앱 7.8.5): 같은 장 안에서 이 원문에 대응 절이 있는 절로만, 장 끝이면 흐리게. 같은 원문으로 다시 연다
+    for (const [id, to] of [['ilPopupPrev', prev], ['ilPopupNext', next]]) {
+      const b = $(id);
+      b.disabled = !to;
+      b.setAttribute('aria-label', to ? `${chapter}:${to}` : '');
+      b.onclick = to ? () => showPopup(book0, chapter, to, appVerseCount, t.id) : null;
+    }
+    // 주석 단추(앱 7.8.5): 같은 자리의 주석 팝업으로 바꿔 끼운다(주석 팝업이 이 팝업을 닫는다). 켠 주석이 있을 때만
+    const $cmt = $('ilPopupCmt');
+    $cmt.hidden = !ctx.commentaryAvailable?.();
+    $cmt.onclick = () => ctx.showCommentary?.(book0, chapter, verse);
+    $('ilPopupBody').replaceChildren(...column);
+    $('ilPopupBody').scrollTop = 0;
+    popVerse = verse;
+    $pop.hidden = false;
+    watchClose('pop', closePopup);
+    updateDock(true);
+  }
+
+  /** 주석 팝업의 '원문' 탭을 보일지: 이 절에 쓸 원문이 받아 둔 것 중에 있는지(앱 InterlinearPopup.find) */
+  async function hasOriginal(book0, chapter, verse, appVerseCount) {
+    try {
+      if (!metas.length) await refreshInstalled();
+      return !!(await findText(book0, chapter, verse, appVerseCount));
+    } catch {
+      return false;
+    }
   }
 
   // ---- 대화상자 ----
-  function openBox({ title, body, okText, onOk }) {
+  function openBox({ title, body, okText, onOk, cancelText }) {
     $('ilBoxTitle').textContent = title;
     $('ilBoxBody').replaceChildren(body);
     $('ilBoxOk').textContent = okText || S.ok;
     $('ilBoxOk').hidden = !onOk;
-    $('ilBoxCancel').textContent = onOk ? S.cancel : S.close;
+    $('ilBoxCancel').textContent = cancelText || (onOk ? S.cancel : S.close);
     $('ilBoxOk').onclick = () => {
       $('ilBox').close();
       onOk?.();
@@ -751,7 +939,21 @@ export function createInterlinear(ctx) {
   // ---- 받기 화면 (앱 InterlinearDownload) ----
   const dl = { all: [], selected: new Set(), busy: false, cancelled: false };
 
+  /**
+   * 데이터 업데이트 안내(앱 7.8.3 LlaCatalog.updateIds): 받아 둔 파일 중 서버 목록의 MD5와 다른 것의 id.
+   * 받아 둔 것이 없으면 목록을 받지 않는다. 목록을 못 받으면 예외(확인하지 못한 것으로 친다)
+   */
+  async function updateIds() {
+    await refreshInstalled();
+    if (!installed.size) return [];
+    const res = await fetch(LIST_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const have = installedMd5();
+    return parseCatalog(await res.text()).filter((e) => state(e, have) === UPDATE).map((e) => e.id);
+  }
+
   async function openDownload() {
+    ctx.onOpenDownload?.(); // 받기 창을 직접 열어도 업데이트 안내를 본 것으로(앱과 같다)
     const box = $('ilDl');
     $('ilDlNote').hidden = true;
     $('ilDlList').replaceChildren();
@@ -895,17 +1097,15 @@ export function createInterlinear(ctx) {
   $('ilDlClose').addEventListener('click', () => $('ilDl').close());
   $('ilBoxCancel').addEventListener('click', () => $('ilBox').close());
   $('ilBoxClose').addEventListener('click', () => $('ilBox').close());
-  $('ilDictClose').addEventListener('click', () => $('ilDict').close());
-  $('ilPopupClose').addEventListener('click', () => $('ilPopup').close());
-  for (const id of ['ilBox', 'ilDict', 'ilPopup']) {
-    $(id).addEventListener('click', (e) => { if (e.target === $(id)) $(id).close(); });
-  }
+  $('ilDictClose').addEventListener('click', closeDict);
+  $('ilPopupClose').addEventListener('click', closePopup);
+  $('ilBox').addEventListener('click', (e) => { if (e.target === $('ilBox')) $('ilBox').close(); });
   $('ilEmptyBtn').addEventListener('click', openDownload);
 
   return {
     il,
     get on() { return il.on; },
-    open, close, render, openFromReading, showPopup, openDownload, pickText, pickLayers, pickParallel,
+    open, close, render, openFromReading, showPopup, closePopup, hasOriginal, updateIds, openBox, closeBox: () => $('ilBox').close(), openDownload, pickText, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,

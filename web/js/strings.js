@@ -15,6 +15,16 @@ const STRINGS = {
     ilNoMemo: '이 절은 본문 화면과 절 번호가 달라 여기서는 메모를 쓸 수 없습니다.', // text_interlinear_no_memo
     ilNoDict: '사전이 없습니다. “원문·분해 항목 받기”에서 받으세요.', // text_interlinear_no_dict
     ilFullscreen: '전체 화면', // text_interlinear_fullscreen
+    cmtMenu: '주석 보기', // menu_commentary
+    cmtButton: '주석', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: '이 절에는 주석이 없습니다.', // text_commentary_none
+    cmtChapter: '장 개요', // text_commentary_chapter_intro
+    cmtBook: '책 서문', // text_commentary_book_intro
+    cmtPref: '주석', // text_pref_commentary
+    cmtPrefNone: '선택한 주석 없음', // text_pref_commentary_none
+    cmtPrefDialog: '팝업에 보일 주석 (위에 있는 것부터)', // text_pref_commentary_dialog
+    cmtGoVerse: '그 절로 가기', // text_commentary_go_verse
+    cmtOriginal: '원문', // text_commentary_original_tab
     ilDownload: '원문·분해 항목 받기', // text_interlinear_download
     ilCommons: '공통 (사전)', // text_interlinear_commons
     ilGet: (n) => `받기 (${n})`, // text_interlinear_get
@@ -107,6 +117,13 @@ const STRINGS = {
     navUnits: { verse: '한 절 이동', page: '한 화면(여러절) 이동', chapter: '한 장 이동' }, // entries_volumekey
     swipeChapter: '옆으로 밀어 장 넘기기', // text_pref_swipe_chapter
     swipeChapterHint: '본문을 왼쪽이나 오른쪽으로 밀면 다음 장이나 이전 장으로 넘어갑니다. 스크롤하다가 장이 넘어가는 일이 잦으면 끄세요.',
+    verseAfterBook: '책을 고른 뒤 절까지 선택', // text_pref_verse_after_book
+    verseAfterBookHint: '책 버튼으로 책과 장을 고른 뒤 절 선택창도 이어서 엽니다', // text_pref_verse_after_book_summary
+    newsUpdateTitle: '데이터 업데이트', // text_news_update_title
+    newsBibleUpdates: (n) => `성경 데이터 업데이트 ${n}개`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `원문분해 데이터 업데이트 ${n}개`, // text_news_layer_updates
+    updateNotice: '데이터 업데이트 안내', // text_pref_update_notice
+    updateNoticeHint: '앱을 열 때 일주일에 한 번 확인해서 업데이트할 성경·원문분해 데이터가 있으면 본문 화면에서 알려 줍니다', // text_pref_update_notice_summary
     ttsPlay: '현재 장 TTS 듣기', // text_launch_tts_player
     ttsPlayVerse: '고른 절부터 TTS 듣기', // text_launch_tts_player_for_a_verse (앱은 '꾹 누른 절'. 웹은 눌러서 고른 절이라 바꿈)
     ttsSpeed: (rate) => `읽기 속도 ${rate}`, // 읽는 동안 ▶ 단추(속도)를 읽어 줄 때
@@ -417,6 +434,16 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     ilNoMemo: 'This verse is numbered differently from the reading screen, so a memo can’t be written here.', // text_interlinear_no_memo
     ilNoDict: 'Dictionary not installed. Get it from “Get texts & breakdown items”.', // text_interlinear_no_dict
     ilFullscreen: 'Full screen', // text_interlinear_fullscreen
+    cmtMenu: 'Commentary', // menu_commentary
+    cmtButton: 'Commentary', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: 'There is no commentary on this verse.', // text_commentary_none
+    cmtChapter: 'Chapter intro', // text_commentary_chapter_intro
+    cmtBook: 'Book intro', // text_commentary_book_intro
+    cmtPref: 'Commentaries', // text_pref_commentary
+    cmtPrefNone: 'None selected', // text_pref_commentary_none
+    cmtPrefDialog: 'Commentaries in the popup (top one first)', // text_pref_commentary_dialog
+    cmtGoVerse: 'Go to this verse', // text_commentary_go_verse
+    cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Get texts & breakdown items', // text_interlinear_download
     ilCommons: 'Common (dictionaries)', // text_interlinear_commons
     ilGet: (n) => `Download (${n})`, // text_interlinear_get
@@ -509,6 +536,13 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     navUnits: { verse: 'Move One Verse', page: 'Move One Screen(verses)', chapter: 'Move One Chapter' }, // entries_volumekey
     swipeChapter: 'Swipe to change chapters', // text_pref_swipe_chapter
     swipeChapterHint: 'Swipe the text left or right to go to the next or previous chapter. Turn off if chapters change when you only meant to scroll.',
+    verseAfterBook: 'Choose verse after book', // text_pref_verse_after_book
+    verseAfterBookHint: 'After picking a book and chapter with the book button, also open the verse picker', // text_pref_verse_after_book_summary
+    newsUpdateTitle: 'Data updates', // text_news_update_title
+    newsBibleUpdates: (n) => `Bible data updates: ${n}`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `Interlinear data updates: ${n}`, // text_news_layer_updates
+    updateNotice: 'Data update notice', // text_pref_update_notice
+    updateNoticeHint: 'Checks once a week when the app opens and tells you on the reading screen if there are Bible or interlinear data to update', // text_pref_update_notice_summary
     ttsPlay: 'Read a chapter (TTS)', // text_launch_tts_player
     ttsPlayVerse: 'Read from the selected verse (TTS)', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `Speech speed ${rate}`,
@@ -818,6 +852,16 @@ ${names}`,
     ilNoMemo: 'この節は本文画面と節番号が異なるため、ここではメモを書けません。', // text_interlinear_no_memo
     ilNoDict: '辞書がありません。「原文と分解項目を取得」から取得してください。', // text_interlinear_no_dict
     ilFullscreen: '全画面', // text_interlinear_fullscreen
+    cmtMenu: '注解', // menu_commentary
+    cmtButton: '注解', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: 'この節には注解がありません。', // text_commentary_none
+    cmtChapter: '章の概要', // text_commentary_chapter_intro
+    cmtBook: '書の序文', // text_commentary_book_intro
+    cmtPref: '注解', // text_pref_commentary
+    cmtPrefNone: '選択なし', // text_pref_commentary_none
+    cmtPrefDialog: 'ポップアップに表示する注解（上から優先）', // text_pref_commentary_dialog
+    cmtGoVerse: 'この節へ移動', // text_commentary_go_verse
+    cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '原文と分解項目を取得', // text_interlinear_download
     ilCommons: '共通（辞書）', // text_interlinear_commons
     ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
@@ -910,6 +954,13 @@ ${names}`,
     navUnits: { verse: '1節ずつ移動', page: '1画面ずつ移動', chapter: '1章ずつ移動' }, // entries_volumekey
     swipeChapter: 'スワイプで章を移動', // text_pref_swipe_chapter
     swipeChapterHint: '本文を左右にスワイプすると、次の章や前の章に移動します。スクロール中に章が変わってしまうことが多ければ、オフにしてください。',
+    verseAfterBook: '書名のあとに節も選ぶ', // text_pref_verse_after_book
+    verseAfterBookHint: '書名ボタンで書と章を選んだあと、節の選択画面も続けて開きます', // text_pref_verse_after_book_summary
+    newsUpdateTitle: 'データの更新', // text_news_update_title
+    newsBibleUpdates: (n) => `聖書データの更新 ${n}件`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `原文分解データの更新 ${n}件`, // text_news_layer_updates
+    updateNotice: 'データ更新のお知らせ', // text_pref_update_notice
+    updateNoticeHint: 'アプリを開いたときに週に一度確認し、更新できる聖書・原文分解データがあれば本文画面でお知らせします', // text_pref_update_notice_summary
     ttsPlay: '章を読み上げる', // text_launch_tts_player
     ttsPlayVerse: '選んだ節から読み上げる', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `読み上げ速度 ${rate}`,
@@ -1221,6 +1272,16 @@ ${names}`,
     ilNoMemo: '此經節的節號與閱讀畫面不同，無法在此寫備忘。', // text_interlinear_no_memo
     ilNoDict: '尚未安裝字典。請從「下載原文與分解項目」下載。', // text_interlinear_no_dict
     ilFullscreen: '全螢幕', // text_interlinear_fullscreen
+    cmtMenu: '註釋', // menu_commentary
+    cmtButton: '註釋', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: '此節沒有註釋。', // text_commentary_none
+    cmtChapter: '本章概要', // text_commentary_chapter_intro
+    cmtBook: '書卷序言', // text_commentary_book_intro
+    cmtPref: '註釋', // text_pref_commentary
+    cmtPrefNone: '未選擇', // text_pref_commentary_none
+    cmtPrefDialog: '在彈出視窗顯示的註釋（上方優先）', // text_pref_commentary_dialog
+    cmtGoVerse: '前往該經節', // text_commentary_go_verse
+    cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下載原文與分解項目', // text_interlinear_download
     ilCommons: '共通（字典）', // text_interlinear_commons
     ilGet: (n) => `下載（${n}）`, // text_interlinear_get
@@ -1313,6 +1374,13 @@ ${names}`,
     navUnits: { verse: '移動1節', page: '移動1畫面', chapter: '移動1章' }, // entries_volumekey
     swipeChapter: '左右滑動換章', // text_pref_swipe_chapter
     swipeChapterHint: '將經文向左或向右滑動，即可前往下一章或上一章。若捲動時常常不小心換章，請關閉此功能。',
+    verseAfterBook: '選書後接著選節', // text_pref_verse_after_book
+    verseAfterBookHint: '以書卷按鈕選好書卷與章後，接著開啟節選擇視窗', // text_pref_verse_after_book_summary
+    newsUpdateTitle: '資料更新', // text_news_update_title
+    newsBibleUpdates: (n) => `聖經資料更新 ${n} 項`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `原文分解資料更新 ${n} 項`, // text_news_layer_updates
+    updateNotice: '資料更新提示', // text_pref_update_notice
+    updateNoticeHint: '開啟應用程式時每週檢查一次，若有可更新的聖經或原文分解資料，就在閱讀畫面告訴您', // text_pref_update_notice_summary
     ttsPlay: '朗讀本章（語音）', // text_launch_tts_player
     ttsPlayVerse: '從選取的經節開始朗讀（語音）', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `朗讀速度 ${rate}`,
@@ -1624,6 +1692,16 @@ ${names}`,
     ilNoMemo: '此经节的节号与阅读画面不同，无法在此写备忘。', // text_interlinear_no_memo
     ilNoDict: '尚未安装字典。请从“下载原文与分解项目”下载。', // text_interlinear_no_dict
     ilFullscreen: '全屏', // text_interlinear_fullscreen
+    cmtMenu: '注释', // menu_commentary
+    cmtButton: '注释', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: '此节没有注释。', // text_commentary_none
+    cmtChapter: '本章概要', // text_commentary_chapter_intro
+    cmtBook: '书卷序言', // text_commentary_book_intro
+    cmtPref: '注释', // text_pref_commentary
+    cmtPrefNone: '未选择', // text_pref_commentary_none
+    cmtPrefDialog: '在弹出视窗显示的注释（上方优先）', // text_pref_commentary_dialog
+    cmtGoVerse: '前往该经节', // text_commentary_go_verse
+    cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下载原文与分解项目', // text_interlinear_download
     ilCommons: '共通（字典）', // text_interlinear_commons
     ilGet: (n) => `下载（${n}）`, // text_interlinear_get
@@ -1716,6 +1794,13 @@ ${names}`,
     navUnits: { verse: '移动1节', page: '移动1画面', chapter: '移动1章' }, // entries_volumekey
     swipeChapter: '左右滑动换章', // text_pref_swipe_chapter
     swipeChapterHint: '将经文向左或向右滑动，即可前往下一章或上一章。若卷动时常常不小心换章，请关闭此功能。',
+    verseAfterBook: '选书后接着选节', // text_pref_verse_after_book
+    verseAfterBookHint: '用书卷按钮选好书卷与章后，接着打开节选择窗口', // text_pref_verse_after_book_summary
+    newsUpdateTitle: '资料更新', // text_news_update_title
+    newsBibleUpdates: (n) => `圣经资料更新 ${n} 项`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `原文分解资料更新 ${n} 项`, // text_news_layer_updates
+    updateNotice: '资料更新提示', // text_pref_update_notice
+    updateNoticeHint: '打开应用时每周检查一次，如有可更新的圣经或原文分解资料，就在阅读画面告诉您', // text_pref_update_notice_summary
     ttsPlay: '朗读本章（语音）', // text_launch_tts_player
     ttsPlayVerse: '从选取的经节开始朗读（语音）', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `朗读速度 ${rate}`,
@@ -2026,6 +2111,16 @@ ${names}`,
     ilNoMemo: 'Este versículo tiene una numeración distinta a la de la pantalla de lectura, así que no se puede escribir una nota aquí.', // text_interlinear_no_memo
     ilNoDict: 'Diccionario no instalado. Descárgalo en “Descargar textos y elementos de análisis”.', // text_interlinear_no_dict
     ilFullscreen: 'Pantalla completa', // text_interlinear_fullscreen
+    cmtMenu: 'Comentario', // menu_commentary
+    cmtButton: 'Comentario', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: 'No hay comentario para este versículo.', // text_commentary_none
+    cmtChapter: 'Introducción del capítulo', // text_commentary_chapter_intro
+    cmtBook: 'Introducción del libro', // text_commentary_book_intro
+    cmtPref: 'Comentarios', // text_pref_commentary
+    cmtPrefNone: 'Ninguno seleccionado', // text_pref_commentary_none
+    cmtPrefDialog: 'Comentarios en la ventana (el de arriba primero)', // text_pref_commentary_dialog
+    cmtGoVerse: 'Ir al versículo', // text_commentary_go_verse
+    cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Descargar textos y elementos de análisis', // text_interlinear_download
     ilCommons: 'Común (diccionarios)', // text_interlinear_commons
     ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
@@ -2118,6 +2213,13 @@ ${names}`,
     navUnits: { verse: 'Mover un versículo', page: 'Mover una pantalla', chapter: 'Mover un capítulo' }, // entries_volumekey
     swipeChapter: 'Deslizar para cambiar de capítulo', // text_pref_swipe_chapter
     swipeChapterHint: 'Desliza el texto a la izquierda o a la derecha para ir al capítulo siguiente o anterior. Desactívalo si el capítulo cambia cuando solo querías desplazarte.',
+    verseAfterBook: 'Elegir versículo tras el libro', // text_pref_verse_after_book
+    verseAfterBookHint: 'Tras elegir libro y capítulo con el botón del libro, abre también el selector de versículo', // text_pref_verse_after_book_summary
+    newsUpdateTitle: 'Actualizaciones de datos', // text_news_update_title
+    newsBibleUpdates: (n) => `Actualizaciones de datos bíblicos: ${n}`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `Actualizaciones de datos interlineales: ${n}`, // text_news_layer_updates
+    updateNotice: 'Aviso de actualización de datos', // text_pref_update_notice
+    updateNoticeHint: 'Comprueba una vez por semana al abrir la app y avisa en la pantalla de lectura si hay datos bíblicos o interlineales que actualizar', // text_pref_update_notice_summary
     ttsPlay: 'Leer el capítulo (voz)', // text_launch_tts_player
     ttsPlayVerse: 'Leer desde el versículo elegido (voz)', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `Velocidad de lectura ${rate}`,
@@ -2428,6 +2530,16 @@ ${names}`,
     ilNoMemo: 'Este versículo tem numeração diferente da tela de leitura, por isso não é possível escrever uma nota aqui.', // text_interlinear_no_memo
     ilNoDict: 'Dicionário não instalado. Baixe-o em “Baixar textos e itens de análise”.', // text_interlinear_no_dict
     ilFullscreen: 'Tela cheia', // text_interlinear_fullscreen
+    cmtMenu: 'Comentário', // menu_commentary
+    cmtButton: 'Comentário', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: 'Não há comentário para este versículo.', // text_commentary_none
+    cmtChapter: 'Introdução do capítulo', // text_commentary_chapter_intro
+    cmtBook: 'Introdução do livro', // text_commentary_book_intro
+    cmtPref: 'Comentários', // text_pref_commentary
+    cmtPrefNone: 'Nenhum selecionado', // text_pref_commentary_none
+    cmtPrefDialog: 'Comentários no pop-up (o de cima primeiro)', // text_pref_commentary_dialog
+    cmtGoVerse: 'Ir para o versículo', // text_commentary_go_verse
+    cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Baixar textos e itens de análise', // text_interlinear_download
     ilCommons: 'Comum (dicionários)', // text_interlinear_commons
     ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
@@ -2520,6 +2632,13 @@ ${names}`,
     navUnits: { verse: 'Mover um versículo', page: 'Mover uma tela', chapter: 'Mover um capítulo' }, // entries_volumekey
     swipeChapter: 'Deslizar para mudar de capítulo', // text_pref_swipe_chapter
     swipeChapterHint: 'Deslize o texto para a esquerda ou para a direita para ir ao próximo capítulo ou ao anterior. Desative se o capítulo mudar quando você só queria rolar.',
+    verseAfterBook: 'Escolher versículo após o livro', // text_pref_verse_after_book
+    verseAfterBookHint: 'Depois de escolher livro e capítulo pelo botão do livro, abre também a seleção de versículo', // text_pref_verse_after_book_summary
+    newsUpdateTitle: 'Atualizações de dados', // text_news_update_title
+    newsBibleUpdates: (n) => `Atualizações de dados bíblicos: ${n}`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `Atualizações de dados interlineares: ${n}`, // text_news_layer_updates
+    updateNotice: 'Aviso de atualização de dados', // text_pref_update_notice
+    updateNoticeHint: 'Verifica uma vez por semana ao abrir o app e avisa na tela de leitura se houver dados bíblicos ou interlineares para atualizar', // text_pref_update_notice_summary
     ttsPlay: 'Ler o capítulo (voz)', // text_launch_tts_player
     ttsPlayVerse: 'Ler a partir do versículo escolhido (voz)', // text_launch_tts_player_for_a_verse를 고침
     ttsSpeed: (rate) => `Velocidade de leitura ${rate}`,
@@ -2831,6 +2950,16 @@ ${names}`,
     ilNoMemo: 'Ce verset est numéroté différemment de l’écran de lecture ; impossible d’y écrire un mémo ici.', // text_interlinear_no_memo
     ilNoDict: 'Dictionnaire non installé. Téléchargez-le dans « Télécharger textes et éléments d’analyse ».', // text_interlinear_no_dict
     ilFullscreen: 'Plein écran', // text_interlinear_fullscreen
+    cmtMenu: 'Commentaire', // menu_commentary
+    cmtButton: 'Commentaire', // text_interlinear_commentary_button(동작 바는 자리가 좁아 짧은 것)
+    cmtNone: 'Aucun commentaire pour ce verset.', // text_commentary_none
+    cmtChapter: 'Introduction du chapitre', // text_commentary_chapter_intro
+    cmtBook: 'Introduction du livre', // text_commentary_book_intro
+    cmtPref: 'Commentaires', // text_pref_commentary
+    cmtPrefNone: 'Aucun sélectionné', // text_pref_commentary_none
+    cmtPrefDialog: 'Commentaires dans la fenêtre (celui du haut en premier)', // text_pref_commentary_dialog
+    cmtGoVerse: 'Aller au verset', // text_commentary_go_verse
+    cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Télécharger textes et éléments d’analyse', // text_interlinear_download
     ilCommons: 'Commun (dictionnaires)', // text_interlinear_commons
     ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
@@ -2923,6 +3052,13 @@ ${names}`,
     navUnits: { verse: "D'un verset", page: "D'un écran (versets)", chapter: "D'un chapitre" },
     swipeChapter: 'Balayer pour changer de chapitre',
     swipeChapterHint: "Balayez le texte vers la gauche ou la droite pour aller au chapitre suivant ou précédent. Désactivez si le chapitre change alors que vous vouliez seulement faire défiler.",
+    verseAfterBook: 'Choisir le verset après le livre', // text_pref_verse_after_book
+    verseAfterBookHint: 'Après avoir choisi un livre et un chapitre avec le bouton du livre, ouvre aussi la sélection du verset', // text_pref_verse_after_book_summary
+    newsUpdateTitle: 'Mises à jour des données', // text_news_update_title
+    newsBibleUpdates: (n) => `Mises à jour des données bibliques : ${n}`, // text_news_bible_updates
+    newsLayerUpdates: (n) => `Mises à jour des données interlinéaires : ${n}`, // text_news_layer_updates
+    updateNotice: 'Avis de mise à jour des données', // text_pref_update_notice
+    updateNoticeHint: 'Vérifie une fois par semaine à l’ouverture de l’application et vous prévient dans l’écran de lecture s’il y a des données bibliques ou interlinéaires à mettre à jour', // text_pref_update_notice_summary
     ttsPlay: 'Lire un chapitre (TTS)',
     ttsPlayVerse: 'Lire à partir du verset choisi (TTS)',
     ttsSpeed: (rate) => `Vitesse de lecture ${rate}`,

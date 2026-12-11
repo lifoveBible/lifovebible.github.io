@@ -1,0 +1,453 @@
+// 주석 팝업과 설정 > 주석(앱 7.8.5 CommentaryPopup). 규칙과 파일 읽기는 commentary.js, 여기서는 화면만.
+// 받아 둔(또는 넣은) 역본 중 biblename 셋째 줄이 commentary인 것을 주석으로 보고, 본문에서 한 절을 골라 [주석 보기]를 누르면
+// 원문분해 팝업과 같은 자리(#ilDock, 메모 입력판 바로 위)에 그 절의 주석을 보인다. 두 팝업은 한 번에 하나다(앱과 같다).
+// 주석은 본문 역본 목록에도 그대로 남는다(앱 6d, JC 결정)
+
+import {
+  isNone, paragraphBounds, boldEnd, NONE, ordered, enabled, hasNew, key, isCommentary, CommentaryFile, places, placeContains, placeLabel,
+} from './commentary.js';
+import { BlobZip } from './zip.js';
+
+const PANEL_MAX = 0.5; // 팝업은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX, 원문분해 팝업과 같은 상한)
+const PREVIEW_MAX = 40; // 참조 미리 보기에 보일 절 수(앱과 같다. 장 전체·긴 범위를 다 펴지 않게)
+
+export function createCommentary(ctx) {
+  const { S, NAMES, prefs, savePrefs } = ctx;
+  const $ = (id) => document.getElementById(id);
+  const $dock = $('ilDock'), $pop = $('cmtPopup'), $body = $('cmtBody'), $memoPanel = $('memoPanel');
+
+  // ---- 설치된 주석 ----
+  // 주석인지는 파일 안 biblename을 읽어야 안다. 보관본은 Blob에서 그 항목만 잘라 읽고(zip.BlobZip), 결과는 주소·크기로 기억한다
+  // (업데이트로 바뀌면 크기가 달라 다시 본다). 넣은 파일은 IndexedDB에서 통째로 꺼내야 해서 이번 실행 동안 주소로 기억한다
+  const files = new Map(); // 기억 키 → Promise<CommentaryFile|null>
+  let installed = []; // 주석인 역본({code, name, url, lang, local}), 이름 차례
+  let on = []; // 팝업에 쓸 것(설정 차례)
+
+  async function fileOf(v) {
+    let memo, blob;
+    if (v.local) {
+      memo = v.url;
+      if (!files.has(memo)) {
+        files.set(memo, ctx.getLocal(v.code).then((rec) => (rec?.kind === 'lfa' ? openFile(new Blob([rec.data])) : null)).catch(() => null));
+      }
+      return files.get(memo);
+    }
+    blob = await ctx.cachedBlob(v.url).catch(() => null);
+    if (!blob) return null; // 받지 않은 역본(보관을 못 하는 주소 포함)
+    memo = v.url + ':' + blob.size;
+    if (!files.has(memo)) files.set(memo, openFile(blob));
+    return files.get(memo);
+  }
+
+  async function openFile(blob) {
+    try {
+      const zip = await BlobZip.open(blob);
+      return isCommentary(await zip.text('biblename')) ? new CommentaryFile(zip) : null;
+    } catch {
+      return null; // 읽지 못하는 파일은 주석이 아니라고 본다
+    }
+  }
+
+  /** 넣은 파일을 바꾸거나 지웠을 때(주소가 같아도 내용이 바뀐다) */
+  function forget() {
+    for (const k of [...files.keys()]) if (k.startsWith('local:')) files.delete(k);
+  }
+
+  // ---- 설정(앱 commentary_popup_enabled·_order·_seen). 기기마다라 동기화하지 않는다(앱도 아님) ----
+  const P = () => (prefs.cmt ||= {});
+
+  /** 켠 주석(설정 차례). 새로 받아 켠 것이 있으면 저장해 둔다(그래야 나중에 끄면 꺼진 채로 남는다) */
+  function computeOn() {
+    const all = ordered(installed.map((v) => v.code), P().order || []);
+    const saved = P().on ?? null, seen = P().seen ?? null;
+    const codes = enabled(all, saved, seen);
+    if (saved != null && (seen == null || hasNew(all, saved, seen))) {
+      // 켠 것은 지워진 주석 기록까지 남긴다(다시 받으면 예전대로 켜지게)
+      saveOn([...new Set([...saved, ...codes.map(key)])], all);
+    }
+    return codes.map((c) => installed.find((v) => v.code === c));
+  }
+
+  function saveOn(onKeys, all) {
+    P().on = onKeys;
+    P().seen = [...new Set([...(P().seen || []), ...all.map(key)])];
+    savePrefs();
+  }
+
+  let refreshSeq = 0;
+  /** 받아 둔 역본을 훑어 주석을 찾는다. 받기·지우기·넣기 뒤에 부른다 */
+  async function refresh() {
+    const seq = ++refreshSeq;
+    const found = [];
+    for (const v of await ctx.versions()) {
+      if (await fileOf(v)) found.push(v);
+    }
+    if (seq !== refreshSeq) return;
+    found.sort((a, b) => a.name.localeCompare(b.name));
+    installed = found;
+    on = computeOn();
+    ctx.onChange?.();
+  }
+
+  const fileFor = async (code) => {
+    const v = installed.find((x) => x.code === code);
+    return v ? fileOf(v) : null;
+  };
+  const hasNote = async (code, book0, chapter, verse) => {
+    try {
+      return !!(await (await fileFor(code))?.hasNote(book0, chapter, verse));
+    } catch {
+      return false;
+    }
+  };
+
+  // ---- 팝업 ----
+  let popSeq = 0;
+  let popVerse = 0;
+  let watcher = null;
+
+  function el(tagName, cls, text) {
+    const e = document.createElement(tagName);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /**
+   * 문단(" ¶ ")을 반 줄 간격의 단락으로, 제목 문단·표제어는 굵게(boldEnd).
+   * refs(raw 기준 [start, end) 자리)의 성경 참조는 눌러 그 절을 미리 본다(앱과 같다. 표제어 안의 참조도 굵은 채로 링크)
+   */
+  function formatted(raw, refs = []) {
+    return paragraphBounds(raw).map(([s, e]) => {
+      const para = raw.slice(s, e);
+      const p = el('p');
+      const bold = boldEnd(para);
+      // 문단 안의 링크(문단을 걸치는 것은 버린다. 앱도 같다)
+      const links = refs.filter((r) => r.start >= s && r.end <= e).map((r) => ({ ...r, start: r.start - s, end: r.end - s }));
+      // 자르는 곳: 굵게 끝, 링크 처음과 끝
+      const cuts = [...new Set([0, para.length, bold, ...links.flatMap((r) => [r.start, r.end])])]
+        .filter((x) => x >= 0 && x <= para.length).sort((a, b) => a - b);
+      let link = null, linkEl = null;
+      for (let i = 0; i + 1 < cuts.length; i++) {
+        const [a, b] = [cuts[i], cuts[i + 1]];
+        if (a === b) continue;
+        const piece = a < bold ? el('b', null, para.slice(a, b)) : document.createTextNode(para.slice(a, b));
+        const r = links.find((x) => x.start <= a && b <= x.end) || null;
+        if (!r) {
+          p.append(piece);
+          link = null;
+          continue;
+        }
+        if (r !== link) {
+          link = r;
+          linkEl = el('a', 'cmt-ref');
+          linkEl.href = '#';
+          linkEl.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            preview(r.target);
+          });
+          p.append(linkEl);
+        }
+        linkEl.append(piece);
+      }
+      return p;
+    });
+  }
+
+  /**
+   * 팝업을 연다. book0은 0부터, chapter·verse는 1부터. code를 주지 않으면 설정 차례에서 이 절 주석이 있는 첫 주석
+   * (모두 없으면 맨 위 주석을 열어 '주석 없음'과 장 개요·책 서문 탭)
+   */
+  async function show(book0, chapter, verse, code) {
+    const seq = ++popSeq;
+    const codes = on.map((v) => v.code);
+    if (!codes.length) return;
+    if (!code) {
+      code = codes[0];
+      for (const c of codes) {
+        if (await hasNote(c, book0, chapter, verse)) {
+          code = c;
+          break;
+        }
+      }
+    }
+    const f = await fileFor(code);
+    if (!f) return;
+    let t;
+    try {
+      t = await f.load(book0, chapter, verse);
+    } catch (e) {
+      ctx.showToast(e.message);
+      return;
+    }
+    // 고르기 목록에는 이 절 주석이 있는 것만(지금 보는 것은 없어도 남긴다. 어느 것을 보는지 보이게)
+    const withNote = [];
+    for (const c of codes) if (c === code || await hasNote(c, book0, chapter, verse)) withNote.push(c);
+    // 원문 탭(앱 JC 2026-12-11): 이 절에 쓸 원문이 받아 둔 것 중에 있으면 탭 줄 끝에
+    const original = !!(await ctx.hasOriginal?.(book0, chapter, verse));
+    if (seq !== popSeq) return;
+
+    ctx.closeInterlinear(); // 같은 자리의 원문분해 팝업·사전 칸
+    const v = installed.find((x) => x.code === code);
+    $('cmtRef').textContent = `${NAMES[book0]} ${chapter}:${verse} ·`;
+    const $name = $('cmtName');
+    $name.textContent = v.name;
+    // 여럿이면 밑줄을 긋고 눌러 바꾼다(원문분해 팝업의 원어 이름처럼 누를 수 있는 표시)
+    $name.disabled = withNote.length < 2;
+    $name.onclick = withNote.length < 2 ? null : () => choose(code, withNote, book0, chapter, verse);
+
+    // 탭 줄: 절 · 장 개요 · 책 서문(개요나 서문이 있을 때만), 오른쪽 끝에 이전·다음 주석(같은 장에서 자기 주석이 있는 절로만)
+    const contents = [null, t.chapter, t.book];
+    const labels = [`${chapter}:${verse}`, S.cmtChapter, S.cmtBook];
+    const tabs = $('cmtTabs');
+    tabs.replaceChildren();
+    const tabButtons = [];
+    const select = (i) => {
+      tabButtons.forEach((b) => b && b.setAttribute('aria-selected', String(b.dataset.i === String(i))));
+      $body.replaceChildren(...bodyOf(i, t, code, book0, chapter, verse));
+      $body.scrollTop = 0;
+    };
+    if (t.chapter || t.book || original) {
+      for (let i = 0; i < 3; i++) {
+        if (i > 0 && !contents[i]) continue;
+        const b = el('button', 'cmt-tab', labels[i]);
+        b.type = 'button';
+        b.dataset.i = i;
+        b.setAttribute('role', 'tab');
+        b.addEventListener('click', () => select(i));
+        tabs.append(b);
+        tabButtons.push(b);
+      }
+      if (original) {
+        // 누르면 같은 자리의 원문분해 팝업으로 바뀐다(그 팝업이 이 팝업을 닫는다). 원문분해는 단어 칸·사전 칸이 있어
+        // 이 글 칸 안에 넣지 않고 팝업째 바꿔 끼운다. 돌아오는 길은 원문분해 팝업 제목 줄의 [주석] 단추(앱과 같다)
+        const b = el('button', 'cmt-tab cmt-orig', S.cmtOriginal);
+        b.type = 'button';
+        b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse));
+        tabs.append(b);
+      }
+    }
+    tabs.append(el('span', 'spacer'));
+    for (const [arrow, to] of [['◀', t.prev], ['▶', t.next]]) {
+      const b = el('button', 'icon', arrow);
+      b.type = 'button';
+      b.disabled = !to;
+      if (to) {
+        b.setAttribute('aria-label', `${chapter}:${to}`);
+        b.addEventListener('click', () => show(book0, chapter, to, code));
+      }
+      tabs.append(b);
+    }
+    $body.lang = v.lang || '';
+    select(0);
+
+    popVerse = verse;
+    $pop.hidden = false;
+    watchClose();
+    update(true);
+  }
+
+  /** 탭의 내용. 절 탭에서 범위의 나머지 절이면 "(See vv. 1-6)"을 눌러 주석이 있는 절로 간다 */
+  function bodyOf(tab, t, code, book0, chapter, verse) {
+    if (tab === 1) return formatted(t.chapter, t.chapterRefs);
+    if (tab === 2) return formatted(t.book, t.bookRefs);
+    if (t.target === NONE || isNone(t.verse)) return [el('p', 'cmt-none', S.cmtNone)];
+    if (t.target !== verse) {
+      const b = el('button', 'cmt-range', t.verse.trim());
+      b.type = 'button';
+      b.addEventListener('click', () => show(book0, chapter, t.target, code));
+      return [b];
+    }
+    return formatted(t.verse, t.verseRefs);
+  }
+
+  /**
+   * 성경 참조를 눌렀을 때: 가리키는 절들의 본문을 지금 읽는 역본(고른 역본 중 주석이 아닌 것)으로 작은 창에 보이고,
+   * '그 절로 가기'로 첫 곳으로 간다(앱 JC 2026-12-11: 바로 옮기지 않고 먼저 미리 보기).
+   * 앱은 새 창에 열어 돌아오면 주석 팝업이 남아 있지만, 웹은 새 창이 없어 본문이 그 장으로 가고(최근목록에 남아 ← 로 돌아옴)
+   * 다른 장이면 팝업은 닫힌다(장을 바꾸면 닫는 규칙 그대로)
+   */
+  async function preview(target) {
+    const list = places(target);
+    if (!list.length) return;
+    const isCmt = new Set(installed.map((v) => key(v.code)));
+    const versions = ctx.readingVersions().filter((v) => !isCmt.has(key(v.code)));
+    const body = el('div', 'cmt-preview');
+    const title = list.map((p) => placeLabel(p, NAMES[p.book - 1] || '#' + p.book)).join(', ');
+    let count = 0, cut = false;
+    for (const p of list) {
+      if (list.length > 1) body.append(el('h3', null, placeLabel(p, NAMES[p.book - 1] || '#' + p.book)));
+      for (const v of versions) {
+        if (versions.length > 1) body.append(el('h4', null, v.name));
+        const block = el('div');
+        if (v.lang) block.lang = v.lang;
+        for (let c = p.chapter; c <= p.chapterEnd && !cut; c++) {
+          let rows;
+          try {
+            rows = (await ctx.chapterRows(v, { book: p.book - 1, chapter: c })) || [];
+          } catch (e) {
+            rows = e.partial || [];
+          }
+          for (const r of rows) {
+            if (r.missing || !r.text || !placeContains(p, c, r.verse)) continue;
+            if (count >= PREVIEW_MAX) {
+              cut = true;
+              break;
+            }
+            const line = el('p');
+            line.append(el('b', null, p.chapterEnd !== p.chapter ? `${c}:${r.verse}` : String(r.verse)), ' ', r.text);
+            block.append(line);
+            count++;
+          }
+        }
+        body.append(block);
+      }
+    }
+    if (cut) body.append(el('p', null, '…'));
+    if (!count) body.append(el('p', null, S.missingVerse));
+    const first = list[0];
+    ctx.openBox({
+      title,
+      body,
+      okText: S.cmtGoVerse,
+      cancelText: S.close, // 고르는 창이 아니라 보는 창이라 '취소'가 아니라 '닫기'
+      onOk: () => ctx.jumpTo({ book: first.book - 1, chapter: first.chapter }, Math.max(1, first.verse)),
+    });
+  }
+
+  /** 제목의 주석 이름을 눌렀을 때: 이 절 주석이 있는 것 중에서 골라 같은 절로 다시 연다(고른 것은 이번에만) */
+  function choose(code, shown, book0, chapter, verse) {
+    const list = el('div', 'il-list');
+    for (const c of shown) {
+      const label = el('label', 'il-row');
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = 'cmtChoose';
+      radio.checked = c === code;
+      radio.addEventListener('change', () => {
+        ctx.closeBox();
+        show(book0, chapter, verse, c);
+      });
+      label.append(radio, ' ', installed.find((v) => v.code === c)?.name || c);
+      list.append(label);
+    }
+    ctx.openBox({ title: S.cmtPref, body: list });
+  }
+
+  /** 본문 칸 높이: 내용만큼, 메모 입력판·제목과 합쳐 화면 절반까지. 그래도 두 줄은 보인다 */
+  function fit() {
+    if ($pop.hidden) return;
+    const memoH = $memoPanel.hidden ? 0 : $memoPanel.offsetHeight;
+    const head = $pop.querySelector('.dock-head').offsetHeight + $('cmtTabs').offsetHeight;
+    const line = parseFloat(getComputedStyle($body).lineHeight) || 24;
+    $body.style.maxHeight = Math.max(line * 2 + 8, innerHeight * PANEL_MAX - memoH - head) + 'px';
+  }
+
+  function update(reveal) {
+    $dock.hidden = [...$dock.children].every((c) => c.hidden);
+    fit();
+    if (reveal && popVerse) {
+      const v = popVerse;
+      // 판 높이가 본문 아래 여백(--dock-h)에 들어간 뒤에 절을 판 바로 위로
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (v === popVerse) ctx.placeVerseAbove?.(v);
+      }));
+    }
+  }
+
+  /** 뒤로 가기·Esc로 닫기(원문분해 판과 같다). CloseWatcher가 없는 브라우저는 Esc 키만 */
+  function watchClose() {
+    if (watcher || !('CloseWatcher' in window)) return;
+    try {
+      watcher = new CloseWatcher();
+      watcher.onclose = () => {
+        watcher = null;
+        close();
+      };
+    } catch { /* Esc 키만 */ }
+  }
+
+  function close() {
+    const w = watcher;
+    watcher = null;
+    w?.destroy();
+    popSeq++;
+    if ($pop.hidden) return;
+    popVerse = 0;
+    $pop.hidden = true;
+    $body.replaceChildren();
+    update(false);
+  }
+
+  // 다른 장으로 가거나 원문분해 보기로 가면 닫는다(앱 7.8.3과 같다)
+  window.addEventListener('hashchange', close);
+  if (!('CloseWatcher' in window)) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || $pop.hidden || document.querySelector('dialog[open]')) return;
+      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
+      close();
+    });
+  }
+  new ResizeObserver(() => fit()).observe($memoPanel);
+  window.addEventListener('resize', fit);
+  $('cmtClose').addEventListener('click', close);
+
+  // ---- 설정 > 주석: 켜기·끄기와 차례(▲▼) ----
+  function openSettings() {
+    if (!installed.length) return;
+    let work = ordered(installed.map((v) => v.code), P().order || []);
+    const onNow = new Set(on.map((v) => v.code));
+    const list = el('div', 'il-list');
+    const draw = () => {
+      list.replaceChildren(...work.map((c, i) => {
+        const row = el('div', 'il-row');
+        const label = el('label', 'il-grow');
+        const box = el('input');
+        box.type = 'checkbox';
+        box.checked = onNow.has(c);
+        box.addEventListener('change', () => (box.checked ? onNow.add(c) : onNow.delete(c)));
+        label.append(box, ' ', installed.find((v) => v.code === c)?.name || c);
+        const mk = (arrow, delta, text) => {
+          const b = el('button', 'icon', arrow);
+          b.type = 'button';
+          ctx.label(b, text);
+          b.disabled = i + delta < 0 || i + delta >= work.length;
+          b.addEventListener('click', () => {
+            const next = [...work];
+            [next[i], next[i + delta]] = [next[i + delta], next[i]];
+            work = next;
+            draw();
+          });
+          return b;
+        };
+        row.append(label, mk('▲', -1, S.ilMoveUp), mk('▼', 1, S.ilMoveDown));
+        return row;
+      }));
+    };
+    draw();
+    ctx.openBox({
+      title: S.cmtPrefDialog,
+      body: list,
+      onOk: () => {
+        // 지금 없는 주석의 차례·켬 기록은 남긴다(다시 받으면 예전대로)
+        const keys = work.map(key);
+        P().order = [...keys, ...(P().order || []).filter((k) => !keys.includes(k))];
+        const keepOn = (P().on || []).filter((k) => !keys.includes(k));
+        saveOn([...keepOn, ...work.filter((c) => onNow.has(c)).map(key)], work);
+        on = computeOn();
+        ctx.onChange?.();
+      },
+    });
+  }
+
+  /** 설정 > 주석의 요약: 켠 주석 이름들(팝업 차례대로 한 줄에 하나), 없으면 '선택한 주석 없음' */
+  const summary = () => (on.length ? on.map((v) => v.name).join('\n') : S.cmtPrefNone);
+
+  return {
+    refresh, forget, show, close, openSettings, summary,
+    /** 본문 동작 바에 [주석 보기]를 보일지: 켠 주석이 하나라도 있으면 */
+    available: () => on.length > 0,
+    /** 설정에 '주석' 줄을 보일지: 주석이 하나라도 설치돼 있으면 */
+    hasInstalled: () => installed.length > 0,
+  };
+}
