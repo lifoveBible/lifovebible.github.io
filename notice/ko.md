@@ -19,7 +19,7 @@
 메뉴(≡) > 설정 및 데이터 관리 > 데이터 관리 > 성경·주석 다운로드에서 다음 주석과 관주를 받을 수 있습니다. 7.8.5부터는 절을 길게 눌러 '주석 보기'를 고르면 화면 아래 팝업으로 그 절의 주석을 봅니다.
 
 - 영문: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
-- 한국어: 매튜 헨리 요약 주석, 제네바 성경 난외주(1599), 카테나 아우레아 교부 주석(복음서), 관주(개역개정), 관주(KJV근본역)
+- 한국어: 매튜 헨리 요약 주석, 제네바 성경 난외주(1599), 카테나 아우레아 교부 주석(복음서), 칼빈 주석(신약), 관주(개역개정), 관주(KJV근본역)
 
 영문 주석은 CrossWire Bible Society의 SWORD 모듈을 원본으로 형식을 바꾼 것입니다. Robertson’s Word Pictures 5·6권은 Broadman Press의 허락을 받아 비상업 무료 배포만 합니다. 한국어 주석과 관주는 영어 원문을 AI(Claude)로 번역하거나 AI가 표제어를 골라 만든 것이며, 사람이 검수하지 않았습니다. 틀린 곳이 있을 수 있으니 성경 본문과 함께 확인해 주세요. 자세한 출처는 앱의 도움말 > 앱 정보에 있습니다.
 
@@ -109,6 +109,6 @@ MACULA Greek(SBLGNT판)·MACULA Hebrew, Biblica, Inc.·Clear Bible, [CC BY 4.0](
 - Calvin's Commentaries(칼빈), Clarke's Commentary(애덤 클라크), Barnes' Notes(앨버트 반스), Matthew Henry's Concise Commentary(매튜 헨리), Treasury of Scripture Knowledge, Catena Aurea(토마스 아퀴나스): 퍼블릭 도메인.
 - Geneva Bible Notes(1599): 1599년 제네바 성경의 난외주, 원전은 퍼블릭 도메인.
 - Robertson's Word Pictures in the New Testament(A. T. Robertson): 1~4권은 퍼블릭 도메인, 5권 © 1932·6권 © 1933 Broadman Press(1960 갱신), 허락을 받아 사용. 비상업 무료 배포만 허용됩니다.
-- 한국어 '매튜 헨리 요약 주석', '제네바 성경 난외주(1599)', '카테나 아우레아 교부 주석'은 위 영어 원문을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 성경 인용과 난외주가 가리키는 낱말은 KJV근본역을 따랐습니다.
+- 한국어 '매튜 헨리 요약 주석', '제네바 성경 난외주(1599)', '카테나 아우레아 교부 주석', '칼빈 주석'은 위 영어 원문을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 성경 인용과 난외주가 가리키는 낱말은 KJV근본역을 따랐습니다.
 - 한국어 '관주(개역개정)'와 '관주(KJV근본역)'는 Treasury of Scripture Knowledge의 참조를 그대로 쓰고, 표제어는 AI(Claude)가 그 역본의 절 본문에서 고른 낱말이며, 장 개요와 맺음 글은 AI가 번역했습니다. 사람이 검수하지 않았습니다. 표제어 낱말의 저작권은 각 역본에 있습니다(개역개정판 © 대한성서공회).
 - AI로 번역하거나 만든 내용에는 틀린 곳이 있을 수 있으니 성경 본문과 함께 확인해 주세요.
