@@ -52,3 +52,12 @@ Lifove Bible only distributes data that is free of copyright concerns or used wi
 If there is a version or commentary you would like to use, email [bible@lifove.net](mailto:bible@lifove.net) with its name and language, and we will check whether it can be distributed.
 
 If you hold the copyright to a version or commentary, please email us the data along with a note that you permit its distribution. Once we have checked it, we will add it to Lifove Bible.
+
+### There are too many menu items. Can I show only the ones I use?
+
+Yes. From Android app 7.8.5, you can change them in Menu (≡) > **Settings** > **Menu Setting**.
+
+- **Popup menu**: the menu shown when you long-press a verse
+- **Main menu**: the ⋮ menu at the top right of the reading and start screens
+
+Check only the items you use often, and drag the handles to change their order. To go back to the original setup, tap **Default**. Items you always need, such as Un-check the selected verse(s), Help, Settings and Download, cannot be hidden.
