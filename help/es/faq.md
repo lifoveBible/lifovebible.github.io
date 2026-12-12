@@ -26,12 +26,20 @@ Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue sien
 - App de Android (7.8.5 o posterior): mantenga pulsado un versículo y elija **Comentario**
 - Web app: toque un versículo para seleccionarlo y toque **Comentario** en la barra de abajo
 
-Las notas de ese versículo se abren en una ventana en la parte inferior de la pantalla, y la introducción del capítulo y la introducción del libro (notas) se abren en pestañas. Los comentarios de la ventana y su orden se eligen en Menú (≡) > Ajustes > Ajustes del lector > **Comentarios** (web app: ☰ > Ajustes del lector > **Comentarios**).
+Las notas de ese versículo se abren en una ventana en la parte inferior de la pantalla, y la introducción del capítulo y las **Notas del libro** se abren en pestañas. Los comentarios de la ventana y su orden se eligen en **Datos de comentarios** (vea el punto 3) en la app de Android, o en ☰ > Ajustes del lector > **Comentarios** en la web app.
 
-**3. Verlo en Comparar versiones**
-También puede elegir un comentario como si fuera una versión en **Comparar versiones** del menú y leerlo junto al texto, sin ventana. Los comentarios son largos, así que recomendamos activar **Comparar en una columna** (app de Android: Ajustes > Ajustes del lector; web app: ☰ > Ajustes del lector). Comparar versiones solo muestra las notas de cada versículo, no la introducción del capítulo ni la del libro (notas); para verlas, use la ventana de comentarios.
+**3. Ajustes de la ventana de comentarios (app de Android 7.8.7 o posterior)**
+Se cambian en Menú (≡) > Ajustes > **Ajustes de comentarios e interlineal**.
+- **Datos de comentarios**: elija los comentarios de la ventana y su orden, descargue solo comentarios con **Descargar comentarios** o borre los que tenga.
+- **Altura máxima de la ventana**: 40, 50, 70 o 100 % de la pantalla de lectura. Con **Altura fija de la ventana** activada, la ventana se abre siempre a esa altura, sea cual sea la extensión de las notas.
+- **Pasar al capítulo siguiente o anterior**: si con ◀ ▶ no quedan más notas en este capítulo, el texto pasa al capítulo anterior o siguiente que tenga notas.
+- **Mantener el versículo justo encima de la ventana**: al ir a otro versículo con ◀ ▶ o un enlace, el texto se desplaza para que ese versículo quede justo encima de la ventana.
+- Aquí también se ajustan **Disposición de las ventanas de comentario e interlineal**, **Fondo de las ventanas de comentario, interlineal y diccionario** y **Posición del diccionario interlineal**.
 
-### ¿Por qué los comentarios no cubren toda la Biblia?
+**4. Verlo en Comparar versiones**
+También puede elegir un comentario como si fuera una versión en **Comparar versiones** del menú y leerlo junto al texto, sin ventana. Los comentarios son largos, así que recomendamos activar **Comparar en una columna** (app de Android: Ajustes > Ajustes del lector; web app: ☰ > Ajustes del lector). Comparar versiones solo muestra las notas de cada versículo, no la introducción del capítulo ni las notas del libro; para verlas, use la ventana de comentarios.
+
+### ¿Qué comentarios puedo usar? ¿Por qué cada uno cubre libros distintos?
 
 Cada autor de comentarios cubrió una parte distinta, y Lifove Bible solo distribuye material sin problemas de derechos de autor o usado con permiso. Por eso los libros cubiertos cambian de un comentario a otro. Esto es lo que ofrecemos ahora (puede descargarlos en Descargar Biblias y comentarios):
 

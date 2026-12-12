@@ -26,12 +26,20 @@ Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom e
 - Application Android (7.8.5 ou plus récente) : appuyez longuement sur un verset et choisissez **Commentaire**
 - Application web : touchez un verset pour le sélectionner, puis touchez **Commentaire** dans la barre du bas
 
-Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et l’introduction du livre (notes) s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans Menu (≡) > Réglages > Réglages de lecture > **Commentaires** (application web : ☰ > Réglages de lecture > **Commentaires**).
+Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et les **Notes sur le livre** s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans **Données des commentaires** (voir le point 3) dans l’application Android, ou dans ☰ > Réglages de lecture > **Commentaires** dans l’application web.
 
-**3. Le lire dans la Lecture parallèle**
-Vous pouvez aussi choisir un commentaire comme une version dans **Lecture parallèle** du menu et le lire à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (application Android : Réglages > Réglages de lecture ; application web : ☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni celle du livre (notes) ; lisez-les dans la fenêtre des commentaires.
+**3. Réglages de la fenêtre des commentaires (application Android 7.8.7 ou plus récente)**
+Ils se modifient dans Menu (≡) > Réglages > **Réglages des commentaires et de l’interlinéaire**.
+- **Données des commentaires** : choisissez les commentaires de la fenêtre et leur ordre, téléchargez uniquement des commentaires avec **Télécharger des commentaires**, ou supprimez ceux que vous avez.
+- **Hauteur maximale de la fenêtre** : 40, 50, 70 ou 100 % de l’écran de lecture. Avec **Hauteur fixe de la fenêtre** activée, la fenêtre s’ouvre toujours à cette hauteur, quelle que soit la longueur des notes.
+- **Passer au chapitre suivant ou précédent** : quand ◀ ▶ ne trouve plus de notes dans ce chapitre, le texte passe au chapitre précédent ou suivant qui en a.
+- **Garder le verset juste au-dessus de la fenêtre** : quand ◀ ▶ ou un lien vous mène à un autre verset, le texte défile pour placer ce verset juste au-dessus de la fenêtre.
+- **Disposition des fenêtres de commentaire et interlinéaire**, **Fond des fenêtres de commentaire, interlinéaire et dictionnaire** et **Position du dictionnaire interlinéaire** se règlent aussi ici.
 
-### Pourquoi les commentaires ne couvrent-ils pas toute la Bible ?
+**4. Le lire dans la Lecture parallèle**
+Vous pouvez aussi choisir un commentaire comme une version dans **Lecture parallèle** du menu et le lire à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (application Android : Réglages > Réglages de lecture ; application web : ☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni les notes sur le livre ; lisez-les dans la fenêtre des commentaires.
+
+### Quels commentaires puis-je utiliser ? Pourquoi ne couvrent-ils pas les mêmes livres ?
 
 Chaque auteur de commentaire a traité une partie différente, et Lifove Bible ne distribue que des documents sans problème de droits d’auteur ou utilisés avec autorisation. Les livres couverts varient donc d’un commentaire à l’autre. Voici ce que nous proposons actuellement (vous pouvez les télécharger dans Télécharger les Bibles et commentaires) :
 

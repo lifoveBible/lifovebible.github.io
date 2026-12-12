@@ -26,12 +26,20 @@ Starting with 7.5.2, the app icon is a book with a bookmark. The name is still L
 - Android app (7.8.5 or later): long-press a verse and choose **Commentary**
 - Web app: tap a verse to select it, then tap **Commentary** in the strip below
 
-The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and book intro (notes) open as tabs. Choose which commentaries the popup uses, and their order, in Menu (≡) > Settings > Viewer Settings > **Commentaries** (web app: ☰ > Viewer Settings > **Commentaries**).
+The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and **Book notes** open as tabs. Choose which commentaries the popup uses, and their order, in **Commentary data** (see 3 below) in the Android app, or in ☰ > Viewer Settings > **Commentaries** in the web app.
 
-**3. Read it in the Parallel Viewer**
-You can also pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (Android app: Settings > Viewer Settings; web app: ☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book intro (notes), so read those in the commentary popup.
+**3. Commentary popup settings (Android app 7.8.7 or later)**
+Change them in Menu (≡) > Settings > **Commentary and interlinear settings**.
+- **Commentary data**: choose which commentaries the popup uses and their order, download commentaries only with **Download commentaries**, or delete ones you have.
+- **Popup maximum height**: 40, 50, 70 or 100% of the reading screen. With **Fixed popup height** on, the popup always opens at that height, however long the notes are.
+- **Continue into the next or previous chapter**: when ◀ ▶ finds no more notes in this chapter, the text moves to the previous or next chapter that has notes.
+- **Keep the verse just above the popup**: when ◀ ▶ or a link takes you to another verse, the text scrolls so that verse sits just above the popup.
+- **Commentary and interlinear popup layout**, **Commentary, interlinear and dictionary popup background** and **Interlinear dictionary position** are set here too.
 
-### Why don't the commentaries cover the whole Bible?
+**4. Read it in the Parallel Viewer**
+You can also pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (Android app: Settings > Viewer Settings; web app: ☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book notes, so read those in the commentary popup.
+
+### Which commentaries can I use? Why do they cover different books?
 
 Each commentary author covered a different range, and Lifove Bible only distributes material that is free of copyright concerns or used with permission. So the books covered differ from one commentary to the next. Here is what we offer now (you can get them from Download Bibles and Commentaries):
 

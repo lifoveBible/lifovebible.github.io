@@ -26,12 +26,20 @@ A partir da versão 7.5.2, o ícone do aplicativo é um livro com marcador. O no
 - App Android (7.8.5 ou posterior): toque e segure um versículo e escolha **Comentário**
 - Web app: toque num versículo para selecioná-lo e toque em **Comentário** na barra de baixo
 
-As notas desse versículo abrem numa janela na parte de baixo da tela, e a introdução do capítulo e a introdução do livro (notas) abrem em abas. Os comentários da janela e a ordem deles são escolhidos em Menu (≡) > Configurações > Configurações do leitor > **Comentários** (web app: ☰ > Configurações do leitor > **Comentários**).
+As notas desse versículo abrem numa janela na parte de baixo da tela, e a introdução do capítulo e as **Notas do livro** abrem em abas. Os comentários da janela e a ordem deles são escolhidos em **Dados de comentários** (veja o item 3) no app Android, ou em ☰ > Configurações do leitor > **Comentários** no web app.
 
-**3. Ver em Comparar traduções**
-Você também pode escolher um comentário como se fosse uma tradução em **Comparar traduções** no menu e lê-lo ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (app Android: Configurações > Configurações do leitor; web app: ☰ > Configurações do leitor). Comparar traduções mostra só as notas de cada versículo, não a introdução do capítulo nem a do livro (notas); para vê-las, use a janela de comentários.
+**3. Configurações da janela de comentários (app Android 7.8.7 ou posterior)**
+Mude-as em Menu (≡) > Configurações > **Configurações de comentários e interlinear**.
+- **Dados de comentários**: escolha os comentários da janela e a ordem deles, baixe só comentários com **Baixar comentários** ou apague os que você tem.
+- **Altura máxima da janela**: 40, 50, 70 ou 100% da tela de leitura. Com **Altura fixa da janela** ativada, a janela abre sempre nessa altura, qualquer que seja o tamanho das notas.
+- **Continuar no capítulo seguinte ou anterior**: quando ◀ ▶ não encontra mais notas neste capítulo, o texto passa ao capítulo anterior ou seguinte que tenha notas.
+- **Manter o versículo logo acima da janela**: ao ir para outro versículo com ◀ ▶ ou um link, o texto rola para que esse versículo fique logo acima da janela.
+- **Disposição dos pop-ups de comentário e interlinear**, **Fundo dos pop-ups de comentário, interlinear e dicionário** e **Posição do dicionário interlinear** também são definidos aqui.
 
-### Por que os comentários não cobrem toda a Bíblia?
+**4. Ver em Comparar traduções**
+Você também pode escolher um comentário como se fosse uma tradução em **Comparar traduções** no menu e lê-lo ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (app Android: Configurações > Configurações do leitor; web app: ☰ > Configurações do leitor). Comparar traduções mostra só as notas de cada versículo, não a introdução do capítulo nem as notas do livro; para vê-las, use a janela de comentários.
+
+### Quais comentários posso usar? Por que cada um cobre livros diferentes?
 
 Cada autor de comentário tratou um trecho diferente, e o Lifove Bible só distribui material sem problemas de direitos autorais ou usado com permissão. Por isso os livros cobertos variam de um comentário para outro. Veja o que oferecemos agora (você pode baixá-los em Baixar Bíblias e comentários):
 
