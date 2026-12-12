@@ -339,6 +339,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
           <li>홈 화면 오늘의 구절 위젯</li>
           <li>원문분해보기: 헬라어 신약·히브리어 구약을 단어마다 스트롱 번호, 발음, 문법, 문맥 뜻과 함께 보기</li>
           <li>주석 팝업: 칼빈·클라크 등 받아 둔 주석을 절마다 화면 아래에서 보고, 주석 속 구절은 눌러 미리 보기</li>
+          <li>메뉴 설정: 절을 길게 눌렀을 때의 팝업 메뉴와 ⋮ 메뉴에 자주 쓰는 항목만 남기고 순서 바꾸기</li>
           <li>데이터 백업과 합쳐서 복구, 예전 데이터 폴더 가져오기</li>
           <li>전자책(e-ink) 기기 지원, 볼륨키로 넘기기</li>
         </ul>
@@ -404,6 +405,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
           <tr><td data-i18n="row.tts">음성 낭독(TTS)</td><td class="c yes">✓</td><td class="c yes">✓<sup>*</sup></td></tr>
           <tr><td data-i18n="row.audio">mp3 재생 · 자동 스크롤</td><td class="c yes">✓</td><td class="c no">—</td></tr>
           <tr><td data-i18n="row.widget">홈 화면 위젯</td><td class="c yes">✓</td><td class="c no">—</td></tr>
+          <tr><td data-i18n="row.menu">메뉴 설정(보일 메뉴 고르기 · 순서 바꾸기)</td><td class="c yes">✓</td><td class="c no">—</td></tr>
           <tr><td data-i18n="row.interlinear">원문분해보기(원문을 단어별로)</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
           <tr><td data-i18n="row.commentary">주석 팝업(절마다 주석 · 구절 미리 보기)</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
         </tbody>
@@ -600,7 +602,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': 'Pick the one that fits your device. Both are free and ad-free, and they share the same Bible data and the same backup files.',
       'android.name': 'Android app',
       'android.tag': 'The original, full-featured app · Android 5.0+',
-      'android.list': '<li>Memos and memo books: keep copying, translation or sermon notes like separate books</li><li>Highlights, bookmarks, recent history, reading statistics</li><li>Text-to-speech, mp3 audio playback, auto scroll</li><li>Verse-of-the-day home screen widget</li><li>Backup and merge-restore, import from old data folders</li><li>Works on e-ink readers, page with volume keys</li><li>Interlinear view: Greek New Testament and Hebrew Old Testament word by word, with Strong\'s numbers, pronunciation, grammar and in-context meanings</li><li>Commentary popup: read the notes on each verse from Calvin, Clarke and other downloaded commentaries at the bottom of the screen, and tap a reference inside to preview it</li>',
+      'android.list': '<li>Memos and memo books: keep copying, translation or sermon notes like separate books</li><li>Highlights, bookmarks, recent history, reading statistics</li><li>Text-to-speech, mp3 audio playback, auto scroll</li><li>Verse-of-the-day home screen widget</li><li>Backup and merge-restore, import from old data folders</li><li>Works on e-ink readers, page with volume keys</li><li>Interlinear view: Greek New Testament and Hebrew Old Testament word by word, with Strong\'s numbers, pronunciation, grammar and in-context meanings</li><li>Commentary popup: read the notes on each verse from Calvin, Clarke and other downloaded commentaries at the bottom of the screen, and tap a reference inside to preview it</li><li>Menu settings: keep only the items you use in the long-press popup menu and the ⋮ menu, and change their order</li>',
       'web.name': 'Web app',
       'web.tag': 'Any device with a browser · install it like an app',
       'web.list': '<li>Opens instantly on iPhone, iPad, Mac, Windows PC and Chromebook; install it to read offline</li><li>Memos and memo books, with a copying mode that moves to the next verse when you save</li><li>Highlights (choose colors and styles), bookmarks, read marks and reading statistics</li><li>Copy and share verses or a whole chapter, report text errors</li><li>Read aloud: hear a chapter in your device\'s voice (TTS), going on to the next, with adjustable speed (where the browser supports it)</li><li>Back up and merge-restore with the same backup files as the Android app</li><li>Parallel view: several versions in responsive columns</li><li>Search with two terms, by whole Bible, OT, NT, topic or book</li><li>Drag and drop your own Bible files (.lfa, .bdf)</li><li>Screens and help in 8 languages, text and background colors, swipe to turn chapters</li><li>Interlinear view: Greek New Testament and Hebrew Old Testament word by word, with Strong\'s numbers and the dictionary, grammar, and a parallel translation underneath</li><li>Commentary popup: read the notes on each verse from Calvin, Clarke and other downloaded commentaries at the bottom of the screen, and tap a reference inside to preview it</li>',
@@ -625,6 +627,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': 'Text-to-speech (read aloud)',
       'row.audio': 'mp3 playback · auto scroll',
       'row.widget': 'Home screen widget',
+      'row.menu': 'Menu settings (choose and reorder menu items)',
       'row.interlinear': 'Interlinear view (original text word by word)',
       'row.commentary': 'Commentary popup (notes for each verse, reference preview)',
       'cmp.ttsNote': '* Read-aloud in the web app uses your browser\'s speech (TTS). It works in most current versions of Chrome, Edge, Safari and Samsung Internet; if the browser does not support it, the ▶ button does not appear. The voice comes from your device, so it differs between devices, and a language without an installed voice cannot be read.',
@@ -687,7 +690,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': 'お使いの端末に合うアプリを選んでください。どちらも無料で広告がなく、同じ聖書データと同じバックアップファイルを使います。',
       'android.name': 'Android アプリ',
       'android.tag': '機能がいちばん多い元のアプリ · Android 5.0 以上',
-      'android.list': '<li>メモとメモ帳: 筆写・翻訳・説教ノートを本のように分けて記録</li><li>線(マイライン)、しおり、履歴、通読の統計</li><li>音声読み上げ(TTS)と mp3 再生、自動スクロール</li><li>ホーム画面の今日の聖句ウィジェット</li><li>データのバックアップと統合して復元、以前のデータフォルダの取り込み</li><li>電子ペーパー端末に対応、音量キーでページ送り</li><li>原文分解表示: ギリシア語新約とヘブライ語旧約を単語ごとに、ストロング番号・発音・文法・文脈上の意味つきで表示</li><li>注解ポップアップ: カルヴァン、クラークなどダウンロードした注解を節ごとに画面下で読み、注解の中の聖句はタップしてプレビュー</li>',
+      'android.list': '<li>メモとメモ帳: 筆写・翻訳・説教ノートを本のように分けて記録</li><li>線(マイライン)、しおり、履歴、通読の統計</li><li>音声読み上げ(TTS)と mp3 再生、自動スクロール</li><li>ホーム画面の今日の聖句ウィジェット</li><li>データのバックアップと統合して復元、以前のデータフォルダの取り込み</li><li>電子ペーパー端末に対応、音量キーでページ送り</li><li>原文分解表示: ギリシア語新約とヘブライ語旧約を単語ごとに、ストロング番号・発音・文法・文脈上の意味つきで表示</li><li>注解ポップアップ: カルヴァン、クラークなどダウンロードした注解を節ごとに画面下で読み、注解の中の聖句はタップしてプレビュー</li><li>メニューの設定: 節の長押しで出るポップアップメニューと ⋮ メニューに、よく使う項目だけを残して順序を変える</li>',
       'web.name': 'ウェブ版',
       'web.tag': 'ブラウザのあるすべての端末 · インストールすればアプリのように',
       'web.list': '<li>iPhone・iPad・Mac・Windows PC・Chromebook ですぐに開け、インストールすればオフラインで読める</li><li>メモとメモ帳: 保存すると次の節へ進む筆写入力</li><li>線(マイライン、色・種類を選べる)、しおり、既読の印と通読の統計</li><li>節・章全体のコピーと共有、本文の誤りを報告</li><li>音声読み上げ: 端末の音声(TTS)で章を読み、次の章へ続けて、速度も変えられる(ブラウザが対応している場合)</li><li>Android アプリと同じバックアップファイルでバックアップ・統合して復元</li><li>訳の対照: 複数の訳を画面幅に合わせて複数の段で</li><li>検索: 検索語を2つまで、全体・旧約・新約・テーマ別・書の範囲</li><li>手持ちの聖書ファイル(.lfa、.bdf)をドラッグして追加</li><li>画面とヘルプは8言語、文字色・背景色、スワイプで章を送る</li><li>原文分解表示: ギリシア語新約とヘブライ語旧約を単語ごとに、ストロング番号・辞典・文法、並行訳つきで表示</li><li>注解ポップアップ: カルヴァン、クラークなどダウンロードした注解を節ごとに画面下で読み、注解の中の聖句はタップしてプレビュー</li>',
@@ -712,6 +715,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': '音声読み上げ(TTS)',
       'row.audio': 'mp3 再生 · 自動スクロール',
       'row.widget': 'ホーム画面ウィジェット',
+      'row.menu': 'メニューの設定(表示する項目の選択 · 順序の変更)',
       'row.interlinear': '原文分解表示(原文を単語ごとに)',
       'row.commentary': '注解ポップアップ(節ごとの注解 · 聖句プレビュー)',
       'cmp.ttsNote': '* ウェブ版の音声読み上げはブラウザの読み上げ(TTS)機能を使います。最新の Chrome・Edge・Safari・Samsung Internet ならたいてい使え、ブラウザが対応していなければ ▶ ボタンは表示されません。声は端末に入っているものを使うので端末ごとに異なり、その言語の音声がなければ読み上げられません。',
@@ -774,7 +778,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': '選擇適合你裝置的 App。兩者都免費、沒有廣告，使用相同的聖經資料和相同的備份檔。',
       'android.name': 'Android App',
       'android.tag': '功能最多的原始 App · Android 5.0 以上',
-      'android.list': '<li>備忘與備忘冊：把抄經、翻譯、講道筆記像書一樣分開記錄</li><li>精選、書籤、最近紀錄、閱讀統計</li><li>語音朗讀(TTS)與 mp3 播放、自動捲動</li><li>主畫面每日經文小工具</li><li>資料備份與合併恢復、匯入舊資料夾</li><li>支援電子紙裝置、用音量鍵翻頁</li><li>原文分解檢視：希臘文新約與希伯來文舊約逐字顯示，附斯特朗編號、發音、文法與語境詞義</li><li>註釋彈出視窗：在畫面下方逐節閱讀已下載的加爾文、克拉克等註釋，點註釋中的經文可預覽</li>',
+      'android.list': '<li>備忘與備忘冊：把抄經、翻譯、講道筆記像書一樣分開記錄</li><li>精選、書籤、最近紀錄、閱讀統計</li><li>語音朗讀(TTS)與 mp3 播放、自動捲動</li><li>主畫面每日經文小工具</li><li>資料備份與合併恢復、匯入舊資料夾</li><li>支援電子紙裝置、用音量鍵翻頁</li><li>原文分解檢視：希臘文新約與希伯來文舊約逐字顯示，附斯特朗編號、發音、文法與語境詞義</li><li>註釋彈出視窗：在畫面下方逐節閱讀已下載的加爾文、克拉克等註釋，點註釋中的經文可預覽</li><li>選單設定：在長按經節的彈出選單和 ⋮ 選單中只保留常用項目，並調整順序</li>',
       'web.name': '網頁版',
       'web.tag': '任何有瀏覽器的裝置 · 安裝後就像 App',
       'web.list': '<li>在 iPhone、iPad、Mac、Windows 電腦、Chromebook 上直接開啟，安裝後不需網路也能閱讀</li><li>備忘與備忘冊：儲存後自動跳到下一節的抄經輸入</li><li>精選(可選顏色與標示方式)、書籤、已閱讀標記與閱讀統計</li><li>複製・分享經節或整章，回報經文錯誤</li><li>語音朗讀：用裝置的語音(TTS)朗讀整章並接著讀下一章，可調整速度(瀏覽器支援時)</li><li>用與 Android App 相同的備份檔備份並合併恢復</li><li>譯本對照：多個譯本依畫面寬度分成多欄</li><li>搜尋：兩個搜尋詞，全部・舊約・新約・主題・書卷範圍</li><li>拖放加入自己的聖經檔案(.lfa、.bdf)</li><li>畫面與說明支援 8 種語言、文字與背景顏色、滑動換章</li><li>原文分解檢視：希臘文新約與希伯來文舊約逐字顯示，附斯特朗編號與字典、文法，並可在下方對照譯本</li><li>註釋彈出視窗：在畫面下方逐節閱讀已下載的加爾文、克拉克等註釋，點註釋中的經文可預覽</li>',
@@ -799,6 +803,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': '語音朗讀(TTS)',
       'row.audio': 'mp3 播放 · 自動捲動',
       'row.widget': '主畫面小工具',
+      'row.menu': '選單設定(選擇顯示的項目 · 調整順序)',
       'row.interlinear': '原文分解檢視(原文逐字)',
       'row.commentary': '註釋彈出視窗(逐節註釋 · 經文預覽)',
       'cmp.ttsNote': '* 網頁版的語音朗讀使用瀏覽器的語音(TTS)功能。最新版的 Chrome、Edge、Safari、Samsung Internet 大多可以使用；瀏覽器不支援時不會顯示 ▶ 按鈕。聲音使用裝置上安裝的語音，因此每台裝置不同，沒有該語言的語音就無法朗讀。',
@@ -861,7 +866,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': '选择适合你设备的 App。两者都免费、没有广告，使用相同的圣经资料和相同的备份文件。',
       'android.name': 'Android App',
       'android.tag': '功能最多的原始 App · Android 5.0 以上',
-      'android.list': '<li>备忘与备忘册：把抄经、翻译、讲道笔记像书一样分开记录</li><li>精选、书签、最近纪录、阅读统计</li><li>语音朗读(TTS)与 mp3 播放、自动卷动</li><li>主屏幕每日经文小组件</li><li>资料备份与合并恢复、导入旧资料夹</li><li>支持电子纸设备、用音量键翻页</li><li>原文分解查看：希腊文新约与希伯来文旧约逐字显示，附斯特朗编号、发音、语法与语境词义</li><li>注释弹出窗口：在屏幕下方逐节阅读已下载的加尔文、克拉克等注释，点注释中的经文可预览</li>',
+      'android.list': '<li>备忘与备忘册：把抄经、翻译、讲道笔记像书一样分开记录</li><li>精选、书签、最近纪录、阅读统计</li><li>语音朗读(TTS)与 mp3 播放、自动卷动</li><li>主屏幕每日经文小组件</li><li>资料备份与合并恢复、导入旧资料夹</li><li>支持电子纸设备、用音量键翻页</li><li>原文分解查看：希腊文新约与希伯来文旧约逐字显示，附斯特朗编号、发音、语法与语境词义</li><li>注释弹出窗口：在屏幕下方逐节阅读已下载的加尔文、克拉克等注释，点注释中的经文可预览</li><li>选单设定：在长按经节的弹出选单和 ⋮ 菜单中只保留常用项目，并调整顺序</li>',
       'web.name': '网页版',
       'web.tag': '任何有浏览器的设备 · 安装后就像 App',
       'web.list': '<li>在 iPhone、iPad、Mac、Windows 电脑、Chromebook 上直接打开，安装后不需网络也能阅读</li><li>备忘与备忘册：储存后自动跳到下一节的抄经输入</li><li>精选(可选颜色与标示方式)、书签、已阅读标记与阅读统计</li><li>复制・分享经节或整章，回报经文错误</li><li>语音朗读：用设备的语音(TTS)朗读整章并接着读下一章，可调整速度(浏览器支持时)</li><li>用与 Android App 相同的备份文件备份并合并恢复</li><li>译本对照：多个译本依屏幕宽度分成多栏</li><li>搜寻：两个搜寻词，全部・旧约・新约・主题・书卷范围</li><li>拖放加入自己的圣经文件(.lfa、.bdf)</li><li>界面与说明支持 8 种语言、文字与背景颜色、滑动换章</li><li>原文分解查看：希腊文新约与希伯来文旧约逐字显示，附斯特朗编号与字典、语法，并可在下方对照译本</li><li>注释弹出窗口：在屏幕下方逐节阅读已下载的加尔文、克拉克等注释，点注释中的经文可预览</li>',
@@ -886,6 +891,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': '语音朗读(TTS)',
       'row.audio': 'mp3 播放 · 自动卷动',
       'row.widget': '主屏幕小组件',
+      'row.menu': '选单设定(选择显示的项目 · 调整顺序)',
       'row.interlinear': '原文分解查看(原文逐字)',
       'row.commentary': '注释弹出窗口(逐节注释 · 经文预览)',
       'cmp.ttsNote': '* 网页版的语音朗读使用浏览器的语音(TTS)功能。最新版的 Chrome、Edge、Safari、Samsung Internet 大多可以使用；浏览器不支持时不会显示 ▶ 按钮。声音使用设备上安装的语音，因此每台设备不同，没有该语言的语音就无法朗读。',
@@ -948,7 +954,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': 'Elija la que mejor se adapte a su dispositivo. Ambas son gratuitas y sin anuncios, y usan los mismos datos de la Biblia y los mismos archivos de copia de seguridad.',
       'android.name': 'Aplicación para Android',
       'android.tag': 'La aplicación original, con más funciones · Android 5.0 o posterior',
-      'android.list': '<li>Notas y cuadernos de notas: guarde copias, traducciones o notas de sermones como libros aparte</li><li>Resaltados, marcadores, historial reciente, estadísticas de lectura</li><li>Lectura en voz alta (TTS), reproducción de mp3, desplazamiento automático</li><li>Widget con el versículo del día en la pantalla de inicio</li><li>Copia de seguridad y restauración combinada, importación de carpetas de datos anteriores</li><li>Compatible con lectores de tinta electrónica, pasar página con las teclas de volumen</li><li>Vista interlineal: Nuevo Testamento griego y Antiguo Testamento hebreo palabra por palabra, con números de Strong, pronunciación, gramática y significado en contexto</li><li>Ventana de comentarios: lea abajo en la pantalla las notas de Calvino, Clarke y otros comentarios descargados sobre cada versículo, y toque una cita para verla</li>',
+      'android.list': '<li>Notas y cuadernos de notas: guarde copias, traducciones o notas de sermones como libros aparte</li><li>Resaltados, marcadores, historial reciente, estadísticas de lectura</li><li>Lectura en voz alta (TTS), reproducción de mp3, desplazamiento automático</li><li>Widget con el versículo del día en la pantalla de inicio</li><li>Copia de seguridad y restauración combinada, importación de carpetas de datos anteriores</li><li>Compatible con lectores de tinta electrónica, pasar página con las teclas de volumen</li><li>Vista interlineal: Nuevo Testamento griego y Antiguo Testamento hebreo palabra por palabra, con números de Strong, pronunciación, gramática y significado en contexto</li><li>Ventana de comentarios: lea abajo en la pantalla las notas de Calvino, Clarke y otros comentarios descargados sobre cada versículo, y toque una cita para verla</li><li>Ajustes del menú: deje solo los elementos que usa en el menú emergente (al mantener pulsado un versículo) y en el menú ⋮, y cambie su orden</li>',
       'web.name': 'Versión web',
       'web.tag': 'Cualquier dispositivo con navegador · instálela como una aplicación',
       'web.list': '<li>Se abre al instante en iPhone, iPad, Mac, PC con Windows y Chromebook; instalada, se lee sin Internet</li><li>Notas y cuadernos de notas, con un modo de copia que pasa al siguiente versículo al guardar</li><li>Resaltados (con colores y estilos a elegir), marcadores, marcas de leído y estadísticas de lectura</li><li>Copiar y compartir versículos o capítulos enteros, informar de errores en el texto</li><li>Lectura en voz alta: escuche un capítulo con la voz del dispositivo (TTS), siguiendo con el siguiente y con velocidad ajustable (si el navegador lo admite)</li><li>Copia de seguridad y restauración combinada con los mismos archivos que la aplicación para Android</li><li>Vista paralela: varias versiones en columnas que se ajustan a la pantalla</li><li>Búsqueda con dos términos, en toda la Biblia, AT, NT, por tema o por libro</li><li>Arrastre y suelte sus propios archivos de la Biblia (.lfa, .bdf)</li><li>Pantallas y ayuda en 8 idiomas, colores de texto y fondo, deslizar para cambiar de capítulo</li><li>Vista interlineal: Nuevo Testamento griego y Antiguo Testamento hebreo palabra por palabra, con números y diccionario de Strong, gramática y una traducción en paralelo debajo</li><li>Ventana de comentarios: lea abajo en la pantalla las notas de Calvino, Clarke y otros comentarios descargados sobre cada versículo, y toque una cita para verla</li>',
@@ -973,6 +979,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': 'Lectura en voz alta (TTS)',
       'row.audio': 'Reproducción de mp3 · desplazamiento automático',
       'row.widget': 'Widget de pantalla de inicio',
+      'row.menu': 'Ajustes del menú (elegir y ordenar elementos)',
       'row.interlinear': 'Vista interlineal (texto original palabra por palabra)',
       'row.commentary': 'Ventana de comentarios (notas por versículo, vista previa de citas)',
       'cmp.ttsNote': '* La lectura en voz alta de la versión web usa la voz (TTS) del navegador. Funciona en la mayoría de las versiones actuales de Chrome, Edge, Safari y Samsung Internet; si el navegador no la admite, el botón ▶ no aparece. La voz es la instalada en el dispositivo, así que cambia de un dispositivo a otro, y un idioma sin voz instalada no se puede leer.',
@@ -1035,7 +1042,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': 'Escolha o que combina com seu aparelho. Os dois são gratuitos e sem anúncios, e usam os mesmos dados da Bíblia e os mesmos arquivos de backup.',
       'android.name': 'Aplicativo Android',
       'android.tag': 'O aplicativo original, com mais recursos · Android 5.0 ou superior',
-      'android.list': '<li>Notas e cadernos de notas: guarde cópias, traduções ou notas de sermão como livros separados</li><li>Destaques, marcadores, histórico recente, estatísticas de leitura</li><li>Leitura em voz alta (TTS), reprodução de mp3, rolagem automática</li><li>Widget de versículo do dia na tela de início</li><li>Backup e restauração por mesclagem, importação de pastas de dados antigas</li><li>Funciona em leitores de tinta eletrônica, virar página com as teclas de volume</li><li>Vista interlinear: Novo Testamento grego e Antigo Testamento hebraico palavra por palavra, com números de Strong, pronúncia, gramática e significado no contexto</li><li>Janela de comentários: leia na parte de baixo da tela as notas de Calvino, Clarke e outros comentários baixados sobre cada versículo, e toque numa referência para vê-la</li>',
+      'android.list': '<li>Notas e cadernos de notas: guarde cópias, traduções ou notas de sermão como livros separados</li><li>Destaques, marcadores, histórico recente, estatísticas de leitura</li><li>Leitura em voz alta (TTS), reprodução de mp3, rolagem automática</li><li>Widget de versículo do dia na tela de início</li><li>Backup e restauração por mesclagem, importação de pastas de dados antigas</li><li>Funciona em leitores de tinta eletrônica, virar página com as teclas de volume</li><li>Vista interlinear: Novo Testamento grego e Antigo Testamento hebraico palavra por palavra, com números de Strong, pronúncia, gramática e significado no contexto</li><li>Janela de comentários: leia na parte de baixo da tela as notas de Calvino, Clarke e outros comentários baixados sobre cada versículo, e toque numa referência para vê-la</li><li>Configurações do menu: deixe só os itens que você usa no menu pop-up (ao tocar e segurar um versículo) e no menu ⋮, e mude a ordem</li>',
       'web.name': 'Versão web',
       'web.tag': 'Qualquer aparelho com navegador · instale como um aplicativo',
       'web.list': '<li>Abre na hora no iPhone, iPad, Mac, PC com Windows e Chromebook; instalada, funciona sem internet</li><li>Notas e cadernos de notas, com um modo de cópia que vai ao próximo versículo ao salvar</li><li>Destaques (com cores e estilos à escolha), marcadores, marcas de lido e estatísticas de leitura</li><li>Copiar e enviar versículos ou capítulos inteiros, relatar erros no texto</li><li>Leitura em voz alta: ouça um capítulo com a voz do aparelho (TTS), seguindo para o próximo, com velocidade ajustável (se o navegador suportar)</li><li>Backup e restauração por mesclagem com os mesmos arquivos do aplicativo Android</li><li>Visão paralela: várias traduções em colunas que se ajustam à tela</li><li>Pesquisa com dois termos, na Bíblia toda, AT, NT, por tema ou por livro</li><li>Arraste e solte seus próprios arquivos da Bíblia (.lfa, .bdf)</li><li>Telas e ajuda em 8 idiomas, cores do texto e do fundo, deslizar para mudar de capítulo</li><li>Vista interlinear: Novo Testamento grego e Antigo Testamento hebraico palavra por palavra, com números e dicionário de Strong, gramática e uma tradução em paralelo abaixo</li><li>Janela de comentários: leia na parte de baixo da tela as notas de Calvino, Clarke e outros comentários baixados sobre cada versículo, e toque numa referência para vê-la</li>',
@@ -1060,6 +1067,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': 'Leitura em voz alta (TTS)',
       'row.audio': 'Reprodução de mp3 · rolagem automática',
       'row.widget': 'Widget na tela de início',
+      'row.menu': 'Configurações do menu (escolher e ordenar itens)',
       'row.interlinear': 'Vista interlinear (texto original palavra por palavra)',
       'row.commentary': 'Janela de comentários (notas por versículo, prévia de referências)',
       'cmp.ttsNote': '* A leitura em voz alta da versão web usa a voz (TTS) do navegador. Funciona na maioria das versões atuais do Chrome, Edge, Safari e Samsung Internet; se o navegador não suportar, o botão ▶ não aparece. A voz é a instalada no aparelho, então muda de um aparelho para outro, e um idioma sem voz instalada não pode ser lido.',
@@ -1121,7 +1129,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'apps.sub': 'Choisissez celle qui convient à votre appareil. Les deux sont gratuites et sans publicité, et utilisent les mêmes données bibliques et les mêmes fichiers de sauvegarde.',
       'android.name': 'Application Android',
       'android.tag': 'L’application d’origine, la plus complète · Android 5.0+',
-      'android.list': '<li>Notes et carnets de notes : gardez vos copies, traductions ou notes de prédication comme des livres séparés</li><li>Surlignages, signets, historique récent, statistiques de lecture</li><li>Lecture à voix haute, lecture de fichiers mp3, défilement automatique</li><li>Widget « verset du jour » sur l’écran d’accueil</li><li>Sauvegarde et restauration par fusion, import depuis les anciens dossiers de données</li><li>Fonctionne sur les liseuses à encre électronique, pages tournées avec les touches de volume</li><li>Vue interlinéaire : Nouveau Testament grec et Ancien Testament hébreu mot à mot, avec numéros de Strong, prononciation, grammaire et sens en contexte</li><li>Fenêtre des commentaires : lisez en bas de l’écran les notes de Calvin, Clarke et d’autres commentaires téléchargés sur chaque verset, et touchez une référence pour la voir</li>',
+      'android.list': '<li>Notes et carnets de notes : gardez vos copies, traductions ou notes de prédication comme des livres séparés</li><li>Surlignages, signets, historique récent, statistiques de lecture</li><li>Lecture à voix haute, lecture de fichiers mp3, défilement automatique</li><li>Widget « verset du jour » sur l’écran d’accueil</li><li>Sauvegarde et restauration par fusion, import depuis les anciens dossiers de données</li><li>Fonctionne sur les liseuses à encre électronique, pages tournées avec les touches de volume</li><li>Vue interlinéaire : Nouveau Testament grec et Ancien Testament hébreu mot à mot, avec numéros de Strong, prononciation, grammaire et sens en contexte</li><li>Fenêtre des commentaires : lisez en bas de l’écran les notes de Calvin, Clarke et d’autres commentaires téléchargés sur chaque verset, et touchez une référence pour la voir</li><li>Réglages du menu : ne gardez que les éléments que vous utilisez dans le menu contextuel (appui long sur un verset) et le menu ⋮, et changez leur ordre</li>',
       'web.name': 'Version web',
       'web.tag': 'Tout appareil avec un navigateur · s’installe comme une application',
       'web.list': '<li>S’ouvre instantanément sur iPhone, iPad, Mac, PC Windows et Chromebook ; installez-la pour lire hors ligne</li><li>Notes et carnets de notes, avec un mode copie qui passe au verset suivant à l’enregistrement</li><li>Surlignages (couleurs et styles au choix), signets, marques de lecture et statistiques de lecture</li><li>Copier et partager des versets ou un chapitre entier, signaler une erreur dans le texte</li><li>Lecture à voix haute : écoutez un chapitre avec la voix de votre appareil (TTS), en enchaînant sur le suivant, à vitesse réglable (si le navigateur le permet)</li><li>Sauvegarde et restauration par fusion, avec les mêmes fichiers que l’application Android</li><li>Vue parallèle : plusieurs versions en colonnes adaptatives</li><li>Recherche avec deux termes, dans toute la Bible, l’AT, le NT, par thème ou par livre</li><li>Glissez-déposez vos propres fichiers bibliques (.lfa, .bdf)</li><li>Écrans et aide en 8 langues, couleurs du texte et du fond, balayage pour changer de chapitre</li><li>Vue interlinéaire : Nouveau Testament grec et Ancien Testament hébreu mot à mot, avec numéros et dictionnaire de Strong, grammaire et une traduction en parallèle dessous</li><li>Fenêtre des commentaires : lisez en bas de l’écran les notes de Calvin, Clarke et d’autres commentaires téléchargés sur chaque verset, et touchez une référence pour la voir</li>',
@@ -1146,6 +1154,7 @@ footer .flinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: aut
       'row.tts': 'Lecture à voix haute (TTS)',
       'row.audio': 'Lecture de mp3 · défilement automatique',
       'row.widget': 'Widget d’écran d’accueil',
+      'row.menu': 'Réglages du menu (choisir et ordonner les éléments)',
       'row.interlinear': 'Vue interlinéaire (texte original mot à mot)',
       'row.commentary': 'Fenêtre des commentaires (notes par verset, aperçu des références)',
       'cmp.ttsNote': '* Dans la version web, la lecture à voix haute utilise la synthèse vocale (TTS) du navigateur. Elle fonctionne dans la plupart des versions récentes de Chrome, Edge, Safari et Samsung Internet ; si le navigateur ne la prend pas en charge, le bouton ▶ n’apparaît pas. La voix vient de votre appareil, elle varie donc d’un appareil à l’autre, et une langue sans voix installée ne peut pas être lue.',
