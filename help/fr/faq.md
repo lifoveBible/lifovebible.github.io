@@ -52,3 +52,12 @@ Lifove Bible ne distribue que des données sans problème de droits d’auteur o
 Si vous souhaitez utiliser une version ou un commentaire, écrivez à [bible@lifove.net](mailto:bible@lifove.net) en indiquant son nom et sa langue, et nous vérifierons s’il peut être distribué.
 
 Si vous êtes titulaire des droits d’une version ou d’un commentaire, envoyez-nous les données par e-mail avec un mot indiquant que vous en autorisez la distribution. Après vérification, nous les ajouterons à Lifove Bible.
+
+### Il y a trop de menus. Puis-je n’afficher que ceux que j’utilise ?
+
+Oui. Depuis la version 7.8.5 de l’application Android, vous pouvez les modifier dans Menu (≡) > **Réglages** > **Réglages du menu**.
+
+- **Menu contextuel** : le menu qui s’affiche quand vous appuyez longuement sur un verset
+- **Menu principal** : le menu ⋮ en haut à droite des écrans de lecture et d’accueil
+
+Cochez seulement les éléments que vous utilisez souvent, et faites glisser les poignées pour changer leur ordre. Pour revenir à la configuration d’origine, touchez **Par défaut**. Les éléments indispensables, comme Désélectionner le(s) verset(s), Aide, Réglages et Télécharger, ne peuvent pas être masqués.

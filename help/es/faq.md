@@ -52,3 +52,12 @@ Lifove Bible solo distribuye datos sin problemas de derechos de autor o usados c
 Si hay una versión o un comentario que quiera usar, escriba a [bible@lifove.net](mailto:bible@lifove.net) indicando su nombre y su idioma, y comprobaremos si se puede distribuir.
 
 Si es titular de los derechos de una versión o un comentario, envíenos por correo los datos junto con una nota en la que permita su distribución. Después de revisarlos, los añadiremos a Lifove Bible.
+
+### Hay demasiados menús. ¿Puedo mostrar solo los que uso?
+
+Sí. Desde la versión 7.8.5 de la app de Android, puede cambiarlos en Menú (≡) > **Ajustes** > **Ajustes del menú**.
+
+- **Menú emergente**: el menú que aparece al mantener pulsado un versículo
+- **Menú principal**: el menú ⋮ de arriba a la derecha en las pantallas de lectura e inicio
+
+Marque solo los elementos que usa a menudo y arrastre las asas para cambiar su orden. Para volver a la configuración original, toque **Predeterminado**. Los elementos imprescindibles, como Deseleccionar versículo(s), Ayuda, Ajustes y Descargar, no se pueden ocultar.
