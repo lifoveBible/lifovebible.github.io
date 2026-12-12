@@ -19,7 +19,7 @@
 메뉴(≡) > 설정 및 데이터 관리 > 데이터 관리 > 성경·주석 다운로드에서 다음 주석과 관주를 받을 수 있습니다. 7.8.5부터는 절을 길게 눌러 '주석 보기'를 고르면 화면 아래 팝업으로 그 절의 주석을 봅니다.
 
 - 영문: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
-- 한국어: 매튜 헨리 요약 주석, 제네바 성경 난외주(1599), 카테나 아우레아 교부 주석(복음서), 칼빈 주석(신약), 관주(개역개정), 관주(KJV근본역)
+- 한국어: 매튜 헨리 요약 주석, 제네바 성경 난외주(1599), 카테나 아우레아 교부 주석(복음서), 칼빈 주석, 관주(개역개정), 관주(KJV근본역)
 
 영문 주석은 CrossWire Bible Society의 SWORD 모듈을 원본으로 형식을 바꾼 것입니다. Robertson’s Word Pictures 5·6권은 Broadman Press의 허락을 받아 비상업 무료 배포만 합니다. 한국어 주석과 관주는 영어 원문을 AI(Claude)로 번역하거나 AI가 표제어를 골라 만든 것이며, 사람이 검수하지 않았습니다. 틀린 곳이 있을 수 있으니 성경 본문과 함께 확인해 주세요. 자세한 출처는 앱의 도움말 > 앱 정보에 있습니다.
 

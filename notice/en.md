@@ -13,7 +13,7 @@
 You can download the following commentaries and cross-references from Menu (≡) > Settings > Data Management > Download Bibles and Commentaries. From 7.8.5, long-press a verse and choose Commentary to read its notes in a popup at the bottom of the screen.
 
 - English: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
-- Korean: 매튜 헨리 요약 주석 (Matthew Henry), 제네바 성경 난외주 (Geneva Bible Notes, 1599), 카테나 아우레아 교부 주석 (Catena Aurea, Gospels), 칼빈 주석 (Calvin's Commentaries, NT), 관주(개역개정), 관주(KJV근본역)
+- Korean: 매튜 헨리 요약 주석 (Matthew Henry), 제네바 성경 난외주 (Geneva Bible Notes, 1599), 카테나 아우레아 교부 주석 (Catena Aurea, Gospels), 칼빈 주석 (Calvin's Commentaries), 관주(개역개정), 관주(KJV근본역)
 
 The English commentaries are converted from the SWORD modules of the CrossWire Bible Society. Volumes 5 and 6 of Robertson’s Word Pictures are used by permission of Broadman Press for free non-commercial distribution only. The Korean commentaries and cross-references were translated from English with AI (Claude), or their headwords were picked by AI, and they have not been reviewed by a person. They may contain mistakes, so please check them against the Bible text. Full sources are in the app under Help > About.
 
