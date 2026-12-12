@@ -1,12 +1,11 @@
-<!-- 2026-12-11 7.8.5 -->
+<!-- 2026-12-13 7.8.7 -->
 
-## Version 7.8.5 has been released! Please update from the Play Store.
+## Version 7.8.7 has been released! Please update from the Play Store.
 
-• Commentary popup: long-press a verse, then Commentary. Intro tabs, ◀ ▶, reference previews and ranges like '1:3-6'
-• Korean commentaries and cross-references, translated or made with AI and not reviewed by a person
-• ◀ ▶ in the interlinear popup, and switch between commentary and interlinear
-• Choose and reorder the long-press and ⋮ menu items in Settings > Menu Setting
-• Hidden memos show a pencil (✎), optional. Fixed a missing last line and the verse number after a fast scroll
+• New Settings > Commentary and interlinear settings: commentary picker, popup maximum height (40, 50, 70, 100%) or a fixed height, ◀ ▶ past a chapter's end, interlinear dictionary position, commentary and interlinear data
+• Popups get a background a little different from the text (Viewer Settings: same, slightly or clearly different)
+• The commentary popup remembers the commentary you chose last. 'Book intro' is now 'Book notes', and 'Original' sits next to ◀
+• Popups stay open after the full interlinear screen, and going back from Original returns to the commentary you were reading
 
 ## Commentaries and cross-references
 
