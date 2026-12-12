@@ -41,6 +41,7 @@ catena,https://lifove-dl.lifovebible.workers.dev/data/catena.lfa,Catena Aurea (A
 rwp,https://lifove-dl.lifovebible.workers.dev/data/rwp.lfa,Robertson's Word Pictures (NT),en,commentary
 mhcc,https://lifove-dl.lifovebible.workers.dev/data/mhcc.lfa,Matthew Henry's Concise Commentary,en,commentary
 jfb,https://lifove-dl.lifovebible.workers.dev/data/jfb.lfa,Jamieson-Fausset-Brown Commentary,en,commentary
+gill,https://lifove-dl.lifovebible.workers.dev/data/gill.lfa,John Gill's Exposition of the Bible,en,commentary
 arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,رض المقدسة(Arabic),ar
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Albanian(Bibla e Shenjtë),sq
 bulgarian,https://lifove-dl.lifovebible.workers.dev/data/bulgarian.lfa,Bulgarian (БЪЛГАРСКА БИБЛИЯ),bg
