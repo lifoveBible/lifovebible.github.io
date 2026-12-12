@@ -16,6 +16,21 @@ L'[app web](https://lifovebible.github.io/web) se synchronise aussi avec l'app A
 
 Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom est toujours Lifove Bible : si vous ne la trouvez pas sur l'écran d'accueil, recherchez-la par son nom.
 
+### Comment lire les commentaires ?
+
+**1. Télécharger un commentaire**
+- Application Android : Menu (≡) > **Réglages** > **Gestion des données** > **Télécharger les Bibles et commentaires**
+- Application web : ☰ > **Télécharger**
+
+**2. Le lire dans la fenêtre des commentaires**
+- Application Android (7.8.5 ou plus récente) : appuyez longuement sur un verset et choisissez **Commentaire**
+- Application web : touchez un verset pour le sélectionner, puis touchez **Commentaire** dans la barre du bas
+
+Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et l’introduction du livre (notes) s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans Menu (≡) > Réglages > Réglages de lecture > **Commentaires** (application web : ☰ > Réglages de lecture > **Commentaires**).
+
+**3. Le lire dans la Lecture parallèle**
+Vous pouvez aussi choisir un commentaire comme une version dans **Lecture parallèle** du menu et le lire à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (application Android : Réglages > Réglages de lecture ; application web : ☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni celle du livre (notes) ; lisez-les dans la fenêtre des commentaires.
+
 ### Pourquoi les commentaires ne couvrent-ils pas toute la Bible ?
 
 Chaque auteur de commentaire a traité une partie différente, et Lifove Bible ne distribue que des documents sans problème de droits d’auteur ou utilisés avec autorisation. Les livres couverts varient donc d’un commentaire à l’autre. Voici ce que nous proposons actuellement (vous pouvez les télécharger dans Télécharger les Bibles et commentaires) :

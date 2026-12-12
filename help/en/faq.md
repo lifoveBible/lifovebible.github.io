@@ -16,6 +16,21 @@ The [web app](https://lifovebible.github.io/web) also syncs with the Android app
 
 Starting with 7.5.2, the app icon is a book with a bookmark. The name is still Lifove Bible, so if you can't find it on your home screen, search for it by name.
 
+### How do I read the commentaries?
+
+**1. Download a commentary**
+- Android app: Menu (≡) > **Settings** > **Data Management** > **Download Bibles and Commentaries**
+- Web app: ☰ > **Download**
+
+**2. Read it in the commentary popup**
+- Android app (7.8.5 or later): long-press a verse and choose **Commentary**
+- Web app: tap a verse to select it, then tap **Commentary** in the strip below
+
+The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and book intro (notes) open as tabs. Choose which commentaries the popup uses, and their order, in Menu (≡) > Settings > Viewer Settings > **Commentaries** (web app: ☰ > Viewer Settings > **Commentaries**).
+
+**3. Read it in the Parallel Viewer**
+You can also pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (Android app: Settings > Viewer Settings; web app: ☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book intro (notes), so read those in the commentary popup.
+
 ### Why don't the commentaries cover the whole Bible?
 
 Each commentary author covered a different range, and Lifove Bible only distributes material that is free of copyright concerns or used with permission. So the books covered differ from one commentary to the next. Here is what we offer now (you can get them from Download Bibles and Commentaries):

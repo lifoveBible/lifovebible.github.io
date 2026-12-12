@@ -16,6 +16,21 @@ La [app web](https://lifovebible.github.io/web) también se sincroniza con la ap
 
 Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue siendo Lifove Bible; si no lo encuentras en la pantalla de inicio, búscalo por su nombre.
 
+### ¿Cómo puedo ver los comentarios?
+
+**1. Descargar un comentario**
+- App de Android: Menú (≡) > **Ajustes** > **Gestión de datos** > **Descargar Biblias y comentarios**
+- Web app: ☰ > **Descargar**
+
+**2. Verlo en la ventana de comentarios**
+- App de Android (7.8.5 o posterior): mantenga pulsado un versículo y elija **Comentario**
+- Web app: toque un versículo para seleccionarlo y toque **Comentario** en la barra de abajo
+
+Las notas de ese versículo se abren en una ventana en la parte inferior de la pantalla, y la introducción del capítulo y la introducción del libro (notas) se abren en pestañas. Los comentarios de la ventana y su orden se eligen en Menú (≡) > Ajustes > Ajustes del lector > **Comentarios** (web app: ☰ > Ajustes del lector > **Comentarios**).
+
+**3. Verlo en Comparar versiones**
+También puede elegir un comentario como si fuera una versión en **Comparar versiones** del menú y leerlo junto al texto, sin ventana. Los comentarios son largos, así que recomendamos activar **Comparar en una columna** (app de Android: Ajustes > Ajustes del lector; web app: ☰ > Ajustes del lector). Comparar versiones solo muestra las notas de cada versículo, no la introducción del capítulo ni la del libro (notas); para verlas, use la ventana de comentarios.
+
 ### ¿Por qué los comentarios no cubren toda la Biblia?
 
 Cada autor de comentarios cubrió una parte distinta, y Lifove Bible solo distribuye material sin problemas de derechos de autor o usado con permiso. Por eso los libros cubiertos cambian de un comentario a otro. Esto es lo que ofrecemos ahora (puede descargarlos en Descargar Biblias y comentarios):
