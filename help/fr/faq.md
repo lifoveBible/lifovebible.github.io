@@ -37,6 +37,7 @@ Chaque auteur de commentaire a traité une partie différente, et Lifove Bible n
 
 - **Matthew Henry's Concise Commentary** : les 66 livres. Version abrégée du grand *Commentaire* de Matthew Henry (1662-1714 ; 1706-1721), avec de courtes explications dévotionnelles. L’édition coréenne a été traduite par une IA et n’a pas été relue par une personne.
 - **Clarke's Commentary** : les 66 livres. Du savant méthodiste Adam Clarke, publié en 1810-1826 ; riche en mots des langues originales et en contexte historique.
+- **Jamieson-Fausset-Brown Commentary** : les 66 livres. De Robert Jamieson, A. R. Fausset et David Brown, publié en 1871 ; des notes brèves et claires sur chaque verset.
 - **Treasury of Scripture Knowledge** : les 66 livres. Recueil du XIXe siècle de références croisées, verset par verset. Les versions coréennes NKRV et KJV근본역 relient les mêmes références aux Bibles coréennes.
 - **Geneva Bible Notes (1599)** : 63 livres (pas de notes pour Juges, Jonas et Philémon). Les courtes notes marginales ajoutées par les Réformateurs à la Bible de Genève de 1560, dans l’édition de 1599. L’édition coréenne est une traduction par IA et n’a pas été relue.
 - **Calvin's Commentaries** : 48 livres. Les commentaires de Jean Calvin (1509-1564) dans une traduction anglaise du XIXe siècle. Les livres que Calvin n’a pas commentés (de Juges à Esther, Job, Proverbes, Ecclésiaste, Cantique des cantiques, 2 et 3 Jean, Apocalypse) sont absents, et Ésaïe à partir du chap. 49, Ézéchiel à partir du chap. 22, Jérémie 52 et les Psaumes 53, 70 et 108 manquent dans la source.

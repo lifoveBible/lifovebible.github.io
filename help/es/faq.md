@@ -37,6 +37,7 @@ Cada autor de comentarios cubrió una parte distinta, y Lifove Bible solo distri
 
 - **Matthew Henry's Concise Commentary**: los 66 libros. Versión resumida de la gran *Exposición* de Matthew Henry (1662-1714; 1706-1721), con explicaciones breves y devocionales. La edición coreana fue traducida por IA y no ha sido revisada por una persona.
 - **Clarke's Commentary**: los 66 libros. Del erudito metodista Adam Clarke, publicado en 1810-1826; destaca por las palabras de los idiomas originales y el contexto histórico.
+- **Jamieson-Fausset-Brown Commentary**: los 66 libros. De Robert Jamieson, A. R. Fausset y David Brown, publicado en 1871; notas breves y claras sobre cada versículo.
 - **Treasury of Scripture Knowledge**: los 66 libros. Colección del siglo XIX de referencias cruzadas, versículo por versículo. Las versiones coreanas NKRV y KJV근본역 enlazan las mismas referencias con las Biblias coreanas.
 - **Geneva Bible Notes (1599)**: 63 libros (sin notas para Jueces, Jonás y Filemón). Las breves notas marginales que los reformadores añadieron a la Biblia de Ginebra de 1560, en la edición de 1599. La edición coreana es una traducción por IA y no ha sido revisada.
 - **Calvin's Commentaries**: 48 libros. Las exposiciones de Juan Calvino (1509-1564) en una traducción inglesa del siglo XIX. Faltan los libros que Calvino no comentó (de Jueces a Ester, Job, Proverbios, Eclesiastés, Cantares, 2 y 3 Juan, Apocalipsis), y en la fuente no figuran Isaías desde el cap. 49, Ezequiel desde el 22, Jeremías 52 ni los Salmos 53, 70 y 108.
