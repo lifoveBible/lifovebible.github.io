@@ -45,3 +45,10 @@ Each commentary author covered a different range, and Lifove Bible only distribu
 - **Catena Aurea**: the four Gospels. Thomas Aquinas compiled the Church Fathers' comments on the Gospels verse by verse in the 1260s. The Korean edition is an AI translation and has not been reviewed.
 
 AI-translated Korean commentaries can contain mistakes, so please check important points against the Bible text. If there is a commentary you would like us to add, let us know.
+
+### I'd like to use a new version or commentary.
+
+Lifove Bible only distributes data that is free of copyright concerns or used with the copyright holder's permission, so copyrighted versions and commentaries cannot be added without permission.
+If there is a version or commentary you would like to use, email [bible@lifove.net](mailto:bible@lifove.net) with its name and language, and we will check whether it can be distributed.
+
+If you hold the copyright to a version or commentary, please email us the data along with a note that you permit its distribution. Once we have checked it, we will add it to Lifove Bible.
