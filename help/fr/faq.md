@@ -45,3 +45,10 @@ Chaque auteur de commentaire a traité une partie différente, et Lifove Bible n
 - **Catena Aurea** : les quatre Évangiles. Thomas d’Aquin a réuni, dans les années 1260, les commentaires des Pères de l’Église sur les Évangiles, verset par verset. L’édition coréenne est une traduction par IA et n’a pas été relue.
 
 Les commentaires coréens traduits par IA peuvent contenir des erreurs ; vérifiez les points importants avec le texte biblique. Si vous souhaitez que nous ajoutions un commentaire, dites-le-nous.
+
+### J’aimerais utiliser une nouvelle version ou un nouveau commentaire.
+
+Lifove Bible ne distribue que des données sans problème de droits d’auteur ou utilisées avec l’autorisation du titulaire : les versions et commentaires protégés ne peuvent donc pas être ajoutés sans autorisation.
+Si vous souhaitez utiliser une version ou un commentaire, écrivez à [bible@lifove.net](mailto:bible@lifove.net) en indiquant son nom et sa langue, et nous vérifierons s’il peut être distribué.
+
+Si vous êtes titulaire des droits d’une version ou d’un commentaire, envoyez-nous les données par e-mail avec un mot indiquant que vous en autorisez la distribution. Après vérification, nous les ajouterons à Lifove Bible.

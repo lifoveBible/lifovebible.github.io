@@ -45,3 +45,10 @@ Cada autor de comentarios cubrió una parte distinta, y Lifove Bible solo distri
 - **Catena Aurea**: los cuatro Evangelios. Tomás de Aquino reunió en la década de 1260 los comentarios de los Padres de la Iglesia sobre los Evangelios, versículo por versículo. La edición coreana es una traducción por IA y no ha sido revisada.
 
 Los comentarios coreanos traducidos por IA pueden contener errores; compruebe lo importante con el texto bíblico. Si desea que añadamos algún comentario, háganoslo saber.
+
+### Quiero usar una versión o un comentario nuevo.
+
+Lifove Bible solo distribuye datos sin problemas de derechos de autor o usados con permiso del titular, así que no se pueden añadir versiones ni comentarios con derechos de autor sin permiso.
+Si hay una versión o un comentario que quiera usar, escriba a [bible@lifove.net](mailto:bible@lifove.net) indicando su nombre y su idioma, y comprobaremos si se puede distribuir.
+
+Si es titular de los derechos de una versión o un comentario, envíenos por correo los datos junto con una nota en la que permita su distribución. Después de revisarlos, los añadiremos a Lifove Bible.
