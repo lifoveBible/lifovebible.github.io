@@ -109,7 +109,7 @@ MACULA Greek(SBLGNT판)·MACULA Hebrew, Biblica, Inc.·Clear Bible, [CC BY 4.0](
 - Calvin's Commentaries(칼빈), Clarke's Commentary(애덤 클라크), Barnes' Notes(앨버트 반스), Matthew Henry's Concise Commentary(매튜 헨리), Jamieson-Fausset-Brown Commentary(로버트 제이미슨·A. R. 포셋·데이비드 브라운), John Gill's Exposition of the Bible(존 길), John Wesley's Notes on the Bible(존 웨슬리), Family Bible Notes(미국 소책자협회), Treasury of Scripture Knowledge, Catena Aurea(토마스 아퀴나스): 퍼블릭 도메인.
 - Geneva Bible Notes(1599): 1599년 제네바 성경의 난외주, 원전은 퍼블릭 도메인.
 - Robertson's Word Pictures in the New Testament(A. T. Robertson): 1~4권은 퍼블릭 도메인, 5권 © 1932·6권 © 1933 Broadman Press(1960 갱신), 허락을 받아 사용. 비상업 무료 배포만 허용됩니다.
-- 한국어 '매튜 헨리 요약 주석', '제네바 성경 난외주(1599)', '카테나 아우레아 교부 주석', '칼빈 주석', '애덤 클라크 주석', '반스 신약 주석', '존 웨슬리 주석'은 위 영어 원문을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 성경 인용과 난외주가 가리키는 낱말은 KJV근본역을 따랐습니다.
-- 한국어 '가정 성경 주석(신약)'도 위 영어 원문(Family Bible Notes)을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 성경 인용은 개역개정을 따랐습니다(『성경전서 개역개정판』 ⓒ(재)대한성서공회).
+- 한국어 '매튜 헨리 요약 주석', '제네바 성경 난외주(1599)', '카테나 아우레아 교부 주석', '칼빈 주석', '애덤 클라크 주석', '반스 신약 주석', '존 웨슬리 주석'은 위 영어 원문을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 표제어와 그 장의 인용, 난외주가 가리키는 낱말은 KJV근본역을 따랐고, 다른 곳의 성경 인용은 영어 원문에서 옮겼습니다.
+- 한국어 '가정 성경 주석(신약)'도 위 영어 원문(Family Bible Notes)을 Lifove Bible이 AI(Claude)로 번역한 것이며, 사람이 검수하지 않았습니다. 표제어와 그 장의 인용은 개역개정을 따랐고(『성경전서 개역개정판』 ⓒ(재)대한성서공회), 다른 곳의 성경 인용은 영어 원문에서 옮겼습니다.
 - 한국어 '관주(KJV근본역)'는 Treasury of Scripture Knowledge의 참조를 그대로 쓰고, 표제어는 AI(Claude)가 그 역본의 절 본문에서 고른 낱말이며, 장 개요와 맺음 글은 AI가 번역했습니다. 사람이 검수하지 않았습니다.
 - AI로 번역하거나 만든 내용에는 틀린 곳이 있을 수 있으니 성경 본문과 함께 확인해 주세요.
