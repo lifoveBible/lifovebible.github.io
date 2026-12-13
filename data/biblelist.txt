@@ -1,4 +1,4 @@
-91
+90
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko
@@ -16,7 +16,6 @@ korcatena,https://lifove-dl.lifovebible.workers.dev/data/korcatena.lfa,카테나
 korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 클라크 주석,ko,commentary
 korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary
 korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary
-tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary
 tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko,commentary
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
@@ -103,3 +102,4 @@ korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv
 korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko
 tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil
+tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary
