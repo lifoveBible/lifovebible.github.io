@@ -1,11 +1,12 @@
-<!-- 2026-12-13 7.8.7 -->
+<!-- 2026-12-13 7.8.8 -->
 
-## Version 7.8.7 has been released! Please update from the Play Store.
+## Version 7.8.8 has been released! Please update from the Play Store.
 
-• New Settings > Commentary and interlinear settings: commentary picker, popup maximum height (40, 50, 70, 100%) or a fixed height, ◀ ▶ past a chapter's end, interlinear dictionary position, commentary and interlinear data
-• Popups get a background a little different from the text (Viewer Settings: same, slightly or clearly different)
-• The commentary popup remembers the commentary you chose last. 'Book intro' is now 'Book notes', and 'Original' sits next to ◀
-• Popups stay open after the full interlinear screen, and going back from Original returns to the commentary you were reading
+• Memo mode: pinch zoom and swiping to change chapter no longer open the memo sheet by mistake, and they work when started on a memo with 'Tap a memo to edit it' on
+• Going back from a verse screen opened from search keeps memo mode on in the verse screen below
+• Spacing adjusted so a memo below a verse no longer looks like the next verse's
+• Fixed the ◀ arrow stalling at Matthew 1 for New Testament-only commentaries
+• New Korean commentaries: Clarke's Commentary (애덤 클라크 주석) and Barnes' Notes, NT (반스 신약 주석), translated from English with AI (Claude) and not reviewed by a person (available without an app update)
 
 ## Commentaries and cross-references
 
