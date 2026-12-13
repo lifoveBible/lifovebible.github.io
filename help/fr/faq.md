@@ -19,7 +19,7 @@ Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom e
 ### Comment lire les commentaires ?
 
 **1. Télécharger un commentaire**
-- Application Android : Menu (≡) > **Réglages** > **Gestion des données** > **Télécharger les Bibles et commentaires**
+- Application Android (7.8.7 ou plus récente) : Menu (≡) > **Réglages** > **Réglages des commentaires et de l’interlinéaire** > **Données des commentaires** > **Télécharger des commentaires**. Seuls les commentaires y sont listés, ce qui facilite le choix. Vous pouvez toujours les télécharger dans Menu (≡) > Réglages > Gestion des données > Télécharger les Bibles et commentaires.
 - Application web : ☰ > **Télécharger**
 
 **2. Le lire dans la fenêtre des commentaires**

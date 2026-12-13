@@ -19,7 +19,7 @@ Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue sien
 ### ¿Cómo puedo ver los comentarios?
 
 **1. Descargar un comentario**
-- App de Android: Menú (≡) > **Ajustes** > **Gestión de datos** > **Descargar Biblias y comentarios**
+- App de Android (7.8.7 o posterior): Menú (≡) > **Ajustes** > **Ajustes de comentarios e interlineal** > **Datos de comentarios** > **Descargar comentarios**. Solo muestra comentarios, así que es fácil elegir. También puede descargarlos, como antes, en Menú (≡) > Ajustes > Gestión de datos > Descargar Biblias y comentarios.
 - Web app: ☰ > **Descargar**
 
 **2. Verlo en la ventana de comentarios**

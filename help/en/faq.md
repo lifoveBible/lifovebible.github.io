@@ -19,7 +19,7 @@ Starting with 7.5.2, the app icon is a book with a bookmark. The name is still L
 ### How do I read the commentaries?
 
 **1. Download a commentary**
-- Android app: Menu (≡) > **Settings** > **Data Management** > **Download Bibles and Commentaries**
+- Android app (7.8.7 or later): Menu (≡) > **Settings** > **Commentary and interlinear settings** > **Commentary data** > **Download commentaries**. It lists only commentaries, so they are easy to pick. You can still download them from Menu (≡) > Settings > Data Management > Download Bibles and Commentaries.
 - Web app: ☰ > **Download**
 
 **2. Read it in the commentary popup**
