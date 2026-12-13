@@ -8,6 +8,7 @@ korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko
 korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko
+kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko
 korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary
 kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary
 korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary
@@ -16,7 +17,6 @@ korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 �
 korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary
 tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko,commentary
-kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN
