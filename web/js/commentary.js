@@ -369,19 +369,23 @@ export class CommentaryFile {
    * 팝업에 쓸 글들(앱 CommentaryPopup.load): 절 줄, 절 표의 값(target), 범위 끝 절(last: 이 절이 범위 주석의
    * 첫 절이면 rangeEnd, 범위의 다른 절이면 그 절), 장 개요·책 서문(없으면 null),
    * 같은 장에서 앞·뒤로 자기 주석이 있는 절(prev·next, 없으면 0), 성경 참조 링크 자리(verseRefs·chapterRefs·bookRefs,
-   * 위치는 각각 verse·chapter·book 글 기준)
+   * 위치는 각각 verse·chapter·book 글 기준).
+   * headwords(verseText, lfqText)를 주면 절 줄의 표제어를 그것이 돌려준 글로 바꾼다(.lfq, 앱 7.8.9). 참조 링크 자리는
+   * 바뀐 글에서 찾아야 하므로 먼저 한다
    */
-  async load(book0, chapter, verse) {
+  async load(book0, chapter, verse, headwords) {
     const texts = await this.verses(book0, chapter);
     const table = await this.table();
     const lfb = this.lfbName(book0, chapter);
     const read = (n) => (n ? this.zip.text(n).catch(() => null) : null);
-    const [chapterLfi, bookLfi, chapterLfr, bookLfr] = await Promise.all([
+    const [chapterLfi, bookLfi, chapterLfr, bookLfr, lfq] = await Promise.all([
       read(lfb && chapterIntroEntry(lfb)), read(lfb && bookIntroEntry(lfb)),
       read(lfb && chapterRefsEntry(lfb)), read(lfb && bookRefsEntry(lfb)),
+      read(headwords && lfb && lfb.replace(/\.lfb$/i, '.lfq')),
     ]);
     const rows = parseRefs(chapterLfr);
-    const verseText = texts[verse] ?? null;
+    let verseText = texts[verse] ?? null;
+    if (lfq != null && verseText != null) verseText = await headwords(verseText, lfq).catch(() => verseText);
     const tgt = target(table, book0 + 1, chapter, verse);
     return {
       verse: verseText,

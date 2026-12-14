@@ -7,6 +7,7 @@ import {
   isNone, paragraphBounds, boldEnd, NONE, ordered, enabled, hasNew, key, isCommentary, CommentaryFile, places, placeContains, placeLabel,
   pickOpen,
 } from './commentary.js';
+import { parse as parseHeadwords, apply as applyHeadwords } from './commentaryHeadwords.js';
 import { BlobZip } from './zip.js';
 
 const PANEL_MAX = 0.5; // 팝업은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX, 원문분해 팝업과 같은 상한)
@@ -104,6 +105,7 @@ export function createCommentary(ctx) {
 
   // ---- 팝업 ----
   let popSeq = 0;
+  let shown = null; // 열린 팝업 {book0, chapter, verse, code, versionsKey}(읽는 역본이 바뀌면 다시 연다)
   let popVerse = 0;
   let watcher = null;
 
@@ -170,7 +172,7 @@ export function createCommentary(ctx) {
     if (!f) return;
     let t;
     try {
-      t = await f.load(book0, chapter, verse);
+      t = await f.load(book0, chapter, verse, headwordsFor(book0, chapter, verse));
     } catch (e) {
       ctx.showToast(e.message);
       return;
@@ -183,6 +185,7 @@ export function createCommentary(ctx) {
     if (seq !== popSeq) return;
 
     ctx.closeInterlinear(); // 같은 자리의 원문분해 팝업·사전 칸
+    shown = { book0, chapter, verse, code, versionsKey: versionsKey() };
     const v = installed.find((x) => x.code === code);
     // 여러 절을 묶은 주석이면 범위로 "1:3-6"(앱 7.8.5). 탭 줄이 없을 수도 있어 제목과 절 탭 모두에
     const verseSpan = `${chapter}:${verse}${t.last > verse ? `-${t.last}` : ''}`;
@@ -264,11 +267,48 @@ export function createCommentary(ctx) {
    * 앱은 새 창에 열어 돌아오면 주석 팝업이 남아 있지만, 웹은 새 창이 없어 본문이 그 장으로 가고(최근목록에 남아 ← 로 돌아옴)
    * 다른 장이면 팝업은 닫힌다(장을 바꾸면 닫는 규칙 그대로)
    */
+  /** 읽는 역본(고른 역본 중 주석이 아닌 것, 고른 차례). 참조 미리 보기와 표제어(.lfq)가 쓴다 */
+  function readingVersions() {
+    const isCmt = new Set(installed.map((v) => key(v.code)));
+    return ctx.readingVersions().filter((v) => !isCmt.has(key(v.code)));
+  }
+
+  const versionsKey = () => readingVersions().map((v) => v.code).join(',');
+
+  /**
+   * 절 줄의 표제어를 읽는 역본의 문구로 바꾸는 함수(.lfq, 앱 7.8.9 CommentaryPopup.headwords). 역본 본문은 필요할 때만
+   * 장 단위로 한 번씩 읽는다. 표에서 문구를 따온 절은 주석과 같은 장이다
+   */
+  function headwordsFor(book0, chapter, verse) {
+    return async (verseText, lfq) => {
+      const rows = parseHeadwords(lfq).get(verse);
+      if (!rows) return verseText;
+      const versions = readingVersions();
+      const cache = new Map(); // 코드 → 그 장의 절들
+      return applyHeadwords(verseText, rows, versions.map((v) => v.code), async (code, v) => {
+        if (!cache.has(code)) {
+          const ver = versions.find((x) => x.code === code);
+          cache.set(code, ctx.chapterRows(ver, { book: book0, chapter }).catch((e) => e.partial || null));
+        }
+        const r = (await cache.get(code))?.[v - 1];
+        return r && r.verse === v && !r.missing ? r.text : null;
+      });
+    };
+  }
+
+  /**
+   * 팝업이 열린 채 역본을 바꾸면 같은 주석·절로 다시 열어 표제어를 새 역본의 문구로 보인다
+   * (앱 7.8.9 refreshVersions: 전에는 팝업을 닫았다 다시 열어야 했다)
+   */
+  function refreshVersions() {
+    if (!shown || $pop.hidden || shown.versionsKey === versionsKey()) return;
+    show(shown.book0, shown.chapter, shown.verse, shown.code);
+  }
+
   async function preview(target) {
     const list = places(target);
     if (!list.length) return;
-    const isCmt = new Set(installed.map((v) => key(v.code)));
-    const versions = ctx.readingVersions().filter((v) => !isCmt.has(key(v.code)));
+    const versions = readingVersions();
     const body = el('div', 'cmt-preview');
     const title = list.map((p) => placeLabel(p, NAMES[p.book - 1] || '#' + p.book)).join(', ');
     let count = 0, cut = false;
@@ -371,6 +411,7 @@ export function createCommentary(ctx) {
     watcher = null;
     w?.destroy();
     popSeq++;
+    shown = null;
     if ($pop.hidden) return;
     popVerse = 0;
     $pop.hidden = true;
@@ -443,7 +484,7 @@ export function createCommentary(ctx) {
   const summary = () => (on.length ? on.map((v) => v.name).join('\n') : S.cmtPrefNone);
 
   return {
-    refresh, forget, show, close, openSettings, summary,
+    refresh, forget, show, close, openSettings, summary, refreshVersions,
     /** 본문 동작 바에 [주석 보기]를 보일지: 켠 주석이 하나라도 있으면 */
     available: () => on.length > 0,
     /** 설정에 '주석' 줄을 보일지: 주석이 하나라도 설치돼 있으면 */

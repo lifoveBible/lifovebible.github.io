@@ -3816,6 +3816,7 @@ function useVersions(chosen) {
     if (!chosen.some((v) => v.url === url)) opened.delete(url);
   }
   $verses.replaceChildren();
+  cmt.refreshVersions(); // 열린 주석 팝업의 표제어(.lfq)도 새 역본으로(앱 7.8.9)
 }
 
 $verOk.addEventListener('click', applyVersions);
