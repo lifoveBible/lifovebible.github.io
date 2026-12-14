@@ -9,8 +9,8 @@ import {
 } from './commentary.js';
 import { parse as parseHeadwords, apply as applyHeadwords } from './commentaryHeadwords.js';
 import { BlobZip } from './zip.js';
+import { popupPrefs, canCross } from './popupPrefs.js';
 
-const PANEL_MAX = 0.5; // 팝업은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX, 원문분해 팝업과 같은 상한)
 const PREVIEW_MAX = 40; // 참조 미리 보기에 보일 절 수(앱과 같다. 장 전체·긴 범위를 다 펴지 않게)
 
 export function createCommentary(ctx) {
@@ -105,7 +105,7 @@ export function createCommentary(ctx) {
 
   // ---- 팝업 ----
   let popSeq = 0;
-  let shown = null; // 열린 팝업 {book0, chapter, verse, code, versionsKey}(읽는 역본이 바뀌면 다시 연다)
+  let shown = null; // 열린 팝업 {book0, chapter, verse, code, versionsKey, moved}(읽는 역본이 바뀌면 다시 연다)
   let popVerse = 0;
   let watcher = null;
 
@@ -160,9 +160,10 @@ export function createCommentary(ctx) {
   /**
    * 팝업을 연다. book0은 0부터, chapter·verse는 1부터. code를 주지 않으면 pickOpen이 고른다: prefer(원문 탭에서 돌아올 때
    * 보던 주석, 앱 7.8.6)가 켜져 있고 이 절에 주석이 있으면 그것, 아니면 설정 차례에서 이 절 주석이 있는 첫 주석
-   * (모두 없으면 맨 위 주석을 열어 '주석 없음'과 장 개요·책 서문 탭)
+   * (모두 없으면 맨 위 주석을 열어 '주석 없음'과 장 개요·책 서문 탭).
+   * moved: ◀ ▶나 범위 링크로 옮겨 여는 것. 그 절을 팝업 바로 위로 움직일지는 설정 '옮긴 절을 팝업 바로 위에'를 따른다(앱 7.8.7)
    */
-  async function show(book0, chapter, verse, code, prefer) {
+  async function show(book0, chapter, verse, code, prefer, moved = false) {
     const seq = ++popSeq;
     const codes = on.map((v) => v.code);
     if (!codes.length) return;
@@ -185,7 +186,7 @@ export function createCommentary(ctx) {
     if (seq !== popSeq) return;
 
     ctx.closeInterlinear(); // 같은 자리의 원문분해 팝업·사전 칸
-    shown = { book0, chapter, verse, code, versionsKey: versionsKey() };
+    shown = { book0, chapter, verse, code, versionsKey: versionsKey(), moved };
     const v = installed.find((x) => x.code === code);
     // 여러 절을 묶은 주석이면 범위로 "1:3-6"(앱 7.8.5). 탭 줄이 없을 수도 있어 제목과 절 탭 모두에
     const verseSpan = `${chapter}:${verse}${t.last > verse ? `-${t.last}` : ''}`;
@@ -230,16 +231,23 @@ export function createCommentary(ctx) {
       b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse, code)); // 보던 주석을 넘겨 돌아올 때 그것으로 연다(앱 7.8.6)
       tabs.append(b);
     }
-    for (const [arrow, to] of [['◀', t.prev], ['▶', t.next]]) {
+    const arrows = [];
+    for (const [arrow, to, step] of [['◀', t.prev, -1], ['▶', t.next, 1]]) {
       const b = el('button', 'icon', arrow);
       b.type = 'button';
-      b.disabled = !to;
       if (to) {
         b.setAttribute('aria-label', `${chapter}:${to}`);
-        b.addEventListener('click', () => show(book0, chapter, to, code));
+        b.addEventListener('click', () => show(book0, chapter, to, code, undefined, true));
+      } else if (canCross(prefs, book0, chapter, step)) {
+        // 장 끝: 설정 '장 끝에서 이전·다음 장으로'가 켜져 있으면 주석이 있는 이전·다음 장으로(앱 7.8.7)
+        b.addEventListener('click', () => crossChapter(code, book0, chapter, step));
+      } else {
+        b.disabled = true; // 갈 절이 없으면 흐리게 두고 누르지 않는다(자리가 바뀌지 않게 숨기지는 않음)
       }
       tabs.append(b);
+      arrows.push(b);
     }
+    mirrorArrows(arrows);
     $body.lang = v.lang || '';
     select(0);
 
@@ -257,7 +265,7 @@ export function createCommentary(ctx) {
     if (t.target !== verse) {
       const b = el('button', 'cmt-range', t.verse.trim());
       b.type = 'button';
-      b.addEventListener('click', () => show(book0, chapter, t.target, code));
+      b.addEventListener('click', () => show(book0, chapter, t.target, code, undefined, true));
       return [b];
     }
     return formatted(t.verse, t.verseRefs);
@@ -304,7 +312,32 @@ export function createCommentary(ctx) {
    */
   function refreshVersions() {
     if (!shown || $pop.hidden || shown.versionsKey === versionsKey()) return;
-    show(shown.book0, shown.chapter, shown.verse, shown.code);
+    show(shown.book0, shown.chapter, shown.verse, shown.code, undefined, shown.moved);
+  }
+
+  /** 장 끝 ◀ ▶: 이 주석이 있는 이전·다음 장으로 본문을 옮기고 그 절의 팝업을 다시 연다(앱 crossChapter) */
+  async function crossChapter(code, book0, chapter, step) {
+    const seq = ++popSeq;
+    let to = null;
+    try {
+      to = await (await fileFor(code))?.across(book0, chapter, step);
+    } catch { /* 못 읽으면 없는 것으로 */ }
+    if (seq !== popSeq) return;
+    if (!to) {
+      ctx.showToast(S.cmtNoMoreChapter);
+      return;
+    }
+    ctx.moveTo(to.book0, to.chapter, to.verse, () => show(to.book0, to.chapter, to.verse, code, undefined, true));
+  }
+
+  /** 반투명 ◀ ▶(최대 높이 70% 이상일 때 CSS가 보임)를 위 화살표에 맞춘다: 누르면 그것을 누른 것과 같고, 꺼져 있으면 흐리게 */
+  function mirrorArrows(arrows) {
+    ['cmtFloatPrev', 'cmtFloatNext'].forEach((id, i) => {
+      const f = $(id);
+      f.disabled = arrows[i].disabled;
+      f.setAttribute('aria-label', arrows[i].getAttribute('aria-label') || arrows[i].textContent);
+      f.onclick = () => arrows[i].click();
+    });
   }
 
   async function preview(target) {
@@ -375,18 +408,26 @@ export function createCommentary(ctx) {
     ctx.openBox({ title: S.cmtPref, body: list });
   }
 
-  /** 본문 칸 높이: 내용만큼, 메모 입력판·제목과 합쳐 화면 절반까지. 그래도 두 줄은 보인다 */
+  /**
+   * 본문 칸 높이: 메모 입력판·제목과 합쳐 본문 화면의 설정 최대 높이(40·50·70·100%, 앱 7.8.7)까지. 높이 고정이면 늘 그 높이,
+   * 아니면 내용만큼. 그래도 두 줄은 보인다. 예전에는 내용만큼 화면 절반까지였다
+   */
   function fit() {
     if ($pop.hidden) return;
+    const pp = popupPrefs(prefs);
     const memoH = $memoPanel.hidden ? 0 : $memoPanel.offsetHeight;
     const head = $pop.querySelector('.dock-head').offsetHeight + $('cmtTabs').offsetHeight;
     const line = parseFloat(getComputedStyle($body).lineHeight) || 24;
-    $body.style.maxHeight = Math.max(line * 2 + 8, innerHeight * PANEL_MAX - memoH - head) + 'px';
+    const cap = Math.max(line * 2 + 8, ctx.screenRoom() * pp.height / 100 - memoH - head) + 'px';
+    $body.style.maxHeight = pp.fixed ? '' : cap;
+    $body.style.height = pp.fixed ? cap : '';
   }
 
   function update(reveal) {
     $dock.hidden = [...$dock.children].every((c) => c.hidden);
     fit();
+    // ◀ ▶·링크로 옮긴 절은 설정 '옮긴 절을 팝업 바로 위에'를 따른다(처음 열 때는 늘 붙임, 앱 7.8.7)
+    if (shown?.moved && !popupPrefs(prefs).place) reveal = false;
     if (reveal && popVerse) {
       const v = popVerse;
       // 판 높이가 본문 아래 여백(--dock-h)에 들어간 뒤에 절을 판 바로 위로
@@ -487,6 +528,8 @@ export function createCommentary(ctx) {
 
   return {
     refresh, forget, show, close, openSettings, summary, refreshVersions,
+    /** 설정 > 주석·원문분해 설정을 바꿨을 때 열린 팝업 높이를 다시 정한다(앱 refreshColors: 다시 열었다) */
+    refit: () => fit(),
     /** 본문 동작 바에 [주석 보기]를 보일지: 켠 주석이 하나라도 있으면 */
     available: () => on.length > 0,
     /** 설정에 '주석' 줄을 보일지: 주석이 하나라도 설치돼 있으면 */

@@ -20,6 +20,7 @@ import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from
 import { readChapter } from './chapterLines.js';
 import { CHAPTERS } from './books.js';
 import { holdLeftMs, holdMinutes } from './updateNotice.js';
+import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
 
 /** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
 const BIBLE = 'lfa:';
@@ -694,9 +695,7 @@ export function createInterlinear(ctx) {
 
   // ---- 아래 고정 판: 사전 칸과 본문 절 팝업 (앱 InterlinearPopup '아래에 고정', DictPopup) ----
   const $dock = $('ilDock'), $dict = $('ilDict'), $pop = $('ilPopup'), $memoPanel = $('memoPanel');
-  const POPUP_LINES = 2; // 원문 칸은 단어 줄 두 줄까지(앱 VERSE_LINES)
   const TYPING_LINES = 1; // 메모를 쓰는 중이면 한 줄(앱 KEYBOARD_VERSE_LINES)
-  const PANEL_MAX = 0.5; // 판은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX)
   let popSeq = 0; // 화살표를 빨리 눌러도 마지막 것만 그린다
   let popVerse = 0; // 팝업에 열린 본문 절(0이면 닫힘)
   let comeBack = null; // 팝업에서 전체 화면으로 갈 때 {hash: 떠난 본문 주소, args: showPopup 인자}
@@ -726,7 +725,11 @@ export function createInterlinear(ctx) {
   /** 판을 보이거나 숨기고, 겹치기(cover)와 원문 칸 높이를 다시 정한다. reveal이면 팝업의 절을 판 바로 위에 다시 붙인다 */
   function updateDock(reveal) {
     $dock.hidden = [...$dock.children].every((c) => c.hidden); // 주석 팝업(commentaryView)도 같은 판에 있다
-    $dock.classList.toggle('cover', !$dict.hidden && !$pop.hidden && memoOpen());
+    // 사전 위치(앱 7.8.7, 팝업이 열려 있을 때만. 원문분해 보기의 사전 칸은 늘 아래): 맨 위면 따로 위에, 맨 아래(기본)면 늘 팝업 아래쪽에
+    // 겹치고, 팝업 바로 위면 쌓되 메모 입력판이 열려 있으면 겹친다(앱 16eba14 overlayDict, 예전 웹은 늘 '팝업 바로 위')
+    const pos = $pop.hidden ? 'popup' : popupPrefs(prefs).dict;
+    $dock.classList.toggle('dict-top', pos === 'top');
+    $dock.classList.toggle('cover', !$dict.hidden && !$pop.hidden && pos !== 'top' && (pos === 'bottom' || memoOpen()));
     fitPopup();
     fitDict();
     if (reveal && popVerse) revealPopupVerse();
@@ -786,18 +789,25 @@ export function createInterlinear(ctx) {
   }
 
   /**
-   * 원문 칸은 내용만큼, 단어 줄 두 줄까지(메모를 쓰는 중이면 한 줄) 늘고 넘치면 스크롤.
-   * 메모 입력판·제목 줄과 합쳐 화면 절반을 넘으면 그만큼 줄인다(한 줄까지). 앱처럼 화면 비율이 아니라 줄 수로 정한다
-   * (앱은 비율로 했다가 폰·글자 크기마다 보이는 양이 달라 줄 수로 바꿨다)
+   * 원문 칸 높이: 메모 입력판·제목 줄과 합쳐 본문 화면의 설정 최대 높이(주석 팝업과 같은 설정, 앱 7.8.7)까지. 높이 고정이면 늘 그 높이,
+   * 아니면 내용만큼. 메모를 쓰는 중이면(키보드) 단어 한 줄까지. 그래도 한 줄은 보인다.
+   * 예전에는 단어 줄 두 줄까지·화면 절반까지였다(앱도 같았다)
    */
   function fitPopup() {
     if ($pop.hidden) return;
+    const pp = popupPrefs(prefs);
     const body = $('ilPopupBody');
-    body.style.maxHeight = '';
-    const want = popupLinesHeight(body, typingMemo() ? TYPING_LINES : POPUP_LINES);
+    body.style.maxHeight = body.style.height = '';
     const memoH = memoOpen() ? $memoPanel.offsetHeight : 0;
-    const room = innerHeight * PANEL_MAX - memoH - $pop.querySelector('.dock-head').offsetHeight;
-    body.style.maxHeight = Math.max(popupLinesHeight(body, 1), Math.min(want, room)) + 'px';
+    const room = ctx.screenRoom() * pp.height / 100 - memoH - $pop.querySelector('.dock-head').offsetHeight;
+    const one = popupLinesHeight(body, 1);
+    if (typingMemo()) {
+      body.style.maxHeight = Math.max(one, Math.min(popupLinesHeight(body, TYPING_LINES), room)) + 'px';
+      return;
+    }
+    const cap = Math.max(one, room) + 'px';
+    if (pp.fixed) body.style.height = cap;
+    else body.style.maxHeight = cap;
   }
 
   /**
@@ -839,9 +849,10 @@ export function createInterlinear(ctx) {
   // ---- 본문 화면에서 여는 팝업 (앱 InterlinearPopup.show) ----
   /**
    * textId를 주면 그 원문으로(◀ ▶로 옮길 때 같은 원문을 쓴다), 없으면 저장한 원문부터 찾는다.
-   * backCode: 주석 팝업의 '원문' 탭에서 왔을 때 보던 주석 코드. [주석] 단추가 그 주석으로 돌아가고 ◀ ▶도 그대로 넘긴다(앱 7.8.6)
+   * backCode: 주석 팝업의 '원문' 탭에서 왔을 때 보던 주석 코드. [주석] 단추가 그 주석으로 돌아가고 ◀ ▶도 그대로 넘긴다(앱 7.8.6).
+   * moved: ◀ ▶로 옮겨 여는 것. 그 절을 판 바로 위로 움직일지는 설정 '옮긴 절을 팝업 바로 위에'를 따른다(앱 7.8.7)
    */
-  async function showPopup(book0, chapter, verse, appVerseCount, textId, backCode) {
+  async function showPopup(book0, chapter, verse, appVerseCount, textId, backCode, moved = false) {
     const seq = ++popSeq;
     if (!metas.length) await refreshInstalled();
     let hit = null;
@@ -901,12 +912,19 @@ export function createInterlinear(ctx) {
       il.pendingVerse = fv;
       location.hash = formatIlHash(book0 + 1, fc);
     };
-    // 이전·다음 절(앱 7.8.5): 같은 장 안에서 이 원문에 대응 절이 있는 절로만, 장 끝이면 흐리게. 같은 원문으로 다시 연다
-    for (const [id, to] of [['ilPopupPrev', prev], ['ilPopupNext', next]]) {
+    // 이전·다음 절(앱 7.8.5): 같은 장 안에서 이 원문에 대응 절이 있는 절로. 같은 원문으로 다시 연다.
+    // 장 끝이면 설정 '장 끝에서 이전·다음 장으로'(앱 7.8.7)가 켜져 있을 때 원문이 있는 이전·다음 장으로, 아니면 흐리게
+    for (const [id, fid, to, step] of [['ilPopupPrev', 'ilFloatPrev', prev, -1], ['ilPopupNext', 'ilFloatNext', next, 1]]) {
       const b = $(id);
-      b.disabled = !to;
+      const cross = !to && canCross(prefs, book0, chapter, step);
+      b.disabled = !to && !cross;
       b.setAttribute('aria-label', to ? `${chapter}:${to}` : '');
-      b.onclick = to ? () => showPopup(book0, chapter, to, appVerseCount, t.id, backCode) : null;
+      b.onclick = to ? () => showPopup(book0, chapter, to, appVerseCount, t.id, backCode, true)
+        : cross ? () => crossChapter(layer, book0, chapter, step, backCode) : null;
+      // 반투명 ◀ ▶(최대 높이 70% 이상일 때 CSS가 보임)는 위 화살표와 같다
+      const f = $(fid);
+      f.disabled = b.disabled;
+      f.onclick = () => b.click();
     }
     // 주석 단추(앱 7.8.5): 같은 자리의 주석 팝업으로 바꿔 끼운다(주석 팝업이 이 팝업을 닫는다). 켠 주석이 있을 때만
     const $cmt = $('ilPopupCmt');
@@ -917,7 +935,35 @@ export function createInterlinear(ctx) {
     popVerse = verse;
     $pop.hidden = false;
     watchClose('pop', closePopup);
-    updateDock(true);
+    updateDock(!(moved && !popupPrefs(prefs).place)); // 처음 열 때는 늘 그 절을 판 위에 붙인다
+  }
+
+  /**
+   * 장 끝 ◀ ▶(앱 7.8.7 InterlinearPopup.crossChapter): 이 원문에 대응 절이 있는 이전·다음 장으로 본문을 옮기고 그 절의 팝업을
+   * 다시 연다. 같은 쪽 성경(구약·신약)까지만 찾는다. 본문 장의 절 수를 미리 알 수 없어 원문 장의 절 수 + 5절까지 훑는다
+   */
+  async function crossChapter(layer, book0, chapter, step, backCode) {
+    const seq = ++popSeq;
+    let to = null;
+    try {
+      const map = await verseMapOf(layer);
+      to = await findAcross(book0, chapter, step, async (b, c) => {
+        const vs = await layer.readChapter(b + 1, c);
+        if (!vs?.length) return 0; // 이 원문에 없는 장
+        const limit = vs.length + 5;
+        for (let v = step > 0 ? 1 : limit; v >= 1 && v <= limit; v += step) {
+          if ((await originals(layer, map, b, c, v, vs.length)).length) return v;
+        }
+        return 0;
+      }, true);
+    } catch { /* 못 읽으면 없는 것으로 */ }
+    if (seq !== popSeq) return;
+    if (!to) {
+      ctx.showToast(S.ilNoMoreChapter);
+      return;
+    }
+    ctx.moveTo(to.book0, to.chapter, to.verse,
+      (count) => showPopup(to.book0, to.chapter, to.verse, count, layer.meta.id, backCode, true));
   }
 
   /** 본문 화면을 다 그린 뒤(app.js render 끝): 전체 화면에서 떠난 본문으로 돌아왔으면 그 팝업을 다시 연다 */
@@ -1261,6 +1307,8 @@ export function createInterlinear(ctx) {
   return {
     il,
     get on() { return il.on; },
+    // refit: 설정 > 주석·원문분해 설정을 바꿨을 때 열린 판(높이·사전 위치)을 다시 정한다
+    refit: () => updateDock(false),
     open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, openBox, closeBox: () => $('ilBox').close(), openDownload, pickText, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,

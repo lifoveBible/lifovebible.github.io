@@ -36,6 +36,7 @@ import { offerKey, codeKey } from './bibleSync.js';
 import { formatChapter, formatVerses, rowsOfSingle } from './verseCopy.js';
 import { verseErrorMail } from './report.js';
 import { STYLES, normalizeStyle, toggleStyle, styleClasses, cssColorToHex } from './highlightStyle.js';
+import { popupPrefs, BG_VALUES, BG_MIX, HEIGHTS, DICT_POSITIONS, TALL } from './popupPrefs.js';
 import { readSet, isRead, readChaptersOf, readStats, percent } from './readCheck.js';
 import {
   readChecksOf, versWithReadChecks, setReadCheck, clearReadChecks, highlightsOfChapter, setHighlights,
@@ -162,7 +163,7 @@ let shown = { rows: [], names: [] };
 const il = createInterlinear({
   S, lang, NAMES, prefs, savePrefs, $verses, $main, $ref, $chapterBtn, $verseBtn, $picker, $pickerTitle, $pickerBody, $pickerBack,
   setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn,
-  openMemo, memoMode: () => memoMode, placeVerseAbove,
+  openMemo, memoMode: () => memoMode, placeVerseAbove, screenRoom, moveTo,
   closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
   showCommentary: (book0, chapter, verse, prefer) => cmt.show(book0, chapter, verse, undefined, prefer),
@@ -182,7 +183,7 @@ const il = createInterlinear({
 // ---- 주석 팝업(앱 7.8.5) ----
 // 받아 둔 역본 중 biblename 셋째 줄이 commentary인 것. 팝업은 원문분해 팝업과 같은 자리(#ilDock)
 const cmt = createCommentary({
-  S, NAMES, prefs, savePrefs, label, showToast, placeVerseAbove, cachedBlob, getLocal, chapterRows, jumpTo,
+  S, NAMES, prefs, savePrefs, label, showToast, placeVerseAbove, cachedBlob, getLocal, chapterRows, jumpTo, screenRoom, moveTo,
   versions: async () => pickableVersions(versionList, cachedSet, [], cacheOk),
   readingVersions: () => prefs.versions, // 참조 미리 보기에 쓸 역본(주석은 거기서 뺀다)
   closeInterlinear: () => il.closePopup(),
@@ -533,6 +534,25 @@ async function render() {
   updateVerseBtn(); // 스크롤이 그대로(맨 위)면 scroll 이벤트가 오지 않아서 직접
   openVersesAfterPick();
   il.reopenAfterReturn(); // 원문분해 팝업에서 전체 화면으로 갔다가 돌아왔으면 그 팝업을 다시(앱 7.8.7)
+  const m = afterMove; // 팝업 ◀ ▶가 장 끝에서 옮긴 장이면 그 절의 팝업을 다시(앱 7.8.7 commentaryMoveTo)
+  afterMove = null;
+  if (m && m.book === pos.book && m.chapter === pos.chapter) m.then($verses.childElementCount);
+}
+
+let afterMove = null; // {book, chapter, then(절 수)}: moveTo로 옮긴 장을 다 그린 뒤 할 일
+
+/**
+ * 주석·원문분해 팝업 ◀ ▶가 장 끝에서 이전·다음 장으로 넘어갈 때(설정 '장 끝에서 이전·다음 장으로', 앱 7.8.7). 본문을 그 장·절로
+ * 옮기고(최근목록에 남아 ← 로 돌아온다), 다 그린 뒤 then(새 장의 절 수)으로 팝업을 다시 연다. 장이 바뀌면 판은 닫히므로
+ */
+function moveTo(book0, chapter, verse, then) {
+  afterMove = { book: book0, chapter, then };
+  jumpTo({ book: book0, chapter }, verse, true);
+}
+
+/** 본문 화면 높이(창에서 책·장 바를 뺀 것). 팝업 최대 높이(설정 %)의 기준(앱 ReadingLayout.screenRoom) */
+function screenRoom() {
+  return innerHeight - document.querySelector('.bar').offsetHeight;
 }
 
 /**
@@ -2886,6 +2906,10 @@ function applyView() {
   if (hb) root.style.setProperty('--hl-bg', hb); else root.style.removeProperty('--hl-bg');
   if (hf) root.style.setProperty('--hl-fg', hf); else root.style.removeProperty('--hl-fg');
   colorVerses(); // 배경이 바뀌면 역본 글자색이 읽히는지 다시 본다
+  // 주석·원문분해·사전 팝업 바탕과 큰 팝업(70% 이상)의 반투명 ◀ ▶(설정 > 주석·원문분해 설정, 앱 7.8.7)
+  const pp = popupPrefs(prefs);
+  root.style.setProperty('--popup-mix', BG_MIX[pp.bg] + '%');
+  root.classList.toggle('popup-tall', pp.height >= TALL);
 }
 applyView();
 // 배경을 고르지 않았으면 테마(밝게/어둡게)를 따르므로, 기기 테마가 바뀔 때도 다시 본다
@@ -2994,6 +3018,13 @@ function openSettings() {
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
   $('setNavUnit').value = NAV_UNITS.includes(prefs.navUnit) ? prefs.navUnit : NAV_UNIT_DEFAULT;
   $('setNavPos').value = navPosition(prefs.navPos);
+  const pp = popupPrefs(prefs);
+  $('setPopupBg').value = pp.bg;
+  $('setDictPos').value = pp.dict;
+  $('setPopupHeight').value = String(pp.height);
+  $('setPopupFixed').checked = pp.fixed;
+  $('setPopupCross').checked = pp.cross;
+  $('setPopupPlace').checked = pp.place;
   $('setSwipe').checked = prefs.swipeChapter !== false;
   $('setTtsBtn').checked = prefs.ttsButton !== false;
   $('setTtsRead').checked = !!prefs.ttsReadCheck;
@@ -4452,7 +4483,10 @@ function viewArea() {
   const r = document.querySelector('.bar').getBoundingClientRect();
   const area = prefs.barTop ? { top: r.bottom, bottom: innerHeight } : { top: 0, bottom: r.top };
   // 떠 있는 메모 입력판·동작 바·원문분해 판이 가리는 곳도 뺀다
-  for (const el of [$('memoPanel'), $('selBar'), $('ilDock')]) {
+  // 사전 칸은 판 안에 있지만 '본문 화면 맨 위'면 따로 위에 뜬다(판이 숨으면 같이 숨는다)
+  const els = [$('memoPanel'), $('selBar'), $('ilDock')];
+  if (!$('ilDock').hidden && $('ilDock').classList.contains('dict-top')) els.push($('ilDict'));
+  for (const el of els) {
     if (el.hidden) continue;
     const b = el.getBoundingClientRect();
     if (b.top > area.top + 1) area.bottom = Math.min(area.bottom, b.top);
@@ -4617,6 +4651,36 @@ $('setNavUnit').addEventListener('change', (e) => {
   prefs.navUnit = e.target.value;
   savePrefs();
 });
+// ---- 설정 > 주석·원문분해 설정(앱 7.8.7). 값은 prefs.popup(popupPrefs.js). 바꾸면 열린 팝업에 바로 반영한다(앱 a63add2는 다시 열었다) ----
+$('groupCmt').textContent = S.groupCmt;
+$('popupBgLabel').textContent = S.popupBg;
+$('dictPosLabel').textContent = S.dictPos;
+$('popupHeightLabel').textContent = S.popupHeight;
+$('setPopupFixedLabel').textContent = S.popupFixed;
+$('setPopupFixedHint').textContent = S.popupFixedHint;
+$('setPopupCrossLabel').textContent = S.popupCross;
+$('setPopupCrossHint').textContent = S.popupCrossHint;
+$('setPopupPlaceLabel').textContent = S.popupPlace;
+$('setPopupPlaceHint').textContent = S.popupPlaceHint;
+const BG_TEXT = { same: S.popupBgSame, slight: S.popupBgSlight, strong: S.popupBgStrong };
+const DICT_TEXT = { top: S.dictPosTop, popup: S.dictPosPopup, bottom: S.dictPosBottom };
+$('setPopupBg').append(...BG_VALUES.map((v) => option(v, BG_TEXT[v])));
+$('setDictPos').append(...DICT_POSITIONS.map((v) => option(v, DICT_TEXT[v])));
+$('setPopupHeight').append(...HEIGHTS.map((h) => option(h, h + '%')));
+function setPopupPref(name, value) {
+  prefs.popup = { ...prefs.popup, [name]: value };
+  savePrefs();
+  applyView(); // 바탕·큰 팝업의 반투명 ◀ ▶
+  cmt.refit();
+  il.refit();
+}
+$('setPopupBg').addEventListener('change', (e) => setPopupPref('bg', e.target.value));
+$('setDictPos').addEventListener('change', (e) => setPopupPref('dict', e.target.value));
+$('setPopupHeight').addEventListener('change', (e) => setPopupPref('height', Number(e.target.value)));
+$('setPopupFixed').addEventListener('change', (e) => setPopupPref('fixed', e.target.checked));
+// 장 넘기기는 다음에 열 때부터(열린 팝업의 ◀ ▶는 열 때 정했다)
+$('setPopupCross').addEventListener('change', (e) => setPopupPref('cross', e.target.checked));
+$('setPopupPlace').addEventListener('change', (e) => setPopupPref('place', e.target.checked));
 // 앱 swipe_chapter_preference(기본 켬). 저장 값이 없으면 켬
 $('setSwipeLabel').textContent = S.swipeChapter;
 $('setSwipeHint').textContent = S.swipeChapterHint;

@@ -4,6 +4,7 @@
 // 데이터에는 태그가 없고 글자만 있다. 굵게 할 곳은 변환기가 아래 꼴로 맞춰 둔다
 
 import { readChapter, bookKeyOf } from './chapterLines.js';
+import { findAcross } from './popupPrefs.js';
 
 /** biblename 셋째 줄의 값(데이터 종류) */
 export const KIND = 'commentary';
@@ -359,6 +360,20 @@ export class CommentaryFile {
     for (const r of rows) texts[r.verse] = r.missing ? null : r.text;
     this.last = { key, texts };
     return texts;
+  }
+
+  /**
+   * 장 끝 ◀ ▶(앱 7.8.7 CommentaryPopup.findAcross): 다음(step 1)·이전(-1) 주석이 있는 장의 {book0, chapter, verse}.
+   * 다음이면 그 장 첫 주석 절, 이전이면 마지막 주석 절. 책도 넘어 찾고, 없으면 null. 이 주석에 없는 장은 파일을 읽지 않고
+   * 넘긴다(카테나처럼 복음서만 다루는 주석이 있다)
+   */
+  async across(book0, chapter, step) {
+    const table = await this.table();
+    return findAcross(book0, chapter, step, async (b, c) => {
+      if (!this.lfbName(b, c)) return 0;
+      const texts = await this.verses(b, c);
+      return neighbor(texts, table, b + 1, c, step > 0 ? 0 : texts.length, step);
+    });
   }
 
   /** 이 주석에 그 절의 주석이 있는지(범위의 가리킴 "(See vv. 1-6)"도 있음으로 본다) */

@@ -928,13 +928,16 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--page-bg);
+  background: var(--popup-bg);
   color: var(--page-fg);
   border-top: 1px solid var(--line);
+  /* 주석·원문분해·사전 팝업 바탕(앱 7.8.7 popupBg): 본문 배경에 글자색을 조금 섞는다. 고른 색·테마를 따라 밝은 바탕은 조금 어둡게,
+     어두운 바탕은 조금 밝게. 비율 --popup-mix는 설정(같게 0%, 살짝 12%, 뚜렷 20%)에서 app.js가 넣는다 */
+  --popup-bg: color-mix(in srgb, var(--page-fg) var(--popup-mix, 12%), var(--page-bg));
 }
 .bar-top #ilDock, .kb-open #ilDock { bottom: calc(var(--kb, 0px) + var(--memo-h, 0px)); }
 #ilDock[hidden], #ilDock [hidden] { display: none; }
-#ilDock > div { width: 100%; max-width: 760px; background: var(--page-bg); }
+#ilDock > div { width: 100%; max-width: 760px; background: var(--popup-bg); }
 /* 사전 칸과 팝업이 함께면 위아래로 쌓고 사이에 줄 */
 #ilDict:not([hidden]) + #ilPopup:not([hidden]) { border-top: 1px solid var(--line); }
 /* 메모 입력판이 열려 있으면 사전 칸을 팝업 위에 겹쳐 입력판 바로 위에 붙인다(앱 Panel.cover). 팝업이 사전보다 높으면
@@ -944,6 +947,22 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 #ilDock.cover > div { grid-area: 1 / 1; }
 #ilDock.cover #ilDict { align-self: end; z-index: 1; border-top: 1px solid var(--line); box-shadow: 0 -2px 6px rgb(0 0 0 / 0.18); }
 #ilDock.cover #ilPopup { border-top: 0; }
+/* 사전 위치 '본문 화면 맨 위'(앱 7.8.7 interlinear_dict_position_preference top): 팝업이 열려 있을 때 사전 칸만 본문 화면 맨 위에
+   따로 뜬다(바가 위면 바 아래). 판 높이(--dock-h)에는 들어가지 않고, 가리는 곳은 viewArea가 뺀다 */
+#ilDock.dict-top #ilDict { position: fixed; top: 0; left: 0; right: 0; margin: 0 auto; border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); }
+.bar-top #ilDock.dict-top #ilDict { top: var(--bar-h, 0px); }
+#ilDock.dict-top #ilPopup { border-top: 0; }
+/* 최대 높이 70% 이상이면 본문 칸 오른쪽 가운데에 반투명 ◀(위) ▶(아래)(앱 floatingArrows). 누르면 위 화살표와 같고,
+   그쪽이 꺼져 있으면 흐리게. 글이 가리지 않게 칸 오른쪽을 비운다 */
+.pop-box { position: relative; }
+.float-nav { display: none; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 8px; }
+.popup-tall .float-nav { display: flex; }
+.float-nav button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--popup-bg);
+  color: var(--page-fg); font-size: 18px; opacity: 0.6; }
+.float-nav button:disabled { color: var(--line); }
+.popup-tall #cmtBody { padding-right: 40px; }
+.popup-tall #ilPopupBody { padding-right: 36px; }
 .dock-head { display: flex; align-items: center; min-height: 44px; padding-left: 12px; }
 .dock-head h2 { margin: 0; font-size: 1rem; white-space: nowrap; }
 #ilDictTitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -969,7 +988,7 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 .dock-head .icon { flex: none; min-width: 40px; border: 0; background: none; color: inherit; }
 .dock-head .icon:disabled { color: var(--line); }
 #ilPopupBody, #ilDictBody { overflow-y: auto; overscroll-behavior: contain; padding: 0 12px; }
-/* 원문 칸 높이는 interlinear.js가 단어 줄 수로 정한다(fitPopup) */
+/* 원문 칸 높이는 interlinear.js가 설정의 최대 높이로 정한다(fitPopup) */
 #ilPopupBody { padding-bottom: 4px; }
 /* 사전 글은 본문 글자 크기를 따르고(앱 7.8.4) 뜻풀이 네 줄쯤까지(표제어 줄 포함 다섯 줄), 넘치면 스크롤. 길게 눌러 복사 */
 #ilDictBody { font-size: var(--verse-size); max-height: 8em; max-height: 5lh; padding-bottom: 6px; user-select: text; -webkit-user-select: text; }

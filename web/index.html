@@ -119,7 +119,11 @@
         <button id="ilPopupNext" class="icon">▶</button>
         <button id="ilPopupClose" class="icon">✕</button>
       </div>
-      <div id="ilPopupBody"></div>
+      <!-- 최대 높이가 70% 이상이면 본문 칸 오른쪽 가운데에 반투명 ◀ ▶(앱 floatingArrows: 위 화살표까지 손이 안 닿는다) -->
+      <div class="pop-box">
+        <div id="ilPopupBody"></div>
+        <div class="float-nav"><button type="button" id="ilFloatPrev">◀</button><button type="button" id="ilFloatNext">▶</button></div>
+      </div>
     </div>
     <!-- 주석 팝업(앱 7.8.5 CommentaryPopup). 원문분해 팝업과 같은 자리·같은 제목 줄이라 둘은 한 번에 하나.
          절 이름 · 주석 이름(여럿이면 밑줄, 눌러 바꿈) ✕, 그 아래 탭(절 · 장 개요 · 책 해설)과 ◀ ▶ -->
@@ -130,7 +134,10 @@
         <button id="cmtClose" class="icon">✕</button>
       </div>
       <div id="cmtTabs" role="tablist"></div>
-      <div id="cmtBody"></div>
+      <div class="pop-box">
+        <div id="cmtBody"></div>
+        <div class="float-nav"><button type="button" id="cmtFloatPrev">◀</button><button type="button" id="cmtFloatNext">▶</button></div>
+      </div>
     </div>
   </section>
   <!-- 바뀐 메모를 저장할지 묻기(앱 MemoPanel.closeOrAsk: 저장 / 저장 안 함 / 취소) -->
@@ -365,9 +372,21 @@
         <span><span id="setOneColumnLabel"></span><small id="setOneColumnHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setVerName">
         <span><span id="setVerNameLabel"></span><small id="setVerNameHint"></small></span></label>
-      <!-- 앱 설정 > 본문화면설정 > 주석(받은 주석이 있을 때만). 요약은 켠 주석 이름을 한 줄에 하나 -->
+      <!-- 앱 7.8.7 설정 > 주석·원문분해 설정(c8c4e97·e99aefb). 앱의 팝업 배치('따로 띄우기')와 데이터 받기·삭제는 웹에 없다
+           (웹 팝업은 늘 아래에 고정, 받기는 성경다운로드·원문분해 받기 창). 바꾸면 열린 팝업에 바로 반영한다 -->
+      <h3 id="groupCmt"></h3>
+      <!-- 앱 commentary_popup(받은 주석이 있을 때만). 요약은 켠 주석 이름을 한 줄에 하나 -->
       <button id="setCmt" type="button" class="setting nav" hidden>
         <span><span id="setCmtLabel"></span><small id="setCmtHint"></small></span></button>
+      <label class="setting stack"><span id="popupBgLabel"></span><select id="setPopupBg"></select></label>
+      <label class="setting stack"><span id="dictPosLabel"></span><select id="setDictPos"></select></label>
+      <label class="setting stack"><span id="popupHeightLabel"></span><select id="setPopupHeight"></select></label>
+      <label class="setting"><input type="checkbox" id="setPopupFixed">
+        <span><span id="setPopupFixedLabel"></span><small id="setPopupFixedHint"></small></span></label>
+      <label class="setting"><input type="checkbox" id="setPopupCross">
+        <span><span id="setPopupCrossLabel"></span><small id="setPopupCrossHint"></small></span></label>
+      <label class="setting"><input type="checkbox" id="setPopupPlace">
+        <span><span id="setPopupPlaceLabel"></span><small id="setPopupPlaceHint"></small></span></label>
       <!-- 앱은 "글자"(글자 크기)와 "색"이 따로지만, 미리보기 하나로 크기와 색을 함께 보게 한 묶음으로 -->
       <h3 id="groupColors"></h3>
       <div class="setting color">

@@ -23,6 +23,24 @@ const STRINGS = {
     cmtPref: '주석', // text_pref_commentary
     cmtPrefNone: '선택한 주석 없음', // text_pref_commentary_none
     cmtPrefDialog: '팝업에 보일 주석 (위에 있는 것부터)', // text_pref_commentary_dialog
+    groupCmt: '주석·원문분해 설정', // text_title_pref_commentary
+    popupBg: '주석·원문분해·사전 팝업 배경', // text_pref_popup_bg
+    popupBgSame: '본문과 같게', // text_popup_bg_same
+    popupBgSlight: '살짝 다르게', // text_popup_bg_slight
+    popupBgStrong: '뚜렷하게', // text_popup_bg_strong
+    dictPos: '원문분해 사전 위치', // text_pref_dict_position
+    dictPosTop: '본문 화면 맨 위', // text_dict_pos_top
+    dictPosPopup: '팝업 바로 위', // text_dict_pos_popup
+    dictPosBottom: '본문 화면 맨 아래', // text_dict_pos_bottom
+    popupHeight: '팝업 최대 높이', // text_pref_commentary_height
+    popupFixed: '팝업 높이 고정', // text_pref_commentary_fixed
+    popupFixedHint: '켜면 주석 길이와 상관없이 늘 고른 높이로 엽니다. 끄면 내용만큼만(고른 높이까지) 커집니다.', // text_pref_commentary_fixed_summary
+    popupCross: '장 끝에서 이전·다음 장으로', // text_pref_commentary_cross
+    popupCrossHint: '◀ ▶를 눌러 이 장에 더 볼 주석이 없으면, 주석이 있는 이전·다음 장으로 본문을 옮깁니다.', // text_pref_commentary_cross_summary
+    popupPlace: '옮긴 절을 팝업 바로 위에 보이기', // text_pref_commentary_place
+    popupPlaceHint: '◀ ▶나 링크로 다른 절로 옮길 때, 그 절이 팝업 바로 위에 오도록 본문을 움직입니다.', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: '다른 장에는 주석이 더 없습니다.', // text_commentary_no_more_chapter
+    ilNoMoreChapter: '다른 장에는 원문이 더 없습니다.', // text_interlinear_no_more_chapter
     cmtGoVerse: '그 절로 가기', // text_commentary_go_verse
     cmtOriginal: '원문', // text_commentary_original_tab
     ilDownload: '원문·분해 항목 받기', // text_interlinear_download
@@ -445,6 +463,24 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     cmtPref: 'Commentaries', // text_pref_commentary
     cmtPrefNone: 'None selected', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaries in the popup (top one first)', // text_pref_commentary_dialog
+    groupCmt: 'Commentary and interlinear settings', // text_title_pref_commentary
+    popupBg: 'Commentary, interlinear and dictionary popup background', // text_pref_popup_bg
+    popupBgSame: 'Same as the reading view', // text_popup_bg_same
+    popupBgSlight: 'Slightly different', // text_popup_bg_slight
+    popupBgStrong: 'Clearly different', // text_popup_bg_strong
+    dictPos: 'Interlinear dictionary position', // text_pref_dict_position
+    dictPosTop: 'Top of the reading screen', // text_dict_pos_top
+    dictPosPopup: 'Just above the popup', // text_dict_pos_popup
+    dictPosBottom: 'Bottom of the reading screen', // text_dict_pos_bottom
+    popupHeight: 'Popup maximum height', // text_pref_commentary_height
+    popupFixed: 'Fixed popup height', // text_pref_commentary_fixed
+    popupFixedHint: 'On: always opens at the chosen height, whatever the length. Off: only as tall as the text, up to the chosen height.', // text_pref_commentary_fixed_summary
+    popupCross: 'Continue into the next or previous chapter', // text_pref_commentary_cross
+    popupCrossHint: 'When ◀ ▶ has no more notes in this chapter, move the reading screen to the previous or next chapter that has one.', // text_pref_commentary_cross_summary
+    popupPlace: 'Keep the verse just above the popup', // text_pref_commentary_place
+    popupPlaceHint: 'When moving to another verse with ◀ ▶ or a link, scroll the text so that verse stays just above the popup.', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: 'No commentary in other chapters.', // text_commentary_no_more_chapter
+    ilNoMoreChapter: 'No original text in other chapters.', // text_interlinear_no_more_chapter
     cmtGoVerse: 'Go to this verse', // text_commentary_go_verse
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Get texts & breakdown items', // text_interlinear_download
@@ -866,6 +902,24 @@ ${names}`,
     cmtPref: '注解', // text_pref_commentary
     cmtPrefNone: '選択なし', // text_pref_commentary_none
     cmtPrefDialog: 'ポップアップに表示する注解（上から優先）', // text_pref_commentary_dialog
+    groupCmt: '注解・原語分解の設定', // text_title_pref_commentary
+    popupBg: '注解・原語分解・辞書ポップアップの背景', // text_pref_popup_bg
+    popupBgSame: '本文と同じ', // text_popup_bg_same
+    popupBgSlight: '少し変える', // text_popup_bg_slight
+    popupBgStrong: 'はっきり変える', // text_popup_bg_strong
+    dictPos: '原語分解の辞書の位置', // text_pref_dict_position
+    dictPosTop: '本文画面の一番上', // text_dict_pos_top
+    dictPosPopup: 'ポップアップのすぐ上', // text_dict_pos_popup
+    dictPosBottom: '本文画面の一番下', // text_dict_pos_bottom
+    popupHeight: 'ポップアップの最大の高さ', // text_pref_commentary_height
+    popupFixed: 'ポップアップの高さを固定', // text_pref_commentary_fixed
+    popupFixedHint: 'オン: 長さに関係なく、選んだ高さで開きます。オフ: 内容の分だけ(選んだ高さまで)。', // text_pref_commentary_fixed_summary
+    popupCross: '章の端で前後の章へ', // text_pref_commentary_cross
+    popupCrossHint: '◀ ▶ でこの章にこれ以上注解がないとき、注解のある前後の章へ本文を移します。', // text_pref_commentary_cross_summary
+    popupPlace: '移動した節をポップアップのすぐ上に表示', // text_pref_commentary_place
+    popupPlaceHint: '◀ ▶ やリンクで別の節へ移るとき、その節がポップアップのすぐ上に来るよう本文を動かします。', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: '他の章にはこれ以上注解がありません。', // text_commentary_no_more_chapter
+    ilNoMoreChapter: '他の章にはこれ以上原文がありません。', // text_interlinear_no_more_chapter
     cmtGoVerse: 'この節へ移動', // text_commentary_go_verse
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '原文と分解項目を取得', // text_interlinear_download
@@ -1289,6 +1343,24 @@ ${names}`,
     cmtPref: '註釋', // text_pref_commentary
     cmtPrefNone: '未選擇', // text_pref_commentary_none
     cmtPrefDialog: '在彈出視窗顯示的註釋（上方優先）', // text_pref_commentary_dialog
+    groupCmt: '註釋・原文分解設定', // text_title_pref_commentary
+    popupBg: '註釋・原文分解・字典彈出視窗背景', // text_pref_popup_bg
+    popupBgSame: '與本文相同', // text_popup_bg_same
+    popupBgSlight: '稍微不同', // text_popup_bg_slight
+    popupBgStrong: '明顯不同', // text_popup_bg_strong
+    dictPos: '原文分解字典位置', // text_pref_dict_position
+    dictPosTop: '閱讀畫面最上方', // text_dict_pos_top
+    dictPosPopup: '彈出視窗正上方', // text_dict_pos_popup
+    dictPosBottom: '閱讀畫面最下方', // text_dict_pos_bottom
+    popupHeight: '彈出視窗最大高度', // text_pref_commentary_height
+    popupFixed: '固定彈出視窗高度', // text_pref_commentary_fixed
+    popupFixedHint: '開啟:不論內容長短,一律以所選高度開啟。關閉:只隨內容增高(最高到所選高度)。', // text_pref_commentary_fixed_summary
+    popupCross: '到章末時前往前後章', // text_pref_commentary_cross
+    popupCrossHint: '在此章已無註釋可看時,按 ◀ ▶ 會把本文移到有註釋的前一章或後一章。', // text_pref_commentary_cross_summary
+    popupPlace: '讓移動後的經節顯示在彈出視窗正上方', // text_pref_commentary_place
+    popupPlaceHint: '用 ◀ ▶ 或連結移到其他經節時,捲動本文使該節位於彈出視窗正上方。', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: '其他章已沒有註釋。', // text_commentary_no_more_chapter
+    ilNoMoreChapter: '其他章已沒有原文。', // text_interlinear_no_more_chapter
     cmtGoVerse: '前往該經節', // text_commentary_go_verse
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下載原文與分解項目', // text_interlinear_download
@@ -1712,6 +1784,24 @@ ${names}`,
     cmtPref: '注释', // text_pref_commentary
     cmtPrefNone: '未选择', // text_pref_commentary_none
     cmtPrefDialog: '在弹出视窗显示的注释（上方优先）', // text_pref_commentary_dialog
+    groupCmt: '注释・原文分解设定', // text_title_pref_commentary
+    popupBg: '注释・原文分解・字典弹出视窗背景', // text_pref_popup_bg
+    popupBgSame: '与本文相同', // text_popup_bg_same
+    popupBgSlight: '稍微不同', // text_popup_bg_slight
+    popupBgStrong: '明显不同', // text_popup_bg_strong
+    dictPos: '原文分解字典位置', // text_pref_dict_position
+    dictPosTop: '阅读画面最上方', // text_dict_pos_top
+    dictPosPopup: '弹出视窗正上方', // text_dict_pos_popup
+    dictPosBottom: '阅读画面最下方', // text_dict_pos_bottom
+    popupHeight: '弹出视窗最大高度', // text_pref_commentary_height
+    popupFixed: '固定弹出视窗高度', // text_pref_commentary_fixed
+    popupFixedHint: '开启:不论内容长短,一律以所选高度开启。关闭:只随内容增高(最高到所选高度)。', // text_pref_commentary_fixed_summary
+    popupCross: '到章末时前往前后章', // text_pref_commentary_cross
+    popupCrossHint: '在此章已无注释可看时,按 ◀ ▶ 会把本文移到有注释的前一章或后一章。', // text_pref_commentary_cross_summary
+    popupPlace: '让移动后的经节显示在弹出视窗正上方', // text_pref_commentary_place
+    popupPlaceHint: '用 ◀ ▶ 或连结移到其他经节时,卷动本文使该节位于弹出视窗正上方。', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: '其他章已没有注释。', // text_commentary_no_more_chapter
+    ilNoMoreChapter: '其他章已没有原文。', // text_interlinear_no_more_chapter
     cmtGoVerse: '前往该经节', // text_commentary_go_verse
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下载原文与分解项目', // text_interlinear_download
@@ -2134,6 +2224,24 @@ ${names}`,
     cmtPref: 'Comentarios', // text_pref_commentary
     cmtPrefNone: 'Ninguno seleccionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentarios en la ventana (el de arriba primero)', // text_pref_commentary_dialog
+    groupCmt: 'Ajustes de comentarios e interlineal', // text_title_pref_commentary
+    popupBg: 'Fondo de las ventanas de comentario, interlineal y diccionario', // text_pref_popup_bg
+    popupBgSame: 'Igual que la lectura', // text_popup_bg_same
+    popupBgSlight: 'Ligeramente distinto', // text_popup_bg_slight
+    popupBgStrong: 'Claramente distinto', // text_popup_bg_strong
+    dictPos: 'Posición del diccionario interlineal', // text_pref_dict_position
+    dictPosTop: 'Parte superior de la pantalla de lectura', // text_dict_pos_top
+    dictPosPopup: 'Justo encima de la ventana', // text_dict_pos_popup
+    dictPosBottom: 'Parte inferior de la pantalla de lectura', // text_dict_pos_bottom
+    popupHeight: 'Altura máxima de la ventana', // text_pref_commentary_height
+    popupFixed: 'Altura fija de la ventana', // text_pref_commentary_fixed
+    popupFixedHint: 'Activado: se abre siempre con la altura elegida, sea cual sea la longitud. Desactivado: solo lo que ocupe el texto, hasta la altura elegida.', // text_pref_commentary_fixed_summary
+    popupCross: 'Pasar al capítulo siguiente o anterior', // text_pref_commentary_cross
+    popupCrossHint: 'Cuando ◀ ▶ no tiene más notas en este capítulo, lleva la lectura al capítulo anterior o siguiente que tenga.', // text_pref_commentary_cross_summary
+    popupPlace: 'Mantener el versículo justo encima de la ventana', // text_pref_commentary_place
+    popupPlaceHint: 'Al cambiar de versículo con ◀ ▶ o un enlace, desplaza el texto para que ese versículo quede justo encima de la ventana.', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: 'No hay más comentarios en otros capítulos.', // text_commentary_no_more_chapter
+    ilNoMoreChapter: 'No hay más texto original en otros capítulos.', // text_interlinear_no_more_chapter
     cmtGoVerse: 'Ir al versículo', // text_commentary_go_verse
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Descargar textos y elementos de análisis', // text_interlinear_download
@@ -2556,6 +2664,24 @@ ${names}`,
     cmtPref: 'Comentários', // text_pref_commentary
     cmtPrefNone: 'Nenhum selecionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentários no pop-up (o de cima primeiro)', // text_pref_commentary_dialog
+    groupCmt: 'Configurações de comentários e interlinear', // text_title_pref_commentary
+    popupBg: 'Fundo dos pop-ups de comentário, interlinear e dicionário', // text_pref_popup_bg
+    popupBgSame: 'Igual à leitura', // text_popup_bg_same
+    popupBgSlight: 'Levemente diferente', // text_popup_bg_slight
+    popupBgStrong: 'Claramente diferente', // text_popup_bg_strong
+    dictPos: 'Posição do dicionário interlinear', // text_pref_dict_position
+    dictPosTop: 'Topo da tela de leitura', // text_dict_pos_top
+    dictPosPopup: 'Logo acima da janela', // text_dict_pos_popup
+    dictPosBottom: 'Parte de baixo da tela de leitura', // text_dict_pos_bottom
+    popupHeight: 'Altura máxima da janela', // text_pref_commentary_height
+    popupFixed: 'Altura fixa da janela', // text_pref_commentary_fixed
+    popupFixedHint: 'Ligado: sempre abre na altura escolhida, qualquer que seja o tamanho do texto. Desligado: só do tamanho do texto, até a altura escolhida.', // text_pref_commentary_fixed_summary
+    popupCross: 'Continuar no capítulo seguinte ou anterior', // text_pref_commentary_cross
+    popupCrossHint: 'Quando ◀ ▶ não tem mais notas neste capítulo, leva a tela de leitura ao capítulo anterior ou seguinte que tenha.', // text_pref_commentary_cross_summary
+    popupPlace: 'Manter o versículo logo acima da janela', // text_pref_commentary_place
+    popupPlaceHint: 'Ao mudar de versículo com ◀ ▶ ou um link, rola o texto para que o versículo fique logo acima da janela.', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: 'Não há mais comentários em outros capítulos.', // text_commentary_no_more_chapter
+    ilNoMoreChapter: 'Não há mais texto original em outros capítulos.', // text_interlinear_no_more_chapter
     cmtGoVerse: 'Ir para o versículo', // text_commentary_go_verse
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Baixar textos e itens de análise', // text_interlinear_download
@@ -2979,6 +3105,24 @@ ${names}`,
     cmtPref: 'Commentaires', // text_pref_commentary
     cmtPrefNone: 'Aucun sélectionné', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaires dans la fenêtre (celui du haut en premier)', // text_pref_commentary_dialog
+    groupCmt: 'Réglages des commentaires et de l’interlinéaire', // text_title_pref_commentary
+    popupBg: 'Fond des fenêtres de commentaire, interlinéaire et dictionnaire', // text_pref_popup_bg
+    popupBgSame: 'Identique à la lecture', // text_popup_bg_same
+    popupBgSlight: 'Légèrement différent', // text_popup_bg_slight
+    popupBgStrong: 'Nettement différent', // text_popup_bg_strong
+    dictPos: 'Position du dictionnaire interlinéaire', // text_pref_dict_position
+    dictPosTop: 'Haut de l’écran de lecture', // text_dict_pos_top
+    dictPosPopup: 'Juste au-dessus de la fenêtre', // text_dict_pos_popup
+    dictPosBottom: 'Bas de l’écran de lecture', // text_dict_pos_bottom
+    popupHeight: 'Hauteur maximale de la fenêtre', // text_pref_commentary_height
+    popupFixed: 'Hauteur fixe de la fenêtre', // text_pref_commentary_fixed
+    popupFixedHint: 'Activé : s’ouvre toujours à la hauteur choisie, quelle que soit la longueur. Désactivé : seulement la hauteur du texte, jusqu’à la hauteur choisie.', // text_pref_commentary_fixed_summary
+    popupCross: 'Passer au chapitre suivant ou précédent', // text_pref_commentary_cross
+    popupCrossHint: 'Quand ◀ ▶ n’a plus de notes dans ce chapitre, l’écran de lecture passe au chapitre précédent ou suivant qui en a.', // text_pref_commentary_cross_summary
+    popupPlace: 'Garder le verset juste au-dessus de la fenêtre', // text_pref_commentary_place
+    popupPlaceHint: 'En changeant de verset avec ◀ ▶ ou un lien, fait défiler le texte pour que ce verset reste juste au-dessus de la fenêtre.', // text_pref_commentary_place_summary
+    cmtNoMoreChapter: 'Plus aucun commentaire dans les autres chapitres.', // text_commentary_no_more_chapter
+    ilNoMoreChapter: 'Plus de texte original dans les autres chapitres.', // text_interlinear_no_more_chapter
     cmtGoVerse: 'Aller au verset', // text_commentary_go_verse
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Télécharger textes et éléments d’analyse', // text_interlinear_download
