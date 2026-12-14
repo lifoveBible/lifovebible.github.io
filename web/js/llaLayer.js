@@ -51,7 +51,8 @@ export function parseMeta(json) {
   if (Array.isArray(j.books)) {
     for (const b of j.books) {
       if (!b || typeof b !== 'object' || b.n === undefined) throw new FormatError('layer.json: books 항목이 잘못됐다');
-      books.push({ n: int(b.n), names: stringMap(b.names) });
+      // code: USFM 책 코드(형식 문서 4절, 2026-12-14). 다른 파일의 같은 책을 번호가 아니라 이 코드로 알아본다
+      books.push({ n: int(b.n), names: stringMap(b.names), code: str(b.code).toUpperCase() });
     }
   }
   return {
@@ -82,8 +83,51 @@ export function parseMeta(json) {
 
 export const isText = (m) => m.type === 'text';
 export const isDict = (m) => m.type === 'dict';
+/** 절 단위 번역문 층(형식 5e). 형식에 정의만 있고 앱(7.8.9)도 웹도 쓰지 않는다. 낱말 층으로 잘못 읽지 않게 종류만 알아본다 */
+export const isVersion = (m) => m.type === 'version';
 /** strongs·morph·pron·gloss처럼 본문의 단어마다 값이 하나씩 붙는 층 */
-export const isWordLayer = (m) => !isText(m) && !isDict(m);
+export const isWordLayer = (m) => !isText(m) && !isDict(m) && !isVersion(m);
+
+/** 개신교 66권의 USFM(Paratext) 책 코드. 책 번호 1~66과 같은 차례(앱 LlaMeta.USFM_66). 66권은 code가 없어도 번호로 안다 */
+export const USFM_66 = [
+  'GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA', '1KI', '2KI', '1CH', '2CH', 'EZR',
+  'NEH', 'EST', 'JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'ISA', 'JER', 'LAM', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO',
+  'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL',
+  'MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI',
+  '2TI', 'TIT', 'PHM', 'HEB', 'JAS', '1PE', '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV'];
+
+/** books 항목의 USFM 코드: 적힌 code, 없으면 66권은 USFM_66, 그 밖은 null */
+export function bookKey(b) {
+  if (b.code) return b.code.toUpperCase();
+  return b.n >= 1 && b.n <= 66 ? USFM_66[b.n - 1] : null;
+}
+
+/** meta의 책 n 항목. books가 없는 옛 층은 66권을 번호로 만든다. 없으면 null */
+export function bookOf(meta, n) {
+  const b = meta.books.find((x) => x.n === n);
+  if (b) return b;
+  return !meta.books.length && n >= 1 && n <= 66 ? { n, names: {}, code: '' } : null;
+}
+
+/**
+ * 두 파일의 책이 같은 책인가. 둘 다 코드가 있으면(66권은 번호로 앎) 코드로, 한쪽이라도 코드가 없는 66권 밖 책이면
+ * 번호로 본다(앱 LlaMeta.sameBook: 코드를 넣기 전에 받은 외경 파일과 새 파일이 섞여도 짝을 찾게)
+ */
+export function sameBook(a, b) {
+  if (!a || !b) return false;
+  const ka = bookKey(a), kb = bookKey(b);
+  if (ka && kb) return ka === kb;
+  return a.n === b.n && a.n > 66;
+}
+
+/** meta의 책 n과 같은 책이 other에 있으면 other 쪽 번호, 없으면 -1(앱 LlaMeta.bookIn) */
+export function bookIn(meta, other, n) {
+  const a = bookOf(meta, n);
+  if (!a) return -1;
+  for (const b of other.books) if (sameBook(a, b)) return b.n;
+  if (!other.books.length && sameBook(a, bookOf(other, n))) return n;
+  return -1;
+}
 
 /**
  * 앱 언어(BCP 47)에 맞는 값을 맵에서 고른다: 정확히 → 앞 두세 글자 → en. 없으면 null
@@ -231,6 +275,36 @@ export class LlaLayer {
     if (!this.hasVerseMap) return null;
     return decode(await readEntry(this.buf, this.entries.get(VERSE_MAP_ENTRY)));
   }
+}
+
+/**
+ * 파일이 아닌 본문 층(앱 LlaLayer.virtual, 2026-12-14): 원문분해 화면의 '다른 역본 보기'로 일반 역본(lfa)을 원문분해 본문처럼
+ * 읽는다. 낱말 칸이 없고 대응표도 없다(일반 역본은 KJV 절이라 같은 번호). LlaLayer와 같은 메서드를 갖는다
+ * @param {object} meta parseMeta 결과(type text)
+ * @param {number[]} chapterCounts 책 1부터의 장 수(66권이면 KJV 장 수)
+ * @param {(book: number, chapter: number) => Promise<string[]>} readVerses 절 글들(첫째가 1절). 없는 장이면 null
+ */
+export function virtualLayer(meta, chapterCounts, readVerses) {
+  const books = chapterCounts.map((_, i) => i + 1);
+  return {
+    meta,
+    hasVerseMap: false,
+    books: () => books,
+    chapters: (book) => (book >= 1 && book <= chapterCounts.length ? Array.from({ length: chapterCounts[book - 1] }, (_, i) => i + 1) : []),
+    hasChapter: (book, chapter) => book >= 1 && book <= chapterCounts.length && chapter >= 1 && chapter <= chapterCounts[book - 1],
+    async readChapter(book, chapter) {
+      if (!this.hasChapter(book, chapter)) return null;
+      const texts = await readVerses(book, chapter);
+      return texts ? texts.map((t, i) => ({ number: i + 1, values: words(t) })) : null;
+    },
+    verseMapText: async () => null,
+  };
+}
+
+/** 일반 역본의 한 절 글 → 낱말들(연속 공백은 하나로, 빈 글은 낱말 없음. 앱 LlaLayer.words) */
+export function words(text) {
+  const t = (text || '').trim();
+  return t ? t.split(/\s+/) : [];
 }
 
 /** .lla를 열어 meta까지 채운다 */

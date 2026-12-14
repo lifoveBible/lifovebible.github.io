@@ -448,5 +448,7 @@ export function createCommentary(ctx) {
     available: () => on.length > 0,
     /** 설정에 '주석' 줄을 보일지: 주석이 하나라도 설치돼 있으면 */
     hasInstalled: () => installed.length > 0,
+    /** 받아 둔 역본 code가 주석인가 */
+    isCommentary: (code) => installed.some((v) => v.code === code),
   };
 }

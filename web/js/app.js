@@ -170,6 +170,7 @@ const il = createInterlinear({
     return orderVersions(pickableVersions(versionList, cachedSet, [], cacheOk), verOrder);
   },
   openVersion,
+  isCommentary: (code) => cmt.isCommentary(code), // '다른 역본 보기'에서 주석은 뺀다(주석은 주석 팝업으로 본다)
   stopTts: () => { if (tts) ttsStop(); },
   takeSlide: () => { const d = slideDir; slideDir = null; return d; },
   setSlide: (dir) => { slideDir = dir; },
@@ -3508,6 +3509,7 @@ function openMenu() {
     const st = il.menuState();
     $('menuIlText').hidden = !st.text;
     $('menuIlLayers').hidden = !st.layers;
+    $('menuIlParallel').hidden = !st.parallel;
   }
   $menu.showModal();
   $menu.querySelector('button')?.focus();

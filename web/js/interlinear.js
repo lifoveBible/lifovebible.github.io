@@ -9,6 +9,7 @@
 
 import {
   openLayer, openDict, combine, attachable, displayName, bookName, chooseDicts, dictCard, morphLines, numbers, FormatError,
+  parseMeta, virtualLayer, bookIn,
 } from './llaLayer.js';
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter } from './llaMap.js';
 import {
@@ -17,6 +18,12 @@ import {
 } from './llaCatalog.js';
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
 import { readChapter } from './chapterLines.js';
+import { CHAPTERS } from './books.js';
+
+/** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
+const BIBLE = 'lfa:';
+/** 설정 il.parallel 안에서 원문분해 본문 층을 가리키는 접두사(역본 코드와 겹치지 않게, 앱 PARALLEL_LLA) */
+const PARALLEL_LLA = 'lla:';
 
 const IL_HASH = /^#o(\d{1,2}):(\d{1,3})$/;
 
@@ -52,6 +59,9 @@ export function createInterlinear(ctx) {
   let dictsCache = null; // 사전 층들(처음 단어를 누를 때 연다)
   const lfaCache = new Map(); // 병행 역본: url → LfaFile (세 개까지)
   let memoVerses = new Map(); // 원문 절 번호 → KJV 절 번호(메모가 붙는 곳). -1은 메모 못 씀
+  let versions = []; // 받아 둔 일반 역본(설정의 역본 차례). 그릴 때마다 loadData가 한 번 새로 읽는다
+  let bibles = []; // '다른 역본 보기'에 원문분해 본문 다음으로 나올 받아 둔 일반 역본(설정의 역본 차례, 주석 제외)
+  let candidates = []; // 병행 역본 보기 후보 [{key, name}](지금 본문과 함께 볼 수 있는 것만)
 
   // ---- 설정 (앱 SharedPreferences의 interlinear_*) ----
   const P = () => (prefs.il ||= {});
@@ -92,6 +102,16 @@ export function createInterlinear(ctx) {
     il.layers = [];
     il.allChapters = [];
     il.available = [];
+    versions = await ctx.installedVersions();
+    bibles = versions.filter((v) => !ctx.isCommentary?.(v.code));
+    // '다른 역본 보기'로 고른 일반 역본: 낱말 칸 없이 본문만(분해 항목은 원문분해 본문에만 붙는다). 66권뿐이라
+    // 외경 주소(#o67:1)로 오면 아래의 원문분해 본문으로 넘어간다
+    const bible = bibles.find((v) => BIBLE + v.code === getText());
+    if (bible && !(il.book > 66)) {
+      il.text = openBible(bible);
+      finishOpen();
+      return null;
+    }
     const texts = textMetas(metas);
     if (!texts.length) return null;
     // 저장한 원문을 먼저 쓰되, 가려는 책이 그 원문에 없고 다른 원문에 있으면 그쪽으로(구약 주소로 열었는데 신약 원문만 저장돼 있을 때)
@@ -113,6 +133,12 @@ export function createInterlinear(ctx) {
         error ||= m.id + ': ' + e.message; // 읽을 수 없는 층은 건너뛴다(없는 층과 같게 줄이 숨는다)
       }
     }
+    finishOpen();
+    return error;
+  }
+
+  /** 연 본문의 장 목록을 만들고, 지금 책·장이 없으면 처음 장으로 */
+  function finishOpen() {
     for (const b of il.text.books()) for (const c of il.text.chapters(b)) il.allChapters.push([b, c]);
     if (!il.text.hasChapter(il.book, il.chapter) && il.allChapters.length) {
       // 처음이거나 다른 원문으로 바뀐 경우: 요한복음 3장이 있으면 시험 데이터라 거기서, 아니면 첫 장
@@ -120,7 +146,63 @@ export function createInterlinear(ctx) {
       il.book = john3 ? 43 : il.allChapters[0][0];
       il.chapter = john3 ? 3 : il.allChapters[0][1];
     }
-    return error;
+  }
+
+  /** 병행·본문으로 쓸 역본 파일(세 개까지 기억) */
+  async function lfaOf(v) {
+    let lfa = lfaCache.get(v.url);
+    if (!lfa) {
+      lfa = await ctx.openVersion(v);
+      if (lfaCache.size >= 3) lfaCache.delete(lfaCache.keys().next().value);
+      lfaCache.set(v.url, lfa);
+    }
+    return lfa;
+  }
+
+  /** 한 장의 절들(빠진 절은 빈 글로 채움). 깨진 줄이 있어도 앞부분은 쓴다 */
+  function rowsOf(text, book0, chapter) {
+    try {
+      return readChapter(text, book0, chapter, '');
+    } catch (e) {
+      return e.partial || [];
+    }
+  }
+
+  /**
+   * 일반 역본을 원문분해 본문처럼 연다(앱 openBible, 7.8.9): 66권·KJV 장 수, 절마다 공백으로 낱말을 나눈다.
+   * 대응표가 없으므로 메모·병행은 KJV 절 번호 그대로
+   */
+  function openBible(v) {
+    const lang = v.lang || 'und';
+    const rtl = /^(he|ar|fa|ur)/i.test(lang);
+    const meta = parseMeta(JSON.stringify({
+      format: 1, id: BIBLE + v.code, type: 'text', name: v.name, lang, dir: rtl ? 'rtl' : 'ltr', rev: 1, scope: 'ALL',
+      books: CHAPTERS.map((_, i) => ({ n: i + 1 })),
+    }));
+    return virtualLayer(meta, CHAPTERS, async (book, chapter) => {
+      const text = await (await lfaOf(v)).chapterText(book - 1, chapter);
+      return text == null ? null : rowsOf(text, book - 1, chapter).map((r) => r.text);
+    });
+  }
+
+  /**
+   * 지금 본문과 함께 볼 수 있는 병행 후보(앱 parallelCandidates, 7.8.9). 일반 역본은 66권 구조라 본문이 66권 안의 책을
+   * 가질 때만, 다른 원문분해 본문(PARALLEL_LLA + id)은 지금 본문과 같은 책(USFM 책 코드가 같은 책)을 하나라도 가질 때만
+   */
+  async function parallelCandidates() {
+    const out = [];
+    if (!il.text) return out;
+    const books = il.text.books();
+    if (books.some((b) => b >= 1 && b <= 66)) {
+      for (const v of versions) {
+        if (BIBLE + v.code !== il.text.meta.id) out.push({ key: v.code, name: v.name }); // 지금 본문으로 연 역본은 빼고
+      }
+    }
+    for (const m of textMetas(metas)) {
+      if (m.id === il.text.meta.id) continue;
+      if (books.some((b) => bookIn(il.text.meta, m, b) >= 0)) out.push({ key: PARALLEL_LLA + m.id, name: displayName(m, tag) });
+    }
+    return out;
   }
 
   /** 책 이름: 층이 주는 이름 → 66권이면 앱의 책 이름 → 번호 */
@@ -240,35 +322,51 @@ export function createInterlinear(ctx) {
   const rowsShown = (verse, n) => Array.from({ length: n }, (_, k) => verse.words.some((w) => w.values[k] != null));
   const langAttr = (meta) => ({ grc: 'grc', hbo: 'he' }[meta.lang] || meta.lang);
 
-  /** 병행 역본 본문: 원문 절 번호 → [{text, label, lang}] (설정의 역본 순서) */
+  /** 병행 역본 본문: 원문 절 번호 → [{text, label, lang, dir}] (일반 역본은 설정의 역본 순서, 그 뒤에 원문분해 본문) */
   async function buildParallel(verses) {
     const out = new Map();
+    if (!il.text || !verses.length) return out;
+    await buildLfaParallel(verses, out);
+    // 병행으로 고른 다른 원문분해 본문(외경 영어 등, 앱 7.8.9): 같은 책(USFM 코드)의 같은 장·절 번호 문장을 잇는다.
+    // 일반 역본(66권)에 없는 책도 병행으로 보이게
+    for (const key of getParallel()) {
+      if (!key.startsWith(PARALLEL_LLA)) continue;
+      const m = textMetas(metas).find((x) => PARALLEL_LLA + x.id === key);
+      if (!m || m.id === il.text.meta.id) continue;
+      const other = bookIn(il.text.meta, m, il.book);
+      if (other < 0) continue;
+      try {
+        const layer = await getLayer(m.id);
+        for (const v of (await layer.readChapter(other, il.chapter)) || []) {
+          const text = v.values.join(' ');
+          if (!text) continue;
+          if (!out.has(v.number)) out.set(v.number, []);
+          out.get(v.number).push({ text, label: '', lang: langAttr(m), dir: m.dir });
+        }
+      } catch (e) {
+        console.warn('parallel text unavailable', m.id, e); // 읽을 수 없는 본문은 건너뛴다
+      }
+    }
+    return out;
+  }
+
+  /** 고른 일반 역본(66권)의 이 장 본문을 원문 절 번호별로 out에 넣는다 */
+  async function buildLfaParallel(verses, out) {
     const chosen = getParallel();
-    if (!chosen.length || !il.text || !verses.length || il.book < 1 || il.book > 66) return out;
-    const list = (await ctx.installedVersions()).filter((v) => chosen.includes(v.code));
-    if (!list.length) return out;
+    if (!chosen.length || il.book < 1 || il.book > 66) return; // 일반 역본은 66권뿐이다
+    const list = versions.filter((v) => chosen.includes(v.code) && BIBLE + v.code !== il.text.meta.id);
+    if (!list.length) return;
     const map = await verseMapOf(il.text);
     const needed = neededChapters(map, il.book, il.chapter, verses.map((v) => v.number));
     const perVersion = [];
     for (const v of list) {
       const chapters = new Map();
       try {
-        let lfa = lfaCache.get(v.url);
-        if (!lfa) {
-          lfa = await ctx.openVersion(v);
-          if (lfaCache.size >= 3) lfaCache.delete(lfaCache.keys().next().value);
-          lfaCache.set(v.url, lfa);
-        }
+        const lfa = await lfaOf(v);
         for (const c of needed) {
           const text = await lfa.chapterText(il.book - 1, c);
           if (text == null) continue;
-          let rows;
-          try {
-            rows = readChapter(text, il.book - 1, c, '');
-          } catch (e) {
-            rows = e.partial || []; // 깨진 줄이 있어도 앞부분은 쓴다
-          }
-          chapters.set(c, parallelChapter(rows));
+          chapters.set(c, parallelChapter(rowsOf(text, il.book - 1, c)));
         }
       } catch (e) {
         console.warn('parallel version unavailable', v.code, e); // 읽지 못하면 조용히 원문만
@@ -285,7 +383,6 @@ export function createInterlinear(ctx) {
       }
       if (parts.length) out.set(verse.number, parts);
     }
-    return out;
   }
 
   /** 지금 장을 그린다(app.js의 render가 il.on이면 부른다) */
@@ -327,6 +424,7 @@ export function createInterlinear(ctx) {
       error = e.message;
     }
     const parallel = await buildParallel(verses).catch((e) => { console.warn('parallel failed', e); return new Map(); });
+    candidates = await parallelCandidates().catch(() => []);
     memoVerses = new Map();
     for (const v of verses) memoVerses.set(v.number, await memoVerseOf(v.number).catch(() => v.number));
     if (seq !== il.seq) return;
@@ -345,6 +443,7 @@ export function createInterlinear(ctx) {
         for (const p of par) {
           const line = el('div', 'il-par-line');
           if (p.lang) line.lang = p.lang;
+          if (p.dir && p.dir !== (rtl ? 'rtl' : 'ltr')) line.dir = p.dir; // 원문과 쓰는 방향이 다른 병행 본문
           if (p.label) line.append(el('b', null, p.label));
           line.append(p.text);
           box.append(line);
@@ -840,18 +939,29 @@ export function createInterlinear(ctx) {
     $('ilBox').showModal();
   }
 
-  /** 원문 고르기: 판본이 바뀌면 그 판의 층만 보이고, 책·장은 있으면 그대로 둔다 */
+  /**
+   * '다른 역본 보기'(앱 7.8.9): 원문분해 본문들 다음에 받아 둔 일반 역본(설정의 역본 차례, 주석 제외)을 고른다.
+   * 판본이 바뀌면 그 판의 층만 보이고, 책·장은 있으면 그대로 둔다
+   */
   function pickText() {
     const texts = textMetas(metas);
     const list = el('div', 'il-list');
-    for (const m of texts) {
+    const row = (name, checked, onPick) => {
       const label = el('label', 'il-row');
       const radio = el('input');
       radio.type = 'radio';
       radio.name = 'ilText';
-      radio.checked = m.id === il.text?.meta.id;
+      radio.checked = checked;
       radio.addEventListener('change', () => {
         $('ilBox').close();
+        onPick();
+        render();
+      });
+      label.append(radio, ' ', name);
+      list.append(label);
+    };
+    for (const m of texts) {
+      row(displayName(m, tag), m.id === il.text?.meta.id, () => {
         put('text', m.id);
         // 지금 보는 책이 고른 원문에 없으면 그 원문의 첫 책으로 옮긴다. 안 옮기면 loadData의 hasBook이
         // 고른 원문을 건너뛰고 구약 원문으로 되돌려, 신약 원문을 고를 수 없었다
@@ -859,10 +969,14 @@ export function createInterlinear(ctx) {
           il.book = m.books[0].n;
           il.chapter = 1;
         }
-        render();
       });
-      label.append(radio, ' ', displayName(m, tag));
-      list.append(label);
+    }
+    for (const v of bibles) {
+      row(v.name, BIBLE + v.code === il.text?.meta.id, () => {
+        put('text', BIBLE + v.code);
+        il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 보던 절에서(앱 currentVerse)
+        if (il.book > 66) il.book = il.chapter = 0; // 외경을 보던 중이면 처음 장(요한복음 3장)으로
+      });
     }
     openBox({ title: S.ilText, body: list });
   }
@@ -912,27 +1026,30 @@ export function createInterlinear(ctx) {
     });
   }
 
-  /** 병행 역본 고르기: 받아 둔 역본 가운데 여럿을 고른다(설정의 역본 순서대로 보인다) */
+  /** 병행 역본 고르기: 지금 본문과 함께 볼 수 있는 것(parallelCandidates) 가운데 여럿을 고른다 */
   async function pickParallel() {
-    const versions = await ctx.installedVersions();
-    const on = new Set(getParallel());
+    const cands = await parallelCandidates();
+    const cur = getParallel();
+    const on = new Set(cur);
     const list = el('div', 'il-list');
-    for (const v of versions) {
+    for (const c of cands) {
       const label = el('label', 'il-row');
       const box = el('input');
       box.type = 'checkbox';
-      box.checked = on.has(v.code);
-      box.addEventListener('change', () => (box.checked ? on.add(v.code) : on.delete(v.code)));
-      label.append(box, ' ', v.name);
+      box.checked = on.has(c.key);
+      box.addEventListener('change', () => (box.checked ? on.add(c.key) : on.delete(c.key)));
+      label.append(box, ' ', c.name);
       list.append(label);
     }
-    if (!versions.length) list.append(el('p', 'hint', S.noVersions));
+    if (!cands.length) list.append(el('p', 'hint', S.noVersions));
     openBox({
       title: S.ilParallel,
       body: list,
       onOk: () => {
-        // 목록(받아 둔 역본) 차례대로 저장한다. 목록에 없는 코드의 기록은 지운다
-        put('parallel', versions.map((v) => v.code).filter((c) => on.has(c)));
+        // 목록 차례대로 저장한다. 지금 목록에 없는 선택(다른 원문에서 고른 것, 예: 외경을 보는 동안의 한국어 역본)은
+        // 그대로 남긴다(앱 7.8.9: 예전에는 지워서 다른 원문으로 돌아가면 병행이 사라졌다)
+        const keys = cands.map((c) => c.key);
+        put('parallel', [...cur.filter((k) => !keys.includes(k)), ...keys.filter((k) => on.has(k))]);
         il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 줄 높이가 바뀌어도 보던 절에 머문다
         render();
       },
@@ -1114,9 +1231,9 @@ export function createInterlinear(ctx) {
     refreshInstalled, hasTexts,
     /** 메뉴를 열 때: 고를 것이 없으면 항목을 감춘다 */
     menuState: () => ({
-      text: textMetas(metas).length > 1,
+      text: textMetas(metas).length + bibles.length > 1,
+      parallel: candidates.length > 0, // 병행으로 볼 것이 없으면(외경 원문인데 다른 외경 본문이 없는 등) 감춘다
       layers: il.available.length > 0,
-      parallel: true,
     }),
   };
 }

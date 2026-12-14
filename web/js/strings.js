@@ -6,11 +6,11 @@ const STRINGS = {
   ko: {
     listLoading: '목록 받는 중…',
     ilMenu: '원문분해보기', // menu_interlinear
-    ilText: '원문 선택', // menu_interlinear_text
+    ilText: '다른 역본 보기', // menu_interlinear_text
     ilLayers: '분해 항목 선택', // menu_interlinear_layers
     ilMoveUp: '위로', // interlinear_move_up
     ilMoveDown: '아래로', // interlinear_move_down
-    ilParallel: '병행 역본', // menu_interlinear_parallel
+    ilParallel: '병행 역본 보기', // menu_interlinear_parallel
     ilEmpty: '원문 분해 데이터가 없습니다. 여기를 눌러 받으세요.', // text_interlinear_empty
     ilNoMemo: '이 절은 본문 화면과 절 번호가 달라 여기서는 메모를 쓸 수 없습니다.', // text_interlinear_no_memo
     ilNoDict: '사전이 없습니다. “원문·분해 항목 받기”에서 받으세요.', // text_interlinear_no_dict
@@ -427,11 +427,11 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
   en: {
     listLoading: 'Loading list…',
     ilMenu: 'Interlinear', // menu_interlinear
-    ilText: 'Original text', // menu_interlinear_text
+    ilText: 'Other versions', // menu_interlinear_text
     ilLayers: 'Breakdown items', // menu_interlinear_layers
     ilMoveUp: 'Move up', // interlinear_move_up
     ilMoveDown: 'Move down', // interlinear_move_down
-    ilParallel: 'Parallel versions', // menu_interlinear_parallel
+    ilParallel: 'Show parallel versions', // menu_interlinear_parallel
     ilEmpty: 'No interlinear data yet. Tap here to get it.', // text_interlinear_empty
     ilNoMemo: 'This verse is numbered differently from the reading screen, so a memo can’t be written here.', // text_interlinear_no_memo
     ilNoDict: 'Dictionary not installed. Get it from “Get texts & breakdown items”.', // text_interlinear_no_dict
@@ -847,11 +847,11 @@ ${names}`,
   ja: {
     listLoading: '一覧を読み込み中…',
     ilMenu: '原語分解', // menu_interlinear
-    ilText: '原文の選択', // menu_interlinear_text
+    ilText: '他の訳を見る', // menu_interlinear_text
     ilLayers: '分解項目の選択', // menu_interlinear_layers
     ilMoveUp: '上へ', // interlinear_move_up
     ilMoveDown: '下へ', // interlinear_move_down
-    ilParallel: '併記する訳', // menu_interlinear_parallel
+    ilParallel: '併記する訳を見る', // menu_interlinear_parallel
     ilEmpty: '原語分解のデータがまだありません。ここをタップして取得してください。', // text_interlinear_empty
     ilNoMemo: 'この節は本文画面と節番号が異なるため、ここではメモを書けません。', // text_interlinear_no_memo
     ilNoDict: '辞書がありません。「原文と分解項目を取得」から取得してください。', // text_interlinear_no_dict
@@ -1269,11 +1269,11 @@ ${names}`,
   zh: {
     listLoading: '正在載入清單…',
     ilMenu: '原文分解', // menu_interlinear
-    ilText: '選擇原文', // menu_interlinear_text
+    ilText: '查看其他譯本', // menu_interlinear_text
     ilLayers: '選擇分解項目', // menu_interlinear_layers
     ilMoveUp: '上移', // interlinear_move_up
     ilMoveDown: '下移', // interlinear_move_down
-    ilParallel: '並列譯本', // menu_interlinear_parallel
+    ilParallel: '查看並列譯本', // menu_interlinear_parallel
     ilEmpty: '尚無原文分解資料。點此下載。', // text_interlinear_empty
     ilNoMemo: '此經節的節號與閱讀畫面不同，無法在此寫備忘。', // text_interlinear_no_memo
     ilNoDict: '尚未安裝字典。請從「下載原文與分解項目」下載。', // text_interlinear_no_dict
@@ -1691,11 +1691,11 @@ ${names}`,
   'zh-CN': {
     listLoading: '正在载入清单…',
     ilMenu: '原文分解', // menu_interlinear
-    ilText: '选择原文', // menu_interlinear_text
+    ilText: '查看其他译本', // menu_interlinear_text
     ilLayers: '选择分解项目', // menu_interlinear_layers
     ilMoveUp: '上移', // interlinear_move_up
     ilMoveDown: '下移', // interlinear_move_down
-    ilParallel: '并列译本', // menu_interlinear_parallel
+    ilParallel: '查看并列译本', // menu_interlinear_parallel
     ilEmpty: '尚无原文分解资料。点此下载。', // text_interlinear_empty
     ilNoMemo: '此经节的节号与阅读画面不同，无法在此写备忘。', // text_interlinear_no_memo
     ilNoDict: '尚未安装字典。请从“下载原文与分解项目”下载。', // text_interlinear_no_dict
@@ -2112,11 +2112,11 @@ ${names}`,
   es: {
     listLoading: 'Cargando la lista…',
     ilMenu: 'Interlineal', // menu_interlinear
-    ilText: 'Texto original', // menu_interlinear_text
+    ilText: 'Otras versiones', // menu_interlinear_text
     ilLayers: 'Elementos de análisis', // menu_interlinear_layers
     ilMoveUp: 'Subir', // interlinear_move_up
     ilMoveDown: 'Bajar', // interlinear_move_down
-    ilParallel: 'Versiones paralelas', // menu_interlinear_parallel
+    ilParallel: 'Ver versiones paralelas', // menu_interlinear_parallel
     ilEmpty: 'Aún no hay datos interlineales. Toca aquí para descargarlos.', // text_interlinear_empty
     ilNoMemo: 'Este versículo tiene una numeración distinta a la de la pantalla de lectura, así que no se puede escribir una nota aquí.', // text_interlinear_no_memo
     ilNoDict: 'Diccionario no instalado. Descárgalo en “Descargar textos y elementos de análisis”.', // text_interlinear_no_dict
@@ -2533,11 +2533,11 @@ ${names}`,
   pt: {
     listLoading: 'Carregando a lista…',
     ilMenu: 'Interlinear', // menu_interlinear
-    ilText: 'Texto original', // menu_interlinear_text
+    ilText: 'Outras versões', // menu_interlinear_text
     ilLayers: 'Itens de análise', // menu_interlinear_layers
     ilMoveUp: 'Mover para cima', // interlinear_move_up
     ilMoveDown: 'Mover para baixo', // interlinear_move_down
-    ilParallel: 'Versões paralelas', // menu_interlinear_parallel
+    ilParallel: 'Ver versões paralelas', // menu_interlinear_parallel
     ilEmpty: 'Ainda não há dados interlineares. Toque aqui para baixar.', // text_interlinear_empty
     ilNoMemo: 'Este versículo tem numeração diferente da tela de leitura, por isso não é possível escrever uma nota aqui.', // text_interlinear_no_memo
     ilNoDict: 'Dicionário não instalado. Baixe-o em “Baixar textos e itens de análise”.', // text_interlinear_no_dict
@@ -2955,11 +2955,11 @@ ${names}`,
   fr: {
     listLoading: 'Chargement de la liste…',
     ilMenu: 'Interlinéaire', // menu_interlinear
-    ilText: 'Texte original', // menu_interlinear_text
+    ilText: 'Autres versions', // menu_interlinear_text
     ilLayers: 'Éléments d’analyse', // menu_interlinear_layers
     ilMoveUp: 'Monter', // interlinear_move_up
     ilMoveDown: 'Descendre', // interlinear_move_down
-    ilParallel: 'Versions parallèles', // menu_interlinear_parallel
+    ilParallel: 'Voir les versions parallèles', // menu_interlinear_parallel
     ilEmpty: 'Aucune donnée interlinéaire pour le moment. Touchez ici pour la télécharger.', // text_interlinear_empty
     ilNoMemo: 'Ce verset est numéroté différemment de l’écran de lecture ; impossible d’y écrire un mémo ici.', // text_interlinear_no_memo
     ilNoDict: 'Dictionnaire non installé. Téléchargez-le dans « Télécharger textes et éléments d’analyse ».', // text_interlinear_no_dict
