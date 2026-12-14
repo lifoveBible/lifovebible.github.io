@@ -19,6 +19,7 @@ import {
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
 import { readChapter } from './chapterLines.js';
 import { CHAPTERS } from './books.js';
+import { holdLeftMs, holdMinutes } from './updateNotice.js';
 
 /** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
 const BIBLE = 'lfa:';
@@ -698,6 +699,7 @@ export function createInterlinear(ctx) {
   const PANEL_MAX = 0.5; // 판은 메모 입력판과 합쳐 화면의 절반까지(앱 PANEL_MAX)
   let popSeq = 0; // 화살표를 빨리 눌러도 마지막 것만 그린다
   let popVerse = 0; // 팝업에 열린 본문 절(0이면 닫힘)
+  let comeBack = null; // 팝업에서 전체 화면으로 갈 때 {hash: 떠난 본문 주소, args: showPopup 인자}
   const watchers = { dict: null, pop: null };
 
   /**
@@ -891,6 +893,9 @@ export function createInterlinear(ctx) {
     $name.title = S.ilFullscreen;
     const [fc, fv] = refs[0];
     $name.onclick = () => {
+      // 전체 화면에서 뒤로 와 이 본문으로 돌아오면 떠나기 전 그대로 팝업을 다시 띄운다(앱 7.8.7 JC 2026-12-12: 예전에는
+      // 주석 → 원문 → 전체 화면 → 뒤로 오면 팝업 없는 본문만 남았다). 웹은 주소가 바뀌면 판을 닫으므로 기억했다 다시 연다
+      comeBack = { hash: location.hash, args: [book0, chapter, verse, appVerseCount, t.id, backCode] };
       closePopup();
       put('text', t.id);
       il.pendingVerse = fv;
@@ -913,6 +918,13 @@ export function createInterlinear(ctx) {
     $pop.hidden = false;
     watchClose('pop', closePopup);
     updateDock(true);
+  }
+
+  /** 본문 화면을 다 그린 뒤(app.js render 끝): 전체 화면에서 떠난 본문으로 돌아왔으면 그 팝업을 다시 연다 */
+  function reopenAfterReturn() {
+    const c = comeBack;
+    comeBack = null;
+    if (c && location.hash === c.hash) showPopup(...c.args);
   }
 
   /** 주석 팝업의 '원문' 탭을 보일지: 이 절에 쓸 원문이 받아 둔 것 중에 있는지(앱 InterlinearPopup.find) */
@@ -1058,6 +1070,13 @@ export function createInterlinear(ctx) {
 
   // ---- 받기 화면 (앱 InterlinearDownload) ----
   const dl = { all: [], selected: new Set(), busy: false, cancelled: false };
+  let listHoldUntil = 0; // 마지막으로 받은 목록 기준, 서버 배포 뒤 업데이트를 쉬는 끝 시각(앱 sListHoldMs, 7.8.9)
+  const listHoldLeft = () => Math.max(0, listHoldUntil - Date.now());
+  /** 목록 응답의 헤더로 쉬는 시간을 정한다 */
+  const noteHold = (res) => {
+    const hold = holdLeftMs(res.headers.get('Last-Modified'), res.headers.get('Date'));
+    listHoldUntil = hold ? Date.now() + hold : 0;
+  };
 
   /**
    * 데이터 업데이트 안내(앱 7.8.3 LlaCatalog.updateIds): 받아 둔 파일 중 서버 목록의 MD5와 다른 것의 id.
@@ -1068,6 +1087,8 @@ export function createInterlinear(ctx) {
     if (!installed.size) return [];
     const res = await fetch(LIST_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
+    noteHold(res);
+    if (listHoldLeft()) throw new Error('deploy hold'); // 배포 직후: 확인하지 못한 것으로 친다(다음에 열 때 다시)
     const have = installedMd5();
     return parseCatalog(await res.text()).filter((e) => state(e, have) === UPDATE).map((e) => e.id);
   }
@@ -1089,6 +1110,7 @@ export function createInterlinear(ctx) {
     try {
       const res = await fetch(LIST_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      noteHold(res);
       dl.all = parseCatalog(await res.text());
     } catch (e) {
       $('ilDlStatus').textContent = '';
@@ -1099,9 +1121,23 @@ export function createInterlinear(ctx) {
     await refreshInstalled();
     $('ilDlStatus').textContent = '';
     drawDownload();
+    // 배포 뒤 쉬느라 숨긴 업데이트가 있으면 몇 분 뒤에 다시 보라고 알린다(앱 7.8.9)
+    const raw = new Map([...installed].map(([id, x]) => [id, x.md5]));
+    if (listHoldLeft() && dl.all.some((e) => state(e, raw) === UPDATE)) {
+      $('ilDlNote').textContent = S.updateHold(holdMinutes(listHoldLeft()));
+      $('ilDlNote').hidden = false;
+    }
   }
 
-  const installedMd5 = () => new Map([...installed].map(([id, x]) => [id, x.md5]));
+  /**
+   * 받아 둔 파일의 MD5. 배포 뒤 쉬는 중이면 업데이트가 있는 것을 서버 판과 같은 것으로 쳐서 '받음'으로 보인다
+   * (앱 InterlinearDownload.held: 파일은 아직 캐시의 옛 판일 수 있다)
+   */
+  const installedMd5 = () => {
+    const have = new Map([...installed].map(([id, x]) => [id, x.md5]));
+    if (listHoldLeft()) for (const e of dl.all) if (state(e, have) === UPDATE) have.set(e.id, e.md5);
+    return have;
+  };
   const size = (bytes) => (bytes < 1024 ? bytes + ' B' : bytes < 1048576 ? Math.round(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB');
 
   function drawDownload() {
@@ -1225,7 +1261,7 @@ export function createInterlinear(ctx) {
   return {
     il,
     get on() { return il.on; },
-    open, close, render, openFromReading, showPopup, closePopup, hasOriginal, updateIds, openBox, closeBox: () => $('ilBox').close(), openDownload, pickText, pickLayers, pickParallel,
+    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, openBox, closeBox: () => $('ilBox').close(), openDownload, pickText, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,

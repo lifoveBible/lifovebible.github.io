@@ -590,7 +590,10 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
   font-size: 0.8em;
   color: var(--page-muted);
   white-space: pre-wrap;
-  margin-top: 0.15em;
+  /* 절 쪽으로 붙인다(앱 7.8.8): 절 마지막 줄 아래 줄 간격(1.7)의 반이 남아 절→메모가 메모→다음 절만큼 벌면
+     메모가 다음 절의 메모처럼 보였다. 메모 줄 간격도 조금 줄인다 */
+  margin-top: -0.2em;
+  line-height: 1.5;
 }
 #verses li > .memo { grid-column: 2; } /* 단일 보기: 본문 칸 밑에 */
 /* 메모를 숨겼을 때 본문 앞의 연필(누르면 입력판). 앱 7.8.5처럼 메모 글과 같은 색(예전엔 ★ 글자).
@@ -604,10 +607,18 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
   font: inherit;
   line-height: 1;
   cursor: pointer;
+  position: relative;
+}
+/* 연필을 줄여(앱 7.8.9) 누르기 어려우므로 누르는 자리만 넓힌다(앱: 가로 36dp, 줄 위아래 6dp). 글자 배치는 그대로 */
+#verses .memo-mark::before {
+  content: '';
+  position: absolute;
+  inset: -6px -12px;
 }
 #verses .memo-mark svg {
-  width: 0.9em;
-  height: 0.9em;
+  /* 글자 크기의 0.63배: 처음 0.9배였는데 본문 글자보다 커 보여 70%로 줄였다(앱 7.8.9, JC 2026-12-13) */
+  width: 0.63em;
+  height: 0.63em;
   fill: currentColor;
   vertical-align: -0.05em;
 }
@@ -852,6 +863,8 @@ dialog.ask .ask-title { margin: 0 0 10px; font-size: 1.05rem; }
    아이콘은 앱 ic_memo_*_on/off를 그대로 옮긴 SVG(memoOptionIcon). 켜짐은 굵은 선, 꺼짐은 가는 선에 조금 흐리게
    (선 굵기만으로는 작은 화면에서 구별이 약했다. 앱과 같은 이유) */
 .memo-head { display: flex; align-items: center; gap: 2px; }
+/* 제목 줄 아래 구분선: 주석·원문분해 팝업 제목 줄과 같게(앱 7.8.8) */
+#memoPanel > .memo-head { border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .memo-head #memoTitle { flex: 1; min-width: 0; }
 .memo-opt { flex: none; min-width: 32px; min-height: 32px; padding: 4px; border: 0; background: none; color: var(--fg); }
 .memo-opt:disabled { opacity: 0.35; }
@@ -968,11 +981,11 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 #cmtTabs .icon { flex: none; min-width: 44px; min-height: 36px; border: 0; background: none; color: inherit; }
 #cmtTabs .icon:disabled { color: var(--line); }
 .cmt-tab { min-height: 36px; padding: 0 8px; border: 0; background: none; color: var(--page-muted); font: inherit; font-size: 0.9rem; white-space: nowrap; }
-/* 원문 탭은 다른 팝업으로 바뀌는 탭이라 늘 흐리게(앱과 같다). 원문분해 팝업의 [주석] 단추는 돌아오는 길 */
-.cmt-orig { color: var(--page-muted); }
-#ilPopupCmt { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit;
+/* 주석 팝업의 [원문] 단추(◀ 바로 왼쪽)와 원문분해 팝업의 [주석] 단추: 서로 오가는 단추라 같은 모양(앱 7.8.7) */
+.cmt-orig, #ilPopupCmt { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit;
   font-size: 0.9rem; white-space: nowrap; }
 #ilPopupCmt[hidden] { display: none; }
+.cmt-orig { min-height: 36px; }
 .cmt-tab[aria-selected="true"] { color: var(--page-fg); font-weight: 700; text-decoration: underline; }
 /* 본문 글자 크기, 문단 사이 반 줄(앱: 빈 줄 한 칸은 너무 성겼다), 길게 눌러 골라 복사 */
 #cmtBody { overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 8px; font-size: var(--verse-size);

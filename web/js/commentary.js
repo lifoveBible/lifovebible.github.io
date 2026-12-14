@@ -271,7 +271,8 @@ export function placeLabel(p, bookName) {
 export function neighbor(texts, table, book1, chapter, verse, step) {
   const last = texts.length - 1;
   for (let v = verse + step; v >= 1 && v <= last; v += step) {
-    if (target(table, book1, chapter, v) === v && !isNone(texts[v])) return v;
+    // 값싼 검사(그 절 줄이 "-"인가)를 먼저: target은 절 표를 훑어 비싸다(앱 7.8.8, 신약 전용 주석에서 ◀가 멈췄다)
+    if (!isNone(texts[v]) && target(table, book1, chapter, v) === v) return v;
   }
   return 0;
 }

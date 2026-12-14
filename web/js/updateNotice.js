@@ -29,3 +29,26 @@ export function signature(bibleCodes, layerIds = []) {
 export function shouldNotify(sig, lastNotified) {
   return !!sig && sig !== lastNotified;
 }
+
+/**
+ * 서버를 배포하고 이만큼은 업데이트를 보이지 않는다(앱 7.8.9 UpdateList.DEPLOY_HOLD_MS, JC 2026-12-14). 목록은 금방 새것이
+ * 보이지만 파일은 GitHub Pages 캐시(10분)와 다운로드 집계 Worker 캐시(10분)를 거쳐 옛 판이 더 오래 남는다. 그 사이에 받으면
+ * 옛 파일을 받고 업데이트가 계속 뜬다
+ */
+export const DEPLOY_HOLD_MS = 30 * 60 * 1000;
+
+/**
+ * 배포 뒤 남은 기다림(밀리초, 0이면 기다리지 않음, 앱 UpdateList.holdLeftMs). lastModified는 목록 응답의 Last-Modified
+ * (GitHub Pages는 사이트를 빌드한 시각이라 모든 파일이 같다), date는 같은 응답의 Date. 둘 다 서버 시계라 기기 시계가 틀려도 된다.
+ * 헤더가 없거나 읽을 수 없으면 0(다른 주소에서 받아 Date를 읽을 수 없을 때도)
+ */
+export function holdLeftMs(lastModified, date) {
+  const lm = lastModified ? Date.parse(lastModified) : NaN;
+  const now = date ? Date.parse(date) : NaN;
+  if (!(lm > 0) || !(now > 0)) return 0;
+  const left = lm + DEPLOY_HOLD_MS - now;
+  return left > 0 ? Math.min(left, DEPLOY_HOLD_MS) : 0;
+}
+
+/** 남은 기다림을 분으로(올림, 1 이상) */
+export const holdMinutes = (leftMs) => Math.max(1, Math.ceil(leftMs / 60000));

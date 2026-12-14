@@ -207,7 +207,7 @@ export function createCommentary(ctx) {
       $body.replaceChildren(...bodyOf(i, t, code, book0, chapter, verse));
       $body.scrollTop = 0;
     };
-    if (t.chapter || t.book || original) {
+    if (t.chapter || t.book) {
       for (let i = 0; i < 3; i++) {
         if (i > 0 && !contents[i]) continue;
         const b = el('button', 'cmt-tab', labels[i]);
@@ -218,16 +218,18 @@ export function createCommentary(ctx) {
         tabs.append(b);
         tabButtons.push(b);
       }
-      if (original) {
-        // 누르면 같은 자리의 원문분해 팝업으로 바뀐다(그 팝업이 이 팝업을 닫는다). 원문분해는 단어 칸·사전 칸이 있어
-        // 이 글 칸 안에 넣지 않고 팝업째 바꿔 끼운다. 돌아오는 길은 원문분해 팝업 제목 줄의 [주석] 단추(앱과 같다)
-        const b = el('button', 'cmt-tab cmt-orig', S.cmtOriginal);
-        b.type = 'button';
-        b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse, code)); // 보던 주석을 넘겨 돌아올 때 그것으로 연다(앱 7.8.6)
-        tabs.append(b);
-      }
     }
     tabs.append(el('span', 'spacer'));
+    if (original) {
+      // 원문 단추: 누르면 같은 자리의 원문분해 팝업으로 바뀐다(그 팝업이 이 팝업을 닫는다). 원문분해는 단어 칸·사전 칸이 있어
+      // 이 글 칸 안에 넣지 않고 팝업째 바꿔 끼운다. 돌아오는 길은 원문분해 팝업 제목 줄의 [주석] 단추.
+      // 처음에는 탭 끝에 흐린 글자로 두었으나 주석의 한 부분처럼 보여서 ◀ 바로 왼쪽으로 옮겼다(앱 7.8.7, JC 2026-12-12.
+      // 원문분해 팝업의 [주석] 단추와 같은 자리·모양)
+      const b = el('button', 'cmt-orig', S.cmtOriginal);
+      b.type = 'button';
+      b.addEventListener('click', () => ctx.showOriginal(book0, chapter, verse, code)); // 보던 주석을 넘겨 돌아올 때 그것으로 연다(앱 7.8.6)
+      tabs.append(b);
+    }
     for (const [arrow, to] of [['◀', t.prev], ['▶', t.next]]) {
       const b = el('button', 'icon', arrow);
       b.type = 'button';

@@ -9,7 +9,7 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { isDue, signature, shouldNotify } from './updateNotice.js';
+import { isDue, signature, shouldNotify, holdLeftMs, holdMinutes } from './updateNotice.js';
 import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
@@ -144,6 +144,8 @@ let verOrder = new Map();
 let listOld = false; // 서버 목록을 새로 받지 못해 전에 받은 목록을 쓰는 중
 let serverMd5 = new Map(); // 서버 updatelist.txt: 파일 이름(소문자) → MD5
 let outdatedSet = new Set(); // 업데이트가 있는 보관본 주소(성경다운로드 창에 '업데이트 있음')
+let holdUntil = 0; // 서버 배포 뒤 업데이트를 쉬는 끝 시각(이 기기 시계, 0이면 쉬지 않음. updateNotice.holdLeftMs)
+const holdLeft = () => Math.max(0, holdUntil - Date.now());
 let updateCheck = null; // 업데이트 확인 중이면 그 Promise(창을 열 때 기다린다)
 const opened = new Map(); // url → LfaFile. 지금 고른 역본만 메모리에 둔다
 const opening = new Map(); // url → Promise<LfaFile>. 받는 중(같은 파일을 두 번 받지 않게)
@@ -323,6 +325,9 @@ async function checkUpdates() {
     const res = await fetch(DATA_ROOT + 'updatelist.txt', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     serverMd5 = parseUpdateList(await res.text());
+    // 배포한 지 30분이 안 됐으면 업데이트를 보이지 않는다: 파일은 아직 캐시의 옛 판일 수 있다(앱 7.8.9)
+    const hold = holdLeftMs(res.headers.get('Last-Modified'), res.headers.get('Date'));
+    holdUntil = hold ? Date.now() + hold : 0;
     await refreshOutdated();
     return true;
   } catch (e) {
@@ -332,7 +337,7 @@ async function checkUpdates() {
 }
 
 async function refreshOutdated() {
-  outdatedSet = await outdatedUrls(serverMd5);
+  outdatedSet = holdLeft() ? new Set() : await outdatedUrls(serverMd5);
 }
 
 /**
@@ -527,6 +532,7 @@ async function render() {
   ttsAfterRender(); // 맨 위로 스크롤한 뒤에(읽는 절로 스크롤한 것이 덮이지 않게)
   updateVerseBtn(); // 스크롤이 그대로(맨 위)면 scroll 이벤트가 오지 않아서 직접
   openVersesAfterPick();
+  il.reopenAfterReturn(); // 원문분해 팝업에서 전체 화면으로 갔다가 돌아왔으면 그 팝업을 다시(앱 7.8.7)
 }
 
 /**
@@ -3845,6 +3851,7 @@ async function openDownload(preselect = []) {
   $dlList.replaceChildren();
   $dlBox.showModal();
   await refreshCached();
+  if (holdUntil && !holdLeft() && !dlRun) updateCheck = checkUpdates(); // 쉬던 시간이 지났으면 다시 확인
   await updateCheck; // 처음 한 번은 받아 둔 파일의 MD5를 계산한다(파일마다 수십 ms)
   drawDownload();
 }
@@ -3853,7 +3860,8 @@ function drawDownload() {
   // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에)
   const server = versionList.filter((v) => !v.local || serverList.some((x) => x.code === v.code));
   $dlList.replaceChildren(...groupedList(server, dlRow));
-  const note = [listOld ? S.listOld : '', cacheOk ? '' : S.noCache].filter(Boolean).join('\n');
+  const note = [listOld ? S.listOld : '', cacheOk ? '' : S.noCache, holdLeft() ? S.updateHold(holdMinutes(holdLeft())) : '']
+    .filter(Boolean).join('\n');
   $('dlNote').textContent = note;
   $('dlNote').hidden = !note;
   updateDownloadFoot();
@@ -4849,6 +4857,7 @@ async function checkUpdateNews() {
   if (isDue(now, st.checkedAt)) {
     // 목록을 못 받으면 확인하지 않은 것으로 친다(다음에 열 때 다시)
     if (!(await updateCheck)) return;
+    if (holdLeft()) return; // 배포 직후라 쉬는 중: 확인한 것으로 치지 않는다(다음에 열 때 다시, 앱과 같다)
     let layers;
     try {
       layers = await il.updateIds();
