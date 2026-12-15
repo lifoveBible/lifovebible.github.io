@@ -1,12 +1,12 @@
-<!-- 2026-12-13 7.8.8 -->
+<!-- 2026-12-15 8.0.0 -->
 
-## Version 7.8.8 has been released! Please update from the Play Store.
+## Version 8.0.0 has been released! Please update from the Play Store.
 
-• Memo mode: pinch zoom and swiping to change chapter no longer open the memo sheet by mistake, and they work when started on a memo with 'Tap a memo to edit it' on
-• Going back from a verse screen opened from search keeps memo mode on in the verse screen below
-• Spacing adjusted so a memo below a verse no longer looks like the next verse's
-• Fixed the ◀ arrow stalling at Matthew 1 for New Testament-only commentaries
-• New Korean commentaries: Clarke's Commentary (애덤 클라크 주석) and Barnes' Notes, NT (반스 신약 주석), translated from English with AI (Claude) and not reviewed by a person (available without an app update)
+- Unified view is now the default reading screen. To keep the old one, turn off the first item in Settings > Viewer Settings
+- 'Single Viewer' is now 'Main Bible', 'Parallel Viewer' is 'Parallel Bibles & commentaries'. Reorder and style each translation (color, bold, italic, size)
+- Parallel Bibles saved per Main Bible. Verse maps align originals numbered differently from the KJV
+- Commentaries and interlinear texts side by side with the Bible
+- New Manage data screen: download, update, delete
 
 ## Commentaries and cross-references
 
