@@ -35,7 +35,7 @@ engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1830069
 enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1848969
 engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,693379
 engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1880088
-engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (Catholic),en,,1863932
+engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
 barnesnt,https://lifove-dl.lifovebible.workers.dev/data/barnesnt.lfa,Barnes' Notes (NT),en,commentary,5948559
 clarke,https://lifove-dl.lifovebible.workers.dev/data/clarke.lfa,Clarke's Commentary,en,commentary,9274346
 calvin,https://lifove-dl.lifovebible.workers.dev/data/calvin.lfa,Calvin's Commentaries,en,commentary,16941210
