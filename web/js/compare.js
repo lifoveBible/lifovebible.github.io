@@ -158,6 +158,21 @@ export function orderVersions(list, order) {
 }
 
 /**
+ * 역본 고르는 목록에서 주석을 일반 역본 아래로(앱 8.0.0, sync-format 3절): 일반 역본은 받은 차례 그대로,
+ * 주석은 cmtCodes(주석 설정 차례의 주석 코드들) 차례로. 주석은 역본 순서(ver_setting)로 차례를 정하지 않는다
+ * @param list 역본들({code})
+ * @param cmtCodes 받아 둔 주석 코드들(주석 설정 차례)
+ * @returns {{bibles: object[], commentaries: object[]}}
+ */
+export function splitCommentaries(list, cmtCodes) {
+  const at = new Map((cmtCodes || []).map((c, i) => [c, i]));
+  const bibles = [], commentaries = [];
+  for (const v of list || []) (at.has(v.code) ? commentaries : bibles).push(v);
+  commentaries.sort((a, b) => at.get(a.code) - at.get(b.code));
+  return { bibles, commentaries };
+}
+
+/**
  * 앱 text_color(안드로이드 색 정수, ARGB) → CSS 색. 0이나 없으면 '지정 안 함'(null)
  */
 export function verColor(textColor) {

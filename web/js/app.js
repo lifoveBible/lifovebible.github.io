@@ -16,7 +16,7 @@ import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
-  alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions,
+  alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions, splitCommentaries,
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
@@ -3786,15 +3786,28 @@ async function openVerPicker(mode) {
 
 function drawVerList() {
   const list = orderVersions(pickableVersions(versionList, cachedSet, prefs.versions.map((v) => v.code), cacheOk), verOrder);
+  // 주석은 일반 역본 아래에 '주석' 제목으로 모아 주석 설정 차례로(앱 8.0.0, 2026-12-15 JC). 예전에는 언어 묶음·역본 순서 속에
+  // 역본과 섞여 있었다. 대조 단 차례는 여기와 상관없이 고른 순서 그대로(2026-11-30 결정)
+  const { bibles, commentaries } = splitCommentaries(list, cmt.orderedCodes());
   // 역본 순서가 있으면(앱에서 정한 순서를 동기화로 받음) 앱처럼 한 목록으로 그 순서대로. 없으면 언어별 묶음
+  const parts = [];
   if (verOrder.size) {
     const ul = document.createElement('ul');
     ul.className = 'ver-list';
-    ul.append(...list.map(verRow));
-    $verList.replaceChildren(ul);
+    ul.append(...bibles.map(verRow));
+    parts.push(ul);
   } else {
-    $verList.replaceChildren(...groupedList(list, verRow));
+    parts.push(...groupedList(bibles, verRow));
   }
+  if (commentaries.length) {
+    const h = document.createElement('h3');
+    h.textContent = S.cmtPref;
+    const ul = document.createElement('ul');
+    ul.className = 'ver-list';
+    ul.append(...commentaries.map(verRow));
+    parts.push(h, ul);
+  }
+  $verList.replaceChildren(...parts);
   $('verEmpty').hidden = list.length > 0;
   updateDraft();
 }

@@ -534,6 +534,8 @@ export function createCommentary(ctx) {
     available: () => on.length > 0,
     /** 설정에 '주석' 줄을 보일지: 주석이 하나라도 설치돼 있으면 */
     hasInstalled: () => installed.length > 0,
+    /** 받아 둔 주석 코드 모두(켜지 않은 것도), 주석 설정 차례. 역본 고르는 목록에서 주석을 이 차례로 아래에 둔다 */
+    orderedCodes: () => ordered(installed.map((v) => v.code), P().order || []),
     /** 받아 둔 역본 code가 주석인가 */
     isCommentary: (code) => installed.some((v) => v.code === code),
   };
