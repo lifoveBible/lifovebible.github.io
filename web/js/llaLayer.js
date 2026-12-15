@@ -245,9 +245,13 @@ export class LlaLayer {
     return this;
   }
 
-  /** 이 층이 가진 책 번호들(오름차순) */
+  /**
+   * 이 층이 가진 책 번호들. 차례는 layer.json books의 차례(그 본문의 책 차례, lla-format 4절, 앱 8.0.0 LlaLayer.books):
+   * 가톨릭 성경(DRC)처럼 토빗기·유딧기가 느헤미야 다음에 오는 본문을 위해. 예전에는 번호 차례라 토빗기(67)가 요한계시록
+   * 뒤에 나왔다. 책 고르기·다음/이전 장이 이 차례를 따른다
+   */
   books() {
-    return [...this.chapterMap.keys()].sort((a, b) => a - b);
+    return orderBooks(this.chapterMap.keys(), (this.meta?.books || []).map((b) => b.n));
   }
 
   /** 책의 장 번호들(오름차순). 책이 없으면 빈 목록 */
@@ -275,6 +279,15 @@ export class LlaLayer {
     if (!this.hasVerseMap) return null;
     return decode(await readEntry(this.buf, this.entries.get(VERSE_MAP_ENTRY)));
   }
+}
+
+/** have(가진 책)를 order(데이터의 책 차례)대로, order에 없는 책은 그 뒤에 번호 차례로(앱 LlaLayer.orderBooks) */
+export function orderBooks(have, order) {
+  const set = new Set(have);
+  const out = [...new Set(order.filter((n) => set.has(n)))];
+  const seen = new Set(out);
+  for (const n of [...set].sort((a, b) => a - b)) if (!seen.has(n)) out.push(n);
+  return out;
 }
 
 /**

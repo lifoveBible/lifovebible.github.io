@@ -6,6 +6,9 @@
 // 맞는 역본이 없거나, 확인값이 다르거나(서버 역본 파일이 고쳐짐), 위치가 본문을 넘으면 기본 문구 그대로.
 // 한 문단의 둘째 이후 표제어와 문단 첫머리 풀이 문장 뒤의 첫 표제어는 문단 칸이 `3@57-64`(문단 안 코드 포인트 위치)인
 // 줄로 온다. 어디가 표제어인지는 변환기가 정하고 여기서는 규칙을 모른다.
+// 앱 8.0.0부터(2026-12-15): 절을 통째로 실은 문단(칼빈의 `2. 이는 내가 …`)은 `3v86`(절 번호 뒤 글자 수) 줄로 와서 절 번호 뒤
+// 전체를 바꾸고, 풀이 문장 안 따옴표 인용은 `3q57-64`(문단 안 위치) 줄로 와서 바로 앞뒤가 따옴표일 때만 바꾼다.
+// 옛 웹은 이 줄을 숫자로 읽지 못해 건너뛰었다(깨지지는 않지만 앱과 결과가 달랐다).
 // 글자 위치는 유니코드 코드 포인트로 센다(JS 문자열은 UTF-16이라 바꿔 셈한다).
 
 import { paragraphBounds, HEADWORD_MAX } from './commentary.js';
@@ -51,18 +54,51 @@ export function cell(s) {
   return { code: key(p[0]), verse, crc: p[2].toLowerCase(), spans };
 }
 
-/** 문단 칸 "3" 또는 "3@57-64" → {para, start, end, cells}(첫 표제어는 start = end = -1). 꼴이 틀리면 null */
+/** 따옴표 안 인용의 여닫는 따옴표(같은 자리의 짝은 가리지 않는다: 앞이 여는 것, 뒤가 닫는 것이면 된다) */
+const OPEN_QUOTES = '"“‘\'';
+const CLOSE_QUOTES = '"”’\'';
+/** 인용 끝과 닫는 따옴표 사이에 올 수 있는 문장 부호(인용이 "…좋았더라."처럼 마침표를 안에 두는 꼴) */
+const QUOTE_TAIL = '.,;:!?…';
+
+/** para[s, e)(UTF-16 위치)가 따옴표 안 글인가: 바로 앞이 여는 따옴표, 뒤는 문장 부호 몇 개 다음 닫는 따옴표 */
+export function quoted(para, s, e) {
+  if (s <= 0 || e > para.length || s >= e || !OPEN_QUOTES.includes(para[s - 1])) return false;
+  let j = e;
+  while (j < para.length && QUOTE_TAIL.includes(para[j])) j++;
+  return j < para.length && CLOSE_QUOTES.includes(para[j]);
+}
+
+/** "3-9" → [3, 9](0 < a < b). 꼴이 틀리면 null */
+function range(s) {
+  const ab = s.split('-');
+  if (ab.length !== 2) return null;
+  const a = toInt(ab[0]), b = toInt(ab[1]);
+  return a > 0 && b > a ? [a, b] : null;
+}
+
+/**
+ * 문단 칸 → {para, start, end, body, quote, cells}. "3"은 첫 표제어(start = end = -1), "3@57-64"는 둘째 이후 표제어,
+ * "3v86"은 절 본문 문단(body = 절 번호 뒤 글자 수), "3q57-64"는 따옴표 안 인용(quote). 꼴이 틀리면 null
+ */
 export function row(place, cells) {
+  const base = { start: -1, end: -1, body: -1, quote: false, cells };
+  const q = place.indexOf('q');
+  if (q >= 0) {
+    const para = toInt(place.slice(0, q)), r = range(place.slice(q + 1));
+    return para >= 1 && r ? { ...base, para, start: r[0], end: r[1], quote: true } : null;
+  }
+  const v = place.indexOf('v');
+  if (v >= 0) {
+    const para = toInt(place.slice(0, v)), body = toInt(place.slice(v + 1));
+    return para >= 1 && body > 0 ? { ...base, para, body } : null;
+  }
   const at = place.indexOf('@');
   if (at < 0) {
     const para = toInt(place);
-    return para >= 1 ? { para, start: -1, end: -1, cells } : null;
+    return para >= 1 ? { ...base, para } : null;
   }
-  const para = toInt(place.slice(0, at));
-  const ab = place.slice(at + 1).split('-');
-  if (ab.length !== 2) return null;
-  const a = toInt(ab[0]), b = toInt(ab[1]);
-  return para >= 1 && a > 0 && b > a ? { para, start: a, end: b, cells } : null;
+  const para = toInt(place.slice(0, at)), r = range(place.slice(at + 1));
+  return para >= 1 && r ? { ...base, para, start: r[0], end: r[1] } : null;
 }
 
 /** .lfq 글 → Map(절 → 줄들, 파일 차례). 꼴이 맞지 않는 줄·칸은 건너뛴다. 없거나 비면 빈 표 */
@@ -150,6 +186,22 @@ export async function apply(verseLine, rows, reading, verses) {
     if (r.para > bounds.length) continue;
     const [b0, b1] = bounds[r.para - 1];
     const para = verseLine.slice(b0, b1);
+    if (r.quote) {
+      // 따옴표 안 인용: 앞뒤가 따옴표일 때만. 주석 글이 고쳐져 자리가 어긋나면 풀이 글을 덮지 않는다
+      const s = indexOfCodePoint(para, r.start), e = indexOfCodePoint(para, r.end);
+      if (s < 0 || e < 0 || !quoted(para, s, e)) continue;
+      const word = await pick(r.cells, reading, verses);
+      if (word != null) places.push({ s: b0 + s, e: b0 + e, word });
+      continue;
+    }
+    if (r.body >= 0) {
+      // 절 본문 문단: 절 번호 뒤 전체. 절 번호가 없거나 글자 수가 다르면 주석 글이 고쳐진 것이라 건너뛴다
+      const s = leadLength(para);
+      if (s === 0 || [...para.slice(s)].length !== r.body) continue;
+      const word = await pick(r.cells, reading, verses);
+      if (word != null) places.push({ s: b0 + s, e: b1, word });
+      continue;
+    }
     const i = para.indexOf(' - ');
     if (i <= 0 || i > HEADWORD_MAX) continue;
     let s, e;
