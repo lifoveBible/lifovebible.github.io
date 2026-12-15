@@ -45,6 +45,8 @@ const STRINGS = {
     cmtOriginal: '원문', // text_commentary_original_tab
     ilDownload: '원문·분해 항목 받기', // text_interlinear_download
     ilCommons: '공통 (사전)', // text_interlinear_commons
+    ilSecInterlinear: '원문분해', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: '기타(연구용)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `받기 (${n})`, // text_interlinear_get
     ilInstalled: '설치됨', // text_interlinear_installed
     ilDeleteConfirm: (name) => `기기에서 “${name}”을(를) 삭제할까요?`, // text_interlinear_delete_confirm
@@ -485,6 +487,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Get texts & breakdown items', // text_interlinear_download
     ilCommons: 'Common (dictionaries)', // text_interlinear_commons
+    ilSecInterlinear: 'Interlinear', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: 'Other (research)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `Download (${n})`, // text_interlinear_get
     ilInstalled: 'Installed', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Delete “${name}” from this device?`, // text_interlinear_delete_confirm
@@ -924,6 +928,8 @@ ${names}`,
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '原文と分解項目を取得', // text_interlinear_download
     ilCommons: '共通（辞書）', // text_interlinear_commons
+    ilSecInterlinear: '原語分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: 'その他(研究用)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
     ilInstalled: 'インストール済み', // text_interlinear_installed
     ilDeleteConfirm: (name) => `この端末から「${name}」を削除しますか？`, // text_interlinear_delete_confirm
@@ -1365,6 +1371,8 @@ ${names}`,
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下載原文與分解項目', // text_interlinear_download
     ilCommons: '共通（字典）', // text_interlinear_commons
+    ilSecInterlinear: '原文分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: '其他（研究用）', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `下載（${n}）`, // text_interlinear_get
     ilInstalled: '已安裝', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要從此裝置刪除「${name}」嗎？`, // text_interlinear_delete_confirm
@@ -1806,6 +1814,8 @@ ${names}`,
     cmtOriginal: '原文', // text_commentary_original_tab
     ilDownload: '下载原文与分解项目', // text_interlinear_download
     ilCommons: '共通（字典）', // text_interlinear_commons
+    ilSecInterlinear: '原文分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: '其他（研究用）', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `下载（${n}）`, // text_interlinear_get
     ilInstalled: '已安装', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要从此设备删除“${name}”吗？`, // text_interlinear_delete_confirm
@@ -2246,6 +2256,8 @@ ${names}`,
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Descargar textos y elementos de análisis', // text_interlinear_download
     ilCommons: 'Común (diccionarios)', // text_interlinear_commons
+    ilSecInterlinear: 'Interlineal', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: 'Otros (investigación)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `¿Eliminar “${name}” de este dispositivo?`, // text_interlinear_delete_confirm
@@ -2686,6 +2698,8 @@ ${names}`,
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Baixar textos e itens de análise', // text_interlinear_download
     ilCommons: 'Comum (dicionários)', // text_interlinear_commons
+    ilSecInterlinear: 'Interlinear', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: 'Outros (pesquisa)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Excluir “${name}” deste dispositivo?`, // text_interlinear_delete_confirm
@@ -3127,6 +3141,8 @@ ${names}`,
     cmtOriginal: 'Original', // text_commentary_original_tab
     ilDownload: 'Télécharger textes et éléments d’analyse', // text_interlinear_download
     ilCommons: 'Commun (dictionnaires)', // text_interlinear_commons
+    ilSecInterlinear: 'Interlinéaire', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
+    ilSecOther: 'Autres (recherche)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
     ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
     ilInstalled: 'Installé', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Supprimer « ${name} » de cet appareil ?`, // text_interlinear_delete_confirm

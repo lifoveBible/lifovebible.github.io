@@ -13,7 +13,7 @@ import {
 } from './llaLayer.js';
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter } from './llaMap.js';
 import {
-  parseCatalog, LIST_URL, entryName, groups, commons, state, selectable, toDownload, sortMetas, layersFor, textMetas,
+  parseCatalog, LIST_URL, entryName, groups, commons, isOther, state, selectable, toDownload, sortMetas, layersFor, textMetas,
   deletionSet, parseOrder, applyOrder, mergeOrder, moveItem, INSTALLED, UPDATE,
 } from './llaCatalog.js';
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
@@ -1214,16 +1214,27 @@ export function createInterlinear(ctx) {
       if (isLayer) line.classList.add('il-layer');
       return line;
     };
-    for (const g of groups(dl.all)) {
+    const group = (g) => {
       const name = g.text ? entryName(g.text, tag) : g.baseId;
       parts.push(header(name));
       if (g.text) parts.push(row(g.text, name, false));
       for (const l of g.layers) parts.push(row(l, entryName(l, tag), true));
-    }
+    };
+    // 앱 8.0.0 데이터 관리의 탭처럼 원문분해와 기타(연구용)로 묶는다(2026-12-15 JC: 탭 대신 큰 제목 둘, 기타는 맨 아래).
+    // 외경·DRC가 원문 사이에 같은 모양으로 섞여 연구용임이 전해지지 않았다. 기타 본문이 없으면 묶음 제목을 두지 않는다
+    const all = groups(dl.all);
+    const others = all.filter((g) => isOther(g.text));
+    const section = (text) => parts.push(el('h2', 'il-dl-section', text));
+    if (others.length) section(S.ilSecInterlinear);
+    all.filter((g) => !isOther(g.text)).forEach(group);
     const cs = commons(dl.all);
     if (cs.length) {
       parts.push(header(S.ilCommons));
       for (const d of cs) parts.push(row(d, entryName(d, tag), false));
+    }
+    if (others.length) {
+      section(S.ilSecOther);
+      others.forEach(group);
     }
     $('ilDlList').replaceChildren(...parts);
     const n = toDownload(dl.all, [...dl.selected], have).length;

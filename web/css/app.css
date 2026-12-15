@@ -1037,6 +1037,9 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 .il-row.il-layer { padding-left: 1.2em; }
 .il-sub-note { font-size: 0.78rem; color: var(--muted); }
 .il-dl-head { margin: 0.9em 0 0.2em; font-size: 0.95rem; }
+/* 받기 창의 큰 묶음(원문분해 · 기타(연구용), 앱 8.0.0 데이터 관리 탭 대신). 본문 제목(.il-dl-head)보다 크게, 위에 줄 */
+.il-dl-section { margin: 1.4em 0 0; padding-top: 0.6em; border-top: 1px solid var(--line); font-size: 1.1rem; }
+.il-dl-section:first-child { margin-top: 0.3em; padding-top: 0; border-top: 0; }
 /* 데이터 업데이트 안내 창의 줄(누르면 받기 창). 앱처럼 밑줄 글 + › */
 .news-rows { display: flex; flex-direction: column; padding: 4px 0; }
 .news-row { min-height: 44px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit;

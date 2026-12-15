@@ -98,6 +98,13 @@ export function groups(all) {
   return [...map.values()];
 }
 
+/**
+ * 받기 창의 '기타(연구용)' 묶음에 둘 본문인가(앱 8.0.0 LlaCatalog.Entry.isOther, 데이터 관리 '기타(연구용)' 탭): 종류가 있고
+ * 원문분해·성경이 아닌 본문(misc 번호가 다른 본문, apocrypha 외경 …). 그 본문에 얹는 층도 본문을 따른다.
+ * 앱은 bible을 성경 탭에 두지만 웹 받기 창에는 성경이 없어서 원문분해 묶음에 둔다(아직 서버에 그런 본문은 없음)
+ */
+export const isOther = (e) => !!e && e.type === 'text' && !!e.kind && e.kind !== 'interlinear' && e.kind !== 'bible';
+
 /** 공통(사전) 파일들 */
 export const commons = (all) => all.filter((e) => e.type === 'dict');
 export const findById = (all, id) => all.find((e) => e.id === id) || null;
