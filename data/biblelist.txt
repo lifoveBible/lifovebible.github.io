@@ -1,4 +1,4 @@
-94
+95
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2084049
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2017813
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2331511
@@ -35,6 +35,7 @@ engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1830069
 enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1848969
 engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,693379
 engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1880088
+engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (Catholic),en,,1863932
 barnesnt,https://lifove-dl.lifovebible.workers.dev/data/barnesnt.lfa,Barnes' Notes (NT),en,commentary,5948559
 clarke,https://lifove-dl.lifovebible.workers.dev/data/clarke.lfa,Clarke's Commentary,en,commentary,9274346
 calvin,https://lifove-dl.lifovebible.workers.dev/data/calvin.lfa,Calvin's Commentaries,en,commentary,16941210
@@ -104,6 +105,6 @@ luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baib
 
 korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2135581
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv,,1882606
-korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2201955
 tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil,,2008073
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary,6063218
+korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2201955
