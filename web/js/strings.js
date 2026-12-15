@@ -23,7 +23,7 @@ const STRINGS = {
     cmtPref: '주석', // text_pref_commentary
     cmtPrefNone: '선택한 주석 없음', // text_pref_commentary_none
     cmtPrefDialog: '팝업에 보일 주석 (위에 있는 것부터)', // text_pref_commentary_dialog
-    groupCmt: '주석·원문분해 설정', // text_title_pref_commentary
+    groupCmt: '주석·원문분해 팝업 설정', // text_title_pref_commentary
     popupBg: '주석·원문분해·사전 팝업 배경', // text_pref_popup_bg
     popupBgSame: '본문과 같게', // text_popup_bg_same
     popupBgSlight: '살짝 다르게', // text_popup_bg_slight
@@ -465,7 +465,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     cmtPref: 'Commentaries', // text_pref_commentary
     cmtPrefNone: 'None selected', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaries in the popup (top one first)', // text_pref_commentary_dialog
-    groupCmt: 'Commentary and interlinear settings', // text_title_pref_commentary
+    groupCmt: 'Commentary and interlinear popup settings', // text_title_pref_commentary
     popupBg: 'Commentary, interlinear and dictionary popup background', // text_pref_popup_bg
     popupBgSame: 'Same as the reading view', // text_popup_bg_same
     popupBgSlight: 'Slightly different', // text_popup_bg_slight
@@ -906,7 +906,7 @@ ${names}`,
     cmtPref: '注解', // text_pref_commentary
     cmtPrefNone: '選択なし', // text_pref_commentary_none
     cmtPrefDialog: 'ポップアップに表示する注解（上から優先）', // text_pref_commentary_dialog
-    groupCmt: '注解・原語分解の設定', // text_title_pref_commentary
+    groupCmt: '注解・原語分解ポップアップの設定', // text_title_pref_commentary
     popupBg: '注解・原語分解・辞書ポップアップの背景', // text_pref_popup_bg
     popupBgSame: '本文と同じ', // text_popup_bg_same
     popupBgSlight: '少し変える', // text_popup_bg_slight
@@ -1349,7 +1349,7 @@ ${names}`,
     cmtPref: '註釋', // text_pref_commentary
     cmtPrefNone: '未選擇', // text_pref_commentary_none
     cmtPrefDialog: '在彈出視窗顯示的註釋（上方優先）', // text_pref_commentary_dialog
-    groupCmt: '註釋・原文分解設定', // text_title_pref_commentary
+    groupCmt: '註釋・原文分解彈出視窗設定', // text_title_pref_commentary
     popupBg: '註釋・原文分解・字典彈出視窗背景', // text_pref_popup_bg
     popupBgSame: '與本文相同', // text_popup_bg_same
     popupBgSlight: '稍微不同', // text_popup_bg_slight
@@ -1792,7 +1792,7 @@ ${names}`,
     cmtPref: '注释', // text_pref_commentary
     cmtPrefNone: '未选择', // text_pref_commentary_none
     cmtPrefDialog: '在弹出视窗显示的注释（上方优先）', // text_pref_commentary_dialog
-    groupCmt: '注释・原文分解设定', // text_title_pref_commentary
+    groupCmt: '注释・原文分解弹出视窗设定', // text_title_pref_commentary
     popupBg: '注释・原文分解・字典弹出视窗背景', // text_pref_popup_bg
     popupBgSame: '与本文相同', // text_popup_bg_same
     popupBgSlight: '稍微不同', // text_popup_bg_slight
@@ -2234,7 +2234,7 @@ ${names}`,
     cmtPref: 'Comentarios', // text_pref_commentary
     cmtPrefNone: 'Ninguno seleccionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentarios en la ventana (el de arriba primero)', // text_pref_commentary_dialog
-    groupCmt: 'Ajustes de comentarios e interlineal', // text_title_pref_commentary
+    groupCmt: 'Ajustes de ventanas de comentarios e interlineal', // text_title_pref_commentary
     popupBg: 'Fondo de las ventanas de comentario, interlineal y diccionario', // text_pref_popup_bg
     popupBgSame: 'Igual que la lectura', // text_popup_bg_same
     popupBgSlight: 'Ligeramente distinto', // text_popup_bg_slight
@@ -2676,7 +2676,7 @@ ${names}`,
     cmtPref: 'Comentários', // text_pref_commentary
     cmtPrefNone: 'Nenhum selecionado', // text_pref_commentary_none
     cmtPrefDialog: 'Comentários no pop-up (o de cima primeiro)', // text_pref_commentary_dialog
-    groupCmt: 'Configurações de comentários e interlinear', // text_title_pref_commentary
+    groupCmt: 'Configurações dos pop-ups de comentários e interlinear', // text_title_pref_commentary
     popupBg: 'Fundo dos pop-ups de comentário, interlinear e dicionário', // text_pref_popup_bg
     popupBgSame: 'Igual à leitura', // text_popup_bg_same
     popupBgSlight: 'Levemente diferente', // text_popup_bg_slight
@@ -3119,7 +3119,7 @@ ${names}`,
     cmtPref: 'Commentaires', // text_pref_commentary
     cmtPrefNone: 'Aucun sélectionné', // text_pref_commentary_none
     cmtPrefDialog: 'Commentaires dans la fenêtre (celui du haut en premier)', // text_pref_commentary_dialog
-    groupCmt: 'Réglages des commentaires et de l’interlinéaire', // text_title_pref_commentary
+    groupCmt: 'Réglages des fenêtres de commentaire et d’interlinéaire', // text_title_pref_commentary
     popupBg: 'Fond des fenêtres de commentaire, interlinéaire et dictionnaire', // text_pref_popup_bg
     popupBgSame: 'Identique à la lecture', // text_popup_bg_same
     popupBgSlight: 'Légèrement différent', // text_popup_bg_slight
