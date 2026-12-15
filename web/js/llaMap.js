@@ -88,6 +88,14 @@ export function parseVerseMap(text) {
     const tab = line.indexOf('\t');
     if (tab < 0) throw bad(line);
     const [book, oc, v1, v2] = parseLeft(line.slice(0, tab), line);
+    // 오른쪽 '-': KJV에 대응하는 절 없음(앱 lla-format 5d, 2026-12-15). 표에 적힌 절이라 같은 번호로도 걸리지 않고 kjvFor는 빈 목록
+    if (line.slice(tab + 1) === '-') {
+      for (let ov = v1; ov <= v2; ov++) {
+        explicit.add(key(book, oc, ov));
+        if (!forward.has(key(book, oc, ov))) forward.set(key(book, oc, ov), []);
+      }
+      continue;
+    }
     const targets = line.slice(tab + 1).split(' ').map((r) => parseRight(r, line));
     const n = v2 - v1 + 1;
     const pairwise = targets.length === 1 && targets[0][2] > targets[0][1];

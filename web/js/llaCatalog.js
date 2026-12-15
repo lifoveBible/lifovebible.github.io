@@ -37,7 +37,16 @@ export function safeUrl(u, id) {
 function parseLine(line) {
   const c = line.split(',');
   if (c.length < 9) return null;
-  const path = c[0].trim(), id = c[4].trim(), type = c[3].trim();
+  const path = c[0].trim(), id = c[4].trim();
+  // 종류 칸 text.<kind>(2026-12-15, 앱 8.0.0과 같음): 본문 + 종류(apocrypha 외경, bible 번호가 KJV와 다른 성경).
+  // 옛 웹은 모르는 종류라 건너뛰었다. 종류는 본문에만, 영문 소문자·숫자·_만(앱 LlaCatalog와 같은 규칙)
+  let type = c[3].trim(), kind = '';
+  const dot = type.indexOf('.');
+  if (dot >= 0) {
+    kind = type.slice(dot + 1);
+    type = type.slice(0, dot);
+    if (type !== 'text' || !/^[a-z0-9_]+$/.test(kind)) return null;
+  }
   if (!safePath(path) || !id || !TYPES.includes(type)) return null;
   // 받은 파일 이름은 id.lla여야 한다
   if (!path.endsWith('/' + id + '.lla') && path !== id + '.lla') return null;
@@ -53,7 +62,7 @@ function parseLine(line) {
     }
   }
   return {
-    path, size: Number(c[1].trim()), md5, type, id, base: c[5].trim(), baseRev: Number(c[6].trim()),
+    path, size: Number(c[1].trim()), md5, type, kind, id, base: c[5].trim(), baseRev: Number(c[6].trim()),
     lang: c[7].trim(), name: c[8].trim(), needs, names,
     url: safeUrl(c.length > 11 ? c[11].trim() : '', id) || BASE_URL + path,
   };
