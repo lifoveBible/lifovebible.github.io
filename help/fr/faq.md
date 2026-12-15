@@ -19,7 +19,7 @@ Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom e
 ### Comment lire les commentaires ?
 
 **1. Télécharger un commentaire**
-- Application Android (7.8.7 ou plus récente) : Menu (≡) > **Réglages** > **Réglages des commentaires et de l’interlinéaire** > **Données des commentaires** > **Télécharger des commentaires**. Seuls les commentaires y sont listés, ce qui facilite le choix. Vous pouvez toujours les télécharger dans Menu (≡) > Réglages > Gestion des données > Télécharger les Bibles et commentaires.
+- Application Android (8.0.0 ou plus récente) : téléchargez-les dans l’onglet **Commentaires** de Menu (≡) > **Gérer les données** > **Télécharger les données des Bibles et commentaires** (Réglages > Gestion des données y mène aussi). L’onglet ne liste que les commentaires, ce qui facilite le choix, et les mises à jour et suppressions se font sur le même écran.
 - Application web : ☰ > **Télécharger**
 
 **2. Le lire dans la fenêtre des commentaires**
@@ -30,14 +30,15 @@ Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l�
 
 **3. Réglages de la fenêtre des commentaires (application Android 7.8.7 ou plus récente)**
 Ils se modifient dans Menu (≡) > Réglages > **Réglages des commentaires et de l’interlinéaire**.
-- **Données des commentaires** : choisissez les commentaires de la fenêtre et leur ordre, téléchargez uniquement des commentaires avec **Télécharger des commentaires**, ou supprimez ceux que vous avez.
+- **Données des commentaires** : choisissez les commentaires de la fenêtre et leur ordre. Le bouton **Gérer les données (télécharger, mettre à jour, supprimer)** en dessous télécharge, met à jour ou supprime les commentaires.
 - **Hauteur maximale de la fenêtre** : 40, 50, 70 ou 100 % de l’écran de lecture. Avec **Hauteur fixe de la fenêtre** activée, la fenêtre s’ouvre toujours à cette hauteur, quelle que soit la longueur des notes.
 - **Passer au chapitre suivant ou précédent** : quand ◀ ▶ ne trouve plus de notes dans ce chapitre, le texte passe au chapitre précédent ou suivant qui en a.
 - **Garder le verset juste au-dessus de la fenêtre** : quand ◀ ▶ ou un lien vous mène à un autre verset, le texte défile pour placer ce verset juste au-dessus de la fenêtre.
 - **Disposition des fenêtres de commentaire et interlinéaire**, **Fond des fenêtres de commentaire, interlinéaire et dictionnaire** et **Position du dictionnaire interlinéaire** se règlent aussi ici.
 
-**4. Le lire dans la Lecture parallèle**
-Vous pouvez aussi choisir un commentaire comme une version dans **Lecture parallèle** du menu et le lire à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (application Android : Réglages > Réglages de lecture ; application web : ☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni les notes sur le livre ; lisez-les dans la fenêtre des commentaires.
+**4. Le lire à côté de la Bible**
+- Application Android (8.0.0 ou plus récente) : choisissez un commentaire dans **Bibles et commentaires parallèles** du menu de la Vue unifiée, et ses notes s’affichent dans un cadre sous la ligne de la Bible à chaque verset commenté. Le premier cadre de chaque chapitre montre le nom du commentaire, le premier verset de chaque chapitre a un bouton **Introduction du chapitre** et le chapitre 1 un bouton **Notes sur le livre**. Touchez une référence biblique soulignée dans le cadre pour voir ce verset dans une petite fenêtre. Dans l’ancien écran de lecture, choisissez le commentaire comme une version dans **Lecture parallèle** du menu (l’introduction du chapitre et les notes sur le livre n’y sont pas affichées).
+- Application web : choisissez un commentaire comme une version dans **Lecture parallèle** du menu et lisez-le à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni les notes sur le livre ; lisez-les dans la fenêtre des commentaires.
 
 ### Quels commentaires puis-je utiliser ? Pourquoi ne couvrent-ils pas les mêmes livres ?
 
@@ -73,6 +74,6 @@ Si vous êtes titulaire des droits d’une version ou d’un commentaire, envoye
 Oui. Depuis la version 7.8.5 de l’application Android, vous pouvez les modifier dans Menu (≡) > **Réglages** > **Réglages du menu**.
 
 - **Menu contextuel** : le menu qui s’affiche quand vous appuyez longuement sur un verset
-- **Menu principal** : le menu ⋮ en haut à droite des écrans de lecture et d’accueil
+- **Menu principal** : le menu ≡ des écrans de lecture et d’accueil
 
-Cochez seulement les éléments que vous utilisez souvent, et faites glisser les poignées pour changer leur ordre. Pour revenir à la configuration d’origine, touchez **Par défaut**. Les éléments indispensables, comme Désélectionner le(s) verset(s), Aide, Réglages et Télécharger, ne peuvent pas être masqués.
+Cochez seulement les éléments que vous utilisez souvent, et faites glisser les poignées pour changer leur ordre. Pour revenir à la configuration d’origine, touchez **Par défaut**. Les éléments indispensables, comme Désélectionner le(s) verset(s), Aide, Réglages et Gérer les données, ne peuvent pas être masqués.

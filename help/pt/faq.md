@@ -19,7 +19,7 @@ A partir da versão 7.5.2, o ícone do aplicativo é um livro com marcador. O no
 ### Como vejo os comentários?
 
 **1. Baixar um comentário**
-- App Android (7.8.7 ou posterior): Menu (≡) > **Configurações** > **Configurações de comentários e interlinear** > **Dados de comentários** > **Baixar comentários**. Mostra só comentários, então é fácil escolher. Também é possível baixá-los, como antes, em Menu (≡) > Configurações > Gerenciamento de dados > Baixar Bíblias e comentários.
+- App Android (8.0.0 ou posterior): baixe-os na aba **Comentários** de Menu (≡) > **Gerenciar dados** > **Baixar dados de Bíblias e comentários** (Configurações > Gerenciamento de dados também leva lá). A aba mostra só comentários, então é fácil escolher, e atualizar e apagar também se faz na mesma tela.
 - Web app: ☰ > **Baixar**
 
 **2. Ver na janela de comentários**
@@ -30,14 +30,15 @@ As notas desse versículo abrem numa janela na parte de baixo da tela, e a intro
 
 **3. Configurações da janela de comentários (app Android 7.8.7 ou posterior)**
 Mude-as em Menu (≡) > Configurações > **Configurações de comentários e interlinear**.
-- **Dados de comentários**: escolha os comentários da janela e a ordem deles, baixe só comentários com **Baixar comentários** ou apague os que você tem.
+- **Dados de comentários**: escolha os comentários da janela e a ordem deles. O botão **Gerenciar dados (baixar, atualizar, excluir)** abaixo baixa, atualiza ou apaga comentários.
 - **Altura máxima da janela**: 40, 50, 70 ou 100% da tela de leitura. Com **Altura fixa da janela** ativada, a janela abre sempre nessa altura, qualquer que seja o tamanho das notas.
 - **Continuar no capítulo seguinte ou anterior**: quando ◀ ▶ não encontra mais notas neste capítulo, o texto passa ao capítulo anterior ou seguinte que tenha notas.
 - **Manter o versículo logo acima da janela**: ao ir para outro versículo com ◀ ▶ ou um link, o texto rola para que esse versículo fique logo acima da janela.
 - **Disposição dos pop-ups de comentário e interlinear**, **Fundo dos pop-ups de comentário, interlinear e dicionário** e **Posição do dicionário interlinear** também são definidos aqui.
 
-**4. Ver em Comparar traduções**
-Você também pode escolher um comentário como se fosse uma tradução em **Comparar traduções** no menu e lê-lo ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (app Android: Configurações > Configurações do leitor; web app: ☰ > Configurações do leitor). Comparar traduções mostra só as notas de cada versículo, não a introdução do capítulo nem as notas do livro; para vê-las, use a janela de comentários.
+**4. Ler ao lado da Bíblia**
+- App Android (8.0.0 ou posterior): escolha um comentário em **Bíblias e comentários paralelos** no menu da Visão unificada, e as notas aparecem numa caixa abaixo da linha da Bíblia em cada versículo comentado. A primeira caixa de cada capítulo mostra o nome do comentário, o primeiro versículo de cada capítulo tem o botão **Introdução do capítulo** e o capítulo 1 o botão **Notas do livro**. Toque numa referência bíblica sublinhada na caixa para ver o versículo numa janela pequena. Na tela de leitura antiga, escolha o comentário como se fosse uma tradução em **Comparar traduções** no menu (a introdução do capítulo e as notas do livro não aparecem ali).
+- Web app: escolha um comentário como se fosse uma tradução em **Comparar traduções** no menu e leia-o ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (☰ > Configurações do leitor). Comparar traduções mostra só as notas de cada versículo, não a introdução do capítulo nem as notas do livro; para vê-las, use a janela de comentários.
 
 ### Quais comentários posso usar? Por que cada um cobre livros diferentes?
 
@@ -73,6 +74,6 @@ Se você é titular dos direitos de uma tradução ou de um comentário, envie-n
 Sim. A partir da versão 7.8.5 do app Android, você pode mudá-los em Menu (≡) > **Configurações** > **Configurações do menu**.
 
 - **Menu pop-up**: o menu que aparece ao tocar e segurar um versículo
-- **Menu principal**: o menu ⋮ no canto superior direito das telas de leitura e inicial
+- **Menu principal**: o menu ≡ das telas de leitura e inicial
 
-Marque só os itens que você usa com frequência e arraste as alças para mudar a ordem. Para voltar à configuração original, toque em **Padrão**. Itens indispensáveis, como Desmarcar versículo(s) selecionado(s), Ajuda, Configurações e Baixar, não podem ser ocultados.
+Marque só os itens que você usa com frequência e arraste as alças para mudar a ordem. Para voltar à configuração original, toque em **Padrão**. Itens indispensáveis, como Desmarcar versículo(s) selecionado(s), Ajuda, Configurações e Gerenciar dados, não podem ser ocultados.

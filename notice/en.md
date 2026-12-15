@@ -10,7 +10,7 @@
 
 ## Commentaries and cross-references
 
-You can download the following commentaries and cross-references from Menu (≡) > Settings > Data Management > Download Bibles and Commentaries. From 7.8.5, long-press a verse and choose Commentary to read its notes in a popup at the bottom of the screen.
+You can download the following commentaries and cross-references from Menu (≡) > Manage data > Download Bible & Commentary Data. From 7.8.5, long-press a verse and choose Commentary to read its notes in a popup at the bottom of the screen. From 8.0.0, pick a commentary in 'Parallel Bibles & commentaries' in the Unified view to read its notes in a box under the Bible line on each verse it covers.
 
 - English: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Jamieson-Fausset-Brown Commentary, John Gill’s Exposition of the Bible, John Wesley’s Notes on the Bible, Family Bible Notes (NT), Burkitt’s Expository Notes (NT), Lightfoot: Gospels from the Talmud, Luther’s Commentary (selections), Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
 - Korean: 매튜 헨리 요약 주석 (Matthew Henry), 제네바 성경 난외주 (Geneva Bible Notes, 1599), 카테나 아우레아 교부 주석 (Catena Aurea, Gospels), 칼빈 주석 (Calvin's Commentaries), 애덤 클라크 주석 (Clarke's Commentary), 반스 신약 주석 (Barnes' Notes, NT), 존 웨슬리 주석 (John Wesley's Notes), 가정 성경 주석 (Family Bible Notes, NT), 관주(KJV근본역)

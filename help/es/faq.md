@@ -19,7 +19,7 @@ Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue sien
 ### ¿Cómo puedo ver los comentarios?
 
 **1. Descargar un comentario**
-- App de Android (7.8.7 o posterior): Menú (≡) > **Ajustes** > **Ajustes de comentarios e interlineal** > **Datos de comentarios** > **Descargar comentarios**. Solo muestra comentarios, así que es fácil elegir. También puede descargarlos, como antes, en Menú (≡) > Ajustes > Gestión de datos > Descargar Biblias y comentarios.
+- App de Android (8.0.0 o posterior): descárguelos en la pestaña **Comentarios** de Menú (≡) > **Administrar datos** > **Descargar datos de Biblias y comentarios** (también se llega desde Ajustes > Gestión de datos). La pestaña solo muestra comentarios, así que es fácil elegir, y las actualizaciones y el borrado se hacen en la misma pantalla.
 - Web app: ☰ > **Descargar**
 
 **2. Verlo en la ventana de comentarios**
@@ -30,14 +30,15 @@ Las notas de ese versículo se abren en una ventana en la parte inferior de la p
 
 **3. Ajustes de la ventana de comentarios (app de Android 7.8.7 o posterior)**
 Se cambian en Menú (≡) > Ajustes > **Ajustes de comentarios e interlineal**.
-- **Datos de comentarios**: elija los comentarios de la ventana y su orden, descargue solo comentarios con **Descargar comentarios** o borre los que tenga.
+- **Datos de comentarios**: elija los comentarios de la ventana y su orden. El botón **Administrar datos (descargar, actualizar, eliminar)** de abajo descarga, actualiza o borra comentarios.
 - **Altura máxima de la ventana**: 40, 50, 70 o 100 % de la pantalla de lectura. Con **Altura fija de la ventana** activada, la ventana se abre siempre a esa altura, sea cual sea la extensión de las notas.
 - **Pasar al capítulo siguiente o anterior**: si con ◀ ▶ no quedan más notas en este capítulo, el texto pasa al capítulo anterior o siguiente que tenga notas.
 - **Mantener el versículo justo encima de la ventana**: al ir a otro versículo con ◀ ▶ o un enlace, el texto se desplaza para que ese versículo quede justo encima de la ventana.
 - Aquí también se ajustan **Disposición de las ventanas de comentario e interlineal**, **Fondo de las ventanas de comentario, interlineal y diccionario** y **Posición del diccionario interlineal**.
 
-**4. Verlo en Comparar versiones**
-También puede elegir un comentario como si fuera una versión en **Comparar versiones** del menú y leerlo junto al texto, sin ventana. Los comentarios son largos, así que recomendamos activar **Comparar en una columna** (app de Android: Ajustes > Ajustes del lector; web app: ☰ > Ajustes del lector). Comparar versiones solo muestra las notas de cada versículo, no la introducción del capítulo ni las notas del libro; para verlas, use la ventana de comentarios.
+**4. Leerlo junto a la Biblia**
+- App de Android (8.0.0 o posterior): elija un comentario en **Biblias y comentarios paralelos** del menú de la Vista unificada, y sus notas aparecen en un cuadro bajo la línea de la Biblia en cada versículo comentado. El primer cuadro de cada capítulo muestra el nombre del comentario, el primer versículo de cada capítulo tiene el botón **Introducción del capítulo** y el capítulo 1 el botón **Notas del libro**. Toque una referencia bíblica subrayada en el cuadro para ver ese versículo en una ventana pequeña. En la pantalla de lectura anterior, elija el comentario como si fuera una versión en **Comparar versiones** del menú (ahí no aparecen la introducción del capítulo ni las notas del libro).
+- Web app: elija un comentario como si fuera una versión en **Comparar versiones** del menú y léalo junto al texto, sin ventana. Los comentarios son largos, así que recomendamos activar **Comparar en una columna** (☰ > Ajustes del lector). Comparar versiones solo muestra las notas de cada versículo, no la introducción del capítulo ni las notas del libro; para verlas, use la ventana de comentarios.
 
 ### ¿Qué comentarios puedo usar? ¿Por qué cada uno cubre libros distintos?
 
@@ -73,6 +74,6 @@ Si es titular de los derechos de una versión o un comentario, envíenos por cor
 Sí. Desde la versión 7.8.5 de la app de Android, puede cambiarlos en Menú (≡) > **Ajustes** > **Ajustes del menú**.
 
 - **Menú emergente**: el menú que aparece al mantener pulsado un versículo
-- **Menú principal**: el menú ⋮ de arriba a la derecha en las pantallas de lectura e inicio
+- **Menú principal**: el menú ≡ de las pantallas de lectura e inicio
 
-Marque solo los elementos que usa a menudo y arrastre las asas para cambiar su orden. Para volver a la configuración original, toque **Predeterminado**. Los elementos imprescindibles, como Deseleccionar versículo(s), Ayuda, Ajustes y Descargar, no se pueden ocultar.
+Marque solo los elementos que usa a menudo y arrastre las asas para cambiar su orden. Para volver a la configuración original, toque **Predeterminado**. Los elementos imprescindibles, como Deseleccionar versículo(s), Ayuda, Ajustes y Administrar datos, no se pueden ocultar.

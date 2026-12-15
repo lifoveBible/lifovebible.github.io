@@ -19,7 +19,7 @@ Starting with 7.5.2, the app icon is a book with a bookmark. The name is still L
 ### How do I read the commentaries?
 
 **1. Download a commentary**
-- Android app (7.8.7 or later): Menu (≡) > **Settings** > **Commentary and interlinear settings** > **Commentary data** > **Download commentaries**. It lists only commentaries, so they are easy to pick. You can still download them from Menu (≡) > Settings > Data Management > Download Bibles and Commentaries.
+- Android app (8.0.0 or later): download them from the **Commentaries** tab of Menu (≡) > **Manage data** > **Download Bible & Commentary Data** (Settings > Data Management also leads there). The tab lists only commentaries, so they are easy to pick, and updates and deletion are done on the same screen.
 - Web app: ☰ > **Download**
 
 **2. Read it in the commentary popup**
@@ -30,14 +30,15 @@ The notes on that verse open in a popup at the bottom of the screen, and the cha
 
 **3. Commentary popup settings (Android app 7.8.7 or later)**
 Change them in Menu (≡) > Settings > **Commentary and interlinear settings**.
-- **Commentary data**: choose which commentaries the popup uses and their order, download commentaries only with **Download commentaries**, or delete ones you have.
+- **Commentary data**: choose which commentaries the popup uses and their order. The **Manage data (download, update, delete)** button below downloads, updates or deletes commentaries.
 - **Popup maximum height**: 40, 50, 70 or 100% of the reading screen. With **Fixed popup height** on, the popup always opens at that height, however long the notes are.
 - **Continue into the next or previous chapter**: when ◀ ▶ finds no more notes in this chapter, the text moves to the previous or next chapter that has notes.
 - **Keep the verse just above the popup**: when ◀ ▶ or a link takes you to another verse, the text scrolls so that verse sits just above the popup.
 - **Commentary and interlinear popup layout**, **Commentary, interlinear and dictionary popup background** and **Interlinear dictionary position** are set here too.
 
-**4. Read it in the Parallel Viewer**
-You can also pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (Android app: Settings > Viewer Settings; web app: ☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book notes, so read those in the commentary popup.
+**4. Read it side by side with the Bible**
+- Android app (8.0.0 or later): pick a commentary in **Parallel Bibles & commentaries** in the Unified view menu, and its notes appear in a box under the Bible line on each verse it covers. The first box of each chapter shows the commentary's name, the first verse of each chapter has a **Chapter intro** button and chapter 1 a **Book notes** button. Tap an underlined Bible reference in the box to see that verse in a small window. In the old reading screen, pick the commentary like a version in **Parallel Viewer** in the menu (the chapter intro and book notes are not shown there).
+- Web app: pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book notes, so read those in the commentary popup.
 
 ### Which commentaries can I use? Why do they cover different books?
 
@@ -73,6 +74,6 @@ If you hold the copyright to a version or commentary, please email us the data a
 Yes. From Android app 7.8.5, you can change them in Menu (≡) > **Settings** > **Menu Setting**.
 
 - **Popup menu**: the menu shown when you long-press a verse
-- **Main menu**: the ⋮ menu at the top right of the reading and start screens
+- **Main menu**: the ≡ menu of the reading and start screens
 
-Check only the items you use often, and drag the handles to change their order. To go back to the original setup, tap **Default**. Items you always need, such as Un-check the selected verse(s), Help, Settings and Download, cannot be hidden.
+Check only the items you use often, and drag the handles to change their order. To go back to the original setup, tap **Default**. Items you always need, such as Un-check the selected verse(s), Help, Settings and Manage data, cannot be hidden.
