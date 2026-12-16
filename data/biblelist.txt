@@ -8,7 +8,7 @@ korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2272908
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2286724
 korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko,,868484
-kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2008970
+kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2008952
 korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,19177311
 kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary,2791158
 korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary,2274342
