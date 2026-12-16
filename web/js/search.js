@@ -43,9 +43,14 @@ export function booksOfRange(value) {
   return Number.isInteger(b) && b >= 0 && b < BOOK_COUNT ? [b] : null;
 }
 
-/** 검색어 다듬기: 앞뒤 공백을 빼고 소문자로(앱 doSearch와 같다) */
+/**
+ * 검색어 다듬기: 뒤 공백만 빼고 소문자로(앱 VerseSearch.normalizeQuery와 같다).
+ * 앞 공백은 남겨 " 하나님"처럼 낱말 첫머리만 찾게 한다(예전에는 앞뒤 모두 지웠다).
+ * 뒤 공백은 키보드 자동 완성이 붙이는 일이 많아 지운다
+ */
 export function normalizeQuery(a, b) {
-  return { a: (a || '').trim().toLowerCase(), b: (b || '').trim().toLowerCase() };
+  const tidy = (s) => (s || '').replace(/\s+$/, '').toLowerCase();
+  return { a: tidy(a), b: tidy(b) };
 }
 
 /**
@@ -84,7 +89,8 @@ export function searchText(text, books, q) {
     if (!line.toLowerCase().includes(q.a)) continue;
     const v = parseLine(line);
     if (!v || !books.has(v.book)) continue;
-    const lower = v.text.toLowerCase();
+    // 본문 앞에 공백 하나를 붙여 본다. 앞 공백 검색어(" 태초")가 절의 첫 낱말에도 맞게(앱도 절 번호 뒤 공백부터 본문으로 본다)
+    const lower = ' ' + v.text.toLowerCase();
     if (!lower.includes(q.a)) continue; // 약어·장절에만 걸린 줄
     if (q.b && !lower.includes(q.b)) continue;
     out.push(v);
@@ -128,8 +134,10 @@ export function readJobs(source, books) {
 export function highlightParts(text, words) {
   // 글자마다 소문자로 바꾸며 원래 위치를 기억한다. 'İ'처럼 소문자가 두 글자가 되는 경우가 있어서
   // text.toLowerCase()의 위치를 그대로 쓰면 어긋난다
-  let lower = '';
-  const at = []; // lower의 각 위치 → text의 위치
+  // 앞에 공백 하나를 붙여 찾는다(앞 공백 검색어가 첫 낱말에도 맞게. searchText와 같다).
+  // 그 공백은 글자가 없으니 text의 0번 자리를 가리켜, 칠하는 범위는 첫 낱말부터가 된다
+  let lower = ' ';
+  const at = [0]; // lower의 각 위치 → text의 위치
   for (let i = 0; i < text.length; i++) {
     const l = text[i].toLowerCase();
     lower += l;
