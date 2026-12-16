@@ -29,7 +29,7 @@ Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom e
 Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et les **Notes sur le livre** s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans **Données des commentaires** (voir le point 3) dans l’application Android, ou dans ☰ > Réglages de lecture > **Commentaires** dans l’application web.
 
 **3. Réglages de la fenêtre des commentaires (application Android 7.8.7 ou plus récente)**
-Ils se modifient dans Menu (≡) > Réglages > **Réglages des commentaires et de l’interlinéaire**.
+Ils se modifient dans Menu (≡) > Réglages > **Réglages des fenêtres de commentaire et d’interlinéaire**.
 - **Données des commentaires** : choisissez les commentaires de la fenêtre et leur ordre. Le bouton **Gérer les données (télécharger, mettre à jour, supprimer)** en dessous télécharge, met à jour ou supprime les commentaires.
 - **Hauteur maximale de la fenêtre** : 40, 50, 70 ou 100 % de l’écran de lecture. Avec **Hauteur fixe de la fenêtre** activée, la fenêtre s’ouvre toujours à cette hauteur, quelle que soit la longueur des notes.
 - **Passer au chapitre suivant ou précédent** : quand ◀ ▶ ne trouve plus de notes dans ce chapitre, le texte passe au chapitre précédent ou suivant qui en a.

@@ -29,7 +29,7 @@ A partir da versão 7.5.2, o ícone do aplicativo é um livro com marcador. O no
 As notas desse versículo abrem numa janela na parte de baixo da tela, e a introdução do capítulo e as **Notas do livro** abrem em abas. Os comentários da janela e a ordem deles são escolhidos em **Dados de comentários** (veja o item 3) no app Android, ou em ☰ > Configurações do leitor > **Comentários** no web app.
 
 **3. Configurações da janela de comentários (app Android 7.8.7 ou posterior)**
-Mude-as em Menu (≡) > Configurações > **Configurações de comentários e interlinear**.
+Mude-as em Menu (≡) > Configurações > **Configurações dos pop-ups de comentários e interlinear**.
 - **Dados de comentários**: escolha os comentários da janela e a ordem deles. O botão **Gerenciar dados (baixar, atualizar, excluir)** abaixo baixa, atualiza ou apaga comentários.
 - **Altura máxima da janela**: 40, 50, 70 ou 100% da tela de leitura. Com **Altura fixa da janela** ativada, a janela abre sempre nessa altura, qualquer que seja o tamanho das notas.
 - **Continuar no capítulo seguinte ou anterior**: quando ◀ ▶ não encontra mais notas neste capítulo, o texto passa ao capítulo anterior ou seguinte que tenha notas.

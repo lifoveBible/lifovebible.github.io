@@ -29,7 +29,7 @@ Starting with 7.5.2, the app icon is a book with a bookmark. The name is still L
 The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and **Book notes** open as tabs. Choose which commentaries the popup uses, and their order, in **Commentary data** (see 3 below) in the Android app, or in ☰ > Viewer Settings > **Commentaries** in the web app.
 
 **3. Commentary popup settings (Android app 7.8.7 or later)**
-Change them in Menu (≡) > Settings > **Commentary and interlinear settings**.
+Change them in Menu (≡) > Settings > **Commentary and interlinear popup settings**.
 - **Commentary data**: choose which commentaries the popup uses and their order. The **Manage data (download, update, delete)** button below downloads, updates or deletes commentaries.
 - **Popup maximum height**: 40, 50, 70 or 100% of the reading screen. With **Fixed popup height** on, the popup always opens at that height, however long the notes are.
 - **Continue into the next or previous chapter**: when ◀ ▶ finds no more notes in this chapter, the text moves to the previous or next chapter that has notes.

@@ -29,7 +29,7 @@ Desde la versión 7.5.2, el icono es un libro con marcador. El nombre sigue sien
 Las notas de ese versículo se abren en una ventana en la parte inferior de la pantalla, y la introducción del capítulo y las **Notas del libro** se abren en pestañas. Los comentarios de la ventana y su orden se eligen en **Datos de comentarios** (vea el punto 3) en la app de Android, o en ☰ > Ajustes del lector > **Comentarios** en la web app.
 
 **3. Ajustes de la ventana de comentarios (app de Android 7.8.7 o posterior)**
-Se cambian en Menú (≡) > Ajustes > **Ajustes de comentarios e interlineal**.
+Se cambian en Menú (≡) > Ajustes > **Ajustes de ventanas de comentarios e interlineal**.
 - **Datos de comentarios**: elija los comentarios de la ventana y su orden. El botón **Administrar datos (descargar, actualizar, eliminar)** de abajo descarga, actualiza o borra comentarios.
 - **Altura máxima de la ventana**: 40, 50, 70 o 100 % de la pantalla de lectura. Con **Altura fija de la ventana** activada, la ventana se abre siempre a esa altura, sea cual sea la extensión de las notas.
 - **Pasar al capítulo siguiente o anterior**: si con ◀ ▶ no quedan más notas en este capítulo, el texto pasa al capítulo anterior o siguiente que tenga notas.
