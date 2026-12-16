@@ -1,12 +1,13 @@
-<!-- 2026-12-15 8.0.0 -->
+<!-- 2026-12-16 8.0.1 -->
 
-## Version 8.0.0 has been released! Please update from the Play Store.
+## Version 8.0.1 has been released! Please update from the Play Store.
 
-- Unified view is now the default reading screen. To keep the old one, turn off the first item in Settings > Viewer Settings
-- 'Single Viewer' is now 'Main Bible', 'Parallel Viewer' is 'Parallel Bibles & commentaries'. Reorder and style each translation (color, bold, italic, size)
-- Parallel Bibles saved per Main Bible. Verse maps align originals numbered differently from the KJV
-- Commentaries and interlinear texts side by side with the Bible
-- New Manage data screen: download, update, delete
+- The Unified view and the old reading screens now share Bible choices
+- New 'Always keep verse selection on' in Settings > Viewer Settings: tap a verse to select it, as on the old screen
+- In 'Main Bible', tapping a Bible only selects it; then choose 'This Bible only' or 'With parallels'. 'Clear all' in 'Parallel Bibles & commentaries'
+- Verse selection ends by itself after Highlight, Send or Copy
+- Even line spacing in the Unified view, and wider line spacing also widens the gaps between translations and verses. 'Verse Spacing' retuned. Thanks to Simon W. for reporting the issue
+- E-ink devices such as ONYX BOOX start on the White theme
 
 ## Commentaries and cross-references
 
