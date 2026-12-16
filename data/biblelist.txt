@@ -1,4 +1,4 @@
-95
+100
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2084045
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2017813
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2331511
@@ -84,6 +84,11 @@ latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate)
 lith,https://lifove-dl.lifovebible.workers.dev/data/lith.lfa,Lithuanian,lt,,1849526
 malagasy,https://lifove-dl.lifovebible.workers.dev/data/malagasy.lfa,Malagasy,mg,,1928170
 persian,https://lifove-dl.lifovebible.workers.dev/data/persian.lfa,Persian(کتاب مقدس),fa,,2175951
+urdoucv,https://lifove-dl.lifovebible.workers.dev/data/urdoucv.lfa,Urdu(OUCV),ur,,2547117
+urdgvu,https://lifove-dl.lifovebible.workers.dev/data/urdgvu.lfa,Urdu(Geo),ur,,2434267
+urdgvr,https://lifove-dl.lifovebible.workers.dev/data/urdgvr.lfa,Urdu(Geo-Roman),ur,,2311940
+urdgvh,https://lifove-dl.lifovebible.workers.dev/data/urdgvh.lfa,Urdu(Geo-Devanagari),ur,,2622084
+urdirv,https://lifove-dl.lifovebible.workers.dev/data/urdirv.lfa,Urdu(IRV-Devanagari),ur,,2442984
 prtaa,https://lifove-dl.lifovebible.workers.dev/data/prtaa.lfa,Portuguese,pt-BR,,1934951
 russyn,https://lifove-dl.lifovebible.workers.dev/data/russyn.lfa,Russian (Synodal),ru,,2238939
 spnrei,https://lifove-dl.lifovebible.workers.dev/data/spnrei.lfa,Spanish (ReinaValera1909),es,,1917675
