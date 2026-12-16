@@ -77,7 +77,7 @@ hindi,https://lifove-dl.lifovebible.workers.dev/data/hindi.lfa,Hindi (पवि�
 icelandic,https://lifove-dl.lifovebible.workers.dev/data/icelandic.lfa,Icelandic (Biblían),is,,2115217
 idntbaru,https://lifove-dl.lifovebible.workers.dev/data/idntbaru.lfa,IndonesiaTer.Baru,id,,2001808
 ilocano,https://lifove-dl.lifovebible.workers.dev/data/ilocano.lfa,Ilocano (ULB),ilo,,2024146
-jpnjct,https://lifove-dl.lifovebible.workers.dev/data/jpnjct.lfa,Japanese (口語訳),ja,,2116956
+jpnjct,https://lifove-dl.lifovebible.workers.dev/data/jpnjct.lfa,Japanese (口語訳),ja,,2116942
 jpnnew,https://lifove-dl.lifovebible.workers.dev/data/jpnnew.lfa,Japanese (新改訳),ja,,2233087
 jpnnit,https://lifove-dl.lifovebible.workers.dev/data/jpnnit.lfa,Japanese (新共同訳),ja,,2143124
 latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate),la,,1684071
