@@ -80,7 +80,7 @@ ilocano,https://lifove-dl.lifovebible.workers.dev/data/ilocano.lfa,Ilocano (ULB)
 jpnjct,https://lifove-dl.lifovebible.workers.dev/data/jpnjct.lfa,Japanese (口語訳),ja,,2116942
 jpnnew,https://lifove-dl.lifovebible.workers.dev/data/jpnnew.lfa,Japanese (新改訳),ja,,2233087
 jpnnit,https://lifove-dl.lifovebible.workers.dev/data/jpnnit.lfa,Japanese (新共同訳),ja,,2143124
-latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate),la,,1683971
+latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate),la,,1683738
 lith,https://lifove-dl.lifovebible.workers.dev/data/lith.lfa,Lithuanian,lt,,1849526
 malagasy,https://lifove-dl.lifovebible.workers.dev/data/malagasy.lfa,Malagasy,mg,,1928170
 persian,https://lifove-dl.lifovebible.workers.dev/data/persian.lfa,Persian(کتاب مقدس),fa,,2175951
