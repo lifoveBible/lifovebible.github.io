@@ -1,13 +1,11 @@
-<!-- 2026-12-16 8.0.2 -->
+<!-- 2026-12-17 8.0.3 -->
 
-## Version 8.0.2 has been released! Please update from the Play Store.
+## Version 8.0.3 has been released! Please update from the Play Store.
 
-- The Unified view and the old reading screens now share Bible choices
-- New 'Always keep verse selection on' in Settings > Viewer Settings: tap a verse to select it, as on the old screen. If you prefer the old screen, turn off "Unified view as the reading screen" in Settings > Viewer Settings
-- In 'Main Bible', tapping a Bible only selects it; then choose 'This Bible only' or 'With parallels'. 'Clear all' in 'Parallel Bibles & commentaries'
-- Even line spacing in the Unified view, and wider line spacing also widens the gaps between translations and verses. 'Verse Spacing' retuned. Thanks to Simon W. for reporting the issue
-- E-ink devices such as ONYX BOOX start on the White theme
-- Fixed the Unified view sometimes crashing or jumping back to verse 1 when you return from another app
+- 'Breakdown items' in the Unified view now lists each original separately, parallel originals included: drag the handle to reorder, and the other Testament starts folded. A button takes you to download any original or items you don't have yet
+- Selected verses now show a background color that suits each theme, and text colors that would be unreadable on it switch to the default color
+- 'Always keep verse selection on' in Settings > Viewer Settings is now on by default, so tapping a verse selects it. Turn it off to select with a long-press as before
+- Long-pressing a parallel Bible line or a note now opens the verse menu too. Long-press a commentary box to select its text and copy it
 
 ## Commentaries and cross-references
 
