@@ -3,9 +3,8 @@
 ## Version 8.0.1 has been released! Please update from the Play Store.
 
 - The Unified view and the old reading screens now share Bible choices
-- New 'Always keep verse selection on' in Settings > Viewer Settings: tap a verse to select it, as on the old screen
+- New 'Always keep verse selection on' in Settings > Viewer Settings: tap a verse to select it, as on the old screen. If you prefer the old screen, turn off "Unified view as the reading screen" in Settings > Viewer Settings
 - In 'Main Bible', tapping a Bible only selects it; then choose 'This Bible only' or 'With parallels'. 'Clear all' in 'Parallel Bibles & commentaries'
-- Verse selection ends by itself after Highlight, Send or Copy
 - Even line spacing in the Unified view, and wider line spacing also widens the gaps between translations and verses. 'Verse Spacing' retuned. Thanks to Simon W. for reporting the issue
 - E-ink devices such as ONYX BOOX start on the White theme
 
