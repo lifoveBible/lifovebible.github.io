@@ -2,6 +2,8 @@
 
 ## Version 8.0.4 has been released! Please update from the Play Store.
 
+[Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
+
 - In the Unified view, long-pressing a line highlights only that line's translation and sends or copies only that verse. With several verses selected, the 'selected verse(s)' items apply to every translation shown. Highlights now show on parallel Bible lines too
 - Bibles whose verse division differs from the KJV show their own verse numbers when read alone
 - The download screen in Manage data shows each language in your language and in its own name, and you can search by language name
