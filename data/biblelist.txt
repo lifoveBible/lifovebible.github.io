@@ -1,4 +1,4 @@
-106
+130
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2084045
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2017813
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2331511
@@ -105,6 +105,30 @@ kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada (ಪ�
 luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baibuli y'Oluganda),lg,,1860040
 swhonen,https://lifove-dl.lifovebible.workers.dev/data/swhonen.lfa,Swahili(Neno),sw,,1897892
 mbs,https://lifove-dl.lifovebible.workers.dev/data/mbs.lfa,Manobo(Sarangani),mbs,,763663
+telugu,https://lifove-dl.lifovebible.workers.dev/data/telugu.lfa,Telugu(IRV),te,,2527200
+marathi,https://lifove-dl.lifovebible.workers.dev/data/marathi.lfa,Marathi(IRV),mr,,2575077
+tamil,https://lifove-dl.lifovebible.workers.dev/data/tamil.lfa,Tamil(IRV),ta,,2512228
+gujarati,https://lifove-dl.lifovebible.workers.dev/data/gujarati.lfa,Gujarati(IRV),gu,,2468971
+malayalam,https://lifove-dl.lifovebible.workers.dev/data/malayalam.lfa,Malayalam(IRV),ml,,2518382
+odia,https://lifove-dl.lifovebible.workers.dev/data/odia.lfa,Odia(IRV),or,,2493626
+punjabi,https://lifove-dl.lifovebible.workers.dev/data/punjabi.lfa,Punjabi(IRV),pa,,2411219
+assamese,https://lifove-dl.lifovebible.workers.dev/data/assamese.lfa,Assamese(IRV),as,,2566077
+chhattisgarhi,https://lifove-dl.lifovebible.workers.dev/data/chhattisgarhi.lfa,Chhattisgarhi,hne,,2435917
+nepali,https://lifove-dl.lifovebible.workers.dev/data/nepali.lfa,Nepali(NCV),ne,,2566382
+uyghur,https://lifove-dl.lifovebible.workers.dev/data/uyghur.lfa,Uyghur,ug,,2622868
+tibetan,https://lifove-dl.lifovebible.workers.dev/data/tibetan.lfa,Tibetan(NTB),bo,,2551542
+hiligaynon,https://lifove-dl.lifovebible.workers.dev/data/hiligaynon.lfa,Hiligaynon,hil,,1969211
+kikuyu,https://lifove-dl.lifovebible.workers.dev/data/kikuyu.lfa,Kikuyu,ki,,2105514
+dholuo,https://lifove-dl.lifovebible.workers.dev/data/dholuo.lfa,Dholuo,luo,,1803180
+oromo,https://lifove-dl.lifovebible.workers.dev/data/oromo.lfa,Oromo,om,,1990722
+somali,https://lifove-dl.lifovebible.workers.dev/data/somali.lfa,Somali,so,,2030882
+hausa,https://lifove-dl.lifovebible.workers.dev/data/hausa.lfa,Hausa,ha,,1849615
+igbo,https://lifove-dl.lifovebible.workers.dev/data/igbo.lfa,Igbo,ig,,2105970
+yoruba,https://lifove-dl.lifovebible.workers.dev/data/yoruba.lfa,Yoruba,yo,,2170642
+twi,https://lifove-dl.lifovebible.workers.dev/data/twi.lfa,Twi(Asante),ak,,1835103
+ewe,https://lifove-dl.lifovebible.workers.dev/data/ewe.lfa,Ewe,ee,,1980410
+tokpisin,https://lifove-dl.lifovebible.workers.dev/data/tokpisin.lfa,TokPisin,tpi,,2027774
+ukrainian,https://lifove-dl.lifovebible.workers.dev/data/ukrainian.lfa,Ukrainian(UFB),uk,,2328400
 
 
 
