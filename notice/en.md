@@ -1,11 +1,13 @@
-<!-- 2026-12-17 8.0.3 -->
+<!-- 2026-12-17 8.0.4 -->
 
-## Version 8.0.3 has been released! Please update from the Play Store.
+## Version 8.0.4 has been released! Please update from the Play Store.
 
-- 'Breakdown items' in the Unified view now lists each original separately, parallel originals included: drag the handle to reorder, and the other Testament starts folded. A button takes you to download any original or items you don't have yet
-- Selected verses now show a background color that suits each theme, and text colors that would be unreadable on it switch to the default color
-- 'Always keep verse selection on' in Settings > Viewer Settings is now on by default, so tapping a verse selects it. Turn it off to select with a long-press as before
-- Long-pressing a parallel Bible line or a note now opens the verse menu too. Long-press a commentary box to select its text and copy it
+- In the Unified view, long-pressing a line highlights only that line's translation and sends or copies only that verse. With several verses selected, the 'selected verse(s)' items apply to every translation shown. Highlights now show on parallel Bible lines too
+- Bibles whose verse division differs from the KJV show their own verse numbers when read alone
+- The download screen in Manage data shows each language in your language and in its own name, and you can search by language name
+- Bibles with only some books show the missing books dimmed. The book name options in Settings have a new 'Bible's own names' choice
+- Arabic-script Bibles such as Urdu and Uyghur read right to left in the Unified view
+- Very small Bible files can now be downloaded, and deleting the Bible you are reading no longer switches to the original text
 
 ## Commentaries and cross-references
 
