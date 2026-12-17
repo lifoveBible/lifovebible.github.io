@@ -53,6 +53,12 @@ Changes made for Lifove Bible: converted to the Lifove Bible format (one verse p
 
 This adapted text is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 
+### Bibles in other languages from eBible.org
+
+Many of the Bibles in other languages that you can download from Menu (≡) > Manage data were obtained from eBible.org (https://ebible.org ) and converted to the Lifove Bible format. Copyright remains with each translation's owner; they are distributed free of charge and non-commercially under the license of each (CC BY-SA 4.0, CC BY-NC-ND 4.0 and others). Changes: footnotes and section headings removed; chapters and verses aligned to KJV numbering; the remaining verses of combined verses point to the first verse. The original owners do not necessarily endorse these changes.
+
+The title, copyright holder, license and source of each Bible are listed on the [Bible licenses](https://lifovebible.github.io/licenses.html) page.
+
 ### Interlinear data (Greek and Hebrew)
 
 The interlinear (word-by-word) data are downloaded separately from the menu, and each file keeps the license of its source. The notices below are the attributions those licenses ask for.

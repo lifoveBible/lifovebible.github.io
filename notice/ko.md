@@ -65,6 +65,12 @@ The original work by Biblica, Inc. is available for free at www.biblica.com and 
 
 This adapted text is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 
+### eBible.org의 여러 언어 성경
+
+메뉴(≡) > 데이터 관리에서 받는 여러 언어 성경 가운데 많은 역본은 eBible.org(https://ebible.org )에서 받아 Lifove Bible 형식으로 바꾼 것입니다. 저작권은 각 번역 기관에 있으며, 역본마다 라이선스(CC BY-SA 4.0, CC BY-NC-ND 4.0 등)에 따라 비상업적으로 무료 배포합니다. 바꾼 점: 각주·소제목을 빼고 KJV 장·절 번호에 맞췄으며, 묶인 절의 나머지 절에는 앞 절을 가리키는 표시를 넣었습니다. 이 변경은 원 저작자가 보증한 것이 아닙니다.
+
+역본별 제목, 저작권자, 라이선스와 원본 주소는 [성경 데이터 저작권·라이선스](https://lifovebible.github.io/licenses.html) 쪽에 있습니다.
+
 ### 원문분해 자료 (헬라어·히브리어)
 
 원문분해(단어별 분해) 자료는 메뉴에서 따로 내려받으며, 파일마다 원본의 라이선스를 따릅니다. 아래 고지는 해당 라이선스가 요구하는 출처 표시입니다.
