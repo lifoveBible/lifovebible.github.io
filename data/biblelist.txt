@@ -99,7 +99,7 @@ turkish,https://lifove-dl.lifovebible.workers.dev/data/turkish.lfa,Turkish,tr,,1
 vietnamese,https://lifove-dl.lifovebible.workers.dev/data/vietnamese.lfa,Vietnamese,vi,,2216550
 my,https://lifove-dl.lifovebible.workers.dev/data/my.lfa,Myanmarese,my,,2452823
 amharic,https://lifove-dl.lifovebible.workers.dev/data/amharic.lfa,Amharic (መጽሐፍ ቅዱስ),am,,2063350
-bengali,https://lifove-dl.lifovebible.workers.dev/data/bengali.lfa,Bengali (পবিত্র বাইবেল),bn,,2604616
+bengali,https://lifove-dl.lifovebible.workers.dev/data/bengali.lfa,Bengali (পবিত্র বাইবেল),bn,,2696300
 italian,https://lifove-dl.lifovebible.workers.dev/data/italian.lfa,Italian (La Sacra Bibbia),it,,2043637
 kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada (ಪವಿತ್ರ ಬೈಬಲ್),kn,,2407170
 luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baibuli y'Oluganda),lg,,1860040
