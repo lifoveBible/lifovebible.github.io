@@ -1,4 +1,4 @@
-215
+220
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2085098
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018866
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
@@ -129,6 +129,11 @@ twi,https://lifove-dl.lifovebible.workers.dev/data/twi.lfa,Twi(Asante),ak,,18351
 ewe,https://lifove-dl.lifovebible.workers.dev/data/ewe.lfa,Ewe,ee,,1980410
 tokpisin,https://lifove-dl.lifovebible.workers.dev/data/tokpisin.lfa,TokPisin,tpi,,2027774
 ukrainian,https://lifove-dl.lifovebible.workers.dev/data/ukrainian.lfa,Ukrainian(UFB),uk,,2328400
+shona,https://lifove-dl.lifovebible.workers.dev/data/shona.lfa,Shona,sn,,1878972
+sorani,https://lifove-dl.lifovebible.workers.dev/data/sorani.lfa,Kurdish(Sorani),ckb,,2158690
+lingala,https://lifove-dl.lifovebible.workers.dev/data/lingala.lfa,Lingala,ln,,1866959
+wolof,https://lifove-dl.lifovebible.workers.dev/data/wolof.lfa,Wolof,wo,,1881404
+quechua,https://lifove-dl.lifovebible.workers.dev/data/quechua.lfa,Quechua(SouthBolivian),quh,,701009
 agt,https://lifove-dl.lifovebible.workers.dev/data/agt.lfa,Agta(CentralCagayan),agt,,710405
 agn,https://lifove-dl.lifovebible.workers.dev/data/agn.lfa,Agutaynen,agn,,705918
 att,https://lifove-dl.lifovebible.workers.dev/data/att.lfa,Atta(Pamplona),att,,785792
