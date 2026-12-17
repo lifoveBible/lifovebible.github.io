@@ -1,14 +1,14 @@
 215
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2084045
-korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2017813
-korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2331511
+kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2085098
+korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018866
+korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,2098024
-engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en,,1903592
-korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko,,2479157
-korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2272908
-korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2286724
-korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko,,868484
-kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2180501
+engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en,,1904950
+korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko,,2480210
+korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2273961
+korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2287777
+korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko,,869537
+kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2181393
 korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,19177311
 kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary,2791158
 korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary,2274342
@@ -24,17 +24,17 @@ ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英�
 ckjvsimpgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimpgod.lfa,中文英皇钦定本神版简体,zh-CN,,1898731
 chnncv,https://lifove-dl.lifovebible.workers.dev/data/chnncv.lfa,新译本简体,zh-CN,,2021031
 chnncvtr,https://lifove-dl.lifovebible.workers.dev/data/chnncvtr.lfa,新译本繁體,zh-TW,,2024969
-chunisimp,https://lifove-dl.lifovebible.workers.dev/data/chunisimp.lfa,和合本简体字版(Chinese Union Simplified),zh-CN,,1882619
-chnunisimpnospace,https://lifove-dl.lifovebible.workers.dev/data/chnunisimpnospace.lfa,和合本简体字版 无空格(Chinese Union Simplified no spaces),zh-CN,,1898943
-chuni,https://lifove-dl.lifovebible.workers.dev/data/chuni.lfa,和合本繁體字版(Chinese Union Traditional),zh-TW,,1879571
-chuniwospace,https://lifove-dl.lifovebible.workers.dev/data/chuniwospace.lfa,和合本繁體字版 無空格(Chinese Union Traditional no spaces),zh-TW,,1893525
+chunisimp,https://lifove-dl.lifovebible.workers.dev/data/chunisimp.lfa,和合本简体字版(Chinese Union Simplified),zh-CN,,1883694
+chnunisimpnospace,https://lifove-dl.lifovebible.workers.dev/data/chnunisimpnospace.lfa,和合本简体字版 无空格(Chinese Union Simplified no spaces),zh-CN,,1900018
+chuni,https://lifove-dl.lifovebible.workers.dev/data/chuni.lfa,和合本繁體字版(Chinese Union Traditional),zh-TW,,1880640
+chuniwospace,https://lifove-dl.lifovebible.workers.dev/data/chuniwospace.lfa,和合本繁體字版 無空格(Chinese Union Traditional no spaces),zh-TW,,1894594
 chncath,https://lifove-dl.lifovebible.workers.dev/data/chncath.lfa,思高繁体聖經,zh-TW,,1997371
-engasv,https://lifove-dl.lifovebible.workers.dev/data/engasv.lfa,ASV,en,,1874762
-engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1871453
-engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1830069
-enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1848969
-engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,693379
-engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1880088
+engasv,https://lifove-dl.lifovebible.workers.dev/data/engasv.lfa,ASV,en,,1876053
+engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1872753
+engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1831341
+enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1850241
+engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,694651
+engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1881446
 engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
 barnesnt,https://lifove-dl.lifovebible.workers.dev/data/barnesnt.lfa,Barnes' Notes (NT),en,commentary,5974941
 clarke,https://lifove-dl.lifovebible.workers.dev/data/clarke.lfa,Clarke's Commentary,en,commentary,9274346
@@ -51,58 +51,58 @@ family,https://lifove-dl.lifovebible.workers.dev/data/family.lfa,Family Bible No
 burkitt,https://lifove-dl.lifovebible.workers.dev/data/burkitt.lfa,Burkitt's Expository Notes (NT),en,commentary,2622951
 lightfoot,https://lifove-dl.lifovebible.workers.dev/data/lightfoot.lfa,Lightfoot: Gospels from the Talmud,en,commentary,918759
 luther,https://lifove-dl.lifovebible.workers.dev/data/luther.lfa,Luther's Commentary (selections),en,commentary,3884160
-arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,رض المقدسة(Arabic),ar,,2288400
+arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,رض المقدسة(Arabic),ar,,2289734
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Albanian(Bibla e Shenjtë),sq,,2035843
 bulgarian,https://lifove-dl.lifovebible.workers.dev/data/bulgarian.lfa,Bulgarian (БЪЛГАРСКА БИБЛИЯ),bg,,2320077
-cebuano,https://lifove-dl.lifovebible.workers.dev/data/cebuano.lfa,Cebuano (Pinadayag),ceb,,2033233
-chichewa,https://lifove-dl.lifovebible.workers.dev/data/chichewa.lfa,Chichewa (Chalero),ny,,1949031
+cebuano,https://lifove-dl.lifovebible.workers.dev/data/cebuano.lfa,Cebuano (Pinadayag),ceb,,2034250
+chichewa,https://lifove-dl.lifovebible.workers.dev/data/chichewa.lfa,Chichewa (Chalero),ny,,1950114
 croatian,https://lifove-dl.lifovebible.workers.dev/data/croatian.lfa,Croatian (BIBLIJA),hr,,1912516
-czech,https://lifove-dl.lifovebible.workers.dev/data/czech.lfa,Czech (česko Bible),cs,,2113162
-danish,https://lifove-dl.lifovebible.workers.dev/data/danish.lfa,Danish (Bibelen),da,,1857736
-dutch,https://lifove-dl.lifovebible.workers.dev/data/dutch.lfa,Dutch (De Bijbel),nl,,1971165
+czech,https://lifove-dl.lifovebible.workers.dev/data/czech.lfa,Czech (česko Bible),cs,,2114221
+danish,https://lifove-dl.lifovebible.workers.dev/data/danish.lfa,Danish (Bibelen),da,,1858565
+dutch,https://lifove-dl.lifovebible.workers.dev/data/dutch.lfa,Dutch (De Bijbel),nl,,1972174
 finpr,https://lifove-dl.lifovebible.workers.dev/data/finpr.lfa,Finnish (PyhäRaamattu),fi,,2027279
 finpr38,https://lifove-dl.lifovebible.workers.dev/data/finpr38.lfa,PyhäRaamattu (1933/1938),fi,,1994174
-frdarby,https://lifove-dl.lifovebible.workers.dev/data/frdarby.lfa,French (Darby),fr,,2024268
-frsegond,https://lifove-dl.lifovebible.workers.dev/data/frsegond.lfa,French (L.Segond),fr,,2032754
-deuelb,https://lifove-dl.lifovebible.workers.dev/data/deuelb.lfa,German (Elberfelder),de,,2034645
-gerlut,https://lifove-dl.lifovebible.workers.dev/data/gerlut.lfa,German (Luther),de,,1984139
+frdarby,https://lifove-dl.lifovebible.workers.dev/data/frdarby.lfa,French (Darby),fr,,2025459
+frsegond,https://lifove-dl.lifovebible.workers.dev/data/frsegond.lfa,French (L.Segond),fr,,2033808
+deuelb,https://lifove-dl.lifovebible.workers.dev/data/deuelb.lfa,German (Elberfelder),de,,2035910
+gerlut,https://lifove-dl.lifovebible.workers.dev/data/gerlut.lfa,German (Luther),de,,1985404
 grestg,https://lifove-dl.lifovebible.workers.dev/data/grestg.lfa,Greek (Septuagint/OT),el,,1646064
 grestp,https://lifove-dl.lifovebible.workers.dev/data/grestp.lfa,Greek (Stephanos/NT),el,,690000
 hbrtrl,https://lifove-dl.lifovebible.workers.dev/data/hbrtrl.lfa,Transliterated (OT),en,,937245
-hebmod,https://lifove-dl.lifovebible.workers.dev/data/hebmod.lfa,Hebrew (Modern),he,,1427360
-hebrewbhs,https://lifove-dl.lifovebible.workers.dev/data/hebrewbhs.lfa,HebrewOT (BHS)NT,he,,2193026
-hebrewwlc,https://lifove-dl.lifovebible.workers.dev/data/hebrewwlc.lfa,HebrewOT (WLC),he,,1636707
+hebmod,https://lifove-dl.lifovebible.workers.dev/data/hebmod.lfa,Hebrew (Modern),he,,1428794
+hebrewbhs,https://lifove-dl.lifovebible.workers.dev/data/hebrewbhs.lfa,HebrewOT (BHS)NT,he,,2194460
+hebrewwlc,https://lifove-dl.lifovebible.workers.dev/data/hebrewwlc.lfa,HebrewOT (WLC),he,,1637476
 hungarian,https://lifove-dl.lifovebible.workers.dev/data/hungarian.lfa,Hungarian (Biblia),hu,,2098043
-hindi,https://lifove-dl.lifovebible.workers.dev/data/hindi.lfa,Hindi (पवित्र बाइबिल),hi,,2445473
+hindi,https://lifove-dl.lifovebible.workers.dev/data/hindi.lfa,Hindi (पवित्र बाइबिल),hi,,2446871
 icelandic,https://lifove-dl.lifovebible.workers.dev/data/icelandic.lfa,Icelandic (Biblían),is,,2115217
-idntbaru,https://lifove-dl.lifovebible.workers.dev/data/idntbaru.lfa,IndonesiaTer.Baru,id,,2001808
-ilocano,https://lifove-dl.lifovebible.workers.dev/data/ilocano.lfa,Ilocano (ULB),ilo,,2024146
+idntbaru,https://lifove-dl.lifovebible.workers.dev/data/idntbaru.lfa,IndonesiaTer.Baru,id,,2002961
+ilocano,https://lifove-dl.lifovebible.workers.dev/data/ilocano.lfa,Ilocano (ULB),ilo,,2025184
 jpnjct,https://lifove-dl.lifovebible.workers.dev/data/jpnjct.lfa,Japanese (口語訳),ja,,2116942
-jpnnew,https://lifove-dl.lifovebible.workers.dev/data/jpnnew.lfa,Japanese (新改訳),ja,,2233087
+jpnnew,https://lifove-dl.lifovebible.workers.dev/data/jpnnew.lfa,Japanese (新改訳),ja,,2234152
 jpnnit,https://lifove-dl.lifovebible.workers.dev/data/jpnnit.lfa,Japanese (新共同訳),ja,,2143124
 latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate),la,,1683738
-lith,https://lifove-dl.lifovebible.workers.dev/data/lith.lfa,Lithuanian,lt,,1849526
+lith,https://lifove-dl.lifovebible.workers.dev/data/lith.lfa,Lithuanian,lt,,1850776
 malagasy,https://lifove-dl.lifovebible.workers.dev/data/malagasy.lfa,Malagasy,mg,,1928170
-persian,https://lifove-dl.lifovebible.workers.dev/data/persian.lfa,Persian(کتاب مقدس),fa,,2175951
-urdoucv,https://lifove-dl.lifovebible.workers.dev/data/urdoucv.lfa,Urdu(OUCV),ur,,2547117
-urdgvu,https://lifove-dl.lifovebible.workers.dev/data/urdgvu.lfa,Urdu(Geo),ur,,2434267
-urdgvr,https://lifove-dl.lifovebible.workers.dev/data/urdgvr.lfa,Urdu(Geo-Roman),ur,,2311940
-urdgvh,https://lifove-dl.lifovebible.workers.dev/data/urdgvh.lfa,Urdu(Geo-Devanagari),ur,,2622084
-urdirv,https://lifove-dl.lifovebible.workers.dev/data/urdirv.lfa,Urdu(IRV-Devanagari),ur,,2442984
-prtaa,https://lifove-dl.lifovebible.workers.dev/data/prtaa.lfa,Portuguese,pt-BR,,1934951
-russyn,https://lifove-dl.lifovebible.workers.dev/data/russyn.lfa,Russian (Synodal),ru,,2238939
-spnrei,https://lifove-dl.lifovebible.workers.dev/data/spnrei.lfa,Spanish (ReinaValera1909),es,,1917675
-swe1917,https://lifove-dl.lifovebible.workers.dev/data/swe1917.lfa,Swedish (1917),sv,,2050765
-tagangbiblia,https://lifove-dl.lifovebible.workers.dev/data/tagangbiblia.lfa,Tagalog (AngBiblia1905),fil,,1966495
-thai,https://lifove-dl.lifovebible.workers.dev/data/thai.lfa,Thai,th,,2558169
-turkish,https://lifove-dl.lifovebible.workers.dev/data/turkish.lfa,Turkish,tr,,1943723
+persian,https://lifove-dl.lifovebible.workers.dev/data/persian.lfa,Persian(کتاب مقدس),fa,,2177342
+urdoucv,https://lifove-dl.lifovebible.workers.dev/data/urdoucv.lfa,Urdu(OUCV),ur,,2548555
+urdgvu,https://lifove-dl.lifovebible.workers.dev/data/urdgvu.lfa,Urdu(Geo),ur,,2435364
+urdgvr,https://lifove-dl.lifovebible.workers.dev/data/urdgvr.lfa,Urdu(Geo-Roman),ur,,2312894
+urdgvh,https://lifove-dl.lifovebible.workers.dev/data/urdgvh.lfa,Urdu(Geo-Devanagari),ur,,2623201
+urdirv,https://lifove-dl.lifovebible.workers.dev/data/urdirv.lfa,Urdu(IRV-Devanagari),ur,,2444133
+prtaa,https://lifove-dl.lifovebible.workers.dev/data/prtaa.lfa,Portuguese,pt-BR,,1936128
+russyn,https://lifove-dl.lifovebible.workers.dev/data/russyn.lfa,Russian (Synodal),ru,,2240265
+spnrei,https://lifove-dl.lifovebible.workers.dev/data/spnrei.lfa,Spanish (ReinaValera1909),es,,1918592
+swe1917,https://lifove-dl.lifovebible.workers.dev/data/swe1917.lfa,Swedish (1917),sv,,2051527
+tagangbiblia,https://lifove-dl.lifovebible.workers.dev/data/tagangbiblia.lfa,Tagalog (AngBiblia1905),fil,,1967524
+thai,https://lifove-dl.lifovebible.workers.dev/data/thai.lfa,Thai,th,,2559159
+turkish,https://lifove-dl.lifovebible.workers.dev/data/turkish.lfa,Turkish,tr,,1944604
 vietnamese,https://lifove-dl.lifovebible.workers.dev/data/vietnamese.lfa,Vietnamese,vi,,2216550
-my,https://lifove-dl.lifovebible.workers.dev/data/my.lfa,Myanmarese,my,,2452823
+my,https://lifove-dl.lifovebible.workers.dev/data/my.lfa,Myanmarese,my,,2454248
 amharic,https://lifove-dl.lifovebible.workers.dev/data/amharic.lfa,Amharic (መጽሐፍ ቅዱስ),am,,2063350
 bengali,https://lifove-dl.lifovebible.workers.dev/data/bengali.lfa,Bengali (পবিত্র বাইবেল),bn,,2696300
-italian,https://lifove-dl.lifovebible.workers.dev/data/italian.lfa,Italian (La Sacra Bibbia),it,,2043637
-kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada (ಪವಿತ್ರ ಬೈಬಲ್),kn,,2407170
-luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baibuli y'Oluganda),lg,,1860040
+italian,https://lifove-dl.lifovebible.workers.dev/data/italian.lfa,Italian (La Sacra Bibbia),it,,2044518
+kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,Kannada (ಪವಿತ್ರ ಬೈಬಲ್),kn,,2408429
+luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Luganda (Baibuli y'Oluganda),lg,,1861257
 swhonen,https://lifove-dl.lifovebible.workers.dev/data/swhonen.lfa,Swahili(Neno),sw,,1897892
 mbs,https://lifove-dl.lifovebible.workers.dev/data/mbs.lfa,Manobo(Sarangani),mbs,,763663
 telugu,https://lifove-dl.lifovebible.workers.dev/data/telugu.lfa,Telugu(IRV),te,,2527200
@@ -219,11 +219,11 @@ yva,https://lifove-dl.lifovebible.workers.dev/data/yva.lfa,Yawa,yva,,885350
 
 
 
-korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2135581
-swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv,,1882606
-tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil,,2008073
+korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2136634
+swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv,,1883415
+tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil,,2009102
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary,6063214
-korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2201955
+korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2203024
 dgc,https://lifove-dl.lifovebible.workers.dev/data/dgc.lfa,Agta(CasiguranDumagat),dgc,,680352
 abc,https://lifove-dl.lifovebible.workers.dev/data/abc.lfa,Ayta(Ambala),abc,,268412
 bkd,https://lifove-dl.lifovebible.workers.dev/data/bkd.lfa,Binukid,bkd,,647082
