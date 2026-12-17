@@ -9,7 +9,7 @@
 - The download screen in Manage data shows each language in your language and in its own name, and you can search by language name
 - Bibles with only some books show the missing books dimmed. The book name options in Settings have a new 'Bible's own names' choice
 - Arabic-script Bibles such as Urdu and Uyghur read right to left in the Unified view
-- Very small Bibles, such as New Testament–only Bibles or Scripture portions (one or two Gospels) in minority languages, can now be downloaded. Before, small files were treated as a server error and refused. Bibles with only some books like these can be read on their own in the Unified view. About three days after this version is out, we plan to start adding many such Bibles in various languages
+- Very small Bibles, such as New Testament–only Bibles or Scripture portions (one or two Gospels) in minority languages, can now be downloaded. Before, small files were treated as a server error and refused. Bibles with only some books like these can be read on their own in the Unified view. About three days after this version is out, we plan to start adding many such Bibles in various languages to support the work of missionaries
 - Deleting the Bible you are reading no longer switches to the original text; the first Bible in your order opens instead
 
 ## Commentaries and cross-references
