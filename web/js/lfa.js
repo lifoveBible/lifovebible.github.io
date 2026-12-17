@@ -7,6 +7,7 @@
 
 import { listZip, readEntry } from './zip.js';
 import { bookKeyOf } from './chapterLines.js';
+import { parseBooks, parseVersemap } from './lfaInfo.js';
 
 const CHAPTER_ENTRY = /(\d\d)_(\d+)\.lfb$/i;
 
@@ -46,5 +47,24 @@ export class LfaFile {
     const e = this.chapters.get(bookKeyOf(bookIndex) + '_' + chapter);
     if (!e) return null;
     return new TextDecoder('utf-8').decode(await readEntry(this.buf, e));
+  }
+
+  /**
+   * 덧붙은 항목 books(가진 책·역본의 책 이름)와 versemap(원래 절 번호). 앱 sync-format 6e·6g.
+   * 처음 한 번만 읽고, 다 읽은 뒤에는 this.infoNow로 바로 쓸 수 있다(그리기 중에 기다리지 않게). 못 읽으면 둘 다 null
+   * @returns {Promise<{books: Map|null, versemap: Map|null}>}
+   */
+  info() {
+    if (!this.infoPromise) {
+      const text = async (name) => {
+        const e = this.entries.find((x) => x.name === name);
+        return e ? new TextDecoder('utf-8').decode(await readEntry(this.buf, e)) : null;
+      };
+      this.infoPromise = Promise.all([text('books'), text('versemap')])
+        .then(([b, v]) => ({ books: parseBooks(b), versemap: parseVersemap(v) }))
+        .catch(() => ({ books: null, versemap: null }))
+        .then((r) => (this.infoNow = r));
+    }
+    return this.infoPromise;
   }
 }

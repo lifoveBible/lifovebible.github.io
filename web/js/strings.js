@@ -101,6 +101,8 @@ const STRINGS = {
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
     showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
     showVerNameHint: '여러 역본을 볼 때 칸마다 역본 이름을 보입니다.',
+    versionBookNames: '역본의 책 이름',
+    versionBookNamesHint: '보고 있는 성경 파일에 책 이름이 들어 있으면 그 이름으로 봅니다. 여러 역본을 볼 때는 첫 역본을 따릅니다.',
     fontColor: '글자색', // text_pref_fontcolor
     bgColor: '배경색', // text_pref_bgcolor
     colorPresets: { light: '밝게', dark: '어둡게', sepia: '세피아', green: '연두' },
@@ -543,6 +545,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
     showVerName: 'Show version names',
     showVerNameHint: 'Show the version name in each column when reading several versions.',
+    versionBookNames: "Bible's own names",
+    versionBookNamesHint: 'Use the book names stored in the Bible file when it has them. With several versions, the first one decides.',
     fontColor: 'Text color', // text_pref_fontcolor
     bgColor: 'Background color', // text_pref_bgcolor
     colorPresets: { light: 'Light', dark: 'Dark', sepia: 'Sepia', green: 'Green' },
@@ -984,6 +988,8 @@ ${names}`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
     showVerName: '訳名を表示', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '複数の訳を表示するとき、列ごとに訳名を表示します。',
+    versionBookNames: '聖書自体の書名',
+    versionBookNamesHint: '聖書ファイルに書名が入っていれば、その名前で表示します。複数の訳を表示するときは最初の訳に従います。',
     fontColor: '文字の色', // text_pref_fontcolor
     bgColor: '背景の色', // text_pref_bgcolor
     colorPresets: { light: '明るい', dark: '暗い', sepia: 'セピア', green: '黄緑' },
@@ -1427,6 +1433,8 @@ ${names}`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
     showVerName: '顯示譯本名稱', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '同時閱讀多個譯本時，在每一欄顯示譯本名稱。',
+    versionBookNames: '該譯本的書卷名',
+    versionBookNamesHint: '聖經檔案內含書卷名時，以該名稱顯示。同時閱讀多個譯本時，以第一個譯本為準。',
     fontColor: '文字顏色', // text_pref_fontcolor
     bgColor: '背景顏色', // text_pref_bgcolor
     colorPresets: { light: '淺色', dark: '深色', sepia: '復古', green: '淺綠' },
@@ -1870,6 +1878,8 @@ ${names}`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
     showVerName: '显示译本名称', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '同时阅读多个译本时，在每一栏显示译本名称。',
+    versionBookNames: '该译本的书卷名',
+    versionBookNamesHint: '圣经档案内含书卷名时，以该名称显示。同时阅读多个译本时，以第一个译本为准。',
     fontColor: '文字颜色', // text_pref_fontcolor
     bgColor: '背景颜色', // text_pref_bgcolor
     colorPresets: { light: '浅色', dark: '深色', sepia: '复古', green: '浅绿' },
@@ -2312,6 +2322,8 @@ ${names}`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
     showVerName: 'Mostrar nombre de la versión', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: 'Muestra el nombre de la versión en cada columna al leer varias versiones.',
+    versionBookNames: 'Nombres de la propia Biblia',
+    versionBookNamesHint: 'Usa los nombres de los libros guardados en el archivo de la Biblia, si los tiene. Con varias versiones, manda la primera.',
     fontColor: 'Color del texto', // text_pref_fontcolor
     bgColor: 'Color de fondo', // text_pref_bgcolor
     colorPresets: { light: 'Claro', dark: 'Oscuro', sepia: 'Sepia', green: 'Verde' },
@@ -2754,6 +2766,8 @@ ${names}`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
     showVerName: 'Mostrar nome da tradução', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: 'Mostra o nome da tradução em cada coluna ao ler várias traduções.',
+    versionBookNames: 'Nomes da própria Bíblia',
+    versionBookNamesHint: 'Usa os nomes dos livros gravados no arquivo da Bíblia, quando houver. Com várias traduções, vale a primeira.',
     fontColor: 'Cor do texto', // text_pref_fontcolor
     bgColor: 'Cor de fundo', // text_pref_bgcolor
     colorPresets: { light: 'Claro', dark: 'Escuro', sepia: 'Sépia', green: 'Verde' },
@@ -3197,6 +3211,8 @@ ${names}`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
     showVerName: 'Afficher le nom des versions',
     showVerNameHint: 'Afficher le nom de la version dans chaque colonne quand vous lisez plusieurs versions.',
+    versionBookNames: 'Noms de la Bible elle-même',
+    versionBookNamesHint: "Utiliser les noms des livres enregistrés dans le fichier de la Bible, s'il en contient. Avec plusieurs versions, la première décide.",
     fontColor: 'Couleur du texte',
     bgColor: 'Couleur du fond',
     colorPresets: { light: 'Clair', dark: 'Sombre', sepia: 'Sépia', green: 'Vert' },

@@ -5,6 +5,7 @@
 import { parseBibleList } from './biblelist.js';
 import { LfaFile } from './lfa.js';
 import { readChapter } from './chapterLines.js';
+import { namesWithBooks, displayVerse, verseLabel, chapterVerse } from './lfaInfo.js';
 import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
@@ -82,7 +83,10 @@ const FONT_MIN = 14, FONT_MAX = 36, FONT_STEP = 2, FONT_DEFAULT = 18;
 
 const lang = pickLang(navigator.languages || [navigator.language]);
 const S = stringsFor(lang);
-const NAMES = bookNames(lang);
+// 책 이름표. 설정 '역본의 책 이름'을 켜면 첫 역본 lfa의 books 이름으로 덮는다(applyBookNames).
+// 여러 모듈이 이 배열을 받아 쓰므로 새로 만들지 않고 칸만 바꾼다
+const BASE_NAMES = bookNames(lang);
+const NAMES = BASE_NAMES.slice();
 document.documentElement.lang = lang;
 
 const $ = (id) => document.getElementById(id);
@@ -125,7 +129,7 @@ function savePrefs() {
 
 const prefs = loadPrefs();
 // prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop,
-//          showVerName, fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
+//          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          swipeChapter(옆으로 밀어 장 넘기기. 없으면 켬), memoShown, memoBook(지금 메모책 uid. 없으면 기본),
 //          hlStyle(형광펜 모양 배열, highlightStyle.STYLES), hlColor(형광펜 색), hlTextColor(밑줄·글자 색),
@@ -157,6 +161,27 @@ let versesAfterPick = null; // 그린 뒤 절 고르기를 열 장(설정 '책�
 let slideDir = null; // 'next'|'prev'. 이전/다음 장으로 왔으면 그린 뒤 그쪽에서 들어오게(playSlide)
 // 화면에 그린 장(복사·공유할 글을 만들 때). rows는 verseCopy.formatVerses 꼴, names는 역본 이름
 let shown = { rows: [], names: [] };
+// 첫 역본 lfa의 books·versemap(앱 sync-format 6e·6g). render가 정한다. 못 읽었거나 bdf면 null
+let firstInfo = null;
+// 지금 장에 쓰는 원래 절 번호표. 역본 하나만 볼 때만(대조 보기는 KJV 번호, 앱과 같음)
+let shownVersemap = null;
+
+/** 설정 '역본의 책 이름'에 맞춰 NAMES를 고친다. 바뀌었으면 true */
+function applyBookNames() {
+  const names = namesWithBooks(BASE_NAMES, prefs.versionBookNames ? firstInfo?.books : null);
+  let changed = false;
+  names.forEach((n, i) => {
+    if (NAMES[i] !== n) { NAMES[i] = n; changed = true; }
+  });
+  return changed;
+}
+
+/** 바의 책 이름과 창 제목(책 이름이 바뀌었을 때) */
+function showRefName() {
+  $ref.textContent = NAMES[pos.book];
+  fitRef();
+  document.title = S.ref(NAMES[pos.book], pos.chapter) + ' - Lifove Bible';
+}
 
 // ---- 원문분해보기 ----
 // 본문 화면의 한 모드. 그리기와 대화상자는 interlinear.js, 여기서는 본문 화면의 것(바·메모·이동·역본)을 넘겨 줄 뿐이다
@@ -486,6 +511,9 @@ async function render() {
   // 받은 역본을 다 지웠으면 성경다운로드로 안내. 목록을 못 받았으면 오류는 이미 보였다
   $('emptyBox').hidden = vers.length > 0 || !versionList.length;
   if (!vers.length) {
+    firstInfo = null;
+    shownVersemap = null;
+    if (applyBookNames()) showRefName();
     $verses.replaceChildren();
     updateVerseBtn();
     if (versionList.length) setStatus(S.noVersions);
@@ -495,6 +523,12 @@ async function render() {
   // 한 역본이 실패해도 나머지는 보이게 따로따로 기다린다
   const results = await Promise.allSettled(vers.map((v) => chapterRows(v, pos)));
   if (seq !== renderSeq) return;
+  // 첫 역본의 books·versemap. 장을 읽었으니 파일은 이미 열려 있다(넣은 bdf 파일에는 info가 없다)
+  const first = opened.get(vers[0].url);
+  firstInfo = first?.info ? await first.info() : null;
+  if (seq !== renderSeq) return;
+  if (applyBookNames()) showRefName();
+  shownVersemap = vers.length === 1 ? firstInfo?.versemap || null : null;
 
   const errors = [];
   const chapters = results.map((r, i) => {
@@ -562,10 +596,13 @@ function screenRoom() {
 function updateVerseBtn() {
   const last = $verses.childElementCount;
   const now = last ? Number(firstVisible()?.id.slice(1)) || 1 : 0;
-  $('verseNow').textContent = last ? now : '-';
-  $('verseLast').textContent = last ? last : '';
+  // 원래 절 번호가 있는 역본은 글자만 바꾼다(앱 VerseLabels.position. 시 3편 야와어 KJV 1/8 → 1-2/9)
+  const shownNow = displayVerse(shownVersemap, pos.book, pos.chapter, now);
+  const shownLast = displayVerse(shownVersemap, pos.book, pos.chapter, last);
+  $('verseNow').textContent = last ? shownNow : '-';
+  $('verseLast').textContent = last ? shownLast : '';
   $verseBtn.disabled = !last;
-  label($verseBtn, last ? S.pickVerse + ' (' + S.versePos(now, last) + ')' : S.pickVerse);
+  label($verseBtn, last ? S.pickVerse + ' (' + S.versePos(shownNow, shownLast) + ')' : S.pickVerse);
 }
 // 스크롤할 때마다 세지 않고 화면을 그릴 때 한 번만
 let verseBtnFrame = 0;
@@ -620,7 +657,7 @@ function colorVerses() {
 function verseNum(verse) {
   const num = document.createElement('span');
   num.className = 'num';
-  num.textContent = verse;
+  num.textContent = displayVerse(shownVersemap, pos.book, pos.chapter, verse); // 줄(li id)은 KJV 절 그대로
   return num;
 }
 
@@ -1544,7 +1581,9 @@ function showBooks() {
     for (let b = from; b < to; b++) {
       const btn = document.createElement('button');
       btn.textContent = NAMES[b];
-      if (b === pos.book) btn.className = 'current';
+      if (b === pos.book) btn.classList.add('current');
+      // 첫 역본에 없는 책은 흐리게(앱 BookList와 같음. 누르면 빈 장이 보인다). books 항목이 없으면 66권 모두 가진 역본
+      if (firstInfo?.books && !firstInfo.books.has(b)) btn.classList.add('absent');
       btn.addEventListener('click', () => {
         // 한 장짜리 책(오바댜, 빌레몬서, 요한2·3서, 유다서)은 바로 연다
         if (CHAPTERS[b] === 1) pick({ book: b, chapter: 1 }, true);
@@ -2929,6 +2968,8 @@ $('setOneColumnLabel').textContent = S.oneColumn;
 $('setOneColumnHint').textContent = S.oneColumnHint;
 $('setVerNameLabel').textContent = S.showVerName;
 $('setVerNameHint').textContent = S.showVerNameHint;
+$('setBookNamesLabel').textContent = S.versionBookNames;
+$('setBookNamesHint').textContent = S.versionBookNamesHint;
 $('setMemoMarkLabel').textContent = S.memoMarkHidden;
 $('setMemoMarkHint').textContent = S.memoMarkHiddenHint;
 $('fontColorLabel').textContent = S.fontColor;
@@ -3014,6 +3055,7 @@ function openSettings() {
   $('setUpdateNotice').checked = prefs.updateNotice !== false;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
+  $('setBookNames').checked = !!prefs.versionBookNames;
   $('setMemoMark').checked = prefs.memoMarkHidden !== false;
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
   $('setNavUnit').value = NAV_UNITS.includes(prefs.navUnit) ? prefs.navUnit : NAV_UNIT_DEFAULT;
@@ -3082,6 +3124,11 @@ $('setOneColumn').addEventListener('change', (e) => {
   prefs.oneColumn = e.target.checked;
   savePrefs();
   if (prefs.versions.length > 1) render(); // 대조 보기일 때만 모양이 바뀐다
+});
+$('setBookNames').addEventListener('change', (e) => {
+  prefs.versionBookNames = e.target.checked;
+  savePrefs();
+  if (applyBookNames()) showRefName(); // 바(책 이름)와 창 제목만 다시. 본문은 그대로
 });
 $('setVerName').addEventListener('change', (e) => {
   prefs.showVerName = e.target.checked;
@@ -4389,9 +4436,11 @@ async function runSearch() {
   $('searchGo').disabled = true;
   const results = [];
   let failed = null;
+  let versemap = null;
   try {
     setSearchStatus(S.searching(''));
     const source = await openVersion(v); // 처음이면 받는다(진행률은 읽기 화면 상태 줄에)
+    versemap = source.info ? (await source.info()).versemap : null; // 결과에 그 역본의 원래 절 번호를 보인다
     if (searchCache.source !== source) searchCache = { source, texts: new Map() };
     const bookSet = new Set(books);
     let lastBook = -1, sinceYield = 0;
@@ -4420,7 +4469,7 @@ async function runSearch() {
     $('searchGo').disabled = false;
   }
   sortResults(results);
-  searchDone = { results, words: [q.a, q.b].filter(Boolean), shown: 0 };
+  searchDone = { results, words: [q.a, q.b].filter(Boolean), shown: 0, versemap };
   if (failed) setSearchStatus(S.searchFailed + ': ' + failed.message, true);
   else if (run.stop) setSearchStatus(S.searchCanceled(results.length));
   else setSearchStatus(results.length ? S.found(results.length) : S.noResult);
@@ -4432,20 +4481,21 @@ function showMoreResults() {
   const d = searchDone;
   if (!d) return;
   const more = d.results.slice(d.shown, d.shown + PAGE);
-  $searchResults.append(...more.map((r) => resultItem(r, d.words)));
+  $searchResults.append(...more.map((r) => resultItem(r, d.words, d.versemap)));
   d.shown += more.length;
   const left = d.results.length - d.shown;
   $searchMore.hidden = left <= 0;
   $searchMore.textContent = S.more(left);
 }
 
-function resultItem(r, words) {
+function resultItem(r, words, versemap) {
   const li = document.createElement('li');
   const btn = document.createElement('button');
   btn.type = 'button';
   const ref = document.createElement('span');
   ref.className = 'sref';
-  ref.textContent = S.verseRef(NAMES[r.book], r.chapter, r.verse);
+  // 원래 절 번호(장이 붙은 번호 12:18이면 그대로). 누르면 가는 곳은 KJV 절 그대로
+  ref.textContent = NAMES[r.book] + ' ' + chapterVerse(r.chapter, r.verse, verseLabel(versemap, r.book, r.chapter, r.verse));
   const body = document.createElement('span');
   for (const part of highlightParts(r.text, words)) {
     if (part.hit) {

@@ -235,6 +235,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 /* 읽은 장(고른 역본 모두). 지금 장이면 테두리로 함께 보인다 */
 .grid button.read { background: var(--read); color: #fff; }
 .grid button.read.current { border: 2px solid var(--accent); }
+/* 첫 역본에 없는 책(lfa books 항목, 앱 BookList 알파 0.35와 같음) */
+.grid.books button.absent { opacity: .35; }
 
 /* ---- 성경읽기통계 ---- */
 .stats-head { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
