@@ -1,0 +1,1033 @@
+aai	Miniafia	Miniafia
+aak	Angave	Ankave
+aau	Abau	Abau
+aaz	Amarasi	Amarasi
+abc	Ambala Ayta	Ambala Ayta
+abt	Ambulas (Maprik)	Ambulas
+abx	Inabaknon	Inabaknon
+aby	Aneme Wake	Aneme Wake
+acf	Saint Lucian Creole French	Saint Lucian Creole French
+acr	Achi	Achi
+acu	Achuar-shiwiar	Achuar-shiwiar
+adt	Adnyamathanha	Adnyamathanha
+adz	Adzera	Adzera
+aeb	العهد الجديد بالدارجة التونسية 2022	Tunisian Arabic
+aer	Eastern Arrente	Eastern Arrernte
+aey	Amele	Amele
+agd	Agarabi	Agarabi
+agg	Angor	Angor
+agm	Angaataha	Angaataha
+agn	Agutaynen	Agutaynen
+agr	Aguaruna	Aguaruna
+agt	Central Cagayan Agta	Central Cagayan Agta
+agu	Aguacateco	Aguacateco
+ahr	अहिराणी‎	Ahirani
+aia	Arosi	Arosi
+aii	ܐܵܬ݂ܘܼܪܵܝܲܐ ܠܸܫܵܢܵܐ	Assyrian Neo-Aramaic
+ak	Akan	Akan
+ake	Akawaio	Akawaio
+alh	Alawa	Alawa
+alp	Alune	Alune
+alq	Algonquin	Algonquin
+alw	Alaba-K’abeena	Alaba-K'abeena
+aly	Alyawarr	Alyawarr
+am	አማርኛ	Amharic
+ame	Yanesha'	Yanesha'
+amf	Banna	Hamer-Banna
+amk	Ambai	Ambai
+amm	Sawiyanu	Ama
+amn	Amanab	Amanab
+amo	Timap	Amo
+amp	Alamblak	Alamblak
+amr	Amarakaeri	Amarakaeri
+amu	Guerrero Amuzgo	Guerrero Amuzgo
+amx	Anmayerr	Anmatyerre
+anh	Nend	Nend
+anv	Denya	Denya
+aoi	Anindilyakwa	Anindilyakwa
+aoj	Mufian	Mufian
+aom	Ömie	Omie
+aon	Arapesh	Arapesh
+apb	Sa'a	Sa'a
+ape	Bukiyip	Bukiyip
+apn	Apinayé	Apinayé
+app	Apma	Apma
+apr	Arop-Lokep	Arop-Lokep
+apu	Apurinã	Apurinã
+apw	Western Apache	Western Apache
+apz	Ampeeli-Wojokeso	Safeyoka
+aqk	Aninka	Aninka
+ar	العربية	Arabic
+are	Western Arrarnta	Western Arrarnta
+arl	Arabela	Arabela
+arn	Mapudungun	Mapuche
+arp	Arapaho	Arapaho
+as	অসমীয়া	Assamese
+asg	Cishingini	Cishingini
+asj	Sari	Sari
+aso	Dano	Dano
+ata	Pele-Ata	Pele-Ata
+atb	Zaiwa	Zaiwa
+atd	Manobo, Ata	Ata Manobo
+atg	Ivbie North-Okpela-Arhe	Ivbie North-Okpela-Arhe
+att	Pamplona Atta	Pamplona Atta
+auc	Waorani	Waorani
+aui	Anuki	Anuki
+auy	Awiyaana	Awiyaana
+avt	Au	Au
+awb	Awa	Awa
+awk	Awabakalkoba	Awabakal
+awx	Awara	Awara
+azb	Azeri	South Azerbaijani
+azg	Amuzgo, San Pedro Amuzgos	San Pedro Amuzgos Amuzgo
+azz	Nahuatl, Highland Puebla	Highland Puebla Nahuatl
+bao	Waimaja	Waimaha
+bba	Bariba	Baatonum
+bbb	Barai	Barai
+bbd	Bau	Bau
+bbr	Girawa	Girawa
+bcf	Bamu	Bamu
+bch	Bariai	Bariai
+bco	Kaluli	Kaluli
+bdd	Bunama	Bunama
+bdv	ବଡ଼ ପରଜା	Bodo Parja
+be	беларуская	Belarusian
+bea	Dane Zaa	Beaver
+bef	Bena-bena	Benabena
+beo	Bedamuni	Beami
+beu	Pura	Blagar
+bfz	Mahasui	Mahasu Pahari
+bg	български	Bulgarian
+bgc	हरियाणवी	Haryanvi
+bgg	Kho	Bugun
+bgs	Tagabawa	Tagabawa
+bgt	Bughotu	Bughotu
+bhd	भद्रवाही‎	Bhadrawahi
+bhg	Binandere	Binandere
+bhi	Bhilali	Bhilali
+bhl	Bimin	Bimin
+bht	भटियाली‎	Bhattiyali
+bhu	Bhumiya	Bhunjia
+big	Biangai	Biangai
+bjk	Barok	Barok
+bjp	Fanamaket	Fanamaket
+bjr	Binumarien	Binumarien
+bjv	Bedjond	Bedjond
+bjz	Baruga	Baruga
+bkd	Binukid	Binukid
+bki	Baki	Baki
+bkq	Bakairí	Bakairí
+bkw	Bekwel	Bekwel
+bkx	Baikeno	Baikeno
+bla	Siksiká	Siksiká
+blw	Balangao	Balangao
+blz	Balantak	Balantak
+bmh	Kein	Kein
+bmk	Ghayavi	Ghayavi
+bmr	Muinane	Muinane
+bmu	Burum-Mindik or Somba-Siawari	Somba-Siawari or Burum-Mindik
+bn	বাংলা	Bangla
+bnc	Central Bontok	Central Bontok
+bnp	Bola	Bola
+bo	བོད་སྐད་	Tibetan
+boa	Bora	Bora
+boj	Anjam	Anjam
+bon	Bine	Bine
+bou	Bondei	Bondei
+box	Buamu	Buamu
+bpr	Koronadal Blaan	Koronadal Blaan
+bps	Sarangani Blaan	Sarangani Blaan
+bpx	Pali	Palya Bareli
+bqc	Boko	Boko
+bqp	Bisã	Busa
+br	brezhoneg	Breton
+bsj	Bangunji	Bangwinji
+bsn	Barasana-Eduria	Barasana-Eduria
+bsp	Baga Sitemu	Baga Sitemu
+bss	Akoose	Akoose
+bsw	Bayso	Baiso
+buj	Basa-Gurmana	Basa-Gurmana
+buk	Bukawa	Bukawa
+bus	Bokobaru	Bokobaru
+bvd	Baegu	Baeggu
+bvr	Burarra	Burarra
+bvw	Boga	Boga
+bwc	Bwile	Bwile
+bwd	Bwaidoka	Bwaidoka
+bwo	Borni	Borna
+bxh	Buhutu	Buhutu
+byr	Yipma	Baruya
+byx	Qaqet	Qaqet
+bzd	Bribri	Bribri
+bzh	Buang, Central/Mapos	Buang
+bzj	Bileez Kriol	Belize Kriol English
+caa	Chortí	Chorti
+cab	Garifuna	Garifuna
+cac	Chuj de San Mateo Ixtatán	Chuj
+caf	Carrier, Southern	Southern Carrier
+cak	Kaqchikel	Kaqchikel
+cao	Chácobo	Chácobo
+cap	Chipaya	Chipaya
+cav	Cavineña	Cavineña
+cax	Chiquitano	Chiquitano
+cbc	Carapana	Carapana
+cbi	Chachi	Chachi
+cbk	Chavacano	Chavacano
+cbr	Cashibo-Cacataibo	Cashibo-Cacataibo
+cbs	Kashinawa	Kashinawa
+cbt	Chayahuita	Chayahuita
+cbu	Candoshi-Shapra	Candoshi-Shapra
+cbv	Cacua	Cacua
+cco	Chinantec, Comaltepec	Comaltepec Chinantec
+cdz	Koda	Koda
+ceb	Cebuano	Cebuano
+cek	Asang Khongca	Eastern Khumi Chin
+cfm	Falam	Falam
+cgc	Kagayanen	Kagayanen
+ch	Chamorro	Chamorro
+chd	Chontal, Highland Oaxaca	Highland Oaxaca Chontal
+chf	Chontal, Tabasco	Tabasco Chontal
+chk	Chuukese	Chuukese
+chq	Chinantec, Quiotepec	Quiotepec Chinantec
+chz	Chinantec, Ozumacín	Ozumacín Chinantec
+cjo	Ashéninka Pajonal	Ashéninka Pajonal
+cjv	Chuave	Chuave
+ckb	کوردیی ناوەندی	Central Kurdish
+cle	Chinantec, Lealao	Lealao Chinantec
+clu	Caluyanun	Caluyanun
+cme	Cerma	Cerma
+cni	Asháninka	Asháninka
+cnl	Chinantec, Lalana	Lalana Chinantec
+cnt	Chinantec, Tepetotutla	Tepetotutla Chinantec
+cof	Colorado	Colorado
+con	Cofán	Cofán
+cop	ϯⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ	Coptic
+cot	Caquinte	Caquinte
+cpa	Chinantec, Palantla	Palantla Chinantec
+cpb	Ashéninka, Ucayali-yurúa	Ucayali-yurúa Ashéninka
+cpc	Ajyíninka Apurucayali	Ajyíninka Apurucayali
+cpu	Ashéninka, Pichis	Pichis Ashéninka
+cpy	Ashéninka Ucayali del Sur	South Ucayali Ashéninka
+crn	Cora, El Nayar	El Nayar Cora
+crx	Carrier	Carrier
+cs	čeština	Czech
+cso	Chinantec, Sochiapam	Sochiapam Chinantec
+csy	Siyin Chin	Siyin Chin
+cta	Chatino, Tataltepec	Tataltepec Chatino
+cth	Thai Phum	Thaiphum Chin
+ctp	Chatino, Western Highland	Western Highland Chatino
+ctu	Chol	Chol
+cub	Cubeo	Cubeo
+cuc	Chinantec, Usila	Usila Chinantec
+cug	Chung	Cung
+cui	Cuiba	Cuiba
+cuk	San Blas Cuna	San Blas Kuna
+cut	Cuicatec, Teutila	Teutila Cuicatec
+cux	Cuicatec, Tepeuxila	Tepeuxila Cuicatec
+cwe	Kwere	Kwere
+cya	Nopala Chatino	Nopala Chatino
+da	dansk	Danish
+daa	Dangaléat	Dangaléat
+dad	Marik	Marik
+dah	Gwahatike	Gwahatike
+dao	Daai	Daai Chin
+de	Deutsch	German
+ded	Dedua	Dedua
+dgc	Casiguran Dumagat Agta	Casiguran Dumagat Agta
+dgr	Dogrib	Dogrib
+dgz	Daga	Daga
+dhg	Wangurri	Djangu
+dhn	Dhanki	Dhanki
+dif	Dieri	Dieri
+din	Dinka, Southwestern	Dinka
+dji	Djinang	Djinang
+djj	Ndjebbana	Djeebbana
+djk	Eastern Maroon Creole	Eastern Maroon Creole
+djr	Djambarrpuyŋu	Djambarrpuyngu
+dne	Ndendeule	Ndendeule
+dnv	Danu	Danu
+dob	Dobu	Dobu
+dop	Lokpa	Lukpa
+dov	Toka-Leya-Dombe	Dombe
+dso	ଦେଶିଆ	Desiya
+dwr	Dawro	Dawro
+dwu	Marraŋu	Dhuwal
+dww	Dawawa	Dawawa
+dwy	Dhuwaya	Dhuwaya
+ebk	Eastern Bontok	Eastern Bontok
+ee	eʋegbe	Ewe
+eka	Ekajuk	Ekajuk
+eko	Kote	Kote
+el	Ελληνικά	Greek
+emi	Mussau-Emira	Mussau-Emira
+emp	Emberá, Northern	Northern Emberá
+en	English	English
+ena	Apalɨ	Apal
+enq	Enga	Enga
+eo	Esperanto	Esperanto
+eri	Ogea	Ogea
+es	español	Spanish
+ese	Ese Ejja	Ese Ejja
+et	eesti	Estonian
+etr	Edolo	Edolo
+fa	فارسی	Persian
+faa	Fasu	Fasu
+fad	Wagi	Wagi
+fai	Faiwol	Faiwol
+far	Fataleka	Fataleka
+ffm	Maasina Fulfulde	Maasina Fulfulde
+fi	suomi	Finnish
+fil	Filipino	Filipino
+for	Fore	Fore
+fr	français	French
+fue	Fulfulde Borgu	Borgu Fulfulde
+fuf	Pular	Pular
+fuh	Fulfulde Burkina	Western Niger Fulfulde
+gah	Alekano (Gahuku)	Alekano or Gahuku
+gai	Borei	Borei
+gam	Kandawo	Kandawo
+gaq	Didayi	Gata'
+gaw	Nobonob	Nobonob
+gax	gujii	gujii
+gbl	Gamit	Gamit
+gdf	Guduf-Gava	Guduf-Gava
+gdn	Umanakaina	Umanakaina
+gdr	Wipi	Wipi
+geb	Kire	Kire
+gel	ut-Ma'in	ut-Ma'in
+gfk	Patpatar	Patpatar
+gge	Gurrgoni	Guragone
+ghn	Ghanongga	Ghanongga
+ghs	Guhu-Samane	Guhu-Samane
+gia	Kitja	Kitja
+glk	Gilaki	Gilaki
+glw	Glavda	Glavda
+gmv	Gamotso	Gamo
+gng	Ngangam	Ngangam
+gnn	Gumatj	Gumatj
+gnw	Guaraní, Western Bolivian	Western Bolivian Guaraní
+gof	Goofa	Gofa
+goj	Gowlan	Gowlan
+gok	Gowli	Gowli
+gqa	Ga'anda	Ga'anda
+grc	Ελληνικά	Ancient Greek
+gu	ગુજરાતી	Gujarati
+gub	Guajajára	Guajajára
+gue	Gurindji	Gurinji
+guf	Gupapuyŋu	Gupapuyngu
+guh	Guahibo	Guahibo
+gui	Guaraní, Eastern Bolivian	Eastern Bolivian Guaraní
+gul	Sea Island Creole English	Sea Island Creole English
+gum	Guambiano	Guambiano
+gun	Mbyá Guaraní	Mbyá Guaraní
+guo	Guayabero	Guayabero
+gup	Kunwinjku	Gunwinggu
+gux	Gourma	Gourmanchéma
+gvc	Guanano	Guanano
+gvf	Golin	Golin
+gvn	Kuku Yalanji	Kuku-Yalanji
+gvs	Gumawana	Gumawana
+gwi	Gwich'in	Gwichʼin
+gyl	Gayil	Gayil
+gym	Ngäbere	Ngäbere
+gyr	Guarayu	Guarayu
+gyz	Geji	Geji
+ha	Hausa	Hausa
+hav	Havu	Havu
+haw	ʻŌlelo Hawaiʻi	Hawaiian
+hbo	עברית	Ancient Hebrew
+hch	Huichol	Huichol
+he	עברית	Hebrew
+heg	Helong	Helong
+hi	हिन्दी	Hindi
+hil	Ilonggo	Hiligaynon
+hix	Hixkaryána	Hixkaryána
+hla	Halia	Halia
+hlb	Halbi	Halbi
+hlt	Matupi Chin	Matu Chin
+hne	Chhattisgarhi	Chhattisgarhi
+hns	Hindustani, Caribbean	Caribbean Hindustani
+ho	Hiri Motu	Hiri Motu
+hop	Hopi	Hopi
+hot	Hotê-Malê	Malei-Hote
+hoy	Gohllaru	Holiya
+hr	hrvatski	Croatian
+hre	Hre	Hre
+hru	Hruso	Hruso
+hrw	Feni	Warwar Feni
+ht	Kreyòl Ayisyen	Haitian Creole
+hto	Minica Huitoto	Minica Huitoto
+hu	magyar	Hungarian
+hub	Huambisa	Huambisa
+hui	Huli	Huli
+hus	Huastec	Huastec
+huu	Huitoto, Murui	Murui Huitoto
+huv	Huave, San Mateo Del Mar	San Mateo Del Mar Huave
+hvn	Hawu	Hawu
+hwo	Hona	Hwana
+ian	Ngepma Kwundi	Iatmul
+ibd	Iwaidja	Iwaidja
+id	Indonesia	Indonesian
+idc	Ajiya	Ajiya
+ig	Asụsụ Igbo	Igbo
+ign	Ignaciano	Ignaciano
+ik	Inupiatun, Northwest Alaska	Inupiaq
+ikk	Ika	Ika
+ikw	Ikwere	Ikwere
+ikz	Ikizu	Ikizu
+ilo	Ilocano	Iloko
+imo	Imbo Ungu	Imbo Ungu
+inb	Inga	Inga
+ino	Inoke-Yate	Inoke-Yate
+iou	Tuma-Irumu	Tuma-Irumu
+ipi	Ipili	Ipili
+is	íslenska	Icelandic
+isn	Kiisanzu	Isanzu
+it	italiano	Italian
+iws	Sepik Iwam	Sepik Iwam
+ixl	Ixil	Ixil
+iyx	Iyaka	Yaka (Congo)
+ja	日本語	Japanese
+jac	Jakalteko	Jakalteko
+jae	Jabem	Yabem
+jao	Yanyuwa	Yanyuwa
+jay	Yän-nhaŋu	Yan-nhangu
+jic	Tol	Tol
+jid	Jida	Bu
+jiv	Shuar	Shuar
+jni	Ajanji	Janji
+jnj	Yemsa	Yemsa
+jum	Jumjum	Jumjum
+juy	Juray	Juray
+jvn	Javanese, Caribbean	Caribbean Javanese
+kaq	Capanahua	Capanahua
+kbc	Kadiwéu	Kadiwéu
+kbh	Camsá	Camsá
+kbm	Iwal	Iwal
+kbq	Kamano-Kafe	Kamano
+kca	ханты ясаң‎	Khanty
+kdc	Kutu	Kutu
+kde	Chimakonde	Makonde
+kdl	Auna	Tsikimba
+kek	Qʼeqchiʼ	Qʼeqchiʼ
+ken	Kɛnyaŋ	Kenyang
+kew	West Kewa	West Kewa
+kfc	Konda Porja	Konda-Dora
+kff	Koya	Koya
+kfw	Kharam	Kharam Naga
+kgf	Mongi	Kube
+kgk	Kaiwá	Kaiwá
+kgp	kanhgág	Kaingang
+khj	Kuturmi	Kuturmi
+khs	Kasua	Kasua
+khz	Kalo (Keapara)	Keapara
+ki	Gĩgĩkũyũ	Kikuyu
+kij	Kiriwina	Kilivila
+kiw	Kope	Northeast Kiwai
+kiz	Kese	Kisi
+kje	Kisar	Kisar
+kjn	Guguminjen	Kunjen
+kjs	East Kewa	East Kewa
+kkc	Odoodee	Odoodee
+kkl	Mek Kosarek	Kosarek Yale
+kky	Gugu Yimidhirr	Guugu Yimidhirr
+kld	Gamilaraay	Gamilaraay
+klg	Tagakaulo	Tagakaulo
+kln	Kalenjin	Kalenjin
+klt	Nukna	Nukna
+klv	Maskelynes	Maskelynes
+kmg	Kâte	Kate
+kmh	Kalam	Kalam
+kmk	Limos Kalinga	Limos Kalinga
+kmo	Washkuk	Kwoma
+kms	Kamasau	Kamasau
+kmu	Kanite	Kanite
+kn	ಕನ್ನಡ	Kannada
+kne	Kankanaey	Kankanaey
+knf	Mankanya	Mankanya
+knj	Akateko	Akateko
+knv	Tabo (Aramia)	Tabo
+ko	한국어	Korean
+kos	Kosrae	Kosraean
+kpf	Komba	Komba
+kpg	Kapingamarangi	Kapingamarangi
+kpj	Karajá	Karajá
+kpr	Korafe-Yegha	Korafe
+kpw	Kobon	Kobon
+kpx	Mountain Koiali	Mountain Koiali
+kqa	Mum	Mum
+kqc	Doromu-Koki	Doromu-Koki
+kqf	Kakabai	Kakabai
+kql	Kyenele	Kyenele
+kqw	Kandas	Kandas
+krh	Kurama	Kurama
+ksd	Kuanua or Tinata Tuna or Tolai	Kauana
+ksj	Uare	Uare
+ksr	Borong	Borong
+ktm	Kurti	Kurti
+kto	Kuot	Kuot
+kud	'Auhelawa	'Auhelawa
+kue	Kuman	Kuman
+kup	Kunimaipa	Kunimaipa
+kux	Kukatja	Kukatja
+kvg	Kuni-Boazi	Kuni-Boazi
+kvn	Kuna, Border	Border Kuna
+kwd	Kwaio	Kwaio
+kwf	Kwara'ae	Kwara'ae
+kwi	Awa-Cuaiquer	Awa-Cuaiquer
+kwj	Kwanga	Kwanga
+kwo	Glefe	Kwomtari
+kxv	kuvi	Kuvi
+kxw	Konai	Konai
+kyc	Kyaka Eŋa	Kyaka Enga
+kyf	Kouya	Kouya
+kyg	Keyagana	Keyagana
+kyq	Kenga	Kenga
+kyz	Kayabí	Kayabí
+kze	Kosena	Kosena
+la	Latina	Latin
+lac	Lacandon	Lacandon
+lag	Kɨlaangi	Langi
+lbb	Label	Label
+lbm	Lodha	Lodhi
+lcm	Tungag	Tungag
+ldb	Duya	Duya
+leu	Kara	Kara (Papua New Guinea)
+lex	Luang	Luang
+lg	Luganda	Ganda
+lga	Luqa	Lungga
+lgl	Wala	Wala
+lid	Nyindrou	Nyindrou
+lif	Limbu	Limbu
+llg	Rote Lole	Lole
+ln	lingála	Lingala
+lng	Larrakia	Larrakia
+lt	lietuvių	Lithuanian
+lth	Thur	Thur
+luo	Dholuo	Luo
+lww	Lewo	Lewo
+lyn	Luyana	Luyana
+maa	Mazatec, San Jerónimo Tecóatl	San Jerónimo Tecóatl Mazatec
+maj	Mazatec, Jalapa de Díaz	Jalapa de Díaz Mazatec
+mam	Mam	Mam
+maq	Mazatec, Chiquihuitlán	Chiquihuitlán Mazatec
+mau	Mazatec, Huautla	Huautla Mazatec
+mav	Sateré-Mawé	Sateré-Mawé
+maz	Mazahua, Central	Central Mazahua
+mbb	Manobo, Western Bukidnon	Western Bukidnon Manobo
+mbc	Macushi	Macushi
+mbh	Mangseng	Mangseng
+mbj	Nadëb	Nadeb
+mbl	Maxakalí	Maxakalí
+mbs	Sarangani Manobo	Sarangani Manobo
+mbt	Manobo, Matigsalug	Matigsalug Manobo
+mbu	Mbula	Mbula-Bwazza
+mca	Maka	Maka
+mcb	Machiguenga	Machiguenga
+mcd	Sharanahua	Sharanahua
+mcf	Matsés	Matsés
+mco	Coatlán Mixe	Coatlán Mixe
+mcp	Makaa	Makaa
+mcq	Managalasi	Ese or Managalasi
+mcr	Menya	Menya
+mdy	Male	Male
+med	Melpa	Melpa
+mee	Mengen	Mengen
+mek	Mekeo	Mekeo
+meq	Merey	Merey
+met	Mato	Mato
+meu	Motu	Motu
+mey	Hassaniyya	Hassaniyya
+mfm	Marghi South	Marghi South
+mfo	Mbe	Mbe
+mfx	Melo	Melo
+mg	Malagasy	Malagasy
+mgc	Morokodo	Morokodo
+mgh	Makua	Makhuwa-Meetto
+mgj	Abureni	Abureni
+mgv	Matengo	Matengo
+mgw	Matumbi	Matumbi
+mhl	Mauwake	Mauwake
+mi	Māori	Māori
+mib	Mixtec, Atatláhuca	Atatláhuca Mixtec
+mic	Lʼnuiʼsuti	Mi'kmaw
+mie	Mixtec, Ocotepec	Ocotepec Mixtec
+mig	Mixtec, San Miguel el Grande	San Miguel el Grande Mixtec
+mih	Mixtec, Chayuco	Chayuco Mixtec
+mil	Mixtec, Peñoles	Peñoles Mixtec
+mio	Mixtec, Pinotepa Nacional	Pinotepa Nacional Mixtec
+mir	Mixe, Isthmus	Isthmus Mixe
+mit	Mixtec, Southern Puebla	Southern Puebla Mixtec
+miz	Mixtec, Coatzospan	Coatzospan Mixtec
+mjc	Mixtec, San Juan Colorado	San Juan Colorado Mixtec
+mkj	Mwoakilloa	Mokilese
+mkl	Monkole	Mokole
+mkn	Kupang Malay	Kupang Malay
+mks	Mixtec, Silacayoapan	Silacayoapan Mixtec
+mkw	Kituba	Kituba
+ml	മലയാളം	Malayalam
+mle	Manambu	Manambu
+mlh	Mape	Mape
+mlp	Bargam	Bargam
+mmo	Mangga Buang	Mangga Buang
+mmx	Madak	Madak
+mna	Mbula	Mbula
+mni	মৈতৈলোন্	Manipuri
+mop	Maya, Mopán	Mopán Maya
+mox	Molima	Molima
+mpa	Mpoto	Mpoto
+mph	Mawng	Mawng
+mpj	Martu Wangka	Martu Wangka
+mpm	Mixtec, Yosondúa	Yosondúa Mixtec
+mpp	Migabac	Migabac
+mps	Dadibi	Dadibi
+mpt	Mian Weng	Mian
+mpx	Misima-Paneati	Misima-Paneati
+mqb	Mbuko	Mbuko
+mqj	Mamasa	Mamasa
+mr	मराठी	Marathi
+msb	Masbatenyo	Masbatenyo
+msc	Sankaran Maninka	Sankaran Maninka
+msk	Mansaka	Mansaka
+msm	Manobo, Agusan	Agusan Manobo
+msy	Aruamu	Aruamu
+mti	Maiwa	Maiwa
+mto	Totontepec Mixe,	Totontepec Mixe
+mux	Bo-Ung (Mara-Gomu)	Bo-Ung
+muy	Muyang	Muyang
+mva	Manam	Manam
+mvn	Minaveha	Minaveha
+mwc	Are	Are
+mwe	Mwera	Mwera
+mwf	Murrinhpatha	Murrinh-Patha
+mwp	Kala Lagaw	Kala Lagaw Ya
+mxb	Mixtec, Tezoatlán	Tezoatlán Mixtec
+mxm	Meramera	Meramera
+mxp	Mixe, Tlahuitoltepec	Tlahuitoltepec Mixe
+mxq	Mixe, Juquila	Juquila Mixe
+mxt	Mixtec, Jamiltepec	Jamiltepec Mixtec
+my	မြန်မာ	Burmese
+myk	Mamara Sénoufo	Mamara Sénoufo
+myu	Mundurukú	Mundurukú
+myw	Muyuw	Muyuw
+myy	Macuna	Macuna
+mzq	Mori Atas	Mori Atas
+mzz	Maiadomu	Maiadomu
+nab	Nambikuára, Southern	Southern Nambikuára
+naf	Nabak	Nabak
+nag	Nagamiz	Naga Pidgin
+nak	Nakanai	Nakanai
+nal	Nalik	Nalik
+nas	Naasioi	Naasioi
+nay	Ngarrindjeri	Narrinyeri
+nb	norsk bokmål	Norwegian Bokmål
+nbq	Nggem	Nggem
+nca	Iyo	Iyo
+nce	Yalë	Yale
+ncf	Notsi	Notsi
+nch	Nahuatl, Huasteca Central	Huasteca Central Nahuatl
+ncj	Nahuatl, Northern Puebla	Northern Puebla Nahuatl
+nck	Nakara	Nakara
+ncl	Nahuatl, Michoacán	Michoacán Nahuatl
+ncr	Nchane	Ncane
+ncu	Chumburung	Chumburung
+nd	isiNdebele	North Ndebele
+ndg	Kindengereko	Ndengereko
+ndj	Ndamba	Ndamba
+ne	नेपाली	Nepali
+nfa	Dhao	Dhao
+ngp	Nguu	Nguu
+ngu	Nahuatl, Guerrero	Guerrero Nahuatl
+nhe	Nahuatl, Huasteca Oriental	Huasteca Oriental Nahuatl
+nhg	Nahuatl, Tetelcingo	Tetelcingo Nahuatl
+nhi	Nahuatl, Zacatlán-Ahuacatlán-Tepetzintla	Zacatlán-Ahuacatlán-Tepetzintla Nahuatl
+nho	Takuu	Takuu
+nhr	Naro	Naro
+nhu	Noone	Noone
+nhw	Nahuatl, Huasteca Occidental	Huasteca Occidental Nahuatl
+nhy	Nahuatl, Northern Oaxaca	Northern Oaxaca Nahuatl
+nif	Nek	Nek
+nii	Nii	Nii
+nin	Ninzo	Ninzo
+nit	Southeastern Kolami	Southeastern Kolami
+njd	Ndondehamba	Ndonde Hamba
+nkn	Nkangala	Nkangala
+nko	Nkonya	Nkonya
+nl	Nederlands	Dutch
+nlg	Gela	Gela
+nlx	Nahali	Nahali
+nmw	Saisai	Nimoa
+nmx	Nama	Nama
+nna	Nyangumarta	Nyangumarta
+nnq	Ngindo	Ngindo
+noa	Woun Meu	Woun Meu
+nop	Numaŋgaŋ	Numanggang
+not	Nomatsiguenga	Nomatsiguenga
+nou	Ewage-Notu	Ewage-Notu
+npl	Nahuatl, Southeastern Puebla	Southeastern Puebla Nahuatl
+nrz	Nara	Lala
+nsn	Nehan	Nehan
+nss	Nali	Nali
+ntj	Ngaanyatjarra	Ngaanyatjarra
+ntp	Tepehuan, Northern	Northern Tepehuan
+ntu	Natqgu	Natügu
+nuq	Nukumanu	Nukumanu
+nuy	Wubuy	Nunggubuyu
+nvm	Namiai (Barai)	Namiae
+nwi	Southwest Tanna	Southwest Tanna
+nww	Ndwewe	Ndwewe
+ny	Nyanja	Nyanja
+nys	Noongar	Noongar
+obo	Manobo, Obo	Obo Manobo
+okv	Orokaiva	Orokaiva
+om	Oromoo	Oromo
+omb	Havai	East Ambae
+omw	Omwunra-Toqura (South Tairora)	South Tairora
+ong	Olo	Olo
+ons	Ono	Ono
+ood	Tohono O'odham	Tohono O'odham
+opm	Oksapmin	Oksapmin
+or	ଓଡ଼ିଆ	Odia
+ote	Otomi, Mezquital	Mezquital Otomi
+otm	Otomi, Eastern Highland	Eastern Highland Otomi
+otn	Otomi, Tenango	Tenango Otomi
+otq	Otomi, Querétaro	Querétaro Otomi
+ots	Otomi, Estado de México	Estado de México Otomi
+oyd	Oyda	Oyda
+pa	ਪੰਜਾਬੀ	Punjabi
+pab	Parecís	Parecís
+pad	Paumarí	Paumarí
+pah	Tenharim	Tenharim
+pao	Paiute, Northern	Northern Paiute
+pdo	Padoe	Padoe
+peg	Pengu	Pengo
+pga	Sudanese Creole Arabic	Sudanese Creole Arabic
+pib	Yine	Yine
+pio	Piapoco	Piapoco
+pir	Piratapuyo	Piratapuyo
+piu	Luritja	Pintupi-Luritja
+pjt	Pitjantjatjara	Pitjantjatjara
+pl	polski	Polish
+plj	Polci	Polci
+pll	Shwe Palaung	Shwe Palaung
+pls	San Marcos Tlalcoyalco Popoloca	San Marcos Tlalcoyalco Popoloca
+plu	Palikúr	Palikúr
+pma	Paama	Paama
+poe	Popoloca, San Juan Atzingo	San Juan Atzingo Popoloca
+poh	Poqomchi'	Poqomchi'
+poi	Popoluca, Highland	Highland Popoluca
+pon	Pohnpeian	Pohnpeian
+poy	Pogolo	Pogolo
+ppo	Folopa	Folopa
+prf	Paranan	Paranan
+pri	Paicî	Paicî
+pt	português	Portuguese
+pt-BR	português (Brasil)	Portuguese (Brazil)
+ptp	Patep	Patep
+ptu	Bambam	Bambam
+pub	Purum	Purum
+puu	Yipunu	Yipunu
+pwg	Gapapaiwa	Gapapaiwa
+pwr	Powari	Powari
+qub	Huallaga Huánuco Quechua	Huallaga Huánuco Quechua
+quc	kʼicheʼ	Kʼicheʼ
+quf	Quechua, Lambayeque	Lambayeque Quechua
+quh	Quechua, South Bolivian	South Bolivian Quechua
+qul	Quechua, North Bolivian	North Bolivian Quechua
+qup	Quechua, Southern Pastaza	Southern Pastaza Quechua
+qvc	Quechua, Cajamarca	Cajamarca Quechua
+qve	Quechua, Eastern Apurímac	Eastern Apurímac Quechua
+qvh	Quechua, Huamalíes-Dos de Mayo Huánuco	Huamalíes-Dos de Mayo Huánuco Quechua
+qvm	Quechua, Margos-Yarowilca-Lauricocha	Margos-Yarowilca-Lauricocha Quechua
+qvn	Quechua, North Junín	North Junín Quechua
+qvs	Quechua, San Martín	San Martín Quechua
+qvw	Quechua, Huaylla Wanca	Huaylla Wanca Quechua
+qvz	Quichua, Northern Pastaza	Northern Pastaza Quichua
+qwh	Quechua, Huaylas Ancash	Huaylas Ancash Quechua
+qxh	Quechua, Panao Huánuco	Panao Huánuco Quechua
+qxn	Quechua, Northern Conchucos Ancash	Northern Conchucos Ancash Quechua
+qxo	Quechua, Southern Conchucos Ancash	Southern Conchucos Ancash Quechua
+rai	Ramoaaina	Ramoaaina
+reg	Kikara	Kara (Tanzania)
+rei	Relli	Reli
+rgu	Rote Rikou	Rikou
+rhg	𐴌𐴗𐴥𐴝𐴙𐴚𐴒𐴙𐴝	Rohingya
+rif	Tarifit	Riffian
+rkb	Rikbaktsa	Rikbaktsa
+rki	ရခိုင်	Rakhine
+rmb	Rembarrnga	Rembarunga
+rmc	Romanes	Carpathian Romani
+rmn	Romani	Balkan Romani
+ro	română	Romanian
+rom	Romani	Romany
+roo	Rotokas	Rotokas
+rop	Kriol	Kriol
+row	Rote Dela	Dela-Oenale
+rro	Waima	Waima
+ru	русский	Russian
+ruf	Luguru	Luguru
+rug	Roviana	Roviana
+rup	Armãneashti/Arumanisht	Aromanian
+rwo	Karo (Rawa)	Rawa
+sa	संस्कृत भाषा	Sanskrit
+sab	Buglere	Buglere
+sav	Saafi-Saafi	Saafi-Saafi
+sbe	Saliba	Saliba
+sbk	Kisafwa	Safwa
+sbs	Chikuahane	Kuhane
+sby	Chisoli	Soli
+sce	Dongxiang	Dongxiang
+sch	Sakechep	Sakachep
+seh	sena	Sena
+sey	Secoya	Secoya
+sgb	Mag-antsi Ayta	Mag-antsi Ayta
+sgz	Sursurunga	Sursurunga
+shj	Shatt	Shatt
+shp	Shipibo-Conibo	Shipibo-Conibo
+shr	Mashi	Shi
+sim	Mende	Mende
+six	Somau Karia	Somau Karia
+sja	Epena	Epena
+sk	slovenčina	Slovak
+sle	Sholaga	Sholaga
+sll	Salt-Yui	Salt-Yui
+smk	Bolinao	Bolinao
+sn	chiShona	Shona
+snc	Sinaugoro	Sinaugoro
+snn	Siona	Siona
+snp	Siane	Siane
+snx	Songumsam	Sam
+sny	Saniyo-Hiyewe	Saniyo-Hiyewe
+so	Soomaali	Somali
+soq	Kanasi	Kanasi
+soy	Sola	Miyobe
+spl	Selepet	Selepet
+spm	Akukem	Akukem
+spp	Supyire Sénoufo	Supyire Sénoufo
+sps	Saposa	Saposa
+sq	shqip	Albanian
+sr	српски	Serbian
+sri	Siriano	Siriano
+srm	Saramaccan	Saramaccan
+srn	Sranan	Sranan Tongo
+srq	Sirionó	Sirionó
+ssd	Siroi	Siroi
+ssg	Seimat	Seimat
+ssx	Sembeleke	Sembeleke
+stp	Tepehuan, Southeastern	Southeastern Tepehuan
+stw	Satawalese	Satawalese
+sua	Sulka	Sulka
+sue	Suena	Suena
+sur	Mupun	Mwaghavul
+sus	Susu	Susu
+suz	Sunwar	Sunwar
+sv	svenska	Swedish
+sw	Kiswahili	Swahili
+swp	Suau	Suau
+sxb	Suba	Suba
+ta	தமிழ்	Tamil
+tac	Tarahumara, Western	Western Tarahumara
+taj	Eastern Tamang	Eastern Tamang
+tap	Kitaabua	Taabwa
+tav	Tatuyo	Tatuyo
+taw	Tay	Tai
+tbc	Takia	Takia
+tbf	Mandara	Mandara
+tbg	Tairora	Tairora
+tbl	Tboli	Tboli
+tbo	Tawala	Tawala
+tbx	Kapin	Kapin
+tbz	Ditammari	Ditammari
+tca	Ticuna	Ticuna
+tcn	Tichurong	Tichurong
+tcs	Yumplatok	Torres Strait Creole
+tcz	Chongthu	Thado Chin
+tdt	Tetun Dili	Tetun Dili
+tdx	Tandroy	Tandroy-Mahafaly Malagasy
+te	తెలుగు	Telugu
+tee	Tepehua, Huehuetla	Huehuetla Tepehua
+ter	Terêna	Tereno
+tet	Tutun Belu	Tetum
+tew	Tewa	Tewa
+tfr	Teribe	Teribe
+tg	тоҷикӣ	Tajik
+tgj	Tagin	Tagin
+tgo	Sudest	Sudest
+tgp	Tangoa	Tangoa
+th	ไทย	Thai
+thd	Kuuk Thayorre	Thayore
+thr	Rana Tharu	Rana Tharu
+tif	Tifal	Tifal
+tim	Timbe	Timbe
+tiw	Tiwi (Old)	Tiwi
+tiy	Tiruray	Tiruray
+tke	Takwane	Takwane
+tkr	Ts‘əxna miz	Tsakhur
+tku	Totonac, Upper Necaxa	Upper Necaxa Totonac
+tlf	Telefol Weng	Telefol
+tmd	Haruai	Haruai
+tn	Setswana	Tswana
+tna	Tacana	Tacana
+tnc	Tanimuca-Retuarã	Tanimuca-Retuarã
+tnk	Nəfe	Nafe
+tnn	North Tanna	North Tanna
+tnp	Whitesands	Whitesands
+to	lea fakatonga	Tongan
+toc	Totonac, Coyutla	Coyutla Totonac
+tod	Toma	Toma
+tof	Gizrra	Gizrra
+toj	Tojolabal	Tojolabal
+too	Totonac, Xicotepec De Juárez	Xicotepec De Juárez Totonac
+top	Totonac, Papantla	Papantla Totonac
+tos	Totonac, Highland	Highland Totonac
+tpa	Taupota	Taupota
+tpi	Tok Pisin	Tok Pisin
+tpt	Tepehua, Tlachichilco	Tlachichilco Tepehua
+tpz	Vasui (Tinputz)	Tinputz
+tr	Türkçe	Turkish
+trc	Triqui, Copala	Copala Triqui
+tsw	Tsishingini	Tsishingini
+ttc	Tektiteko	Tektiteko
+tte	Tubetube (Bwanabwana)	Bwanabwana
+tuc	Saveeng	Mutu
+tue	Tuyuca	Tuyuca
+tuf	Central Tunebo	Central Tunebo
+tuo	Tucano	Tucano
+tvk	Southeast Ambrym	Southeast Ambrym
+tvn	Tavoyan	Tavoyan
+tvt	Totcha	Tutsa Naga
+txq	Rote Tii	Tii
+txu	Kayapó	Kayapó
+tyx	Teke-Tyee	Teke-Tyee
+tzj	Tz'utujil	Tz'utujil
+tzo	Tzotzil	Tzotzil
+ubr	Ubir	Ubir
+ubu	Umbu-Ungu Andelale	Umbu-Ungu
+udu	Uduk	Uduk
+ug	ئۇيغۇرچە	Uyghur
+uk	українська	Ukrainian
+uli	Ulithian	Ulithian
+ulk	Meriam Mir	Meriam
+unx	মুন্ডা‎ (Muɳɖa)	Munda
+upv	Uripiv	Uripiv-Wala-Rano-Atchin
+ur	اردو	Urdu
+ura	Urarina	Urarina
+urb	Kaapor	Kaapor
+uri	Urim	Urim
+uro	Ura	Ura
+urt	Urat	Urat
+urw	Sob Dora	Sop
+usa	Usarufa	Usarufa
+usp	Uspanteko	Uspanteko
+utr	Etulo	Etulo
+uvh	Urii	Uri
+uvl	Lote	Lote
+vaa	Vaagri Booli	Vaagri Booli
+vgr	Kolami	Vaghri
+vi	Tiếng Việt	Vietnamese
+vid	Vidunda	Vidunda
+viv	Iduna	Iduna
+vmy	Mazateco, Ayautla	Ayautla Mazateco
+waj	Waffa	Waffa
+wal	ወላይታቱ	Wolaytta
+wap	Wapishana	Wapishana
+wat	Kaninuwa	Kaninuwa
+wbi	Kivwanji	Vwanji
+wbp	Warlpiri	Warlpiri
+wbq	Waddar	Waddar
+wed	Wedau	Wedau
+wer	Weri	Weri
+wim	Wik-Mungkan	Wik-Mungkan
+wiu	Witu	Wiru
+wiv	Pole Vitu	Vitu
+wja	Waja	Waja
+wlg	Kunbarlang	Kunbarlang
+wlo	Wolio	Wolio
+wmt	Walmajarri	Walmajarri
+wmw	Mwani	Mwani
+wnc	Wantoat	Wantoat
+wnu	Usan	Usan
+wo	Wolof	Wolof
+wos	Hanga Hundi	Hanga Hundi
+wrk	Garrwa	Garrwa
+wro	Worrorra	Worrorra
+wrs	Walsa/Waris	Waris
+wsk	Waskia	Waskia
+wuv	Wuvalu-Aua	Wuvalu-Aua
+xav	Xavánte	Xavánte
+xbi	Kombio Wampukuamp	Kombio
+xed	Hdi	Hdi
+xla	Kamula	Kamula
+xnj	Chingoni	Ngoni
+xnn	Kankanay, Northern	Northern Kankanay
+xon	Konkomba	Konkomba
+xsi	Sio	Sio
+xsn	Sanga	Sanga
+xtd	Mixtec, Diuxi-tilantongo	Diuxi-tilantongo Mixtec
+xtm	Mixtec, Magdalena Peñasco	Magdalena Peñasco Mixtec
+yaa	Yaminahua	Yaminahua
+yad	Yagua	Yagua
+yaf	Yaka	Yaka (DR Congo)
+yal	Yalunka	Yalunka
+yao	Ciyawo	Yao
+yap	Yapese	Yapese
+yaq	Yaqui	Yaqui
+yby	Yaweyuha	Yaweyuha
+ycn	Yucuna	Yucuna
+yer	Tarok	Tarok
+yi	ייִדיש	Yiddish
+yij	Yindjibarndi	Yindjibarndi
+yka	Yakan	Yakan
+yle	Yele Rossel	Yele
+yml	Ubuvala	Iamalele
+ymp	Yamap	Yamap
+yns	Yansi	Yansi
+yo	Èdè Yorùbá	Yoruba
+yom	Kiyombi	Kiyombi
+yon	Yongkom	Yongkom
+yrb	Yareba	Yareba
+yre	Yaouré	Yaouré
+yss	Yessan-Mayo (Yamano)	Yessan-Mayo
+yuj	Karkar-Yuri	Karkar-Yuri
+yut	Yopno	Yopno
+yuw	Yau	Yau
+yva	Yawa	Yawa
+zaa	Zapotec, Sierra de Juárez	Sierra de Juárez Zapotec
+zab	Zapotec, San Juan Guelavía	San Juan Guelavía Zapotec
+zac	Zapotec, Ocotlán	Ocotlán Zapotec
+zad	Zapotec, Cajonos	Cajonos Zapotec
+zaj	Zaramo	Zaramo
+zak	Zanaki	Zanaki
+zam	Zapotec, Miahuatlán	Miahuatlán Zapotec
+zao	Zapotec, Ozolotepec	Ozolotepec Zapotec
+zap	Zapotec, Isthmus	Zapotec
+zar	Zapotec, Rincón	Rincón Zapotec
+zas	Zapotec, Santo Domingo Albarradas	Santo Domingo Albarradas Zapotec
+zat	Zapotec, Tabaa	Tabaa Zapotec
+zav	Zapotec, Yatzachi	Yatzachi Zapotec
+zaw	Zapotec, Mitla	Mitla Zapotec
+zbu	Bu (Bauchi State)	Bu (Bauchi State)
+zca	Zapotec, Coatecas Altas	Coatecas Altas Zapotec
+zga	Mahanji	Kinga
+zh	中文	Chinese
+zh-CN	中文 (简体, 中国)	Chinese (Simplified, China)
+zh-TW	中文 (繁體, 台灣)	Chinese (Traditional, Taiwan)
+zia	Zia	Zia
+zin	Zinza	Zinza
+ziw	Zigua	Zigua
+zlm	Bahasa Malaysia	Malay
+zos	Zoque, Francisco León	Francisco León Zoque
+zpc	Zapotec, Choapan	Choapan Zapotec
+zpi	Zapotec, Santa María Quiegolani	Santa María Quiegolani Zapotec
+zpl	Zapotec, Lachixío	Lachixío Zapotec
+zpm	Mixtepec Zapotec	Mixtepec Zapotec
+zpo	Zapotec, Amatlán	Amatlán Zapotec
+zpq	Zapotec, Zoogocho	Zoogocho Zapotec
+zpu	Zapotec, Yalálag	Yalálag Zapotec
+zpv	Zapotec, Chichicapan	Chichicapan Zapotec
+zpz	Zapotec, Texmelucan	Texmelucan Zapotec
+zsr	Zapotec, Southern Rincon	Southern Rincon Zapotec
+ztp	Loxicha Zapotec	Loxicha Zapotec
+ztq	Zapotec, Quioquitani-Quierí	Quioquitani-Quierí Zapotec
+zty	Zapotec, Yatee	Yatee Zapotec
+zyp	Chin, Zyphe	Zyphe Chin
