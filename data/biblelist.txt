@@ -1,4 +1,4 @@
-232
+233
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2085098
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018866
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
@@ -49,6 +49,7 @@ geneva,https://lifove-dl.lifovebible.workers.dev/data/geneva.lfa,Geneva Bible No
 catena,https://lifove-dl.lifovebible.workers.dev/data/catena.lfa,Catena Aurea (Aquinas),en,commentary,2309024
 rwp,https://lifove-dl.lifovebible.workers.dev/data/rwp.lfa,Robertson's Word Pictures (NT),en,commentary,2912389
 mhcc,https://lifove-dl.lifovebible.workers.dev/data/mhcc.lfa,Matthew Henry's Concise Commentary,en,commentary,2321617
+mhc,https://lifove-dl.lifovebible.workers.dev/data/mhc.lfa,Matthew Henry's Complete Commentary,en,commentary,14710223
 jfb,https://lifove-dl.lifovebible.workers.dev/data/jfb.lfa,Jamieson-Fausset-Brown Commentary,en,commentary,6041481
 gill,https://lifove-dl.lifovebible.workers.dev/data/gill.lfa,John Gill's Exposition of the Bible,en,commentary,18602908
 wesley,https://lifove-dl.lifovebible.workers.dev/data/wesley.lfa,John Wesley's Notes on the Bible,en,commentary,3087562
