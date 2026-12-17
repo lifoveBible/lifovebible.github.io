@@ -1,4 +1,4 @@
-255
+256
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2084045
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2017813
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2331511
@@ -254,6 +254,7 @@ pll,https://lifove-dl.lifovebible.workers.dev/data/pll.lfa,Palaung(Shwe),pll,,25
 tgk,https://lifove-dl.lifovebible.workers.dev/data/tgk.lfa,Tajik,tg,,509920
 atb,https://lifove-dl.lifovebible.workers.dev/data/atb.lfa,Zaiwa,atb,,734305
 hre,https://lifove-dl.lifovebible.workers.dev/data/hre.lfa,Hre,hre,,825457
+yva,https://lifove-dl.lifovebible.workers.dev/data/yva.lfa,Yawa,yva,,885350
 
 
 
