@@ -50,5 +50,25 @@ export function holdLeftMs(lastModified, date) {
   return left > 0 ? Math.min(left, DEPLOY_HOLD_MS) : 0;
 }
 
+/**
+ * 목록 내용을 기억해 두는 판(앱 8.0.8 UpdateList.holdLeftMs(…, hash, seenHash, seenAt), JC 2026-12-19): Last-Modified는 사이트
+ * 빌드 시각이라 공지만 push해도 이미 퍼진 업데이트를 다시 30분 쉬었다. ETag도 GitHub Pages는 빌드 시각+크기라 쓸 수 없다.
+ * 같은 목록 내용(hash)을 처음 본 서버 시각(seenAt)부터 30분이 지났으면 쉬지 않는다. 처음 보는 내용이면 Last-Modified 기준
+ */
+export function holdLeftMsSeen(lastModified, date, hash, seenHash, seenAt) {
+  const site = holdLeftMs(lastModified, date);
+  if (site <= 0 || !hash || hash !== seenHash || !(seenAt > 0)) return site;
+  const left = seenAt + DEPLOY_HOLD_MS - Date.parse(date);
+  return Math.max(0, Math.min(site, left));
+}
+
+/** 목록 내용을 견줄 짧은 값(같은 내용이면 같다. 앱 UpdateList.contentHash와 같은 값일 필요는 없다) */
+export function contentHash(text) {
+  if (text == null) return null;
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (Math.imul(31, h) + text.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(16) + '-' + text.length;
+}
+
 /** 남은 기다림을 분으로(올림, 1 이상) */
 export const holdMinutes = (leftMs) => Math.max(1, Math.ceil(leftMs / 60000));

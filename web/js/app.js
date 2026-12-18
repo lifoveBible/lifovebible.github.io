@@ -10,7 +10,7 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { isDue, signature, shouldNotify, holdLeftMs, holdMinutes } from './updateNotice.js';
+import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash, holdMinutes } from './updateNotice.js';
 import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
@@ -346,13 +346,25 @@ async function refreshCached() {
  * 받아 둔 역본 중 서버 파일이 바뀐 것을 찾는다(앱 7.7.3 UpdateList와 같은 비교: 파일 MD5 ↔ 서버 updatelist.txt).
  * biblelist.txt의 크기 비교는 하지 않는다(MD5로 충분하고, 웹은 크기를 따로 적어 두지 않는다)
  */
+const HOLD_SEEN_KEY = 'lifove.updateHoldSeen'; // 마지막으로 본 updatelist.txt 내용의 해시와 처음 본 서버 시각
+
 async function checkUpdates() {
   try {
     const res = await fetch(DATA_ROOT + 'updatelist.txt', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    serverMd5 = parseUpdateList(await res.text());
-    // 배포한 지 30분이 안 됐으면 업데이트를 보이지 않는다: 파일은 아직 캐시의 옛 판일 수 있다(앱 7.8.9)
-    const hold = holdLeftMs(res.headers.get('Last-Modified'), res.headers.get('Date'));
+    const text = await res.text();
+    serverMd5 = parseUpdateList(text);
+    // 배포한 지 30분이 안 됐으면 업데이트를 보이지 않는다: 파일은 아직 캐시의 옛 판일 수 있다(앱 7.8.9).
+    // 같은 목록을 본 지 30분이 지났으면 쉬지 않는다(앱 8.0.8: 공지만 push해도 다시 쉬던 것)
+    const date = res.headers.get('Date');
+    const hash = contentHash(text);
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(HOLD_SEEN_KEY)) || {}; } catch { seen = {}; }
+    const hold = holdLeftMsSeen(res.headers.get('Last-Modified'), date, hash, seen.hash, seen.at);
+    const now = date ? Date.parse(date) : NaN;
+    if (hash !== seen.hash && now > 0) {
+      try { localStorage.setItem(HOLD_SEEN_KEY, JSON.stringify({ hash, at: now })); } catch { /* 없어도 된다 */ }
+    }
     holdUntil = hold ? Date.now() + hold : 0;
     await refreshOutdated();
     return true;
