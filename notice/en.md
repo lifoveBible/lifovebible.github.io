@@ -1,4 +1,4 @@
-<!-- 2026-12-17 8.0.4 -->
+<!-- 2026-12-18 8.0.4 -->
 
 ## Version 8.0.6 has been released! Please update from the Play Store.
 
@@ -8,16 +8,6 @@
 - If you have not picked your own read colors, they now match your theme (green for read, orange for reading). You can turn them off with 'Show Read Colors' in Settings > List Management
 - The start page, the book/chapter/verse tables, Settings, Memo Books and other screens now follow the theme colors
 - 8.0.5 offered hiding the ≡ menu button only on devices with a hardware menu key and fixed small issues with commentary boxes in the Unified view
-
-## What changed in 8.0.4
-
-- In the Unified view, long-pressing a line highlights only that line's translation and sends or copies only that verse. With several verses selected, the 'selected verse(s)' items apply to every translation shown. Highlights now show on parallel Bible lines too
-- Bibles whose verse division differs from the KJV show their own verse numbers when read alone
-- The download screen in Manage data shows each language in your language and in its own name, and you can search by language name
-- Bibles with only some books show the missing books dimmed. The book name options in Settings have a new 'Bible's own names' choice
-- Arabic-script Bibles such as Urdu and Uyghur read right to left in the Unified view
-- Very small Bibles, such as New Testament–only Bibles or Scripture portions (one or two Gospels) in minority languages, can now be downloaded. Before, small files were treated as a server error and refused. Bibles with only some books like these can be read on their own in the Unified view. About three days after this version is out, we plan to start adding many such Bibles in various languages to support the work of missionaries
-- Deleting the Bible you are reading no longer switches to the original text; the first Bible in your order opens instead
 
 ## Commentaries and cross-references
 
