@@ -1,13 +1,14 @@
 <!-- 2026-12-18 8.0.4 -->
 
-## Version 8.0.6 has been released! Please update from the Play Store.
+## Version 8.0.7 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- The book and chapter pickers in the Unified view now show read colors and cell lines, fit all 66 books on one screen, and underline the book and chapter you are reading
-- If you have not picked your own read colors, they now match your theme (green for read, orange for reading). You can turn them off with 'Show Read Colors' in Settings > List Management
-- The start page, the book/chapter/verse tables, Settings, Memo Books and other screens now follow the theme colors
-- 8.0.5 offered hiding the ≡ menu button only on devices with a hardware menu key and fixed small issues with commentary boxes in the Unified view
+- In the Unified view, when parallel Bibles are open, each line can show which translation it is. Choose Don't show, First verse of the chapter only, Once per screen (default) or Every verse with 'Bible names' at the bottom of the 'Parallel Bibles & commentaries' chooser or in Settings > Viewer Settings, and place the name before the text or on its own line above (default)
+- Commentary box names follow the same setting
+- You can set a short name for a Bible in its color picker
+- Fixed the Unified view book picker table breaking when long book names were mixed in
+- 8.0.6 added read colors and cell lines to the Unified view book and chapter pickers, matched read colors to the theme, and made more screens follow the theme colors
 
 ## Commentaries and cross-references
 
