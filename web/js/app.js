@@ -22,6 +22,7 @@ import {
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
 import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, flipThemeKey } from './viewColors.js';
+import { QUICK_ITEMS, quickItems, usableQuick, quickBarMode } from './quickMenu.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
@@ -317,17 +318,16 @@ function applyFont() {
   $('fontPopPlus').disabled = size >= FONT_MAX;
 }
 
-// ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능 ----
-// all은 누르면 나머지 모두가 단추 위(바가 위면 아래)에 가로 한 줄로 펴진다(#quickPop). 부채꼴은 본문을 가리고
-// 손가락 닿는 자리가 들쭉날쭉해 가로 줄로 했다
-// none은 숨기기(JC: 퀵 메뉴가 필요 없는 사람도 있다): 바에서 단추를 뺀다
-const QUICK = ['search', 'font', 'memo', 'theme', 'bookmark', 'settings', 'all', 'none'];
-// 원문분해 모드에 없는 기능(메뉴에서도 .rd-only): 이 기능이면 그 모드에서 단추를 숨긴다
-const QUICK_RD = new Set(['search', 'memo', 'bookmark']);
-const quickMode = () => (QUICK.includes(prefs.quickMenu) ? prefs.quickMenu : 'search');
+// ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 설정 > 메뉴 설정 > 퀵 메뉴에서 기능마다 체크로 고른다 ----
+// 고른 것(원문분해 모드면 그 모드에 있는 것만)이 하나면 바에 그 기능 단추, 둘 이상이면 ⚡ 단추(all)가 누를 때
+// 고른 것을 단추 위(바가 위면 아래)에 가로 한 줄로 펼친다(#quickPop), 없으면 숨김(규칙은 quickMenu.js).
+// 부채꼴은 본문을 가리고 손가락 닿는 자리가 들쭉날쭉해 가로 줄로 했다. 처음에는 한 가지만 고르는 라디오(모두 펼치기·숨기기 포함)였다
+const quickNow = () => usableQuick(quickItems(prefs), root.classList.contains('il-mode'));
+const quickMode = () => quickBarMode(quickNow());
 const quickName = (m) => ({
-  search: S.search, font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
-  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickAll, none: S.quickNone,
+  search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, original: S.ilMenu,
+  font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
+  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickMenu,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 모양은 Material 아이콘. all은 '빠른'의 번개
@@ -337,6 +337,9 @@ const QUICK_ICON = {
   memo: svgIcon('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'),
   theme: svgIcon('M20 15.31 23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z'),
   bookmark: svgIcon('M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z'),
+  text: svgIcon('M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z'),
+  parallel: svgIcon('M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z'),
+  original: svgIcon('M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'),
   settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
   all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
 };
@@ -388,13 +391,17 @@ function runQuick(m) {
   else if (m === 'bookmark') saveBookmark();
   else if (m === 'settings') openSettings();
   else if (m === 'all') openAtQuick($('quickPop'), true);
+  // 읽을 성경·여러 역본: 본문이면 다른성경보기·역본대조보기, 원문분해 모드면 그 모드의 다른 역본·병행 역본 고르기(메뉴와 같은 대응)
+  else if (m === 'text') { if (il.on) il.pickText(); else openVerPicker('one'); }
+  else if (m === 'parallel') { if (il.on) il.pickParallel(); else openVerPicker('multi'); }
+  else if (m === 'original') il.openFromReading(pos.book, pos.chapter, Number(firstVisible()?.id.slice(1)) || 1, $verses.childElementCount);
   else openSearch();
 }
-// 모두 펼치기 줄: all을 뺀 기능 모두. 원문분해 모드에 없는 것은 .rd-only로 그 모드에서 숨는다
-$('quickPop').replaceChildren(...QUICK.filter((m) => m !== 'all' && m !== 'none').map((m) => {
+// 펼친 줄: 기능 모두를 만들어 두고 applyQuick이 고른 것(쓸 수 있는 것)만 보인다
+$('quickPop').replaceChildren(...QUICK_ITEMS.map((m) => {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'icon' + (QUICK_RD.has(m) ? ' rd-only' : '');
+  b.className = 'icon';
   b.dataset.quick = m;
   b.innerHTML = QUICK_ICON[m];
   label(b, quickName(m));
@@ -407,12 +414,16 @@ $('quickPop').replaceChildren(...QUICK.filter((m) => m !== 'all' && m !== 'none'
 $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop')) $('quickPop').close(); });
 /** 바의 단추 모양·이름과, 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 function applyQuick() {
-  const m = quickMode(), btn = $('searchBtn');
-  btn.classList.toggle('rd-only', QUICK_RD.has(m));
-  btn.classList.toggle('quick-none', m === 'none');
-  if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
-  else btn.innerHTML = QUICK_ICON[m] ?? '';
-  label(btn, quickName(m));
+  const now = quickNow(), m = quickBarMode(now), btn = $('searchBtn');
+  btn.classList.toggle('quick-none', !m);
+  if (btn.dataset.mode !== (m ?? '')) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
+    btn.dataset.mode = m ?? '';
+    if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
+    else btn.innerHTML = m ? QUICK_ICON[m] : '';
+    label(btn, m ? quickName(m) : S.quickMenu);
+  }
+  for (const b of $('quickPop').querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
+  if (!m && $('quickPop').open) $('quickPop').close();
   btn.classList.toggle('on', m === 'memo' && memoMode);
   btn.setAttribute('aria-pressed', String(m === 'memo' && memoMode));
   const mb = $('quickPop').querySelector('[data-quick=memo]');
@@ -3222,32 +3233,32 @@ for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEvent
 $('setMenuMainRow').textContent = S.menuMain;
 $('setQuickRow').textContent = S.quickMenu;
 $('quickHint').textContent = S.quickMenuHint;
-// 고르는 줄마다 바에 보일 모양을 앞에
-$('quickList').replaceChildren(...QUICK.map((m) => {
+// 기능마다 체크. 줄마다 바에 보일 모양을 앞에
+$('quickList').replaceChildren(...QUICK_ITEMS.map((m) => {
   const l = document.createElement('label');
   l.className = 'setting quick-opt';
   const r = document.createElement('input');
-  r.type = 'radio';
-  r.name = 'quickMenu';
+  r.type = 'checkbox';
+  r.name = 'quickItem';
   r.value = m;
   r.addEventListener('change', () => {
-    prefs.quickMenu = m;
+    prefs.quickItems = [...document.querySelectorAll('input[name=quickItem]:checked')].map((x) => x.value);
     savePrefs();
     applyQuick();
     drawQuickPrefs();
   });
   const icon = document.createElement('span');
   icon.className = 'quick-icon';
-  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m] ?? ''; // 숨기기는 빈 칸(이름 줄을 맞추려고)
+  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m];
   const name = document.createElement('span');
   name.textContent = quickName(m);
   l.append(r, ' ', icon, ' ', name);
   return l;
 }));
 function drawQuickPrefs() {
-  const q = quickMode();
-  for (const r of document.querySelectorAll('input[name=quickMenu]')) r.checked = r.value === q;
-  $('setQuickNow').textContent = quickName(q);
+  const items = quickItems(prefs);
+  for (const r of document.querySelectorAll('input[name=quickItem]')) r.checked = items.includes(r.value);
+  $('setQuickNow').textContent = items.length ? items.map(quickName).join(', ') : S.quickNone;
 }
 $('setBarBottomLabel').textContent = S.barBottom;
 $('setMenuReverseLabel').textContent = S.menuReverse;
@@ -5248,7 +5259,19 @@ function resultItem(r, words, versemap) {
   return li;
 }
 
-$('searchBtn').addEventListener('click', () => runQuick(quickMode()));
+$('searchBtn').addEventListener('click', () => {
+  const m = quickMode();
+  if (m) runQuick(m);
+});
+// 원문분해 모드(html.il-mode)를 켜고 끌 때 쓸 수 있는 기능이 달라진다(검색·메모·책갈피). interlinear.js가 클래스만 바꾸므로 지켜본다
+let quickIl = root.classList.contains('il-mode');
+new MutationObserver(() => {
+  const il = root.classList.contains('il-mode');
+  if (il !== quickIl) {
+    quickIl = il;
+    applyQuick();
+  }
+}).observe(root, { attributes: true, attributeFilter: ['class'] });
 $('searchForm').addEventListener('submit', (e) => {
   e.preventDefault();
   runSearch();

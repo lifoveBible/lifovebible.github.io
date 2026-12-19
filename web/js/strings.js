@@ -118,11 +118,10 @@ const STRINGS = {
     menuReverse: '바가 아래일 때 메인 메뉴 뒤집기', // 앱 text_pref_menu_reverse
     menuReverseHint: '책·장·절 바를 아래에 두었을 때 ☰ 메뉴를 거꾸로 보여 맨 앞 항목이 바 바로 위에 옵니다.', // 앱 text_pref_menu_reverse_summary
     quickMenu: '퀵 메뉴', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '책·장·절 바의 단추 하나(처음에는 🔍 검색)에 둘 기능을 고릅니다.',
+    quickMenuHint: '책·장·절 바에 둘 기능을 고릅니다. 하나만 고르면 그 단추가 바에 바로 나오고, 둘 이상이면 ⚡\uFE0E 단추를 눌렀을 때 고른 것이 한 줄로 펼쳐집니다. 하나도 고르지 않으면 단추를 숨깁니다.',
     quickMemo: '메모 모드 켜고 끄기', // 웹에만(퀵 메뉴)
     quickTheme: '밝게/어둡게 바꾸기',
-    quickAll: '모두 펼치기(누르면 퀵 메뉴가 모두 나옴)',
-    quickNone: '숨기기(바에 단추 없음)',
+    quickNone: '없음(단추 숨김)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 ≡의 이름(화면 읽기용)
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
     showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
@@ -599,11 +598,10 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     menuReverse: 'Reverse main menu when the bar is at the bottom', // 앱 text_pref_menu_reverse
     menuReverseHint: 'With the book/chapter bar at the bottom, show the ☰ menu in reverse order so its first item sits right above the bar.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Quick menu', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choose what the one button on the book/chapter bar does (🔍 search at first).',
+    quickMenuHint: 'Choose what to put on the book/chapter bar. Pick one and its button sits right on the bar; pick two or more and the ⚡\uFE0E button spreads them out in a row. Pick none to hide the button.',
     quickMemo: 'Memo mode on/off', // 웹에만(퀵 메뉴)
     quickTheme: 'Light/dark',
-    quickAll: 'All (tap to show every quick item)',
-    quickNone: 'Hide (no button on the bar)',
+    quickNone: 'None (button hidden)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
     showVerName: 'Show version names',
@@ -1079,11 +1077,10 @@ ${names}`,
     menuReverse: 'バーが下のときメインメニューを逆順に', // 앱 text_pref_menu_reverse
     menuReverseHint: '書・章バーを下に表示しているとき、☰ メニューを逆順に表示し、先頭の項目がバーのすぐ上に来ます。', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'クイックメニュー', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '書・章バーのボタン一つ(最初は🔍検索)に置く機能を選びます。',
+    quickMenuHint: '書・章バーに置く機能を選びます。一つだけ選ぶとそのボタンがバーに直接出て、二つ以上なら⚡\uFE0Eボタンを押すと選んだものが一列に並びます。何も選ばないとボタンを隠します。',
     quickMemo: 'メモモードのオン/オフ', // 웹에만(퀵 메뉴)
     quickTheme: '明るく/暗く',
-    quickAll: 'すべて(タップでクイック項目をすべて表示)',
-    quickNone: '隠す(バーにボタンなし)',
+    quickNone: 'なし(ボタンを隠す)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
     showVerName: '訳名を表示', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -1561,11 +1558,10 @@ ${names}`,
     menuReverse: '列在下方時反轉主選單', // 앱 text_pref_menu_reverse
     menuReverseHint: '書卷/章列置於下方時，☰ 選單以相反順序顯示，第一個項目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     quickMenu: '快速選單', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '選擇書卷/章列上那一個按鈕(起初是🔍搜尋)的功能。',
+    quickMenuHint: '選擇要放在書卷/章列上的功能。只選一個時，該按鈕會直接出現在列上；選兩個以上時，按⚡\uFE0E按鈕會把選好的排成一列展開。都不選則隱藏按鈕。',
     quickMemo: '開啟/關閉備忘模式', // 웹에만(퀵 메뉴)
     quickTheme: '亮色/暗色切換',
-    quickAll: '全部(點按後顯示所有快速項目)',
-    quickNone: '隱藏(列上不顯示按鈕)',
+    quickNone: '無(隱藏按鈕)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
     showVerName: '顯示譯本名稱', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -2043,11 +2039,10 @@ ${names}`,
     menuReverse: '列在下方时反转主选单', // 앱 text_pref_menu_reverse
     menuReverseHint: '书卷/章列置于下方时，☰ 选单以相反顺序显示，第一个项目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     quickMenu: '快速选单', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '选择书卷/章列上那一个按钮(起初是🔍搜寻)的功能。',
+    quickMenuHint: '选择要放在书卷/章列上的功能。只选一个时，该按钮会直接出现在列上；选两个以上时，按⚡\uFE0E按钮会把选好的排成一列展开。都不选则隐藏按钮。',
     quickMemo: '开启/关闭备忘模式', // 웹에만(퀵 메뉴)
     quickTheme: '亮色/暗色切换',
-    quickAll: '全部(点按后显示所有快速项目)',
-    quickNone: '隐藏(列上不显示按钮)',
+    quickNone: '无(隐藏按钮)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
     showVerName: '显示译本名称', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -2524,11 +2519,10 @@ ${names}`,
     menuReverse: 'Invertir el menú principal con la barra abajo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Con la barra de libro/capítulo abajo, muestra el menú ☰ en orden inverso, con el primer elemento justo encima de la barra.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menú rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Elige qué hace el botón de la barra de libro/capítulo (al principio, 🔍 buscar).',
+    quickMenuHint: 'Elija qué poner en la barra de libro/capítulo. Con una opción, su botón queda directamente en la barra; con dos o más, el botón ⚡\uFE0E las despliega en una fila. Sin ninguna, el botón se oculta.',
     quickMemo: 'Modo de notas sí/no', // 웹에만(퀵 메뉴)
     quickTheme: 'Claro/oscuro',
-    quickAll: 'Todo (al tocar se muestran todas las opciones rápidas)',
-    quickNone: 'Ocultar (sin botón en la barra)',
+    quickNone: 'Ninguna (botón oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
     showVerName: 'Mostrar nombre de la versión', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -3005,11 +2999,10 @@ ${names}`,
     menuReverse: 'Inverter o menu principal com a barra embaixo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Com a barra de livro/capítulo embaixo, mostra o menu ☰ em ordem inversa, com o primeiro item logo acima da barra.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menu rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Escolha o que faz o botão da barra de livro/capítulo (no início, 🔍 pesquisar).',
+    quickMenuHint: 'Escolha o que colocar na barra de livro/capítulo. Com uma opção, o botão dela fica direto na barra; com duas ou mais, o botão ⚡\uFE0E as abre em uma linha. Sem nenhuma, o botão fica oculto.',
     quickMemo: 'Modo de notas liga/desliga', // 웹에만(퀵 메뉴)
     quickTheme: 'Claro/escuro',
-    quickAll: 'Tudo (ao tocar, mostra todas as opções rápidas)',
-    quickNone: 'Ocultar (sem botão na barra)',
+    quickNone: 'Nenhuma (botão oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
     showVerName: 'Mostrar nome da tradução', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -3487,11 +3480,10 @@ ${names}`,
     menuReverse: 'Inverser le menu principal si la barre est en bas', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Quand la barre livre/chapitre est en bas, le menu ☰ s’affiche dans l’ordre inverse, son premier élément juste au-dessus de la barre.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menu rapide', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choisissez la fonction du bouton de la barre livre/chapitre (au départ, 🔍 rechercher).',
+    quickMenuHint: 'Choisissez ce qui va dans la barre livre/chapitre. Avec une seule fonction, son bouton est directement dans la barre ; avec deux ou plus, le bouton ⚡\uFE0E les affiche sur une ligne. Sans aucune, le bouton est masqué.',
     quickMemo: 'Mode notes activé/désactivé', // 웹에만(퀵 메뉴)
     quickTheme: 'Clair/sombre',
-    quickAll: 'Tout (touchez pour afficher toutes les options rapides)',
-    quickNone: 'Masquer (pas de bouton dans la barre)',
+    quickNone: 'Aucune (bouton masqué)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
     showVerName: 'Afficher le nom des versions',
