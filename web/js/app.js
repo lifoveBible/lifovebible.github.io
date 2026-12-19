@@ -10,7 +10,7 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash, holdMinutes } from './updateNotice.js';
+import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash } from './updateNotice.js';
 import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
@@ -4467,7 +4467,8 @@ function drawDownload() {
   $('dlEmpty').textContent = S.dlEmpty;
   $('dlEmpty').hidden = server.length > 0;
   drawUpdateBar();
-  const note = [listOld ? S.listOld : '', cacheOk ? '' : S.noCache, holdLeft() ? S.updateHold(holdMinutes(holdLeft())) : '']
+  // 배포 직후 쉬는 업데이트는 따로 알리지 않는다(2026-12-19 JC: '몇 분 뒤' 안내가 헷갈림. 앱 8.0.8과 같음). 쉬는 시간이 지나면 다시 확인해 업데이트로 보인다
+  const note = [listOld ? S.listOld : '', cacheOk ? '' : S.noCache]
     .filter(Boolean).join('\n');
   $('dlNote').textContent = note;
   $('dlNote').hidden = !note;

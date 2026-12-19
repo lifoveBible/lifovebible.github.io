@@ -20,7 +20,7 @@ import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from
 import { readChapter } from './chapterLines.js';
 import { matchesState, matchesQuery } from './dlFilter.js';
 import { CHAPTERS } from './books.js';
-import { holdLeftMs, holdMinutes } from './updateNotice.js';
+import { holdLeftMs } from './updateNotice.js';
 import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
 
 /** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
@@ -1183,12 +1183,7 @@ export function createInterlinear(ctx) {
     await refreshInstalled();
     $('ilDlStatus').textContent = '';
     drawDownload();
-    // 배포 뒤 쉬느라 숨긴 업데이트가 있으면 몇 분 뒤에 다시 보라고 알린다(앱 7.8.9)
-    const raw = new Map([...installed].map(([id, x]) => [id, x.md5]));
-    if (listHoldLeft() && dl.all.some((e) => state(e, raw) === UPDATE)) {
-      $('ilDlNote').textContent = S.updateHold(holdMinutes(listHoldLeft()));
-      $('ilDlNote').hidden = false;
-    }
+    // 배포 뒤 쉬느라 숨긴 업데이트는 따로 알리지 않는다(2026-12-19 JC: '몇 분 뒤' 안내가 헷갈림. 앱 8.0.8과 같음)
   }
 
   /**
