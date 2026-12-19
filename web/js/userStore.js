@@ -12,6 +12,7 @@ import { memoRow, deletedMemoRow, pickedMemoRow, isBlankMemo, DEFAULT_MEMO_BOOK 
 import { deviceId } from './syncStore.js';
 import { newDeviceId } from './drive.js';
 import { foldVerCase } from './syncMerge.js';
+import { planVerOrder } from './verOrder.js';
 import {
   defaultMemoBookRow, newMemoBookRow, renamedMemoBookRow, reorderedMemoBooks, memoBookList, newUid, optionsMemoBookRow,
 } from './memoBook.js';
@@ -535,6 +536,26 @@ export function allVerSettings() {
   return run('readonly', (s) => {
     const req = s.getAll();
     return () => req.result;
+  }, VER_SETTING);
+}
+
+/**
+ * 역본 순서·색 저장(앱 saveVerOrder, 2026-12-19 '함께 읽을 성경·주석 선택'의 손잡이·색 점). 한 거래 안에서 지금 행을 읽고
+ * verOrder.planVerOrder가 돌려준 바뀐 행만 쓴다(그대로면 아무것도 쓰지 않아 동기화에 알리지도 않는다)
+ * @param installedOrder 화면의 새 차례(이 기기에 있는 것)
+ * @param colors Map 키 → 안드로이드 색 정수(null이면 기본으로). 없으면 색은 그대로
+ * @returns 쓴 행 수
+ */
+export function saveVerOrder(installedOrder, colors) {
+  let n = 0;
+  return run('readwrite', (s) => {
+    const req = s.getAll();
+    req.onsuccess = () => {
+      const puts = planVerOrder(req.result, installedOrder, colors, Date.now());
+      n = puts.length;
+      for (const row of puts) s.put(row);
+    };
+    return () => n;
   }, VER_SETTING);
 }
 

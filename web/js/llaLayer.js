@@ -61,6 +61,9 @@ export function parseMeta(json) {
     type: need('type'),
     name: str(j.name, id),
     names: stringMap(j.names),
+    // kind·kindNames: 본문 층의 종류와 그 이름(형식 문서 4절). '함께 읽을 성경' 목록 아래 각주에만 쓴다(verOrder.footKinds)
+    kind: str(j.kind),
+    kindNames: stringMap(j.kindNames),
     lang: str(j.lang, 'und'),
     dir: j.dir === 'rtl' ? 'rtl' : 'ltr',
     rev: int(j.rev),

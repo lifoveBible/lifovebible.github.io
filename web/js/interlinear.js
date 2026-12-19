@@ -9,8 +9,10 @@
 
 import {
   openLayer, openDict, combine, attachable, displayName, bookName, chooseDicts, dictCard, morphLines, numbers, FormatError,
-  bookIn,
+  bookIn, pick as pickLang,
 } from './llaLayer.js';
+import { createPickList } from './pickList.js';
+import { footKinds, pickedInOrder, isLla, LLA } from './verOrder.js';
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter } from './llaMap.js';
 import {
   parseCatalog, LIST_URL, entryName, groups, commons, isOther, state, selectable, toDownload, sortMetas, layersFor, textMetas,
@@ -1043,13 +1045,18 @@ export function createInterlinear(ctx) {
   }
 
   // ---- 대화상자 ----
-  function openBox({ title, body, okText, onOk, cancelText }) {
+  // onDismiss: ✕·창 밖·Esc로 닫을 때(함께 읽을 성경 창은 그때 고른 것을 적용, 앱과 같다). onCancel: 취소 단추
+  let boxDismiss = null, boxCancel = null;
+  function openBox({ title, body, okText, onOk, cancelText, onDismiss, onCancel }) {
+    boxDismiss = onDismiss || null;
+    boxCancel = onCancel || null;
     $('ilBoxTitle').textContent = title;
     $('ilBoxBody').replaceChildren(body);
     $('ilBoxOk').textContent = okText || S.ok;
     $('ilBoxOk').hidden = !onOk;
     $('ilBoxCancel').textContent = cancelText || (onOk ? S.cancel : S.close);
     $('ilBoxOk').onclick = () => {
+      boxDismiss = boxCancel = null;
       $('ilBox').close();
       onOk?.();
     };
@@ -1125,34 +1132,59 @@ export function createInterlinear(ctx) {
     });
   }
 
-  /** 병행 역본 고르기: 지금 본문과 함께 볼 수 있는 것(parallelCandidates) 가운데 여럿을 고른다 */
+  /**
+   * 병행 역본 고르기: 지금 본문과 함께 볼 수 있는 것(parallelCandidates) 가운데 여럿을 고른다. 목록은 본문 화면의
+   * '함께 읽을 성경·주석 선택'과 같은 pickList(앱 pickParallel과 같게, 2026-12-19 JC): 역본과 원문분해 본문은 역본 순서
+   * (ver_setting) 한 목록, 주석은 그 아래 설정 > 주석 차례. ≡로 옮기면 그 순서에 저장한다
+   */
   async function pickParallel() {
     const cands = await parallelCandidates();
+    const cmtCodes = ctx.commentaryCodes();
+    const nameOf = new Map(cands.map((c) => [c.key, c.name]));
+    const vers = ctx.orderKeys(cands.filter((c) => !cmtCodes.includes(c.key)).map((c) => c.key));
+    const coms = cmtCodes.filter((k) => nameOf.has(k));
+    const items = [
+      ...vers.map((key) => ({ key, name: nameOf.get(key) })),
+      ...coms.map((key) => ({ key, name: nameOf.get(key), comment: true })),
+    ];
     const cur = getParallel();
-    const on = new Set(cur);
-    const list = el('div', 'il-list');
-    for (const c of cands) {
-      const label = el('label', 'il-row');
-      const box = el('input');
-      box.type = 'checkbox';
-      box.checked = on.has(c.key);
-      box.addEventListener('change', () => (box.checked ? on.add(c.key) : on.delete(c.key)));
-      label.append(box, ' ', c.name);
-      list.append(label);
+    if (!items.length) {
+      openBox({ title: S.ilParallel, body: el('p', 'hint', S.noVersions) });
+      return;
     }
-    if (!cands.length) list.append(el('p', 'hint', S.noVersions));
-    openBox({
-      title: S.ilParallel,
-      body: list,
-      onOk: () => {
-        // 목록 차례대로 저장한다. 지금 목록에 없는 선택(다른 원문에서 고른 것, 예: 외경을 보는 동안의 한국어 역본)은
-        // 그대로 남긴다(앱 7.8.9: 예전에는 지워서 다른 원문으로 돌아가면 병행이 사라졌다)
-        const keys = cands.map((c) => c.key);
-        put('parallel', [...cur.filter((k) => !keys.includes(k)), ...keys.filter((k) => on.has(k))]);
-        il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 줄 높이가 바뀌어도 보던 절에 머문다
-        render();
+    const checked = new Set(cur.filter((k) => nameOf.has(k)));
+    const before = new Set(checked);
+    let moved = false;
+    const metaOf = (k) => textMetas(metas).find((m) => LLA + m.id === k);
+    const pl = createPickList({
+      items, checked, mainName: displayName(il.text.meta, tag), S, label: ctx.label, scroller: $('ilBoxBody'),
+      foot: footKinds(vers.filter(isLla).map(metaOf), (names) => pickLang(names, tag), S.ilSecOther),
+      onVersionOrder: (keys) => {
+        moved = true;
+        ctx.saveVersionOrder(keys);
+      },
+      onCommentOrder: (keys) => {
+        moved = true;
+        ctx.saveCommentOrder(keys);
       },
     });
+    // 목록 차례대로 저장한다. 지금 목록에 없는 선택(다른 원문에서 고른 것, 예: 외경을 보는 동안의 한국어 역본)은
+    // 그대로 남긴다(앱 7.8.9: 예전에는 지워서 다른 원문으로 돌아가면 병행이 사라졌다)
+    const apply = (on) => {
+      put('parallel', pickedInOrder(cur, pl.keys(), on));
+      il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 줄 높이가 바뀌어도 보던 절에 머문다
+      render();
+    };
+    const same = () => checked.size === before.size && [...checked].every((k) => before.has(k));
+    openBox({
+      title: S.ilParallel,
+      body: pl.el,
+      onOk: () => apply(checked),
+      onDismiss: () => { if (!same() || moved) apply(checked); },
+      // 취소해도 순서를 바꿨으면 고른 것을 새 차례로(앱: 순서를 바꿨으면 닫을 때 다시 그린다)
+      onCancel: () => { if (moved) apply(before); },
+    });
+    pl.refresh(); // 창이 열린 뒤에야 스크롤이 생기는지 안다(고른 이름 줄)
   }
 
   // ---- 받기 화면 (앱 InterlinearDownload) ----
@@ -1394,11 +1426,27 @@ export function createInterlinear(ctx) {
 
   $('ilDlGo').addEventListener('click', startDownload);
   $('ilDlCancel').addEventListener('click', () => $('dlBox').close());
-  $('ilBoxCancel').addEventListener('click', () => $('ilBox').close());
-  $('ilBoxClose').addEventListener('click', () => $('ilBox').close());
+  const dismissBox = () => {
+    const d = boxDismiss;
+    boxDismiss = boxCancel = null;
+    $('ilBox').close();
+    d?.();
+  };
+  $('ilBoxCancel').addEventListener('click', () => {
+    const c = boxCancel;
+    boxDismiss = boxCancel = null;
+    $('ilBox').close();
+    c?.();
+  });
+  $('ilBoxClose').addEventListener('click', dismissBox);
+  $('ilBox').addEventListener('cancel', (e) => {
+    if (!boxDismiss) return;
+    e.preventDefault();
+    dismissBox();
+  });
   $('ilDictClose').addEventListener('click', closeDict);
   $('ilPopupClose').addEventListener('click', closePopup);
-  $('ilBox').addEventListener('click', (e) => { if (e.target === $('ilBox')) $('ilBox').close(); });
+  $('ilBox').addEventListener('click', (e) => { if (e.target === $('ilBox')) dismissBox(); });
   $('ilEmptyBtn').addEventListener('click', openDownload);
 
   return {
@@ -1410,6 +1458,8 @@ export function createInterlinear(ctx) {
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,
+    /** 받아 둔 원문분해 본문의 ver_setting 키들('lla:<id>'). 역본 순서를 저장할 때 전체 차례에 넣는다 */
+    textKeys: () => textMetas(metas).map((m) => LLA + m.id),
     /** 메뉴를 열 때: 고를 것이 없으면 항목을 감춘다 */
     menuState: () => ({
       parallel: candidates.length > 0, // 병행으로 볼 것이 없으면(외경 원문인데 다른 외경 본문이 없는 등) 감춘다

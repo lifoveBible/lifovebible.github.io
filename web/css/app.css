@@ -656,13 +656,19 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
 .bar-top #selBar { top: var(--bar-h, 0px); bottom: auto; border-top: 0; border-bottom: 1px solid var(--line); }
 #selBar[hidden] { display: none; }
 #selBar button[hidden] { display: none; }
-#selCount { flex: 1; min-width: 1.2em; /* 숫자 하나는 늘 보이게(넘치면 app.js가 숫자만 남긴다) */ font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#selCount { flex: 1; min-width: 1.2em; /* 한 줄에 안 들어가면 app.js가 두 줄(.wrap)로 놓아 글이 다 보인다 */ font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 단추가 넘치면(대조 보기에서 칠하기·지우기가 함께 나오는 등) ✕가 화면 밖으로 밀리지 않게 단추 글을 … 로 줄인다 */
 #selBar button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #selBar #selClear { flex: none; min-width: 44px; }
 /* 단추 글이 잘리면 app.js(updateSelBar)가 붙인다: 두 줄로, 단추는 글 길이대로 */
 #selBar.wrap { flex-wrap: wrap; row-gap: 4px; }
-#selBar.measure button { flex: none; } /* updateSelBar가 두 줄이 필요한지 잴 때만: 단추를 글 길이대로 */
+#selBar.measure button, #selBar.measure #selCount { flex: none; } /* updateSelBar가 두 줄이 필요한지 잴 때만: 글 길이대로 */
+/* 두 줄일 때(2026-12-19 JC): 첫 줄은 절 수 글과 오른쪽 끝 ✕, 단추는 둘째 줄부터. 예전에는 ✕가 아랫줄 맨 왼쪽에 붙어
+   누르기 불편하고 보기 좋지 않았다. ::after(폭 100%)가 줄을 끊는다 */
+#selBar.wrap #selCount { flex: 1 0 auto; order: 0; }
+#selBar.wrap #selClear { order: 1; }
+#selBar.wrap::after { content: ''; flex-basis: 100%; order: 2; }
+#selBar.wrap button:not(#selClear) { order: 3; }
 #selBar.wrap button { flex: none; } /* .icon의 min-width를 위 min-width: 0이 덮지 않게 */
 /* 폰 폭에서 형광펜·지우기·복사·공유·✕가 함께 나오면 "2절 선택"이 22px로 줄어 안 보였다(360px). 단추를 조금 좁힌다 */
 @media (max-width: 400px) {
@@ -1164,6 +1170,25 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
 .il-card-line { margin-top: 0.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
 .il-card-line button.link { display: inline; padding: 0 0.2em; }
 .il-grammar { color: var(--muted); }
+/* ---- 함께 읽을 성경·주석 선택 목록(js/pickList.js, 앱 PickList와 같은 모양) ---- */
+/* 맨 위 고정 줄: 스크롤 칸(#verBody, #ilBoxBody)의 위 여백까지 덮게 음수 여백 */
+.pick-top { position: sticky; top: -4px; z-index: 1; margin: -4px -12px 0; padding: 6px 12px 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.pick-head { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.pick-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pick-clear[hidden] { display: none; }
+.pick-chosen { margin: 2px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+.pick-chosen[hidden] { display: none; }
+.pick-chosen .link { padding: 0; font-size: inherit; text-decoration: underline; color: inherit; }
+.pick-list { list-style: none; margin: 0; padding: 0; }
+.pick-row { display: flex; align-items: center; min-height: 52px; cursor: pointer; }
+.pick-row.first-comment { border-top: 1px solid var(--line); margin-top: 4px; }
+.pick-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pick-mark { flex: none; width: 40px; text-align: center; font-size: 1.15rem; }
+.pick-name { flex: 1; min-width: 0; padding: 8px 4px 8px 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.pick-row .grip { flex: none; min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--muted); font-size: 1.3rem; cursor: grab; touch-action: none; }
+.pick-row.dragging { background: var(--bar); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); position: relative; z-index: 1; }
+.pick-row.dragging .grip { cursor: grabbing; color: var(--accent); }
+.pick-foot { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
 .il-list .il-row, .il-row { display: flex; align-items: center; gap: 6px; padding: 5px 0; }
 .il-row .il-grow { flex: 1; min-width: 0; }
 .il-row.il-layer { padding-left: 1.2em; }

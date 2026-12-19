@@ -14,6 +14,8 @@ import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash, parseUpdat
 import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList, updateNameOf } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
+import { createPickList } from './pickList.js';
+import { subsetOrder } from './verOrder.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
@@ -46,7 +48,7 @@ import {
   allHighlights, deleteHighlight, clearHighlights, addBookmark, allBookmarks, deleteBookmark,
   memosOfChapter, saveMemo, savePickedMemo, deleteMemo, allMemos, clearMemos,
   allMemoBooks, addMemoBook, updateMemoBook, setMemoBookOrder, deleteMemoBook, onDbNotice, allUserData,
-  putUserRows, replaceUserRows, allVerSettings,
+  putUserRows, replaceUserRows, allVerSettings, saveVerOrder,
 } from './userStore.js';
 import { buildBackup, backupName, openBackup, readBackup, planMerge, planReplace } from './appBackup.js';
 import { resolveMemo, PICK_LOCAL, PICK_OTHER, PICK_BOTH } from './mergeRules.js';
@@ -214,6 +216,11 @@ const il = createInterlinear({
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
   showCommentary: (book0, chapter, verse, prefer) => cmt.show(book0, chapter, verse, undefined, prefer),
   // 병행 역본: 받아 둔(또는 넣은) 역본을 설정의 역본 순서대로
+  // 함께 읽을 성경 창(pickList)의 차례: 역본·원문분해 본문은 역본 순서(ver_setting), 주석은 설정 > 주석 차례
+  orderKeys: (keys) => orderVersions(keys, verOrder),
+  commentaryCodes: () => cmt.orderedCodes(),
+  saveVersionOrder: (keys) => saveVersionOrder(keys),
+  saveCommentOrder: (keys) => cmt.saveOrder(keys),
   installedVersions: async () => {
     await refreshCached(); // 방금 받은 역본도 보이게(역본대조보기 창과 같다)
     return orderVersions(pickableVersions(versionList, cachedSet, [], cacheOk), verOrder);
@@ -969,20 +976,17 @@ function updateSelBar() {
   $('selMemo').hidden = n !== 1; // 메모는 한 절에 하나라 한 절만 골랐을 때
   $('selIl').hidden = n !== 1 || !il.hasTexts(); // 원문분해 팝업도 한 절, 받아 둔 원문이 있을 때만
   $('selCmt').hidden = n !== 1 || !cmt.available(); // 주석도 한 절, 켠 주석이 있을 때만(앱 절 메뉴 '주석 보기')
-  // 단추가 다 보인 뒤 잰다. 폰 폭에서 단추 글이 긴 언어(스페인어 등)는 "1 versículo"가 "1.."로 잘려서,
-  // 다 들어가지 않으면 숫자만 보인다(전체 문구는 title·aria-label로)
+  // 절 수 글("2절 선택")은 줄이지 않는다. 예전에는 안 들어가면 숫자만 남겼는데(스페인어 "1 versículo"가 "1.."로 잘려서),
+  // 폰에서 늘 숫자만 보여 JC가 글을 다 보이게 하자고 함(2026-12-19). 이제 절 수 글이나 단추가 한 줄에 안 들어가면 두 줄로 놓는다
   const $count = $('selCount');
   const full = S.selCount(n);
   $count.textContent = full;
   $count.title = full;
   $count.setAttribute('aria-label', full);
   $selBar.classList.remove('wrap');
-  if ($count.scrollWidth > $count.clientWidth) $count.textContent = String(n);
-  // 그래도 단추 글이 잘리면 두 줄로 놓는다: 원문분해·주석 단추까지 나오는 폰 폭(360px)에서 단추가 모두 "형…"처럼
-  // 한 글자만 남아 알아볼 수 없었다. 높이는 --sel-h로 재므로 본문 여백·이동 버튼이 따라간다
   // 단추마다 잘렸는지 보던 때(scrollWidth > clientWidth + 1)는 '원문분해'로 줄인 뒤 넘침이 몇 px뿐이라 단추 여럿이
-  // 1px 밑으로 나눠 줄어 못 알아채고 모두 "…"로 보였다(2026-12-19). 단추를 줄이지 않은 채(.measure) 마지막 단추(✕)의
-  // 오른쪽 끝이 바 안쪽을 넘는지 소수점까지 잰다
+  // 1px 밑으로 나눠 줄어 못 알아채고 모두 "…"로 보였다(2026-12-19). 절 수 글과 단추를 줄이지 않은 채(.measure)
+  // 마지막 단추(✕)의 오른쪽 끝이 바 안쪽을 넘는지 소수점까지 잰다
   $selBar.classList.add('measure');
   const inner = $selBar.getBoundingClientRect().right - parseFloat(getComputedStyle($selBar).paddingRight);
   const cut = $('selClear').getBoundingClientRect().right > inner + 0.01;
@@ -4500,7 +4504,10 @@ async function openVerPicker(mode) {
   verMode = mode;
   const one = mode === 'one';
   $('verTitle').textContent = one ? S.pickOneVersion : S.pickVersions;
-  $('verHint').textContent = one ? S.pickOneHint : S.pickVersionsHint;
+  // 함께 읽을 성경 창은 앱처럼 안내 글 대신 맨 위 고정 줄('읽을 성경: ○○', pickList)
+  $('verHint').textContent = one ? S.pickOneHint : '';
+  $('verHint').hidden = !one;
+  pp = null;
   $oneColumn.closest('label').hidden = one; // 1단/2단은 대조 보기에만
   draft = one ? prefs.versions.slice(0, 1).map((v) => v.code) : prefs.versions.map((v) => v.code);
   $oneColumn.checked = !!prefs.oneColumn;
@@ -4513,8 +4520,12 @@ async function openVerPicker(mode) {
 function drawVerList() {
   const list = orderVersions(pickableVersions(versionList, cachedSet, prefs.versions.map((v) => v.code), cacheOk), verOrder);
   // 주석은 일반 역본 아래에 '주석' 제목으로 모아 주석 설정 차례로(앱 8.0.0, 2026-12-15 JC). 예전에는 언어 묶음·역본 순서 속에
-  // 역본과 섞여 있었다. 대조 단 차례는 여기와 상관없이 고른 순서 그대로(2026-11-30 결정)
+  // 역본과 섞여 있었다
   const { bibles, commentaries } = splitCommentaries(list, cmt.orderedCodes());
+  if (verMode === 'multi') {
+    drawPickList(bibles, commentaries);
+    return;
+  }
   // 역본 순서가 있으면(앱에서 정한 순서를 동기화로 받음) 앱처럼 한 목록으로 그 순서대로. 없으면 언어별 묶음
   const parts = [];
   if (verOrder.size) {
@@ -4561,6 +4572,81 @@ function verRow(v) {
   return li;
 }
 
+// ---- 함께 읽을 성경·주석 선택(2026-12-19 JC: 앱 통합 보기 pickParallel과 똑같이, js/pickList.js) ----
+// 지금 읽는 성경(prefs.versions[0])은 목록에서 빼고 맨 위 고정 줄에 보인다. 고른 것은 목록 차례(= 역본 순서 ver_setting,
+// 주석은 설정 > 주석 차례)로 단을 놓는다. 예전(2026-11-30)에는 고른 순서로 단을 놓았는데, 이제 ≡ 손잡이로 차례를 바꿀 수 있어 앱과 같게.
+// ✕·Esc·창 밖을 누르면 고른 것을 적용하고(앱: 뒤로 가기·창 밖), 취소 단추는 버린다
+let pp = null; // { list(pickList), checked, before, moved }
+
+function drawPickList(bibles, commentaries) {
+  const main = prefs.versions[0];
+  const not = (v) => v.code !== main?.code;
+  const items = [
+    ...bibles.filter(not).map((v) => ({ key: v.code, name: v.name })),
+    ...commentaries.filter(not).map((v) => ({ key: v.code, name: v.name, comment: true })),
+  ];
+  // 다시 그려도(받기 뒤 등) 고르던 것은 그대로
+  const checked = pp?.checked ?? new Set(prefs.versions.slice(1).map((v) => v.code));
+  pp = { checked, before: pp?.before ?? new Set(checked), moved: pp?.moved || false, list: null };
+  pp.list = createPickList({
+    items, checked, mainName: main?.name || '', foot: [], scroller: $('verBody'), S, label,
+    onVersionOrder: (keys) => {
+      pp.moved = true;
+      saveVersionOrder(keys);
+    },
+    onCommentOrder: (keys) => {
+      pp.moved = true;
+      cmt.saveOrder(keys);
+    },
+  });
+  $verList.replaceChildren(pp.list.el);
+  $('verEmpty').hidden = items.length > 0;
+  $verOk.disabled = false; // 함께 읽을 성경은 하나도 안 골라도 된다(읽을 성경만)
+}
+
+/**
+ * 역본 줄을 끌어 옮겼을 때: 고를 수 있는 일반 역본 전체 차례에서 목록에 있던 자리만 새 차례로(지금 읽는 성경은 제자리,
+ * 앱 saveSubsetOrder) ver_setting에 저장한다. 동기화로 다른 기기에도 간다(sync-format 5a: 없는 역본의 행은 제자리)
+ */
+async function saveVersionOrder(keys) {
+  const all = pickableVersions(versionList, cachedSet, prefs.versions.map((v) => v.code), cacheOk);
+  const { bibles } = splitCommentaries(all, cmt.orderedCodes());
+  // 전체 차례는 일반 역본과 원문분해 본문을 한 목록으로(앱 versionKeysInOrder, sync-format 3절 'lla:<id>' 행)
+  const full = orderVersions([...bibles.map((v) => v.code), ...il.textKeys()], verOrder);
+  try {
+    await saveVerOrder(subsetOrder(full, keys));
+    await loadVerOrder();
+  } catch (e) {
+    console.warn('ver_setting save', e);
+    showToast(e.message || String(e));
+  }
+}
+
+/** 함께 읽을 성경 창을 닫는다. apply면 고른 것을 적용(바뀌었을 때만), 아니면 버리되 순서를 바꿨으면 그 차례로 다시 그린다 */
+function closePickList(apply) {
+  const p = pp;
+  $verPicker.close();
+  if (!p?.list) return;
+  const main = prefs.versions[0];
+  const keys = p.list.keys();
+  const same = p.checked.size === p.before.size && [...p.checked].every((k) => p.before.has(k));
+  const oneColumn = $oneColumn.checked !== !!prefs.oneColumn;
+  if (apply && (!same || p.moved || oneColumn)) {
+    prefs.oneColumn = $oneColumn.checked;
+    const picked = keys.filter((k) => p.checked.has(k)).map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
+    useVersions([main, ...picked].filter(Boolean));
+    render();
+  } else if (p.moved) {
+    // 취소해도 순서를 바꿨으면 고른 단들을 새 차례로(앱: 순서·색을 바꿨으면 닫을 때 다시 그린다)
+    const rest = prefs.versions.slice(1);
+    const at = (v) => { const i = keys.indexOf(v.code); return i < 0 ? Infinity : i; };
+    prefs.versions = [main, ...[...rest].sort((a, b) => at(a) - at(b))].filter(Boolean);
+    savePrefs();
+    $verses.replaceChildren();
+    render();
+  }
+}
+
 /**
  * 대조 보기에서 몇째 단인지(둘 이상일 때만)와 확인 버튼. 단 차례는 고른 순서.
  * 예전에는 앱에서 받은 역본 순서(verOrder)로 단을 다시 섞었는데, 그 순서에 없는 직접 넣은 역본은 늘 뒤로 가고
@@ -4575,6 +4661,10 @@ function updateDraft() {
 }
 
 function applyVersions() {
+  if (verMode === 'multi') {
+    closePickList(true);
+    return;
+  }
   const chosen = draft.map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
   if (!chosen.length) return;
   prefs.oneColumn = $oneColumn.checked;
@@ -4596,9 +4686,19 @@ function useVersions(chosen) {
 }
 
 $verOk.addEventListener('click', applyVersions);
-$('verCancel').addEventListener('click', () => $verPicker.close());
-$('verClose').addEventListener('click', () => $verPicker.close());
-$verPicker.addEventListener('click', (e) => { if (e.target === $verPicker) $verPicker.close(); });
+$('verCancel').addEventListener('click', () => (verMode === 'multi' ? closePickList(false) : $verPicker.close()));
+$('verClose').addEventListener('click', () => (verMode === 'multi' ? closePickList(true) : $verPicker.close()));
+$verPicker.addEventListener('click', (e) => {
+  if (e.target !== $verPicker) return;
+  if (verMode === 'multi') closePickList(true);
+  else $verPicker.close();
+});
+// Esc·뒤로 가기: 함께 읽을 성경 창은 고른 것을 적용한다(앱 2026-12-15: 확인을 안 누르고 나가면 다시 골라야 했다)
+$verPicker.addEventListener('cancel', (e) => {
+  if (verMode !== 'multi') return;
+  e.preventDefault();
+  closePickList(true);
+});
 $('verDownload').addEventListener('click', () => {
   $verPicker.close();
   openDownload();

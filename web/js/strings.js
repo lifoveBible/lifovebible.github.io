@@ -105,6 +105,8 @@ const STRINGS = {
     version: '역본',
     pickVersions: '함께 읽을 성경·주석 선택', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: '읽을 성경 선택', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `읽을 성경: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: '모두 해제', // text_parallel_clear_all
     barBottom: '책·장·절 바를 아래에 표시', // text_pref_header_bottom
     viewerSettings: '본문화면설정', // text_title_pref_1
     groupScreen: '화면 구성', // pref_group_screen
@@ -591,6 +593,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     version: 'Version',
     pickVersions: 'Parallel Bibles & commentaries', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: 'Main Bible', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `Main Bible: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: 'Clear all', // text_parallel_clear_all
     barBottom: 'Book/chapter bar at bottom', // text_pref_header_bottom
     viewerSettings: 'Viewer Settings', // text_title_pref_1
     groupScreen: 'Screen layout', // pref_group_screen
@@ -1076,6 +1080,8 @@ ${names}`,
     version: '訳',
     pickVersions: '併記する聖書・注解を選ぶ', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: '読む聖書を選ぶ', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `読む聖書: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: 'すべて解除', // text_parallel_clear_all
     barBottom: '書・章バーを下に表示', // text_pref_header_bottom
     viewerSettings: '本文の設定', // text_title_pref_1
     groupScreen: '画面の構成', // pref_group_screen
@@ -1563,6 +1569,8 @@ ${names}`,
     version: '譯本',
     pickVersions: '並列聖經、註釋', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: '主要聖經', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `主要聖經：${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: '全部取消', // text_parallel_clear_all
     barBottom: '書卷/章列置於下方', // text_pref_header_bottom
     viewerSettings: '閱讀器設定', // text_title_pref_1
     groupScreen: '畫面配置', // pref_group_screen
@@ -2050,6 +2058,8 @@ ${names}`,
     version: '译本',
     pickVersions: '并列圣经、注释', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: '主要圣经', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `主要圣经：${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: '全部取消', // text_parallel_clear_all
     barBottom: '书卷/章列置于下方', // text_pref_header_bottom
     viewerSettings: '阅读器设定', // text_title_pref_1
     groupScreen: '画面配置', // pref_group_screen
@@ -2536,6 +2546,8 @@ ${names}`,
     version: 'Versión',
     pickVersions: 'Biblias y comentarios paralelos', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: 'Biblia principal', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `Biblia principal: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: 'Desmarcar todo', // text_parallel_clear_all
     barBottom: 'Barra de libro/capítulo abajo', // text_pref_header_bottom
     viewerSettings: 'Ajustes del lector', // text_title_pref_1
     groupScreen: 'Diseño de pantalla', // pref_group_screen
@@ -3022,6 +3034,8 @@ ${names}`,
     version: 'Tradução',
     pickVersions: 'Bíblias e comentários paralelos', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: 'Bíblia principal', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `Bíblia principal: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: 'Desmarcar tudo', // text_parallel_clear_all
     barBottom: 'Barra de livro/capítulo embaixo', // text_pref_header_bottom
     viewerSettings: 'Configurações do leitor', // text_title_pref_1
     groupScreen: 'Layout da tela', // pref_group_screen
@@ -3509,6 +3523,8 @@ ${names}`,
     version: 'Version',
     pickVersions: 'Bibles et commentaires parallèles', // menu_interlinear_parallel(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     pickOneVersion: 'Bible principale', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
+    mainBibleIs: (name) => `Bible principale : ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
+    parallelClearAll: 'Tout désélectionner', // text_parallel_clear_all
     barBottom: 'Barre livre/chapitre en bas',
     viewerSettings: 'Réglages de lecture',
     groupScreen: "Disposition de l'écran",

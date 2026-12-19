@@ -10,6 +10,7 @@ import {
 import { parse as parseHeadwords, apply as applyHeadwords } from './commentaryHeadwords.js';
 import { BlobZip } from './zip.js';
 import { popupPrefs, canCross } from './popupPrefs.js';
+import { subsetOrder } from './verOrder.js';
 
 const PREVIEW_MAX = 40; // 참조 미리 보기에 보일 절 수(앱과 같다. 장 전체·긴 범위를 다 펴지 않게)
 
@@ -536,6 +537,17 @@ export function createCommentary(ctx) {
     hasInstalled: () => installed.length > 0,
     /** 받아 둔 주석 코드 모두(켜지 않은 것도), 주석 설정 차례. 역본 고르는 목록에서 주석을 이 차례로 아래에 둔다 */
     orderedCodes: () => ordered(installed.map((v) => v.code), P().order || []),
+    /**
+     * '함께 읽을 성경·주석 선택'에서 주석 줄을 끌어 옮겼을 때(앱 saveCommentaryOrder): 목록에 있던 주석의 자리만 새 차례로
+     * 채워 설정 > 주석의 차례에 저장한다. 목록에 없는 주석(지운 것 등)의 기록은 제자리
+     */
+    saveOrder(shown) {
+      const full = subsetOrder(ordered(installed.map((v) => v.code), P().order || []), shown);
+      const keys = full.map(key);
+      P().order = [...keys, ...(P().order || []).filter((k) => !keys.includes(k))];
+      savePrefs();
+      on = computeOn();
+    },
     /** 받아 둔 역본 code가 주석인가 */
     isCommentary: (code) => installed.some((v) => v.code === code),
   };
