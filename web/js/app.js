@@ -327,7 +327,7 @@ const quickMode = () => quickBarMode(quickNow());
 const quickName = (m) => ({
   search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, original: S.ilMenu,
   font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
-  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickMenu,
+  bookmark: S.addBookmark, settings: S.settingsMenu, quick: S.quickSettings, all: S.quickMenu,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 모양은 Material 아이콘. all은 '빠른'의 번개
@@ -339,9 +339,10 @@ const QUICK_ICON = {
   bookmark: svgIcon('M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z'),
   text: svgIcon('M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z'),
   parallel: svgIcon('M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z'),
-  original: svgIcon('M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'),
+  original: svgIcon('M10.3 9.47 14.22 15H10.18L5.63 8.58Q4.77 9.43 4.55 12.41L4.36 15H1.02L1.27 12.24Q1.51 9.44 2.23 8.21Q2.94 6.99 4.03 6.31L1 2H5.03L8.79 7.32Q9.75 6.62 9.96 4.13L10.13 2H13.31L13.17 3.58Q12.91 6.34 12.21 7.51Q11.51 8.68 10.3 9.47ZM22.85 22H20.87L20.09 19.96H16.49L15.75 22H13.82L17.33 13H19.25ZM19.5 18.44 18.26 15.1 17.05 18.44Z'),
   settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
   all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
+  quick: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'), // 퀵 메뉴 설정: 번개 그대로
 };
 /**
  * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 놓는다. 띠는 단추 가운데에,
@@ -390,6 +391,7 @@ function runQuick(m) {
   else if (m === 'theme') flipTheme();
   else if (m === 'bookmark') saveBookmark();
   else if (m === 'settings') openSettings();
+  else if (m === 'quick') openSettings('quick'); // 퀵 메뉴 설정 바로(펼친 줄 맨 끝 번개)
   else if (m === 'all') openAtQuick($('quickPop'), true);
   // 읽을 성경·여러 역본: 본문이면 다른성경보기·역본대조보기, 원문분해 모드면 그 모드의 다른 역본·병행 역본 고르기(메뉴와 같은 대응)
   else if (m === 'text') { if (il.on) il.pickText(); else openVerPicker('one'); }
@@ -3413,7 +3415,8 @@ $('hlReset').addEventListener('click', () => {
   showHighlightInputs();
 });
 
-function openSettings() {
+/** page: 처음 보일 화면(퀵 메뉴 설정 단추는 'quick'). 없으면 목록 */
+function openSettings(page = '') {
   $('hlNeedOne').hidden = true;
   $('setBarBottom').checked = !prefs.barTop;
   $('setMenuReverse').checked = !!prefs.menuReverse;
@@ -3440,7 +3443,7 @@ function openSettings() {
   if (synth) $('setTtsVoiceHint').textContent = voiceSummary(ttsLangNow());
   $('themeExtra').checked = prefs.themeExtra !== false;
   showColorInputs();
-  showSetPage(''); // 열 때마다 첫 화면(목록)부터
+  showSetPage(typeof page === 'string' ? page : ''); // 열 때마다 첫 화면(목록)부터
   $('settingsBox').showModal();
 }
 

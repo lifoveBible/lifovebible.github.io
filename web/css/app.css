@@ -542,13 +542,16 @@ dialog.font-pop::backdrop { background: transparent; }
 .font-pop output { font-size: 13px; color: var(--muted); }
 /* 퀵 메뉴 모두 펼치기: 가로 한 줄. 폭은 단추만큼(dialog 공통 폭 720px이면 PC에서 단추가 왼쪽에 몰렸다) */
 dialog.quick-pop { position: fixed; margin: 0; width: max-content; max-width: calc(100vw - 8px); padding: 2px 4px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
-dialog.quick-pop[open] { display: flex; flex-direction: row; gap: 0; }
+/* 열 개를 32px까지 줄여도 넘치는 아주 좁은 화면이면 줄을 좌우로 밀어 본다 */
+dialog.quick-pop[open] { display: flex; flex-direction: row; gap: 0; overflow-x: auto; overscroll-behavior: contain; }
 dialog.quick-pop::backdrop { background: transparent; }
-/* 아홉 개면 좁은 폰에서 넘치므로 44px에서 36px까지 줄어든다(창 폭은 max-width로 화면 안) */
-.quick-pop .icon { flex: 0 1 auto; width: 44px; min-width: 36px; padding: 0; min-height: 44px; border: 0; background: none; color: inherit; }
+/* 열 개면 좁은 폰에서 넘치므로 44px에서 32px까지 줄어든다(창 폭은 max-width로 화면 안) */
+.quick-pop .icon { flex: 0 1 auto; width: 44px; min-width: 32px; padding: 0; min-height: 44px; border: 0; background: none; color: inherit; }
 #searchBtn.quick-none { display: none; } /* 퀵 메뉴 숨기기 */
 /* 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 :is(#searchBtn, .quick-pop .icon).on { color: var(--accent); }
+/* 퀵 메뉴 설정(맨 끝 번개)은 얇은 선으로 기능 단추와 나눈다. 앞에 보이는 단추가 없으면(그것 하나뿐이면) 펼친 줄이 뜨지 않는다 */
+.quick-pop .icon[data-quick=quick] { border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 0; }
 .quick-opt .quick-icon { display: inline-flex; vertical-align: middle; width: 22px; justify-content: center; }
 /* 메인 메뉴 뒤집기(설정 > 메뉴 설정, 바가 아래일 때만): 앞 항목이 ☰ 바로 위에. column-reverse라 길어서 스크롤되면
    처음부터 아래 끝(☰ 쪽)이 보인다. [open]에만: 닫힌 dialog의 display: none을 덮지 않게 */

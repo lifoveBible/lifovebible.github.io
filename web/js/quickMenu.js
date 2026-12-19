@@ -4,7 +4,8 @@
 
 /** 기능 차례(고르기 화면과 펼친 줄의 차례) */
 // 읽을 성경(text)·여러 역본(parallel)·원문분해보기(original)는 JC가 더함(2026-12-19: 하나만 골라 두면 한 번에 간다)
-export const QUICK_ITEMS = ['search', 'text', 'parallel', 'original', 'font', 'memo', 'theme', 'bookmark', 'settings'];
+// quick(퀵 메뉴 설정, 번개)도 한 항목이라 뺄 수 있다. 펼친 줄에서는 맨 끝 세로선 뒤(JC 2026-12-19, 앱과 같음)
+export const QUICK_ITEMS = ['search', 'text', 'parallel', 'original', 'font', 'memo', 'theme', 'bookmark', 'settings', 'quick'];
 /** 원문분해 모드에 없는 기능(메뉴에서도 .rd-only). 원문분해보기는 이미 그 모드라 뺀다. 읽을 성경·여러 역본은 그 모드의 고르기로 */
 export const QUICK_RD = new Set(['search', 'original', 'memo', 'bookmark']);
 
