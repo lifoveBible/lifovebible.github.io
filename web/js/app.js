@@ -339,12 +339,16 @@ const QUICK_ICON = {
   settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
   all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
 };
-/** 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에, 단추 가운데에 맞춰 연다 */
-function openAtQuick(pop) {
+/**
+ * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 연다. 띠는 단추 가운데에,
+ * 줄(alignRight)은 오른쪽 끝을 단추 오른쪽 끝에 맞춰 왼쪽으로 펴진다(JC: PC에서도 번개 바로 위에 붙게)
+ */
+function openAtQuick(pop, alignRight = false) {
   const r = $('searchBtn').getBoundingClientRect();
   pop.showModal();
   const w = pop.offsetWidth;
-  pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px';
+  const want = alignRight ? r.right - w : r.left + r.width / 2 - w / 2;
+  pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, want)) + 'px';
   pop.style.right = 'auto';
   if (prefs.barTop) {
     pop.style.top = (r.bottom + 4) + 'px';
@@ -370,7 +374,7 @@ function runQuick(m) {
   else if (m === 'theme') flipTheme();
   else if (m === 'bookmark') saveBookmark();
   else if (m === 'settings') openSettings();
-  else if (m === 'all') openAtQuick($('quickPop'));
+  else if (m === 'all') openAtQuick($('quickPop'), true);
   else openSearch();
 }
 // 모두 펼치기 줄: all을 뺀 기능 모두. 원문분해 모드에 없는 것은 .rd-only로 그 모드에서 숨는다
