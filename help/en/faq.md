@@ -20,13 +20,13 @@ Starting with 7.5.2, the app icon is a book with a bookmark. The name is still L
 
 **1. Download a commentary**
 - Android app (8.0.0 or later): download them from the **Commentaries** tab of Menu (≡) > **Manage data** > **Download Bible & Commentary Data** (Settings > Data Management also leads there). The tab lists only commentaries, so they are easy to pick, and updates and deletion are done on the same screen.
-- Web app: ☰ > **Download**
+- Web app: the **Commentaries** tab of ☰ > **Settings** > **Data Management** > **Download**
 
 **2. Read it in the commentary popup**
 - Android app (7.8.5 or later): long-press a verse and choose **Commentary**
 - Web app: tap a verse to select it, then tap **Commentary** in the strip below
 
-The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and **Book notes** open as tabs. Choose which commentaries the popup uses, and their order, in **Commentary data** (see 3 below) in the Android app, or in ☰ > Viewer Settings > **Commentaries** in the web app.
+The notes on that verse open in a popup at the bottom of the screen, and the chapter intro and **Book notes** open as tabs. Choose which commentaries the popup uses, and their order, in **Commentary data** (see 3 below) in the Android app, or in ☰ > **Settings** > **Commentary and interlinear popup settings** > **Commentaries** in the web app.
 
 **3. Commentary popup settings (Android app 7.8.7 or later)**
 Change them in Menu (≡) > Settings > **Commentary and interlinear popup settings**.
@@ -38,7 +38,7 @@ Change them in Menu (≡) > Settings > **Commentary and interlinear popup settin
 
 **4. Read it side by side with the Bible**
 - Android app (8.0.0 or later): pick a commentary in **Parallel Bibles & commentaries** in the Unified view menu, and its notes appear in a box under the Bible line on each verse it covers. The first box of each chapter shows the commentary's name, the first verse of each chapter has a **Chapter intro** button and chapter 1 a **Book notes** button. Tap an underlined Bible reference in the box to see that verse in a small window. In the old reading screen, pick the commentary like a version in **Parallel Viewer** in the menu (the chapter intro and book notes are not shown there).
-- Web app: pick a commentary like a version in **Parallel Viewer** in the menu and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (☰ > Viewer Settings). The Parallel Viewer shows only the notes on each verse, not the chapter intro or book notes, so read those in the commentary popup.
+- Web app: pick a commentary in **Parallel Bibles & commentaries** in the menu (☰) and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (at the bottom of the same window, or ☰ > Settings > Viewer Settings). Read this way, only the notes on each verse are shown, not the chapter intro or book notes, so read those in the commentary popup.
 
 ### Which commentaries can I use? Why do they cover different books?
 
@@ -61,6 +61,38 @@ Each commentary author covered a different range, and Lifove Bible only distribu
 - **Catena Aurea**: the four Gospels. Thomas Aquinas compiled the Church Fathers' comments on the Gospels verse by verse in the 1260s. The Korean edition is an AI translation and has not been reviewed. A book of the medieval Catholic tradition centered on Chrysostom, Augustine, Jerome and others. It has much spiritual and allegorical interpretation, and some passages reflect Roman Catholic doctrine.
 
 The theological notes above are brief, to help you choose. Rather than relying on one commentary for everything, we recommend reading several together. AI-translated Korean commentaries can contain mistakes, so please check important points against the Bible text. If there is a commentary you would like us to add, let us know.
+
+### What is Interlinear? How can I use it?
+
+Interlinear lets you read the Bible in the languages it was first written in: the Old Testament in Hebrew and the New Testament in Greek. Under each word you see its meaning, pronunciation and grammar. Even without studying the original languages, you can check which original word stands behind a word in your translation and what it means there.
+
+**1. What you can see**
+- Original texts: Hebrew Old Testament (WLC), Greek New Testament (SBLGNT)
+- Breakdown items shown under each word: contextual meaning (English, Korean, Chinese), romanized transliteration, Korean pronunciation, Strong's numbers and grammar codes (part of speech, tense, case and so on). Show only the items you need, in the order you like (**Breakdown items**).
+- Tap a word to open the Strong's dictionary with the lemma, definition, KJV renderings and roots.
+
+**2. Download**
+- Android app: the **Interlinear** tab of Menu (≡) > **Manage data** > **Download Bible & Commentary Data**
+- Web app: the **Interlinear** tab of ☰ > **Settings** > **Data Management** > **Download**
+
+Download the original text together with the breakdown items you want to see. The files are large, so we recommend Wi-Fi.
+
+**3. How to read it**
+- **Interlinear view**: choose **Interlinear** in the Unified view menu (≡) or the quick menu in the Android app, or in the ☰ menu in the web app. It opens the original text at the place you were reading, and Back takes you to the same place in your Bible.
+- **Just one verse**: in the Android app, long-press a verse and choose **Interlinear**; in the web app, tap a verse to select it and tap **Interlinear** in the strip below. The original of that verse opens in a popup at the bottom of the screen.
+- **Side by side with a translation**: in Interlinear view, pick translations in **Parallel Bibles & commentaries** in the menu, and they appear under the original. The other way round, on the screen where you read a translation (the Unified view in Android app 8.0.0 or later), open **Parallel Bibles & commentaries** and pick an original text (marked with * before its name): the interlinear appears in a box under the Bible line on each verse. Tap the color dot next to a name in the list to change that Bible's text color and style and the box's maximum height.
+
+Verse numbers follow the KJV, so in some places they differ from the original (for example, Malachi 4 is 3:19-24 in the Hebrew). Lifove Bible matches verses with the same content even there.
+
+**4. Ways to use it**
+- **Same English word, different Greek words**: in John 21:15-17 Jesus asks Peter three times, "Do you love me?" In Interlinear you can see that the first two times use agapaō, while the third question and all of Peter's answers use phileō. A difference you can't see in translation becomes visible.
+- **Find a word's roots**: tap a root number in the dictionary to follow where the word comes from.
+- **Let the grammar speak**: whether a verb is a command, a single past event or an ongoing action helps you catch the nuance of the text.
+- **With commentaries**: when a commentary explains an original word, look the word up in Interlinear yourself. You can switch directly between the interlinear popup and the commentary popup.
+- **Read it aloud**: turn on the transliteration to read the original aloud.
+
+**5. Please note**
+The contextual meanings and pronunciations were made with rules and AI and have not been reviewed by a person. Rather than drawing a conclusion from the meaning of a single word, use them as a help alongside the context, several translations and commentaries. If you find a mistake, please let us know and we will fix it.
 
 ### I'd like to use a new version or commentary.
 

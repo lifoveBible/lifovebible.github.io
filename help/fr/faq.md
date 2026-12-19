@@ -20,13 +20,13 @@ Depuis la 7.5.2, l'icône de l'application est un livre avec un signet. Le nom e
 
 **1. Télécharger un commentaire**
 - Application Android (8.0.0 ou plus récente) : téléchargez-les dans l’onglet **Commentaires** de Menu (≡) > **Gérer les données** > **Télécharger les données des Bibles et commentaires** (Réglages > Gestion des données y mène aussi). L’onglet ne liste que les commentaires, ce qui facilite le choix, et les mises à jour et suppressions se font sur le même écran.
-- Application web : ☰ > **Télécharger**
+- Application web : l’onglet **Commentaires** de ☰ > **Réglages** > **Gestion des données** > **Télécharger**
 
 **2. Le lire dans la fenêtre des commentaires**
 - Application Android (7.8.5 ou plus récente) : appuyez longuement sur un verset et choisissez **Commentaire**
 - Application web : touchez un verset pour le sélectionner, puis touchez **Commentaire** dans la barre du bas
 
-Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et les **Notes sur le livre** s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans **Données des commentaires** (voir le point 3) dans l’application Android, ou dans ☰ > Réglages de lecture > **Commentaires** dans l’application web.
+Les notes de ce verset s’ouvrent dans une fenêtre en bas de l’écran, et l’introduction du chapitre et les **Notes sur le livre** s’ouvrent dans des onglets. Choisissez les commentaires de la fenêtre et leur ordre dans **Données des commentaires** (voir le point 3) dans l’application Android, ou dans ☰ > **Réglages** > **Réglages des fenêtres de commentaire et d’interlinéaire** > **Commentaires** dans l’application web.
 
 **3. Réglages de la fenêtre des commentaires (application Android 7.8.7 ou plus récente)**
 Ils se modifient dans Menu (≡) > Réglages > **Réglages des fenêtres de commentaire et d’interlinéaire**.
@@ -38,7 +38,7 @@ Ils se modifient dans Menu (≡) > Réglages > **Réglages des fenêtres de comm
 
 **4. Le lire à côté de la Bible**
 - Application Android (8.0.0 ou plus récente) : choisissez un commentaire dans **Bibles et commentaires parallèles** du menu de la Vue unifiée, et ses notes s’affichent dans un cadre sous la ligne de la Bible à chaque verset commenté. Le premier cadre de chaque chapitre montre le nom du commentaire, le premier verset de chaque chapitre a un bouton **Introduction du chapitre** et le chapitre 1 un bouton **Notes sur le livre**. Touchez une référence biblique soulignée dans le cadre pour voir ce verset dans une petite fenêtre. Dans l’ancien écran de lecture, choisissez le commentaire comme une version dans **Lecture parallèle** du menu (l’introduction du chapitre et les notes sur le livre n’y sont pas affichées).
-- Application web : choisissez un commentaire comme une version dans **Lecture parallèle** du menu et lisez-le à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (☰ > Réglages de lecture). La Lecture parallèle n’affiche que les notes de chaque verset, pas l’introduction du chapitre ni les notes sur le livre ; lisez-les dans la fenêtre des commentaires.
+- Application web : choisissez un commentaire dans **Bibles et commentaires parallèles** du menu (☰) et lisez-le à côté du texte, sans fenêtre. Les commentaires sont longs : nous conseillons d’activer **Comparer les versions sur une colonne** (en bas de la même fenêtre, ou ☰ > Réglages > Réglages de lecture). Ainsi, seules les notes de chaque verset s’affichent, pas l’introduction du chapitre ni les notes sur le livre ; lisez-les dans la fenêtre des commentaires.
 
 ### Quels commentaires puis-je utiliser ? Pourquoi ne couvrent-ils pas les mêmes livres ?
 
@@ -61,6 +61,38 @@ Chaque auteur de commentaire a traité une partie différente, et Lifove Bible n
 - **Catena Aurea** : les quatre Évangiles. Thomas d’Aquin a réuni, dans les années 1260, les commentaires des Pères de l’Église sur les Évangiles, verset par verset. L’édition coréenne est une traduction par IA et n’a pas été relue. Livre de la tradition catholique médiévale, centré sur Chrysostome, Augustin, Jérôme et d’autres. Il contient beaucoup d’interprétation spirituelle et allégorique, et certains passages reflètent la doctrine catholique romaine.
 
 Les remarques théologiques ci-dessus sont brèves, pour vous aider à choisir. Plutôt que de tout confier à un seul commentaire, nous vous conseillons d’en lire plusieurs ensemble. Les commentaires coréens traduits par IA peuvent contenir des erreurs ; vérifiez les points importants avec le texte biblique. Si vous souhaitez que nous ajoutions un commentaire, dites-le-nous.
+
+### Qu’est-ce que l’interlinéaire ? Comment l’utiliser ?
+
+L’interlinéaire permet de lire la Bible dans les langues où elle a d’abord été écrite : l’Ancien Testament en hébreu et le Nouveau Testament en grec. Sous chaque mot apparaissent son sens, sa prononciation et sa grammaire. Même sans avoir étudié les langues originales, vous pouvez voir quel mot original se trouve derrière un mot de votre traduction et dans quel sens il est employé.
+
+**1. Ce que vous pouvez voir**
+- Textes originaux : Ancien Testament hébreu (WLC), Nouveau Testament grec (SBLGNT)
+- Éléments d’analyse affichés sous chaque mot : sens dans le contexte (anglais, coréen, chinois), translittération en caractères latins, prononciation coréenne, numéros Strong et codes grammaticaux (nature du mot, temps, cas, etc.). Affichez seulement les éléments dont vous avez besoin, dans l’ordre de votre choix (**Éléments d’analyse**).
+- Touchez un mot pour ouvrir le dictionnaire Strong avec la forme de base, la définition, les traductions de la KJV et les racines.
+
+**2. Télécharger**
+- Application Android : l’onglet **Interlinéaire** de Menu (≡) > **Gérer les données** > **Télécharger les données des Bibles et commentaires**
+- Application web : l’onglet **Interlinéaire** de ☰ > **Réglages** > **Gestion des données** > **Télécharger**
+
+Téléchargez le texte original avec les éléments d’analyse que vous voulez voir. Les fichiers sont volumineux : nous vous conseillons le Wi-Fi.
+
+**3. Comment le lire**
+- **Vue interlinéaire** : choisissez **Interlinéaire** dans le menu (≡) de la Vue unifiée ou dans le menu rapide de l’application Android, ou dans le menu ☰ de l’application web. Le texte original s’ouvre à l’endroit que vous lisiez, et Retour vous ramène au même endroit de votre Bible.
+- **Un seul verset** : dans l’application Android, appuyez longuement sur un verset et choisissez **Interlinéaire** ; dans l’application web, touchez un verset pour le sélectionner puis touchez **Interlinéaire** dans la bande du bas. L’original de ce verset s’ouvre dans une fenêtre en bas de l’écran.
+- **À côté d’une traduction** : dans la vue interlinéaire, choisissez des traductions dans **Bibles et commentaires parallèles** du menu : elles apparaissent sous l’original. Dans l’autre sens, sur l’écran où vous lisez une traduction (la Vue unifiée dans l’application Android 8.0.0 ou ultérieure), ouvrez **Bibles et commentaires parallèles** et choisissez un texte original (marqué d’un * devant son nom) : l’interlinéaire apparaît dans un cadre sous la ligne de la Bible, à chaque verset. Touchez le point de couleur à côté d’un nom dans la liste pour changer la couleur et le style du texte de cette Bible et la hauteur maximale du cadre.
+
+La numérotation des versets suit la KJV, elle diffère donc par endroits de celle de l’original (par exemple, Malachie 4 correspond à 3 :19-24 dans l’hébreu). Même là, Lifove Bible aligne les versets de même contenu.
+
+**4. Quelques idées**
+- **Un même mot traduit, des mots originaux différents** : en Jean 21 :15-17, Jésus demande trois fois à Pierre : « M’aimes-tu ? » Dans l’interlinéaire, on voit que les deux premières fois emploient agapaō, alors que la troisième question et toutes les réponses de Pierre emploient phileō. Une différence invisible dans la traduction apparaît.
+- **Remonter aux racines d’un mot** : touchez un numéro de racine dans le dictionnaire pour suivre l’origine du mot.
+- **Laisser parler la grammaire** : savoir si un verbe est un ordre, un fait unique du passé ou une action qui dure aide à saisir les nuances du texte.
+- **Avec les commentaires** : quand un commentaire explique un mot original, cherchez ce mot vous-même dans l’interlinéaire. Vous pouvez passer directement de la fenêtre de l’interlinéaire à celle des commentaires et inversement.
+- **Lire à voix haute** : activez la translittération pour lire l’original à voix haute.
+
+**5. À savoir**
+Les sens dans le contexte et les prononciations ont été produits par des règles et une IA et n’ont pas été relus par une personne. Plutôt que de conclure à partir du sens d’un seul mot, servez-vous-en comme d’une aide, avec le contexte, plusieurs traductions et les commentaires. Si vous trouvez une erreur, signalez-la-nous et nous la corrigerons.
 
 ### J’aimerais utiliser une nouvelle version ou un nouveau commentaire.
 

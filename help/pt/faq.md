@@ -20,13 +20,13 @@ A partir da versão 7.5.2, o ícone do aplicativo é um livro com marcador. O no
 
 **1. Baixar um comentário**
 - App Android (8.0.0 ou posterior): baixe-os na aba **Comentários** de Menu (≡) > **Gerenciar dados** > **Baixar dados de Bíblias e comentários** (Configurações > Gerenciamento de dados também leva lá). A aba mostra só comentários, então é fácil escolher, e atualizar e apagar também se faz na mesma tela.
-- Web app: ☰ > **Baixar**
+- Web app: a aba **Comentários** de ☰ > **Configurações** > **Gerenciamento de dados** > **Baixar**
 
 **2. Ver na janela de comentários**
 - App Android (7.8.5 ou posterior): toque e segure um versículo e escolha **Comentário**
 - Web app: toque num versículo para selecioná-lo e toque em **Comentário** na barra de baixo
 
-As notas desse versículo abrem numa janela na parte de baixo da tela, e a introdução do capítulo e as **Notas do livro** abrem em abas. Os comentários da janela e a ordem deles são escolhidos em **Dados de comentários** (veja o item 3) no app Android, ou em ☰ > Configurações do leitor > **Comentários** no web app.
+As notas desse versículo abrem numa janela na parte de baixo da tela, e a introdução do capítulo e as **Notas do livro** abrem em abas. Os comentários da janela e a ordem deles são escolhidos em **Dados de comentários** (veja o item 3) no app Android, ou em ☰ > **Configurações** > **Configurações dos pop-ups de comentários e interlinear** > **Comentários** no web app.
 
 **3. Configurações da janela de comentários (app Android 7.8.7 ou posterior)**
 Mude-as em Menu (≡) > Configurações > **Configurações dos pop-ups de comentários e interlinear**.
@@ -38,7 +38,7 @@ Mude-as em Menu (≡) > Configurações > **Configurações dos pop-ups de comen
 
 **4. Ler ao lado da Bíblia**
 - App Android (8.0.0 ou posterior): escolha um comentário em **Bíblias e comentários paralelos** no menu da Visão unificada, e as notas aparecem numa caixa abaixo da linha da Bíblia em cada versículo comentado. A primeira caixa de cada capítulo mostra o nome do comentário, o primeiro versículo de cada capítulo tem o botão **Introdução do capítulo** e o capítulo 1 o botão **Notas do livro**. Toque numa referência bíblica sublinhada na caixa para ver o versículo numa janela pequena. Na tela de leitura antiga, escolha o comentário como se fosse uma tradução em **Comparar traduções** no menu (a introdução do capítulo e as notas do livro não aparecem ali).
-- Web app: escolha um comentário como se fosse uma tradução em **Comparar traduções** no menu e leia-o ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (☰ > Configurações do leitor). Comparar traduções mostra só as notas de cada versículo, não a introdução do capítulo nem as notas do livro; para vê-las, use a janela de comentários.
+- Web app: escolha um comentário em **Bíblias e comentários paralelos** no menu (☰) e leia-o ao lado do texto, sem janela. Os comentários são longos, por isso recomendamos ativar **Comparar em uma coluna** (embaixo na mesma janela, ou ☰ > Configurações > Configurações do leitor). Lendo assim, aparecem só as notas de cada versículo, não a introdução do capítulo nem as notas do livro; para vê-las, use a janela de comentários.
 
 ### Quais comentários posso usar? Por que cada um cobre livros diferentes?
 
@@ -61,6 +61,38 @@ Cada autor de comentário tratou um trecho diferente, e o Lifove Bible só distr
 - **Catena Aurea**: os quatro Evangelhos. Tomás de Aquino reuniu, na década de 1260, os comentários dos Pais da Igreja sobre os Evangelhos, verso por verso. A edição coreana é uma tradução por IA e não foi revisada. Livro da tradição católica medieval centrado em Crisóstomo, Agostinho, Jerônimo e outros. Tem muita interpretação espiritual e alegórica, e algumas passagens refletem a doutrina católica romana.
 
 As notas teológicas acima são breves, para ajudar na escolha. Em vez de confiar tudo a um só comentário, recomendamos ler vários juntos. Comentários coreanos traduzidos por IA podem conter erros; confira os pontos importantes com o texto bíblico. Se houver um comentário que você gostaria que acrescentássemos, avise-nos.
+
+### O que é o Interlinear? Como posso usá-lo?
+
+O Interlinear permite ler a Bíblia nas línguas em que foi escrita: o Antigo Testamento em hebraico e o Novo Testamento em grego. Embaixo de cada palavra aparecem o significado, a pronúncia e a gramática. Mesmo sem estudar as línguas originais, você pode ver qual palavra original está por trás de uma palavra da sua tradução e com que sentido ela é usada.
+
+**1. O que você pode ver**
+- Textos originais: Antigo Testamento hebraico (WLC), Novo Testamento grego (SBLGNT)
+- Itens de análise mostrados embaixo de cada palavra: significado no contexto (inglês, coreano, chinês), transliteração romanizada, pronúncia em coreano, números de Strong e códigos gramaticais (classe de palavra, tempo, caso etc.). Mostre só os itens de que precisa, na ordem que preferir (**Itens de análise**).
+- Toque numa palavra para abrir o dicionário de Strong com a forma básica, a definição, as traduções da KJV e as raízes.
+
+**2. Baixar**
+- App Android: a aba **Interlinear** de Menu (≡) > **Gerenciar dados** > **Baixar dados de Bíblias e comentários**
+- Web app: a aba **Interlinear** de ☰ > **Configurações** > **Gerenciamento de dados** > **Baixar**
+
+Baixe o texto original junto com os itens de análise que quer ver. Os arquivos são grandes, por isso recomendamos usar Wi-Fi.
+
+**3. Como ler**
+- **Visão interlinear**: escolha **Interlinear** no menu (≡) da Visão unificada ou no menu rápido do app Android, ou no menu ☰ do web app. Ela abre o texto original no ponto em que você estava lendo, e Voltar leva você ao mesmo ponto da sua Bíblia.
+- **Só um versículo**: no app Android, toque e segure um versículo e escolha **Interlinear**; no web app, toque num versículo para selecioná-lo e toque em **Interlinear** na faixa de baixo. O original desse versículo abre numa janela na parte de baixo da tela.
+- **Ao lado de uma tradução**: na visão interlinear, escolha traduções em **Bíblias e comentários paralelos** no menu, e elas aparecem embaixo do original. No sentido contrário, na tela em que você lê uma tradução (a Visão unificada no app Android 8.0.0 ou posterior), abra **Bíblias e comentários paralelos** e escolha um texto original (marcado com * antes do nome): o interlinear aparece numa caixa embaixo da linha da Bíblia em cada versículo. Toque no ponto colorido ao lado de um nome na lista para mudar a cor e o estilo do texto dessa Bíblia e a altura máxima da caixa.
+
+A numeração dos versículos segue a KJV, por isso em alguns lugares é diferente da do original (por exemplo, Malaquias 4 é 3:19-24 no hebraico). Mesmo nesses lugares o Lifove Bible alinha os versículos de mesmo conteúdo.
+
+**4. Ideias de uso**
+- **A mesma palavra traduzida, palavras originais diferentes**: em João 21:15-17 Jesus pergunta três vezes a Pedro: "Você me ama?" No Interlinear se vê que as duas primeiras vezes usam agapaō, e a terceira pergunta e todas as respostas de Pedro usam phileō. Uma diferença que não aparece na tradução fica visível.
+- **Encontrar as raízes de uma palavra**: toque num número de raiz no dicionário para seguir a origem da palavra.
+- **Deixar a gramática falar**: saber se um verbo é uma ordem, um fato único do passado ou uma ação contínua ajuda a perceber as nuances do texto.
+- **Com os comentários**: quando um comentário explica uma palavra original, procure essa palavra no Interlinear. Você pode passar direto da janela do interlinear para a dos comentários e vice-versa.
+- **Ler em voz alta**: ative a transliteração para ler o original em voz alta.
+
+**5. Observação**
+Os significados no contexto e as pronúncias foram feitos com regras e IA e não foram revisados por uma pessoa. Em vez de tirar conclusões do sentido de uma única palavra, use-os como ajuda junto com o contexto, várias traduções e comentários. Se encontrar um erro, avise-nos e nós o corrigiremos.
 
 ### Quero usar uma nova tradução ou um novo comentário.
 
