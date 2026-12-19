@@ -10,8 +10,8 @@ import {
   CHAPTERS, OT_COUNT, BOOK_COUNT, bookNames, isValidPosition,
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
-import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash } from './updateNotice.js';
-import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList } from './lfaStore.js';
+import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash, parseUpdateTimes, entryHoldLeftMs, OLD } from './updateNotice.js';
+import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList, updateNameOf } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createCommentary } from './commentaryView.js';
@@ -167,6 +167,9 @@ let verOrder = new Map();
 let listOld = false; // 서버 목록을 새로 받지 못해 전에 받은 목록을 쓰는 중
 let serverMd5 = new Map(); // 서버 updatelist.txt: 파일 이름(소문자) → MD5
 let outdatedSet = new Set(); // 업데이트가 있는 보관본 주소(성경다운로드 창에 '업데이트 있음')
+// 파일마다 바뀐 시각(updatelist.txt의 `#t,` 줄, 2026-12-19)과 그 목록을 받은 서버 시각·이 기기 시각. 시각이 있으면 파일마다 기다린다
+let serverTimes = new Map();
+let serverNowAt = { server: 0, local: 0 };
 let holdUntil = 0; // 서버 배포 뒤 업데이트를 쉬는 끝 시각(이 기기 시계, 0이면 쉬지 않음. updateNotice.holdLeftMs)
 const holdLeft = () => Math.max(0, holdUntil - Date.now());
 let updateCheck = null; // 업데이트 확인 중이면 그 Promise(창을 열 때 기다린다)
@@ -526,6 +529,8 @@ async function checkUpdates() {
       try { localStorage.setItem(HOLD_SEEN_KEY, JSON.stringify({ hash, at: now })); } catch { /* 없어도 된다 */ }
     }
     holdUntil = hold ? Date.now() + hold : 0;
+    serverTimes = parseUpdateTimes(text);
+    serverNowAt = { server: now > 0 ? now : 0, local: Date.now() };
     await refreshOutdated();
     return true;
   } catch (e) {
@@ -535,7 +540,22 @@ async function checkUpdates() {
 }
 
 async function refreshOutdated() {
-  outdatedSet = holdLeft() ? new Set() : await outdatedUrls(serverMd5);
+  if (!serverTimes.size || !serverNowAt.server) {
+    // 시각 줄이 없는 옛 목록: 목록 단위로 쉰다
+    outdatedSet = holdLeft() ? new Set() : await outdatedUrls(serverMd5);
+    return;
+  }
+  // 파일마다(앱 8.0.9와 같다): 올린 지 30분이 안 된 파일만 쉬고, 가장 먼저 풀리는 때에 다시 확인한다(holdUntil)
+  const now = serverNowAt.server + (Date.now() - serverNowAt.local);
+  const ready = new Set();
+  let first = 0;
+  for (const url of await outdatedUrls(serverMd5)) {
+    const left = entryHoldLeftMs(serverTimes.get(updateNameOf(url)) ?? OLD, now, 0);
+    if (left > 0) first = first ? Math.min(first, left) : left;
+    else ready.add(url);
+  }
+  outdatedSet = ready;
+  holdUntil = first ? Date.now() + first : 0;
 }
 
 /**
@@ -5667,7 +5687,7 @@ $('menuIlLayers').textContent = S.ilLayers;
 $('menuIlParallel').textContent = S.ilParallel;
 $('menuIlDownload').textContent = S.ilDownload;
 $('ilDlCancel').textContent = S.close;
-$('selIl').textContent = S.ilMenu;
+$('selIl').textContent = S.ilButton; // 동작 바는 좁아 짧은 이름(2026-12-19 JC: '원문분해보기'가 너무 길다)
 label($('selIl'), S.ilMenu);
 label($('ilBoxClose'), S.close);
 label($('ilDictClose'), S.close);

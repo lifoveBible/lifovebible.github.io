@@ -72,3 +72,32 @@ export function contentHash(text) {
 
 /** 남은 기다림을 분으로(올림, 1 이상) */
 export const holdMinutes = (leftMs) => Math.max(1, Math.ceil(leftMs / 60000));
+
+/** 시각 줄이 있는 목록에서 시각이 없는 파일: 오래전에 바뀐 것으로 본다(기다리지 않음, 앱 UpdateList.OLD) */
+export const OLD = 1;
+
+/**
+ * 서버 updatelist.txt 끝의 `#t,파일 이름,2026-12-19T12:13:00Z` 줄(파일마다 MD5가 바뀐 UTC 시각, 서버 tools/make-updatelist.py,
+ * 2026-12-19 JC). '#' 줄이라 옛 앱·옛 웹은 건너뛴다
+ * @returns {Map<string, number>} 소문자 이름 → 밀리초(틀린 시각은 뺀다)
+ */
+export function parseUpdateTimes(text) {
+  const out = new Map();
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const m = /^#t,([^,]+),(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)\s*$/.exec(line.trim());
+    if (!m) continue;
+    const at = Date.parse(m[2]);
+    if (at > 0) out.set(m[1].trim().toLowerCase(), at);
+  }
+  return out;
+}
+
+/**
+ * 파일 하나의 남은 기다림(밀리초, 앱 UpdateList.entryHoldLeftMs). changedAt(바뀐 시각)을 알면 그때부터 DEPLOY_HOLD_MS,
+ * 모르면(0·undefined) 목록 단위 기다림 listHoldMs. 개역개정을 올린 뒤 다른 데이터를 또 올려도 개역개정은 처음 올린 지 30분 뒤에 뜬다
+ */
+export function entryHoldLeftMs(changedAt, now, listHoldMs) {
+  if (!(changedAt > 0) || !(now > 0)) return listHoldMs;
+  const left = changedAt + DEPLOY_HOLD_MS - now;
+  return left > 0 ? Math.min(left, DEPLOY_HOLD_MS) : 0;
+}

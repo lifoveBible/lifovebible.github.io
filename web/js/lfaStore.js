@@ -148,6 +148,9 @@ export function parseUpdateList(text) {
 
 const baseName = (name) => name.replace(/\.lfa$/, '');
 
+/** 보관 주소 → updatelist.txt의 이름(소문자, .lfa 뺀 것) */
+export const updateNameOf = (url) => baseName(fileName(url));
+
 function readMd5() {
   try {
     return JSON.parse(localStorage.getItem(MD5_KEY)) || {};

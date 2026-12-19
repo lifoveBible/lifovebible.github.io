@@ -6,6 +6,7 @@ const STRINGS = {
   ko: {
     listLoading: '목록 받는 중…',
     ilMenu: '원문분해보기', // menu_interlinear
+    ilButton: '원문분해', // 절 동작 바 단추(좁아 짧게)
     ilText: '다른 역본 보기', // menu_interlinear_text
     ilLayers: '분해 항목 선택', // menu_interlinear_layers
     ilMoveUp: '위로', // interlinear_move_up
@@ -491,6 +492,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
   en: {
     listLoading: 'Loading list…',
     ilMenu: 'Interlinear', // menu_interlinear
+    ilButton: 'Interlinear', // 절 동작 바 단추(좁아 짧게)
     ilText: 'Other versions', // menu_interlinear_text
     ilLayers: 'Breakdown items', // menu_interlinear_layers
     ilMoveUp: 'Move up', // interlinear_move_up
@@ -975,6 +977,7 @@ ${names}`,
   ja: {
     listLoading: '一覧を読み込み中…',
     ilMenu: '原語分解', // menu_interlinear
+    ilButton: '原語分解', // 절 동작 바 단추(좁아 짧게)
     ilText: '他の訳を見る', // menu_interlinear_text
     ilLayers: '分解項目の選択', // menu_interlinear_layers
     ilMoveUp: '上へ', // interlinear_move_up
@@ -1461,6 +1464,7 @@ ${names}`,
   zh: {
     listLoading: '正在載入清單…',
     ilMenu: '原文分解', // menu_interlinear
+    ilButton: '原文分解', // 절 동작 바 단추(좁아 짧게)
     ilText: '查看其他譯本', // menu_interlinear_text
     ilLayers: '選擇分解項目', // menu_interlinear_layers
     ilMoveUp: '上移', // interlinear_move_up
@@ -1947,6 +1951,7 @@ ${names}`,
   'zh-CN': {
     listLoading: '正在载入清单…',
     ilMenu: '原文分解', // menu_interlinear
+    ilButton: '原文分解', // 절 동작 바 단추(좁아 짧게)
     ilText: '查看其他译本', // menu_interlinear_text
     ilLayers: '选择分解项目', // menu_interlinear_layers
     ilMoveUp: '上移', // interlinear_move_up
@@ -2432,6 +2437,7 @@ ${names}`,
   es: {
     listLoading: 'Cargando la lista…',
     ilMenu: 'Interlineal', // menu_interlinear
+    ilButton: 'Interlineal', // 절 동작 바 단추(좁아 짧게)
     ilText: 'Otras versiones', // menu_interlinear_text
     ilLayers: 'Elementos de análisis', // menu_interlinear_layers
     ilMoveUp: 'Subir', // interlinear_move_up
@@ -2917,6 +2923,7 @@ ${names}`,
   pt: {
     listLoading: 'Carregando a lista…',
     ilMenu: 'Interlinear', // menu_interlinear
+    ilButton: 'Interlinear', // 절 동작 바 단추(좁아 짧게)
     ilText: 'Outras versões', // menu_interlinear_text
     ilLayers: 'Itens de análise', // menu_interlinear_layers
     ilMoveUp: 'Mover para cima', // interlinear_move_up
@@ -3403,6 +3410,7 @@ ${names}`,
   fr: {
     listLoading: 'Chargement de la liste…',
     ilMenu: 'Interlinéaire', // menu_interlinear
+    ilButton: 'Interlinéaire', // 절 동작 바 단추(좁아 짧게)
     ilText: 'Autres versions', // menu_interlinear_text
     ilLayers: 'Éléments d’analyse', // menu_interlinear_layers
     ilMoveUp: 'Monter', // interlinear_move_up
