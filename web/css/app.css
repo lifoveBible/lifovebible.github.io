@@ -555,8 +555,6 @@ dialog.quick-pop::backdrop { background: transparent; }
 /* 열 개면 좁은 폰에서 넘치므로 44px에서 32px까지 줄어든다(창 폭은 max-width로 화면 안) */
 .quick-pop .icon { flex: 0 1 auto; width: 44px; min-width: 32px; padding: 0; min-height: 44px; border: 0; background: none; color: inherit; }
 #searchBtn.quick-none { display: none; } /* 퀵 메뉴 숨기기 */
-/* 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
-:is(#searchBtn, .quick-pop .icon).on { color: var(--accent); }
 /* 퀵 메뉴 설정 줄: 체크 줄 + 오른쪽 끝 순서 손잡이 ≡(잡고 끌면 자리를 바꾼다). 끄는 동안 화면이 스크롤되지 않게 touch-action: none */
 .quick-row { display: flex; align-items: center; }
 .quick-row .quick-opt { flex: 1; min-width: 0; }

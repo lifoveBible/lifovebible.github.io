@@ -11,7 +11,7 @@ export const QUICK_ITEMS = ['search', 'text', 'parallel', 'original', 'font', 'm
   'bar_bottom', 'verse_after_book', 'one_column', 'ver_name', 'par_names', 'par_names_pos', 'settings', 'quick'];
 /** 고른 적이 없을 때 꺼 둘 기능(JC 2026-12-20: 한 줄이 넘치지 않게, 앱 DEFAULT_OFF와 같은 뜻) */
 export const QUICK_DEFAULT_OFF = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'ver_name', 'par_names', 'par_names_pos']);
-/** 누르면 그 자리에서 켜고 끄는 기능(켜졌으면 눌린 모양). 바 위/아래는 화살표가 상태를 보이므로 넣지 않는다 */
+/** 누르면 그 자리에서 켜고 끄는 기능(켜졌으면 빗금 아이콘, 2026-12-20 JC). 바 위/아래는 누르면 갈 쪽 화살표라 넣지 않는다 */
 export const QUICK_TOGGLES = new Set(['verse_after_book', 'one_column', 'ver_name']);
 /**
  * 원문분해 모드에 없는 기능(메뉴에서도 .rd-only). 원문분해보기는 이미 그 모드라 뺀다. 읽을 성경도 뺀다(2026-12-19 JC: 66권을 원문으로

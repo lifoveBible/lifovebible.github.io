@@ -394,8 +394,23 @@ const QUICK_ICON = {
   par_names: svgIcon('M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z'),
   par_names_pos: svgIcon('M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3 3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z'),
 };
-/** 아이콘: 바 위/아래만 지금 바 자리에 따라 */
+/** 아이콘: 바 위/아래만 지금 바 자리에 따라(설정 화면 줄도 이것) */
 const quickIcon = (m) => QUICK_ICON[m === 'bar_bottom' && !prefs.barTop ? 'bar_top' : m];
+let slashSeq = 0;
+/**
+ * 켜진 단추는 빗금 아이콘(누르면 끈다는 뜻). JC 2026-12-20: 퀵 메뉴는 상태 바가 아니라 토글 스위치라 모든 단추가 누르면 할 일을
+ * 보인다(앱 QuickMenu와 같음, 처음에는 켜지면 파란 글자). 빗금 둘레는 clipPath로 비운다(Material 모양). id는 아이콘마다 따로:
+ * 같은 id를 여럿 두면 첫 것이 숨은(hidden) 단추 안에 있을 때 clipPath가 안 먹는 브라우저가 있다
+ */
+function slashIcon(m) {
+  const id = `qs${++slashSeq}`;
+  const paths = [...QUICK_ICON[m].matchAll(/ d="([^"]+)"/g)].map((x) => `<path fill="currentColor" d="${x[1]}"/>`).join('');
+  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><clipPath id="${id}"><path d="M3.1 0H24V20.9zM0 3.1V24H20.9z"/></clipPath>`
+    + `<g clip-path="url(#${id})">${paths}</g><path fill="currentColor" d="M3.21 1.79L22.21 20.79 20.79 22.21 1.79 3.21z"/></svg>`;
+}
+const quickPressable = (k) => k === 'memo' || QUICK_TOGGLES.has(k);
+/** 퀵 메뉴 단추에 보일 아이콘: 켜진 켜고 끄기 단추는 빗금 */
+const quickNowIcon = (m) => quickPressable(m) && quickOn(m) ? slashIcon(m) : quickIcon(m);
 /** 켜고 끄는 단추가 켜져 있는가 */
 const quickOn = (m) => m === 'memo' ? memoMode
   : m === 'verse_after_book' ? !!prefs.verseAfterBook
@@ -512,11 +527,12 @@ $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop'))
 function applyQuick() {
   const now = quickNow(), m = quickBarMode(now), btn = $('searchBtn');
   btn.classList.toggle('quick-none', !m);
-  const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : m ?? ''; // 바 위/아래는 화살표가 바뀐다
+  // 바 위/아래는 화살표, 켜고 끄기 단추는 빗금이 바뀐다
+  const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : quickPressable(m) ? `${m}:${quickOn(m)}` : m ?? '';
   if (btn.dataset.mode !== look) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
     btn.dataset.mode = look;
     if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
-    else btn.innerHTML = m ? quickIcon(m) : '';
+    else btn.innerHTML = m ? quickNowIcon(m) : '';
     label(btn, m ? quickName(m) : S.quickMenu);
   }
   // 정한 순서대로 다시 놓는다(append는 옮기기). 퀵 메뉴 설정 앞 세로선은 없앴다(JC 2026-12-20)
@@ -525,14 +541,15 @@ function applyQuick() {
   for (const b of pop.querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
   pop.querySelector('[data-quick=bar_bottom]').innerHTML = quickIcon('bar_bottom');
   if (!m && $('quickPop').open) $('quickPop').close();
-  // 켜진 메모 모드·켜진 설정 단추는 눌린 모양
-  const pressable = (k) => k === 'memo' || QUICK_TOGGLES.has(k);
-  btn.classList.toggle('on', pressable(m) && quickOn(m));
-  if (pressable(m)) btn.setAttribute('aria-pressed', String(quickOn(m)));
+  // 켜고 끄기 단추는 켜졌으면 빗금 아이콘(보이는 모양은 아이콘만, 화면 읽기 프로그램에는 aria-pressed로 켜짐을 알린다)
+  if (quickPressable(m)) btn.setAttribute('aria-pressed', String(quickOn(m)));
   else btn.removeAttribute('aria-pressed');
   for (const k of ['memo', ...QUICK_TOGGLES]) {
     const b = pop.querySelector(`[data-quick=${k}]`);
-    b.classList.toggle('on', quickOn(k));
+    if (b.dataset.on !== String(quickOn(k))) {
+      b.dataset.on = String(quickOn(k));
+      b.innerHTML = quickNowIcon(k);
+    }
     b.setAttribute('aria-pressed', String(quickOn(k)));
   }
 }
