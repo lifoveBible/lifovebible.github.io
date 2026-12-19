@@ -1,14 +1,15 @@
-<!-- 2026-12-18 8.0.4 -->
+<!-- 2026-12-19 8.0.8 -->
 
-## Version 8.0.7 has been released! Please update from the Play Store.
+## Version 8.0.8 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- In the Unified view, when parallel Bibles are open, each line can show which translation it is. Choose Don't show, First verse of the chapter only, Once per screen (default) or Every verse with 'Bible names' at the bottom of the 'Parallel Bibles & commentaries' chooser or in Settings > Viewer Settings, and place the name before the text or on its own line above (default)
-- Commentary box names follow the same setting
-- You can set a short name for a Bible in its color picker
-- Fixed the Unified view book picker table breaking when long book names were mixed in
-- 8.0.6 added read colors and cell lines to the Unified view book and chapter pickers, matched read colors to the theme, and made more screens follow the theme colors
+- The Unified view book/chapter bar has a new Quick menu (lightning) button next to ≡. Pick what you use most from Search, Main Bible, Parallel Bibles & commentaries, Interlinear, Text size, Memo mode, Light/dark, Add Bookmark and Settings, and open it in one tap. Pick just one and its button sits right on the bar. Choose them in Settings > Menu Settings > Quick menu, and drag ≡ on the right to change the order
+- Open Interlinear straight from the Unified view menu; going back returns to the same place in your Bible
+- New Verse number position and Verse alignment in Settings > Theme and Text (Hebrew and Arabic Bibles go right automatically)
+- New 'Reverse main menu when the bar is at the bottom' in Settings > Menu Settings
+- Fixed Manage data making you wait again for updates that were already available, and the original-language popup showing an "Other (research)" text
+- 8.0.7 added translation names on each line when parallel Bibles are open, and short names for each Bible
 
 ## Commentaries and cross-references
 
