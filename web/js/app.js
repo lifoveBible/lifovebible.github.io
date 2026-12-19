@@ -21,7 +21,7 @@ import {
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
-import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme } from './viewColors.js';
+import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, flipThemeKey } from './viewColors.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
@@ -317,12 +317,31 @@ function applyFont() {
   $('fontPopPlus').disabled = size >= FONT_MAX;
 }
 
-// ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 검색(처음 값) 또는 글자 크기 ----
-const quickMode = () => (prefs.quickMenu === 'font' ? 'font' : 'search');
-const FONT_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>';
-/** 글자 크기 띠를 퀵 메뉴 단추 바로 위(바가 위면 아래)에, 단추 가운데에 맞춰 연다 */
-function openFontPop() {
-  const pop = $('fontPop'), r = $('searchBtn').getBoundingClientRect();
+// ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능 ----
+// all은 누르면 나머지 모두가 단추 위(바가 위면 아래)에 가로 한 줄로 펴진다(#quickPop). 부채꼴은 본문을 가리고
+// 손가락 닿는 자리가 들쭉날쭉해 가로 줄로 했다
+const QUICK = ['search', 'font', 'memo', 'theme', 'bookmark', 'settings', 'all'];
+// 원문분해 모드에 없는 기능(메뉴에서도 .rd-only): 이 기능이면 그 모드에서 단추를 숨긴다
+const QUICK_RD = new Set(['search', 'memo', 'bookmark']);
+const quickMode = () => (QUICK.includes(prefs.quickMenu) ? prefs.quickMenu : 'search');
+const quickName = (m) => ({
+  search: S.search, font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
+  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickAll,
+})[m];
+const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+// 모양은 Material 아이콘. all은 '빠른'의 번개
+const QUICK_ICON = {
+  search: svgIcon('M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'),
+  font: svgIcon('M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z'),
+  memo: svgIcon('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'),
+  theme: svgIcon('M20 15.31 23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z'),
+  bookmark: svgIcon('M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z'),
+  settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
+  all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
+};
+/** 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에, 단추 가운데에 맞춰 연다 */
+function openAtQuick(pop) {
+  const r = $('searchBtn').getBoundingClientRect();
   pop.showModal();
   const w = pop.offsetWidth;
   pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px';
@@ -335,12 +354,52 @@ function openFontPop() {
     pop.style.top = 'auto';
   }
 }
+const openFontPop = () => openAtQuick($('fontPop'));
+/** 밝게/어둡게: 지금과 반대쪽의, 마지막에 고른 테마로(viewColors flipThemeKey) */
+function flipTheme() {
+  const key = flipThemeKey(prefs.bgColor, matchMedia('(prefers-color-scheme: dark)').matches,
+    prefs.lastLightTheme, prefs.lastDarkTheme);
+  Object.assign(prefs, themePrefs(key, prefs.themeExtra !== false));
+  savePrefs();
+  applyView();
+  showToast(S.readerThemes[key]);
+}
+function runQuick(m) {
+  if (m === 'font') openFontPop();
+  else if (m === 'memo') toggleMemoMode();
+  else if (m === 'theme') flipTheme();
+  else if (m === 'bookmark') saveBookmark();
+  else if (m === 'settings') openSettings();
+  else if (m === 'all') openAtQuick($('quickPop'));
+  else openSearch();
+}
+// 모두 펼치기 줄: all을 뺀 기능 모두. 원문분해 모드에 없는 것은 .rd-only로 그 모드에서 숨는다
+$('quickPop').replaceChildren(...QUICK.filter((m) => m !== 'all').map((m) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'icon' + (QUICK_RD.has(m) ? ' rd-only' : '');
+  b.dataset.quick = m;
+  b.innerHTML = QUICK_ICON[m];
+  label(b, quickName(m));
+  b.addEventListener('click', () => {
+    $('quickPop').close();
+    runQuick(m);
+  });
+  return b;
+}));
+$('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop')) $('quickPop').close(); });
+/** 바의 단추 모양·이름과, 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 function applyQuick() {
-  const font = quickMode() === 'font';
-  root.classList.toggle('quick-font', font);
-  if (font) $('searchBtn').innerHTML = FONT_ICON;
-  else $('searchBtn').textContent = '🔍';
-  label($('searchBtn'), font ? S.textSize : S.search);
+  const m = quickMode(), btn = $('searchBtn');
+  btn.classList.toggle('rd-only', QUICK_RD.has(m));
+  if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
+  else btn.innerHTML = QUICK_ICON[m];
+  label(btn, quickName(m));
+  btn.classList.toggle('on', m === 'memo' && memoMode);
+  btn.setAttribute('aria-pressed', String(m === 'memo' && memoMode));
+  const mb = $('quickPop').querySelector('[data-quick=memo]');
+  mb.classList.toggle('on', memoMode);
+  mb.setAttribute('aria-pressed', String(memoMode));
 }
 $('fontRange').min = FONT_MIN;
 $('fontRange').max = FONT_MAX;
@@ -358,8 +417,6 @@ $('fontRange').addEventListener('input', () => {
 });
 $('fontRange').addEventListener('change', () => savePrefs());
 $('fontPop').addEventListener('click', (e) => { if (e.target === $('fontPop')) $('fontPop').close(); });
-$('fontPopClose').addEventListener('click', () => $('fontPop').close());
-label($('fontPopClose'), S.close);
 
 function changeFont(delta) {
   const now = Number.isFinite(prefs.fontSize) ? prefs.fontSize : FONT_DEFAULT;
@@ -1183,6 +1240,7 @@ function toggleMemoMode() {
   if (memoMode) clearSelection();
   paintMemos();
   showToast(memoMode ? S.memoModeOnToast : S.memoModeOffToast);
+  applyQuick(); // 퀵 메뉴 메모 단추의 눌린 모양
 }
 
 /** 지금 장의 한 절에 대한 입력판을 연다. 키보드가 뜨도록 기다리지 않고 바로(이미 읽어 둔 memos를 쓴다) */
@@ -3146,20 +3204,32 @@ for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEvent
 $('setMenuMainRow').textContent = S.menuMain;
 $('setQuickRow').textContent = S.quickMenu;
 $('quickHint').textContent = S.quickMenuHint;
-$('quickSearchLabel').textContent = S.search;
-$('quickFontLabel').textContent = S.textSize;
-function drawQuickPrefs() {
-  const q = quickMode();
-  for (const r of document.querySelectorAll('input[name=quickMenu]')) r.checked = r.value === q;
-  $('setQuickNow').textContent = q === 'font' ? S.textSize : S.search;
-}
-for (const r of document.querySelectorAll('input[name=quickMenu]')) {
+// 고르는 줄마다 바에 보일 모양을 앞에
+$('quickList').replaceChildren(...QUICK.map((m) => {
+  const l = document.createElement('label');
+  l.className = 'setting quick-opt';
+  const r = document.createElement('input');
+  r.type = 'radio';
+  r.name = 'quickMenu';
+  r.value = m;
   r.addEventListener('change', () => {
-    prefs.quickMenu = r.value;
+    prefs.quickMenu = m;
     savePrefs();
     applyQuick();
     drawQuickPrefs();
   });
+  const icon = document.createElement('span');
+  icon.className = 'quick-icon';
+  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m];
+  const name = document.createElement('span');
+  name.textContent = quickName(m);
+  l.append(r, ' ', icon, ' ', name);
+  return l;
+}));
+function drawQuickPrefs() {
+  const q = quickMode();
+  for (const r of document.querySelectorAll('input[name=quickMenu]')) r.checked = r.value === q;
+  $('setQuickNow').textContent = quickName(q);
 }
 $('setBarBottomLabel').textContent = S.barBottom;
 $('setMenuReverseLabel').textContent = S.menuReverse;
@@ -3223,6 +3293,9 @@ function drawThemes() {
 /** 테마 고르기(앱 applyTheme): 배경·글자색, 함께 바꾸기면 메모·형광펜 색도. 형광펜 모양·읽음 색은 그대로 */
 function pickTheme(key) {
   Object.assign(prefs, themePrefs(key, prefs.themeExtra !== false));
+  // 퀵 메뉴 밝게/어둡게가 돌아갈 테마(viewColors flipThemeKey)
+  const t = READER_THEMES.find((x) => x.key === key);
+  prefs[uiScheme(t.bg) === 'dark' ? 'lastDarkTheme' : 'lastLightTheme'] = key;
   savePrefs();
   applyView();
   showColorInputs();
@@ -5157,10 +5230,7 @@ function resultItem(r, words, versemap) {
   return li;
 }
 
-$('searchBtn').addEventListener('click', () => {
-  if (quickMode() === 'font') openFontPop();
-  else openSearch();
-});
+$('searchBtn').addEventListener('click', () => runQuick(quickMode()));
 $('searchForm').addEventListener('submit', (e) => {
   e.preventDefault();
   runSearch();

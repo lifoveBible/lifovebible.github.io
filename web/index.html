@@ -29,7 +29,7 @@
       <label class="read-check"><input type="checkbox" id="readCheck"></label>
     </div>
     <div class="tools">
-      <!-- 퀵 메뉴(2026-12-19 JC): 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능. 검색(🔍, 처음 값)이나 글자 크기(누르면 #fontPop) -->
+      <!-- 퀵 메뉴(2026-12-19 JC): 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능. 검색(🔍, 처음 값), 글자 크기(누르면 #fontPop), 메모 모드, 밝게/어둡게, 책갈피 추가, 설정, 모두 펼치기(#quickPop) -->
       <button id="searchBtn" class="icon">🔍</button>
     </div>
     <!-- 앱의 메뉴처럼 오른쪽 위 끝. 폰 폭에서도 첫 줄 끝에 오게 CSS order로 자리를 정한다 -->
@@ -184,15 +184,16 @@
   </dialog>
 
   <!-- 메뉴. 앱의 옵션 메뉴에 해당. 위쪽 ☰ 아래에 붙여 보인다 -->
-  <!-- 퀵 메뉴 '글자 크기'(2026-12-19 JC): 단추 바로 위(바가 위면 아래)에 서는 세로 띠. 위부터 닫기, +, 세로 밀대(위로 올리면 크게), −, 지금 크기.
-       밀대를 움직이거나 +/−를 누르면 본문 글자가 바로 바뀐다. 바깥을 눌러도 닫힘. 처음에는 바 위 가로 띠였다(JC가 세로로) -->
+  <!-- 퀵 메뉴 '글자 크기'(2026-12-19 JC): 단추 바로 위(바가 위면 아래)에 서는 세로 띠. 위부터 +, 세로 밀대(위로 올리면 크게), −, 지금 크기.
+       밀대를 움직이거나 +/−를 누르면 본문 글자가 바로 바뀐다. 바깥을 누르면 닫힘(닫기 ✕는 JC가 빼기로). 처음에는 바 위 가로 띠였다(JC가 세로로) -->
   <dialog id="fontPop" class="font-pop">
-    <button id="fontPopClose" class="icon">✕</button>
     <button id="fontPopPlus" class="icon">+</button>
     <input type="range" id="fontRange">
     <button id="fontPopMinus" class="icon">−</button>
     <output id="fontPopNow"></output>
   </dialog>
+  <!-- 퀵 메뉴 '모두 펼치기': 단추 바로 위(바가 위면 아래)에 퀵 기능 모두를 가로 한 줄로. 단추는 app.js가 만든다 -->
+  <dialog id="quickPop" class="quick-pop"></dialog>
 
   <dialog id="menu" class="menu">
     <!-- 기본 순서는 앱 메뉴를 따른다(검색, 다른성경보기, 역본대조보기 … 설정의 성경다운로드).
@@ -502,8 +503,7 @@
       </section>
       <section class="set-page" data-page="quick" hidden>
       <p id="quickHint" class="hint"></p>
-      <label class="setting"><input type="radio" name="quickMenu" value="search"> <span id="quickSearchLabel"></span></label>
-      <label class="setting"><input type="radio" name="quickMenu" value="font"> <span id="quickFontLabel"></span></label>
+      <div id="quickList"></div>
       </section>
     </div>
   </dialog>

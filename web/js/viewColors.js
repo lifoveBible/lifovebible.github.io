@@ -54,3 +54,16 @@ export function uiScheme(bg) {
   if (!b) return null;
   return contrastRatio(b, '#ffffff') > contrastRatio(b, '#000000') ? 'dark' : 'light';
 }
+
+/**
+ * 퀵 메뉴 '밝게/어둡게'(2026-12-19 JC): 지금 바탕이 어두우면 밝은 테마, 밝으면 어두운 테마의 key.
+ * 바탕을 고르지 않았으면 기기 모드(deviceDark)로 본다. 마지막에 고른 밝은·어두운 테마(lastLight, lastDark)가
+ * 그 쪽 테마면 그것으로, 아니면 흰색·짙은 회색(기기 어두운 모드의 바 색과 같음)
+ */
+export function flipThemeKey(bg, deviceDark, lastLight, lastDark) {
+  const dark = (uiScheme(bg) ?? (deviceDark ? 'dark' : 'light')) === 'dark';
+  const want = dark ? 'light' : 'dark';
+  const last = THEMES.find((t) => t.key === (dark ? lastLight : lastDark));
+  if (last && uiScheme(last.bg) === want) return last.key;
+  return dark ? 'white' : 'darkgray';
+}

@@ -8,7 +8,7 @@
 // 글은 우리가 쓰는 고정 글이라 innerHTML로 넣는다. 끼워 넣는 S 문구만 esc로 감싼다.
 
 /** 이번 판 안내의 번호. 바뀌면 전부터 쓰던 사람에게 한 번 띄운다. 같은 날 두 번 배포하면 '2026-12-19b'처럼 */
-export const RELEASE_ID = '2026-12-19b';
+export const RELEASE_ID = '2026-12-19c';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const b = (t) => `<b>${esc(t)}</b>`;
@@ -27,8 +27,9 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
     notes: (S) => `
 <p>웹 앱이 새 버전으로 바뀌었습니다.</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}에 ${b(S.numSide)}와 ${b(S.verseAlign)}이 생겼습니다. 절 번호를 왼쪽이나 오른쪽에 두고, 본문을 왼쪽·오른쪽·가운데로 정렬할 수 있습니다.</li>
-<li>히브리어·아랍어·페르시아어처럼 오른쪽부터 읽는 성경은 이제 일반 본문과 역본대조보기에서도 절 번호가 오른쪽에 나오고 본문이 오른쪽에 붙습니다(${b(S.numSides.auto)}).</li>
+<li>${b(S.quickMenu)}가 생겼습니다. 책·장·절 바의 🔍 단추 자리에 둘 기능을 ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}에서 고를 수 있습니다. ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')} 가운데 하나를 고르거나, ${b('모두 펼치기')}를 고르면 단추를 누를 때 이 기능들이 한 줄로 펼쳐집니다. ${b(S.textSize)}를 누르면 세로 밀대가 나와 글자 크기를 바로 바꿀 수 있습니다.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}에 ${b(S.menuReverse)}가 생겼습니다. 켜면 ☰ 메뉴가 거꾸로 나와 맨 앞 항목이 ☰ 단추 바로 위에 옵니다.</li>
+<li>${b(S.download)}의 원문분해 탭에서 히브리어 구약 원문이 맨 위에 나옵니다.</li>
 </ul>`,
     permission: `
 <h3>성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.</h3>
@@ -42,8 +43,9 @@ ${installed ? '' : `<p>You can ${b('install')} this web app on your phone, table
     notes: (S) => `
 <p>The web app has been updated.</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} now has ${b(S.numSide)} and ${b(S.verseAlign)}. You can put verse numbers on the left or right, and align the text left, right or center.</li>
-<li>Right-to-left Bibles such as Hebrew, Arabic and Persian now show verse numbers on the right and the text aligned right, also in the normal and parallel views (${b(S.numSides.auto)}).</li>
+<li>There is a new ${b(S.quickMenu)}. In ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} you can choose what goes in the place of the 🔍 button on the book/chapter bar: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Or choose ${b('All')}, and tapping the button spreads all of them out in a row. With ${b(S.textSize)}, tapping the button shows a vertical slider for changing the text size right away.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} now has ${b(S.menuReverse)}. When it is on, the ☰ menu opens upside down so that its first item sits right above the ☰ button.</li>
+<li>In the Interlinear tab of ${b(S.download)}, the Hebrew Old Testament original now comes first.</li>
 </ul>`,
     permission: `
 <h3>Permission from the Korean Bible Society</h3>
@@ -57,8 +59,9 @@ ${installed ? '' : `<p>このウェブアプリはスマートフォン・タブ
     notes: (S) => `
 <p>ウェブアプリが新しいバージョンになりました。</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}に${b(S.numSide)}と${b(S.verseAlign)}が加わりました。節番号を左か右に置き、本文を左・右・中央に揃えることができます。</li>
-<li>ヘブライ語・アラビア語・ペルシア語のように右から読む聖書は、通常の本文と対照表示でも節番号が右に出て、本文が右に揃います(${b(S.numSides.auto)})。</li>
+<li>${b(S.quickMenu)}ができました。書・章バーの🔍ボタンの場所に置く機能を${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}で選べます。${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}から一つを選ぶか、${b('すべて')}を選ぶと、ボタンを押したときにこれらの機能が一列に並びます。${b(S.textSize)}を押すと縦のスライダーが出て、文字の大きさをすぐに変えられます。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}に${b(S.menuReverse)}ができました。オンにすると☰メニューが逆さまに出て、先頭の項目が☰ボタンのすぐ上に来ます。</li>
+<li>${b(S.download)}の原文分解タブで、ヘブライ語旧約の原文が一番上に出ます。</li>
 </ul>`,
     permission: `
 <h3>韓国聖書公会の使用許可</h3>
@@ -72,8 +75,9 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
     notes: (S) => `
 <p>網頁應用程式已更新為新版本。</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${b(S.numSide)}與${b(S.verseAlign)}。可以把節號放在左側或右側，並將經文靠左、靠右或置中對齊。</li>
-<li>希伯來文、阿拉伯文、波斯文等由右至左的聖經，現在在一般經文與對照檢視中，節號也會顯示在右側，經文靠右對齊(${b(S.numSides.auto)})。</li>
+<li>新增了${b(S.quickMenu)}。可在${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}選擇要放在書卷/章列🔍按鈕位置的功能。可從${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}中選一個，或選${b('全部')}，按下按鈕時這些功能會排成一列展開。選${b(S.textSize)}時，按下按鈕會出現直立滑桿，可立即調整文字大小。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}新增了${b(S.menuReverse)}。開啟後，☰ 選單會倒過來顯示，第一個項目就在 ☰ 按鈕正上方。</li>
+<li>${b(S.download)}的原文分解分頁中，希伯來文舊約原文會排在最上面。</li>
 </ul>`,
     permission: `
 <h3>韓國聖經公會的使用許可</h3>
@@ -87,8 +91,9 @@ ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、�
     notes: (S) => `
 <p>网页应用程序已更新为新版本。</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${b(S.numSide)}与${b(S.verseAlign)}。可以把节号放在左侧或右侧，并将经文靠左、靠右或置中对齐。</li>
-<li>希伯来文、阿拉伯文、波斯文等由右至左的圣经，现在在一般经文与对照检视中，节号也会显示在右侧，经文靠右对齐(${b(S.numSides.auto)})。</li>
+<li>新增了${b(S.quickMenu)}。可在${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}选择要放在书卷/章列🔍按钮位置的功能。可从${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}中选一个，或选${b('全部')}，按下按钮时这些功能会排成一列展开。选${b(S.textSize)}时，按下按钮会出现直立滑杆，可立即调整文字大小。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}新增了${b(S.menuReverse)}。开启后，☰ 菜单会倒过来显示，第一个项目就在 ☰ 按钮正上方。</li>
+<li>${b(S.download)}的原文分解分页中，希伯来文旧约原文会排在最上面。</li>
 </ul>`,
     permission: `
 <h3>韩国圣经公会的使用许可</h3>
@@ -102,8 +107,9 @@ ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfo
     notes: (S) => `
 <p>La aplicación web se ha actualizado.</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} ahora incluye ${b(S.numSide)} y ${b(S.verseAlign)}. Puede poner los números de versículo a la izquierda o a la derecha, y alinear el texto a la izquierda, a la derecha o al centro.</li>
-<li>Las Biblias que se leen de derecha a izquierda, como el hebreo, el árabe y el persa, ahora muestran los números de versículo a la derecha y el texto alineado a la derecha, también en la vista normal y en la comparación de versiones (${b(S.numSides.auto)}).</li>
+<li>Hay un nuevo ${b(S.quickMenu)}. En ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} puede elegir qué va en el lugar del botón 🔍 de la barra de libro/capítulo: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. O elija ${b('Todo')} y, al tocar el botón, todas esas opciones se despliegan en una fila. Con ${b(S.textSize)}, el botón muestra un deslizador vertical para cambiar el tamaño del texto al instante.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} tiene ahora ${b(S.menuReverse)}. Si lo activa, el menú ☰ se abre al revés y su primera opción queda justo encima del botón ☰.</li>
+<li>En la pestaña interlineal de ${b(S.download)}, el original hebreo del Antiguo Testamento aparece primero.</li>
 </ul>`,
     permission: `
 <h3>Permiso de la Sociedad Bíblica de Corea</h3>
@@ -117,8 +123,9 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
     notes: (S) => `
 <p>O aplicativo web foi atualizado.</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} agora tem ${b(S.numSide)} e ${b(S.verseAlign)}. Você pode colocar os números dos versículos à esquerda ou à direita e alinhar o texto à esquerda, à direita ou ao centro.</li>
-<li>Bíblias lidas da direita para a esquerda, como hebraico, árabe e persa, agora mostram os números dos versículos à direita e o texto alinhado à direita, também na visualização normal e na comparação de versões (${b(S.numSides.auto)}).</li>
+<li>Há um novo ${b(S.quickMenu)}. Em ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} você pode escolher o que fica no lugar do botão 🔍 da barra de livro/capítulo: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Ou escolha ${b('Tudo')} e, ao tocar no botão, todas essas opções se abrem em uma linha. Com ${b(S.textSize)}, o botão mostra um controle deslizante vertical para mudar o tamanho do texto na hora.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} agora tem ${b(S.menuReverse)}. Ativado, o menu ☰ abre de cabeça para baixo e o primeiro item fica logo acima do botão ☰.</li>
+<li>Na aba interlinear de ${b(S.download)}, o original hebraico do Antigo Testamento aparece primeiro.</li>
 </ul>`,
     permission: `
 <h3>Permissão da Sociedade Bíblica da Coreia</h3>
@@ -130,10 +137,11 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
 ${installed ? '' : `<p>Vous pouvez ${b('installer')} cette application web sur votre téléphone, votre tablette ou votre PC. Une fois installée, elle s’ouvre comme une application indépendante, sans la barre d’adresse du navigateur, et les Bibles téléchargées se lisent sans Internet. Sur iPhone et iPad, le navigateur et l’application installée gardent leurs données séparément : installez-la d’abord, puis commencez à l’utiliser. La façon de l’installer se trouve dans ☰ → ${b(S.help)} → ${b('Installer')}.</p>`}
 <p>Pour savoir en détail comment l’utiliser, appuyez sur le bouton de menu ☰ et ouvrez ${b(S.help)}.</p>`,
     notes: (S) => `
-<p>L'application web a été mise à jour.</p>
+<p>L’application web a été mise à jour.</p>
 <ul>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} propose maintenant ${b(S.numSide)} et ${b(S.verseAlign)}. Vous pouvez placer les numéros de verset à gauche ou à droite, et aligner le texte à gauche, à droite ou au centre.</li>
-<li>Les Bibles qui se lisent de droite à gauche, comme l'hébreu, l'arabe et le persan, affichent désormais les numéros de verset à droite et le texte aligné à droite, aussi dans la vue normale et la comparaison de versions (${b(S.numSides.auto)}).</li>
+<li>Il y a un nouveau ${b(S.quickMenu)}. Dans ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}, vous pouvez choisir ce qui remplace le bouton 🔍 de la barre livre/chapitre : ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Ou choisissez ${b('Tout')}, et en touchant le bouton, toutes ces fonctions s’affichent sur une ligne. Avec ${b(S.textSize)}, le bouton affiche un curseur vertical pour changer tout de suite la taille du texte.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} propose maintenant ${b(S.menuReverse)}. Activé, le menu ☰ s’ouvre à l’envers et son premier élément se trouve juste au-dessus du bouton ☰.</li>
+<li>Dans l’onglet interlinéaire de ${b(S.download)}, l’original hébreu de l’Ancien Testament apparaît en premier.</li>
 </ul>`,
     permission: `
 <h3>Autorisation de la Société biblique de Corée</h3>

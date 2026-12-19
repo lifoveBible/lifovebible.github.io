@@ -540,6 +540,14 @@ dialog.font-pop::backdrop { background: transparent; }
 .font-pop .icon { flex: none; min-width: 44px; min-height: 40px; border: 0; background: none; color: inherit; font-size: 20px; }
 .font-pop .icon:disabled { opacity: 0.35; }
 .font-pop output { font-size: 13px; color: var(--muted); }
+/* 퀵 메뉴 모두 펼치기: 가로 한 줄 */
+dialog.quick-pop { position: fixed; margin: 0; padding: 2px 4px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+dialog.quick-pop[open] { display: flex; flex-direction: row; gap: 0; }
+dialog.quick-pop::backdrop { background: transparent; }
+.quick-pop .icon { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; }
+/* 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
+:is(#searchBtn, .quick-pop .icon).on { color: var(--accent); }
+.quick-opt .quick-icon { display: inline-flex; vertical-align: middle; width: 22px; justify-content: center; }
 /* 메인 메뉴 뒤집기(설정 > 메뉴 설정, 바가 아래일 때만): 앞 항목이 ☰ 바로 위에. column-reverse라 길어서 스크롤되면
    처음부터 아래 끝(☰ 쪽)이 보인다. [open]에만: 닫힌 dialog의 display: none을 덮지 않게 */
 .menu-rev dialog.menu[open] { display: flex; flex-direction: column-reverse; }
@@ -970,8 +978,6 @@ dialog.ask .ask-title { margin: 0 0 10px; font-size: 1.05rem; }
 html:not(.il-mode) .il-only, html.il-mode .rd-only { display: none; }
 /* 이 모드에 없는 것: 읽음 표시, 음성 읽기, 본문 검색 */
 html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
-/* 검색은 원문분해 모드에 없다. 퀵 메뉴가 글자 크기면 원문분해 화면도 같은 --verse-size라 보인다 */
-html.il-mode:not(.quick-font) #searchBtn { display: none; }
 #ilEmpty { text-align: center; margin: 2rem 0; }
 #ilEmpty[hidden] { display: none; }
 #verses.il li { display: block; padding: 0.35em 0.2em; border-bottom: 1px solid var(--line); cursor: default; }
