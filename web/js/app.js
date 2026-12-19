@@ -313,11 +313,28 @@ function applyFont() {
   $('fontSizeNow').textContent = size; // 본문화면설정의 글자 크기 칸. 미리보기 글도 --verse-size를 따른다
   $('fontRange').value = size;           // 퀵 메뉴 글자 크기 띠
   $('fontPopNow').textContent = size;
+  $('fontPopMinus').disabled = size <= FONT_MIN;
+  $('fontPopPlus').disabled = size >= FONT_MAX;
 }
 
 // ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 검색(처음 값) 또는 글자 크기 ----
 const quickMode = () => (prefs.quickMenu === 'font' ? 'font' : 'search');
 const FONT_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>';
+/** 글자 크기 띠를 퀵 메뉴 단추 바로 위(바가 위면 아래)에, 단추 가운데에 맞춰 연다 */
+function openFontPop() {
+  const pop = $('fontPop'), r = $('searchBtn').getBoundingClientRect();
+  pop.showModal();
+  const w = pop.offsetWidth;
+  pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px';
+  pop.style.right = 'auto';
+  if (prefs.barTop) {
+    pop.style.top = (r.bottom + 4) + 'px';
+    pop.style.bottom = 'auto';
+  } else {
+    pop.style.bottom = (innerHeight - r.top + 4) + 'px';
+    pop.style.top = 'auto';
+  }
+}
 function applyQuick() {
   const font = quickMode() === 'font';
   root.classList.toggle('quick-font', font);
@@ -329,8 +346,10 @@ $('fontRange').min = FONT_MIN;
 $('fontRange').max = FONT_MAX;
 $('fontRange').step = FONT_STEP;
 label($('fontRange'), S.textSize);
-$('fontPopSmall').textContent = S.fontGlyph;
-$('fontPopBig').textContent = S.fontGlyph;
+$('fontPopPlus').addEventListener('click', () => changeFont(FONT_STEP));
+$('fontPopMinus').addEventListener('click', () => changeFont(-FONT_STEP));
+label($('fontPopPlus'), S.textSize + ' +');
+label($('fontPopMinus'), S.textSize + ' −');
 // 움직이는 동안 바로 바꾸고, 놓으면 저장한다(밀 때마다 저장하지 않게)
 $('fontRange').addEventListener('input', () => {
   prefs.fontSize = Number($('fontRange').value);
@@ -339,6 +358,8 @@ $('fontRange').addEventListener('input', () => {
 });
 $('fontRange').addEventListener('change', () => savePrefs());
 $('fontPop').addEventListener('click', (e) => { if (e.target === $('fontPop')) $('fontPop').close(); });
+$('fontPopClose').addEventListener('click', () => $('fontPop').close());
+label($('fontPopClose'), S.close);
 
 function changeFont(delta) {
   const now = Number.isFinite(prefs.fontSize) ? prefs.fontSize : FONT_DEFAULT;
@@ -5137,7 +5158,7 @@ function resultItem(r, words, versemap) {
 }
 
 $('searchBtn').addEventListener('click', () => {
-  if (quickMode() === 'font') $('fontPop').showModal();
+  if (quickMode() === 'font') openFontPop();
   else openSearch();
 });
 $('searchForm').addEventListener('submit', (e) => {

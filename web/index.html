@@ -184,11 +184,13 @@
   </dialog>
 
   <!-- 메뉴. 앱의 옵션 메뉴에 해당. 위쪽 ☰ 아래에 붙여 보인다 -->
-  <!-- 퀵 메뉴 '글자 크기'(2026-12-19 JC): 바 옆에 붙는 띠 하나, 밀대를 움직이면 본문 글자가 바로 바뀐다. 바깥을 누르면 닫힘 -->
+  <!-- 퀵 메뉴 '글자 크기'(2026-12-19 JC): 단추 바로 위(바가 위면 아래)에 서는 세로 띠. 위부터 닫기, +, 세로 밀대(위로 올리면 크게), −, 지금 크기.
+       밀대를 움직이거나 +/−를 누르면 본문 글자가 바로 바뀐다. 바깥을 눌러도 닫힘. 처음에는 바 위 가로 띠였다(JC가 세로로) -->
   <dialog id="fontPop" class="font-pop">
-    <span id="fontPopSmall" class="font-a small" aria-hidden="true"></span>
+    <button id="fontPopClose" class="icon">✕</button>
+    <button id="fontPopPlus" class="icon">+</button>
     <input type="range" id="fontRange">
-    <span id="fontPopBig" class="font-a big" aria-hidden="true"></span>
+    <button id="fontPopMinus" class="icon">−</button>
     <output id="fontPopNow"></output>
   </dialog>
 

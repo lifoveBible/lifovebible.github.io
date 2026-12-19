@@ -517,25 +517,29 @@ dialog.menu {
 .bar-top dialog.menu { inset: 52px 8px auto auto; }
 dialog.menu::backdrop { background: transparent; }
 
-/* ---- 퀵 메뉴 글자 크기 띠: ☰ 메뉴처럼 바 옆(바가 아래면 위, 위면 아래)에 붙는다 ---- */
+/* ---- 퀵 메뉴 글자 크기 띠: 단추 바로 위(바가 위면 아래)에 서는 좁은 세로 띠. 자리는 app.js가 단추 위치로 정한다 ---- */
 dialog.font-pop {
   position: fixed;
-  inset: auto 8px calc(var(--bar-h, 52px) + 4px) 8px;
-  margin: 0 auto;
-  width: auto;
-  max-width: 480px;
-  padding: 8px 14px;
+  margin: 0;
+  width: 56px;
+  padding: 4px 0 6px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
 }
-.bar-top dialog.font-pop { inset: calc(var(--bar-h, 52px) + 4px) 8px auto 8px; }
-/* 다른 창의 dialog[open] 규칙(세로 flex)을 이기게 방향을 적는다 */
-dialog.font-pop[open] { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+/* 다른 창의 dialog[open] 규칙도 세로 flex지만 가운데 맞춤과 간격을 적는다 */
+dialog.font-pop[open] { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 dialog.font-pop::backdrop { background: transparent; }
-.font-pop input[type=range] { flex: 1; min-width: 0; min-height: 36px; }
-.font-pop .font-a { flex: none; line-height: 1; }
-.font-pop .font-a.small { font-size: 14px; }
-.font-pop .font-a.big { font-size: 26px; }
-.font-pop output { flex: none; min-width: 2.2em; text-align: end; color: var(--muted); }
+/* 세로 밀대: writing-mode로 세우고 direction: rtl로 아래가 작게·위가 크게. 끌 때 화면이 움직이지 않게 touch-action */
+.font-pop input[type=range] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 32px;
+  height: min(200px, 40dvh);
+  margin: 6px 0;
+  touch-action: none;
+}
+.font-pop .icon { flex: none; min-width: 44px; min-height: 40px; border: 0; background: none; color: inherit; font-size: 20px; }
+.font-pop .icon:disabled { opacity: 0.35; }
+.font-pop output { font-size: 13px; color: var(--muted); }
 /* 메인 메뉴 뒤집기(설정 > 메뉴 설정, 바가 아래일 때만): 앞 항목이 ☰ 바로 위에. column-reverse라 길어서 스크롤되면
    처음부터 아래 끝(☰ 쪽)이 보인다. [open]에만: 닫힌 dialog의 display: none을 덮지 않게 */
 .menu-rev dialog.menu[open] { display: flex; flex-direction: column-reverse; }
