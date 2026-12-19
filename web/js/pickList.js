@@ -21,6 +21,8 @@ const el = (tag, cls, text) => {
  * @param {(keys: string[]) => void} o.onVersionOrder 역본 줄의 차례가 바뀌었을 때(목록의 역본 줄 차례)
  * @param {((keys: string[]) => void)|null} o.onCommentOrder 주석 줄 차례. null이면 주석 줄은 옮길 수 없다
  * @param {() => void} [o.onChange] 체크가 바뀌었을 때
+ * @param {(key: string) => string} [o.colorOf] 색 점의 색(CSS). 빈 글이면 본문 글자색. 없으면 색 점을 두지 않는다
+ * @param {(item: object) => Promise<any>} [o.onDot] 색 점을 눌렀을 때(색 창). 끝나면 점 색을 다시 칠한다
  * @param {object} o.S 문구
  * @param {(el: HTMLElement, text: string) => void} o.label 화면 읽기 이름 붙이기
  */
@@ -64,9 +66,22 @@ export function createPickList(o) {
       grip.addEventListener('pointerdown', (e) => drag(e, li));
       grip.addEventListener('keydown', (e) => keyMove(e, li));
     }
-    li.append(mark, name, grip);
+    li.append(mark, name);
+    if (o.colorOf) {
+      // 색 점: 손잡이 왼쪽(앱 2026-12-15). 주석에도(주석 색도 역본과 같은 ver_setting)
+      const dot = el('button', 'pick-dot');
+      dot.type = 'button';
+      dot.append(el('span'));
+      o.label(dot, `${S.colorTitle}: ${it.name}`);
+      dot.addEventListener('click', async () => {
+        await o.onDot?.(it);
+        paintDots();
+      });
+      li.append(dot);
+    }
+    li.append(grip);
     li.addEventListener('click', (e) => {
-      if (e.target.closest('.grip')) return;
+      if (e.target.closest('.grip, .pick-dot')) return;
       toggle(it.key);
     });
     li.addEventListener('keydown', (e) => {
@@ -191,6 +206,16 @@ export function createPickList(o) {
     }
   }
 
+  /** 색 점을 지금 색으로(정하지 않은 역본은 본문 글자색) */
+  function paintDots() {
+    if (!o.colorOf) return;
+    for (const li of rows()) {
+      const dot = li.querySelector('.pick-dot span');
+      if (dot) dot.style.background = o.colorOf(li.dataset.key) || 'currentColor';
+    }
+  }
+
+  paintDots();
   refresh();
   return {
     el: wrap,

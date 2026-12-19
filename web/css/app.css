@@ -689,6 +689,63 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
   line-height: 1.5;
 }
 #verses li > .memo { grid-column: 2; } /* 단일 보기: 본문 칸 밑에 */
+/* 함께 읽을 원문분해 본문의 낱말 분해 상자(앱 통합 보기 WordBox: 옅은 바탕, 최대 높이는 역본마다 정한 '상자 최대 높이'(app.js가
+   style로), 넘치면 안에서 스크롤). 단일 보기는 본문 칸 밑, 대조 보기는 번호 칸만큼 들여 절 아래 */
+#verses .il-wbox {
+  grid-column: 2;
+  margin: 0.2em 0 0.25em;
+  padding: 0.15em 0.5em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--page-fg) 7%, transparent);
+  overflow-y: auto;
+  overscroll-behavior: auto; /* 안쪽 스크롤이 끝나면 본문 화면이 이어서 움직이게(JC 2026-12-19, 예전 contain) */
+  cursor: default;
+}
+#verses.compare li > .il-wbox { margin-inline-start: calc(var(--num-n, 3) * 0.7ch + 0.55em); }
+#verses .il-wbox .il-flow { gap: 0 0.5em; }
+#verses .il-wbox .il-num { cursor: default; white-space: nowrap; }
+#verses .il-wbox .il-wtext { white-space: pre-wrap; }
+#verses .il-wbox .il-ref { color: var(--page-muted); font-size: 0.7em; }
+#verses .il-wbox > .vname { display: block; color: var(--accent); font-size: 0.65em; }
+html:not(.show-vname) #verses .il-wbox > .vname { display: none; }
+/* 함께 읽을 성경으로 고른 주석의 상자(앱 통합 보기 CommentBoxView): 머리 줄(이름·장 개요·책 해설, 스크롤되지 않음) + 글 상자
+   (최대 높이는 역본마다 정한 '상자 최대 높이', 넘치면 안에서 스크롤). 이름은 장의 첫 상자와 '함께 읽을 성경 이름' 설정이 정한 상자에만 */
+#verses .cmt-box {
+  grid-column: 2;
+  margin: 0.2em 0 0.25em;
+  padding: 0 0.5em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--page-fg) 7%, transparent);
+  cursor: default;
+}
+#verses.compare li > .cmt-box { margin-inline-start: calc(var(--num-n, 3) * 0.7ch + 0.55em); }
+/* 여러 단의 원문분해·주석 칸(앱 통합 보기 parallelCols): 칸 하나에 그 절의 상자. 칸 너비 그대로(바깥 여백 없음), 최대 높이는
+   앱의 주석 칸처럼 40%(역본마다 정한 상자 높이는 1단 상자에만), 줄의 다른 칸이 길면 상자를 그 높이까지 늘린다 */
+#verses.compare .xcell { display: flex; flex-direction: column; min-width: 0; }
+#verses.compare .xcell > :is(.cmt-box, .il-wbox) { margin: 0; flex: 1; }
+#verses.compare .xcell > :is(.cmt-box, .il-wbox) + :is(.cmt-box, .il-wbox) { margin-top: 0.3em; }
+#verses.compare .xcell > .il-wbox, #verses.compare .xcell .cmt-box-text { max-height: 40vh !important; }
+/* 칸이 좁으면 머리 줄 단추가 '장…'으로 잘려서 줄을 넘긴다 */
+#verses.compare .xcell .cmt-box-head { flex-wrap: wrap; }
+#verses.compare .xcell .cmt-box-name { max-width: 100%; }
+#verses .cmt-box-head { display: flex; align-items: center; gap: 0.3em; padding-top: 0.3em; font-size: 0.6em; }
+#verses .cmt-box-head .spacer { flex: 1; }
+#verses .cmt-box:not(.show-name) .cmt-box-name { display: none; }
+#verses .cmt-box:not(.show-name) .cmt-box-head.only-name { display: none; }
+#verses :is(.cmt-box-name, .cmt-box-intro) {
+  font: inherit; font-weight: bold; color: var(--page-fg); min-height: 0;
+  padding: 0.3em 0.9em; border-radius: 6px; border: 1px solid var(--line); background: var(--page-bg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#verses .cmt-box-name { max-width: 50%; }
+#verses .cmt-box-intro { cursor: pointer; }
+#verses .cmt-box-text {
+  font-size: 0.8em; line-height: 1.55; overflow-y: auto; overscroll-behavior: auto; /* 끝까지 내리면 본문 화면이 이어서(JC 2026-12-19) */
+  padding: 0.3em 0 0.4em; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#verses .cmt-box-text p { margin: 0 0 0.5em; }
+#verses .cmt-box-text p:last-child { margin-bottom: 0; }
+#verses .cmt-box-text a.cmt-ref { color: inherit; text-decoration: underline; }
 /* 메모를 숨겼을 때 본문 앞의 연필(누르면 입력판). 앱 7.8.5처럼 메모 글과 같은 색(예전엔 ★ 글자).
    글자 ✎ 대신 SVG: 글꼴마다 모양이 달라서(앱도 그림으로 바꿈). 크기는 글자 크기를 따른다 */
 #verses .memo-mark {
@@ -1170,6 +1227,49 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
 .il-card-line { margin-top: 0.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
 .il-card-line button.link { display: inline; padding: 0 0.2em; }
 .il-grammar { color: var(--muted); }
+/* ---- 역본 색·글자 모양 창(js/colorPicker.js, 앱 ColorPickerDialog) ---- */
+dialog.color-dlg { width: min(420px, calc(100vw - 16px)); }
+.color-body { padding: 8px 16px 12px; }
+.color-body:focus { outline: none; } /* 열 때 스크롤 영역이 자동 초점을 받아 둘레에 초점 테두리가 생겼다 */
+/* ---- 함께 읽을 성경 이름 창(js/parallelNames.js openNamesDialog, 앱 pickNames) ---- */
+dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
+.names-body { padding: 8px 16px 12px; }
+.names-body:focus { outline: none; }
+.names-body h3 { margin: 0.8em 0 0.2em; font-size: 0.95rem; }
+.names-group { display: flex; flex-direction: column; }
+.names-group .check { display: flex; align-items: center; gap: 0.5em; padding: 0.45em 0; cursor: pointer; }
+.names-group.off, .names-body h3.off { opacity: 0.45; }
+.pick-names { display: block; margin: 0.6em 0 0.2em; font-size: 0.9rem; text-decoration: underline; text-align: start; }
+/* 원문분해보기 줄마다 역본 이름 표(앱 NameLabel: 글보다 작은 굵은 글자를 역본 색으로, 둥근 테두리) */
+.il-name { display: inline-block; font-size: 0.72em; font-weight: bold; line-height: 1.35; padding: 0 0.5em; border: 1px solid currentColor;
+  border-radius: 0.8em; white-space: nowrap; vertical-align: 0.12em; font-style: normal; }
+.il-par-line .il-namebox:not(.own) .il-name { margin-inline-end: 0.4em; }
+.il-words > .il-namebox { align-self: center; }
+.il-words > .il-namebox.own { flex-basis: 100%; }
+/* '화면마다 한 번': 이름 둘 절(li.named)이 아니면 감춘다 */
+#verses.il.names-screen li:not(.named) .il-namebox { display: none; }
+.color-prev { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.cp-sample { flex: 1; min-width: 0; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* .color-sample은 설정의 색 미리보기가 쓴다 */
+.cp-hex { flex: none; font-size: 0.85rem; }
+.color-field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 0.9rem; }
+.color-field input { font: inherit; font-size: 1rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.color-checks { display: flex; gap: 16px; margin-top: 10px; }
+.color-checks .check { flex: 1; min-height: 40px; font-size: 1rem; }
+.color-range { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: 0.9rem; }
+.color-range input { width: 100%; }
+.color-swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 14px; }
+.color-swatch { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); padding: 0; cursor: pointer; }
+.color-swatch.on { outline: 2.5px solid var(--fg); outline-offset: 2px; }
+.color-sv { position: relative; height: 150px; margin-top: 14px; border-radius: 8px; touch-action: none; cursor: crosshair;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--hue, #f00)); }
+.color-hue { position: relative; height: 24px; margin-top: 12px; border-radius: 12px; touch-action: none; cursor: pointer;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.color-thumb { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6); pointer-events: none; }
+.color-hue .color-thumb { top: 50%; }
+/* 함께 읽을 성경 목록의 색 점(누르기 쉽게 칸은 44px, 점은 22px) */
+.pick-dot { flex: none; width: 44px; min-height: 48px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pick-dot span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); }
 /* ---- 함께 읽을 성경·주석 선택 목록(js/pickList.js, 앱 PickList와 같은 모양) ---- */
 /* 맨 위 고정 줄: 스크롤 칸(#verBody, #ilBoxBody)의 위 여백까지 덮게 음수 여백 */
 .pick-top { position: sticky; top: -4px; z-index: 1; margin: -4px -12px 0; padding: 6px 12px 4px; background: var(--bg); border-bottom: 1px solid var(--line); }

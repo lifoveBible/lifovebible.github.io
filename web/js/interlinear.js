@@ -13,7 +13,8 @@ import {
 } from './llaLayer.js';
 import { createPickList } from './pickList.js';
 import { footKinds, pickedInOrder, isLla, LLA } from './verOrder.js';
-import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter } from './llaMap.js';
+import { WHEN_SCREEN, WHERE_LINE, showName, nameLabel, namesSummary, screenMarks, openNamesDialog } from './parallelNames.js';
+import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter, refLabel } from './llaMap.js';
 import {
   parseCatalog, LIST_URL, entryName, groups, commons, isOther, state, selectable, toDownload, sortMetas, layersFor, textMetas,
   deletionSet, parseOrder, applyOrder, mergeOrder, moveItem, INSTALLED, UPDATE,
@@ -363,7 +364,7 @@ export function createInterlinear(ctx) {
           const text = v.values.join(' ');
           if (!text) continue;
           if (!out.has(v.number)) out.set(v.number, []);
-          out.get(v.number).push({ text, label: '', lang: langAttr(m), dir: m.dir });
+          out.get(v.number).push({ key, text, label: '', lang: langAttr(m), dir: m.dir });
         }
       } catch (e) {
         console.warn('parallel text unavailable', m.id, e); // 읽을 수 없는 본문은 건너뛴다
@@ -401,7 +402,7 @@ export function createInterlinear(ctx) {
         const m = findParallel(map, il.book, il.chapter, verse.number, chapters);
         if (m.isEmpty) continue;
         // 역본 이름은 적지 않는다. 번호가 원문과 다른 절만 그 역본의 원래 장절을 앞에 붙인다
-        parts.push({ text: m.text, label: m.sameNumber ? '' : `[${m.refLabel}] `, lang: v.lang });
+        parts.push({ key: v.code, text: m.text, label: m.sameNumber ? '' : `[${m.refLabel}] `, lang: v.lang });
       }
       if (parts.length) out.set(verse.number, parts);
     }
@@ -454,11 +455,35 @@ export function createInterlinear(ctx) {
 
     const rtl = il.text.meta.dir === 'rtl';
     const lang = langAttr(il.text.meta);
-    const items = verses.map((verse) => {
+    // 줄마다 역본 이름 표(앱 ParallelNames, 2026-12-19 JC): 이 장에 글이 있는 함께 읽을 성경 수와 역본마다 처음 글이 있는 절
+    const names = ctx.namesPref();
+    const firstOf = new Map();
+    for (const verse of verses) {
+      for (const p of parallel.get(verse.number) || []) if (!firstOf.has(p.key)) firstOf.set(p.key, verse.number);
+    }
+    const plainCount = firstOf.size;
+    const own = names.where === WHERE_LINE;
+    const nameOfKey = new Map(candidates.map((c) => [c.key, c.name]));
+    const mainKey = LLA + il.text.meta.id;
+    /** 이름 표(글 앞이면 뒤에 틈, 한 줄이면 뒤에 줄바꿈). 색은 그 역본 색, 없으면 글자색 */
+    const nameBox = (key, full, color) => {
+      const box = el('span', own ? 'il-namebox own' : 'il-namebox');
+      const tag = el('span', 'il-name', nameLabel(full, ctx.shortNameOf(key), !own));
+      if (color) tag.style.color = color;
+      box.append(tag);
+      if (own) box.append(el('br'));
+      return box;
+    };
+    const items = verses.map((verse, vi) => {
       const li = el('li', rtl ? 'il-verse il-rtl' : 'il-verse');
       li.id = 'v' + verse.number;
       li.dataset.mv = memoVerses.get(verse.number);
-      li.append(flowOf(verse, rtl, rowsShown(verse, il.layers.length), lang));
+      const flow = flowOf(verse, rtl, rowsShown(verse, il.layers.length), lang);
+      // 원문 줄(읽을 성경)에도 붙인다: 단어 칸의 첫 자리(오른쪽 읽기면 오른쪽 끝)
+      if (showName(names.when, vi === 0, plainCount)) {
+        flow.querySelector('.il-words').prepend(nameBox(mainKey, displayName(il.text.meta, tag), ctx.lineLook(mainKey).color));
+      }
+      li.append(flow);
       const par = parallel.get(verse.number);
       if (par) {
         const box = el('div', rtl ? 'il-par il-par-rtl' : 'il-par');
@@ -466,8 +491,18 @@ export function createInterlinear(ctx) {
           const line = el('div', 'il-par-line');
           if (p.lang) line.lang = p.lang;
           if (p.dir && p.dir !== (rtl ? 'rtl' : 'ltr')) line.dir = p.dir; // 원문과 쓰는 방향이 다른 병행 본문
+          if (showName(names.when, firstOf.get(p.key) === verse.number, plainCount)) {
+            line.append(nameBox(p.key, nameOfKey.get(p.key) || p.key, ctx.lineLook(p.key).color));
+          }
           if (p.label) line.append(el('b', null, p.label));
-          line.append(p.text);
+          // 역본별 색·글자 모양(함께 읽을 성경 창의 색 점, 앱 통합 보기와 같게)
+          const look = ctx.lineLook(p.key);
+          const span = el('span', null, p.text);
+          if (look.color) line.style.color = look.color;
+          if (look.style.bold) span.style.fontWeight = 'bold';
+          if (look.style.italic) span.style.fontStyle = 'italic';
+          if (look.style.size !== 100) span.style.fontSize = look.style.size + '%';
+          line.append(span);
           box.append(line);
         }
         li.append(box);
@@ -475,6 +510,8 @@ export function createInterlinear(ctx) {
       return li;
     });
     $verses.replaceChildren(...items);
+    $verses.classList.toggle('names-screen', names.when === WHEN_SCREEN);
+    markScreenNames();
 
     $ref.textContent = nameOfBook(il.book);
     $chapterBtn.textContent = il.chapter; // 본문 화면처럼 숫자만
@@ -488,6 +525,31 @@ export function createInterlinear(ctx) {
     ctx.afterRender(slide);
     showPending();
   }
+
+  /**
+   * '화면마다 한 번'(앱 computeScreenNames): 이름 둘 절(li.named)을 장을 그릴 때 화면 높이로 한 번 정한다.
+   * 이름 없는 절의 이름 표는 CSS가 감춘다. 창 크기가 바뀌면 다시 정한다
+   */
+  function markScreenNames() {
+    if (!$verses.classList.contains('names-screen')) return;
+    const lis = [...$verses.children];
+    for (const li of lis) li.classList.remove('named');
+    if (!lis.some((li) => li.querySelector('.il-namebox'))) return;
+    const area = ctx.viewArea();
+    screenMarks(lis.length, (i, named) => {
+      if (named) lis[i].classList.add('named');
+      const r = lis[i].getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    }, area.bottom - area.top);
+  }
+  let marksTimer = 0;
+  /** 줄 높이가 바뀐 뒤(창 크기, 글자 크기) 이름 둘 절을 다시 정한다. 바뀌는 동안은 기다린다 */
+  const queueNames = () => {
+    if (!il.on) return;
+    clearTimeout(marksTimer);
+    marksTimer = setTimeout(markScreenNames, 200);
+  };
+  window.addEventListener('resize', queueNames);
 
   function showPending() {
     const v = il.pendingVerse;
@@ -999,6 +1061,99 @@ export function createInterlinear(ctx) {
     updateDock(!(moved && !popupPrefs(prefs).place)); // 처음 열 때는 늘 그 절을 판 위에 붙인다
   }
 
+  // ---- 본문 화면의 원문분해 상자(앱 통합 보기 WordCol·WordBox, 2026-12-19 JC: 웹도 함께 읽을 성경에 원문을) ----
+
+  /** 본문 화면 함께 읽을 성경 창에 넣을 받아 둔 원문분해 본문 [{key: 'lla:<id>', name}] */
+  const readingTexts = () => textMetas(metas).map((m) => ({ key: LLA + m.id, name: displayName(m, tag) }));
+
+  /** 고른 목록에 있는 원문분해 본문들의 각주(`* 원문분해` 등, pickParallel과 같다) */
+  const footFor = (keys) => footKinds(keys.filter(isLla).map((k) => textMetas(metas).find((m) => LLA + m.id === k)).filter(Boolean),
+    (names) => pickLang(names, tag), S.ilSecOther);
+
+  /** 원문의 켠 분해 항목(원문분해보기·팝업과 같은 설정. 앱 wordCol: 그 본문을 볼 성경으로 볼 때와 같은 항목) */
+  async function openLayersOf(meta) {
+    const off = getOff();
+    const layers = [];
+    for (const m of applyOrder(layersFor(metas, meta), getOrder())) {
+      if (off.has(m.id)) continue;
+      try { layers.push(await getLayer(m.id)); } catch { /* 읽을 수 없는 층은 건너뛴다 */ }
+    }
+    return layers;
+  }
+
+  /**
+   * 본문 화면에서 고른 원문(keys 'lla:<id>', 고른 차례)을 절마다 상자로: Map<본문 절 번호, Element[]>.
+   * 절은 원문의 KJV 대응표로 찾고(팝업과 같은 originals), 여러 원문 절이 한 절에 걸치면 낱말을 이어 한 상자에,
+   * 번호가 다르면 상자 앞에 원문 장절(3:19). 분해 항목이 없는 본문(외경 번역 등)은 글 줄로(앱과 같다).
+   * 낱말을 누르면 사전, 빈자리를 누르면 절(고르기·메모)로 넘어간다
+   * @param book0 0부터, appVerseCount 본문 장의 절 수(대응표가 없는 옛 원문용)
+   */
+  async function readingBoxes(book0, chapter, verseNumbers, appVerseCount, keys) {
+    const out = new Map();
+    if (!keys.length) return out;
+    if (!metas.length) await refreshInstalled();
+    for (const key of keys) {
+      const meta = textMetas(metas).find((m) => LLA + m.id === key);
+      if (!meta) continue;
+      let layer, map;
+      try {
+        layer = await getLayer(meta.id);
+        map = await verseMapOf(layer);
+      } catch (e) {
+        console.warn('reading box unavailable', key, e);
+        continue;
+      }
+      const layers = await openLayersOf(meta);
+      const rtl = meta.dir === 'rtl';
+      const look = ctx.lineLook(key);
+      const chapters = new Map(); // 원문 장 → 분해한 절들(장마다 한 번)
+      for (const v of verseNumbers) {
+        const refs = await originals(layer, map, book0, chapter, v, appVerseCount).catch(() => []);
+        const words = [];
+        for (const r of refs) {
+          if (!chapters.has(r[0])) chapters.set(r[0], await combine(layer, layers, book0 + 1, r[0]).catch(() => null));
+          const ov = chapters.get(r[0])?.[r[1] - 1];
+          if (ov) words.push(...ov.words);
+        }
+        if (!words.length) continue;
+        const verse = { number: v, words };
+        const box = el('div', 'il-wbox');
+        box.dataset.key = key;
+        box.style.maxHeight = look.style.box + 'vh'; // 색 점 창의 '상자 최대 높이'(화면 높이의 %, 앱 boxFraction)
+        if (look.color) box.style.color = look.color;
+        if (look.style.bold) box.style.fontWeight = 'bold';
+        if (look.style.italic) box.style.fontStyle = 'italic';
+        if (look.style.size !== 100) box.style.fontSize = look.style.size + '%';
+        box.append(el('span', 'vname', ctx.shortNameOf(key) || displayName(meta, tag))); // 대조 보기 칸 이름과 같이 '역본명 보이기'로
+        const label = refs.length === 1 && refs[0][0] === chapter && refs[0][1] === v ? '' : refLabel(refs);
+        if (!layers.length) {
+          const line = el('div', 'il-wtext', words.map((w) => w.text).join(' '));
+          if (rtl) line.dir = 'rtl';
+          line.lang = langAttr(meta);
+          if (label) line.prepend(el('span', 'il-ref', label + ' '));
+          box.append(line);
+        } else {
+          const flow = flowOf(verse, rtl, rowsShown(verse, layers.length), langAttr(meta));
+          const num = flow.querySelector('.il-num');
+          if (label) {
+            num.textContent = label;
+            num.removeAttribute('title');
+          } else num.remove();
+          flow.addEventListener('click', (e) => {
+            const w = e.target.closest('.il-w');
+            if (!w) return; // 빈자리: 절 누르기로
+            e.stopPropagation();
+            showDictFor(layers, words[Number(w.dataset.i)]);
+          });
+          box.append(flow);
+        }
+        if (!out.has(v)) out.set(v, []);
+        out.get(v).push(box);
+      }
+    }
+    return out;
+  }
+
   /**
    * 장 끝 ◀ ▶(앱 7.8.7 InterlinearPopup.crossChapter): 이 원문에 대응 절이 있는 이전·다음 장으로 본문을 옮기고 그 절의 팝업을
    * 다시 연다. 같은 쪽 성경(구약·신약)까지만 찾는다. 본문 장의 절 수를 미리 알 수 없어 원문 장의 절 수 + 5절까지 훑는다
@@ -1159,6 +1314,8 @@ export function createInterlinear(ctx) {
     const pl = createPickList({
       items, checked, mainName: displayName(il.text.meta, tag), S, label: ctx.label, scroller: $('ilBoxBody'),
       foot: footKinds(vers.filter(isLla).map(metaOf), (names) => pickLang(names, tag), S.ilSecOther),
+      colorOf: ctx.colorOf,
+      onDot: async (it) => { if (await ctx.pickColor(it)) moved = true; },
       onVersionOrder: (keys) => {
         moved = true;
         ctx.saveVersionOrder(keys);
@@ -1176,9 +1333,21 @@ export function createInterlinear(ctx) {
       render();
     };
     const same = () => checked.size === before.size && [...checked].every((k) => before.has(k));
+    // 목록 아래 '성경 이름 표시: …' 줄(앱 namesLink): 누르면 언제·어디에 보일지 고르는 창. 바꾸면 닫을 때 다시 그린다
+    const namesLink = el('button', 'link pick-names', namesSummary(S, ctx.namesPref()));
+    namesLink.type = 'button';
+    namesLink.addEventListener('click', async () => {
+      const p = await openNamesDialog(S, ctx.namesPref());
+      if (!p) return;
+      ctx.setNamesPref(p);
+      namesLink.textContent = namesSummary(S, p);
+      moved = true;
+    });
+    const body = el('div');
+    body.append(pl.el, namesLink);
     openBox({
       title: S.ilParallel,
-      body: pl.el,
+      body,
       onOk: () => apply(checked),
       onDismiss: () => { if (!same() || moved) apply(checked); },
       // 취소해도 순서를 바꿨으면 고른 것을 새 차례로(앱: 순서를 바꿨으면 닫을 때 다시 그린다)
@@ -1454,12 +1623,15 @@ export function createInterlinear(ctx) {
     get on() { return il.on; },
     // refit: 설정 > 주석·원문분해 설정을 바꿨을 때 열린 판(높이·사전 위치)을 다시 정한다
     refit: () => updateDock(false),
+    // 글자 크기를 바꾼 뒤: '화면마다 한 번' 이름 둘 절을 다시 정한다
+    queueNames,
     open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,
     /** 받아 둔 원문분해 본문의 ver_setting 키들('lla:<id>'). 역본 순서를 저장할 때 전체 차례에 넣는다 */
     textKeys: () => textMetas(metas).map((m) => LLA + m.id),
+    readingTexts, footFor, readingBoxes,
     /** 메뉴를 열 때: 고를 것이 없으면 항목을 감춘다 */
     menuState: () => ({
       parallel: candidates.length > 0, // 병행으로 볼 것이 없으면(외경 원문인데 다른 외경 본문이 없는 등) 감춘다

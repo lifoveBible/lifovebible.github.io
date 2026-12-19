@@ -15,7 +15,10 @@ import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cac
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createPickList } from './pickList.js';
-import { subsetOrder } from './verOrder.js';
+import { subsetOrder, isLla } from './verOrder.js';
+import { styleOf as verStyleOf, withStyle as withVerStyle, shownName, hexToAndroid } from './verStyle.js';
+import { namesPref, namesOn, screenMarks, WHEN_SCREEN, WHENS as NAME_WHENS, WHERES as NAME_WHERES } from './parallelNames.js';
+import { openColorPicker } from './colorPicker.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
@@ -153,7 +156,10 @@ const prefs = loadPrefs();
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
 //          swipeChapter(옆으로 밀어 장 넘기기. 없으면 켬), memoShown, memoBook(지금 메모책 uid. 없으면 기본),
 //          hlStyle(형광펜 모양 배열, highlightStyle.STYLES), hlColor(형광펜 색), hlTextColor(밑줄·글자 색),
-//          posAt(읽던 장을 옮긴 시각, 동기화 device 파일), syncPosSeen·syncVersSeen·syncFilesSeen(이미 물어본 동기화 제안. syncFilesSeen은 역본 파일의 "코드@넣은 시각") }
+//          posAt(읽던 장을 옮긴 시각, 동기화 device 파일), syncPosSeen·syncVersSeen·syncFilesSeen(이미 물어본 동기화 제안. syncFilesSeen은 역본 파일의 "코드@넣은 시각"),
+//          verStyle(역본별 글자 모양·짧은 이름 { 소문자 키: {bold, italic, size, box, shortName} }, verStyle.js. 이 기기에만, 앱 VerStyle),
+//          parNamesWhen·parNamesWhere(원문분해보기 줄마다 역본 이름 표, parallelNames.js. 없으면 화면마다 한 번 · 절 위 한 줄로, 앱 ParallelNames),
+//          readLla(본문 화면에서 함께 읽을 원문분해 본문 키 'lla:<id>'들, 절 아래 낱말 분해 상자. prefs.versions와 따로: 그쪽은 역본 파일 목록) }
 // started: 역본을 한 번이라도 골랐다. 처음 쓰는 사람에게만 기본 역본을 받아 주려고(syncPrefsVersions).
 // 시작할 때 한 번만 보면 첫 방문에서 다 지웠을 때 또 받아 버려서 그때그때 본다
 
@@ -210,7 +216,7 @@ function showRefName() {
 // 본문 화면의 한 모드. 그리기와 대화상자는 interlinear.js, 여기서는 본문 화면의 것(바·메모·이동·역본)을 넘겨 줄 뿐이다
 const il = createInterlinear({
   S, lang, NAMES, prefs, savePrefs, $verses, $main, $ref, $chapterBtn, $verseBtn, $picker, $pickerTitle, $pickerBody, $pickerBack,
-  setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn,
+  setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn, viewArea,
   openMemo, memoMode: () => memoMode, placeVerseAbove, screenRoom, moveTo,
   closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
@@ -221,6 +227,23 @@ const il = createInterlinear({
   commentaryCodes: () => cmt.orderedCodes(),
   saveVersionOrder: (keys) => saveVersionOrder(keys),
   saveCommentOrder: (keys) => cmt.saveOrder(keys),
+  colorOf: (key) => verDotColor(key),
+  pickColor: (item) => pickVerColor(item),
+  /** 병행 줄의 색(읽히는 색만, sync-format 4a)과 글자 모양 */
+  lineLook: (key) => ({
+    color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
+    style: verStyleOf(prefs.verStyle, key),
+  }),
+  /** 줄 이름 표에 쓸 이름: 짧은 이름(색 점 창)이 있으면 그것 */
+  shortNameOf: (key) => verStyleOf(prefs.verStyle, key).shortName,
+  /** 함께 읽을 성경 이름 설정(앱 parallel_names_preference·parallel_names_pos_preference) */
+  namesPref: () => namesPref(prefs.parNamesWhen, prefs.parNamesWhere),
+  setNamesPref: (p) => {
+    prefs.parNamesWhen = p.when;
+    prefs.parNamesWhere = p.where;
+    savePrefs();
+    showNamesPref();
+  },
   installedVersions: async () => {
     await refreshCached(); // 방금 받은 역본도 보이게(역본대조보기 창과 같다)
     return orderVersions(pickableVersions(versionList, cachedSet, [], cacheOk), verOrder);
@@ -247,7 +270,12 @@ const cmt = createCommentary({
   showOriginal: (book0, chapter, verse, backCode) => il.showPopup(book0, chapter, verse, $verses.childElementCount, undefined, backCode),
   openBox: (o) => il.openBox(o),
   closeBox: () => il.closeBox(),
-  onChange: () => { updateSelBar(); updateCmtSetting(); },
+  onChange: () => {
+    updateSelBar();
+    updateCmtSetting();
+    // 주석인지 처음 알게 되면(넣은 파일 등 서버 목록에 종류가 없는 것) 칸으로 그렸던 주석을 상자로 다시 그린다
+    if (!il.on && cmtKey() !== shownCmtKey) render();
+  },
 });
 const selected = new Set(); // 고른 절 번호. 장을 다시 그리면 비운다
 let marks = new Map(); // 지금 장의 형광펜: 역본 코드 → 칠한 절 번호(highlight.highlightMap)
@@ -459,6 +487,7 @@ $('fontRange').addEventListener('input', () => {
   prefs.fontSize = Number($('fontRange').value);
   applyFont();
   queueVerseBtn();
+  il.queueNames();
 });
 $('fontRange').addEventListener('change', () => savePrefs());
 $('fontPop').addEventListener('click', (e) => { if (e.target === $('fontPop')) $('fontPop').close(); });
@@ -469,6 +498,7 @@ function changeFont(delta) {
   savePrefs();
   applyFont();
   queueVerseBtn(); // 글자 크기가 바뀌면 맨 위 절도 바뀔 수 있다
+  il.queueNames(); // 원문분해보기 '화면마다 한 번' 이름 자리도
 }
 
 // ---- 역본 ----
@@ -706,7 +736,10 @@ async function render() {
   updateSideNav();
   updateReadCheck();
 
-  const vers = prefs.versions;
+  // 함께 읽을 성경으로 고른 주석은 단(칸)이 아니라 절 아래 상자로(앱 통합 보기, 2026-12-19 JC). 읽을 성경(첫째)은 그대로
+  const cmtCodes = prefs.versions.slice(1).filter(isCmtVersion).map((v) => v.code);
+  shownCmtKey = cmtKey();
+  const vers = prefs.versions.filter((v, i) => i === 0 || !isCmtVersion(v));
   // 받은 역본을 다 지웠으면 성경다운로드로 안내. 목록을 못 받았으면 오류는 이미 보였다
   $('emptyBox').hidden = vers.length > 0 || !versionList.length;
   if (!vers.length) {
@@ -736,27 +769,61 @@ async function render() {
     return r.reason.partial?.length ? r.reason.partial : null;
   });
 
+  // 함께 읽을 원문분해 본문: 절 아래 낱말 분해 상자(il.readingBoxes). 그린 뒤에 붙이면 줄 높이가 바뀌어 보던 절이 밀리므로 먼저 만든다
+  const mainRows = chapters[0] || [];
+  const verseNos = mainRows.filter((r) => !r.missing).map((r) => r.verse);
+  // 상자는 본문마다 따로 만든다: 1단이면 절 아래에 모아 붙이고, 여러 단이면 본문마다 칸 하나(앱 통합 보기 parallelCols, JC 2026-12-19)
+  const llaKeys = pos.book < 66 ? readLla() : [];
+  const names = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
+  const boxSets = await Promise.all([
+    ...llaKeys.map((k) => il.readingBoxes(pos.book, pos.chapter, verseNos, mainRows.length, [k])
+      .catch((e) => { console.warn('reading boxes failed', e); return new Map(); })),
+    ...cmtCodes.map((c) => cmt.readingBoxes(pos.book, pos.chapter, verseNos, [c], ctxLook, names.when)
+      .catch((e) => { console.warn('commentary boxes failed', e); return new Map(); })),
+  ]);
+  if (seq !== renderSeq) return;
+  // 이 장에 상자가 하나도 없는 본문은 칸도 두지 않는다(앱: 글도 장 개요·책 해설도 없으면 칸 없음)
+  const boxCols = [...llaKeys, ...cmtCodes].map((key, i) => ({ key, cmt: i >= llaKeys.length, boxes: boxSets[i] }))
+    .filter((c) => c.boxes.size);
+  // 여러 단: 성경과 원문분해는 역본 순서(ver_setting) 한 줄로(함께 읽을 성경 창과 같은 차례, 읽을 성경은 맨 앞), 주석은 그 뒤
+  const columns = !prefs.oneColumn && boxCols.length;
+  const boxes = new Map();
+  if (!columns) {
+    // 원문 상자 뒤에 주석 상자(앱과 같은 차례)
+    for (const c of boxCols) for (const [v, bs] of c.boxes) boxes.set(v, [...(boxes.get(v) || []), ...bs]);
+  }
+  const withBoxes = (li) => {
+    const bs = boxes.get(Number(li.id.slice(1)));
+    if (bs) li.append(...bs);
+    return li;
+  };
+
   // 여러 단 대조 보기는 본문 폭 제한을 풀고 역본 수만큼 넓힌다(CSS main.wide, --nver)
-  const wide = vers.length > 1 && !prefs.oneColumn;
+  const colOrder = columns ? boxColumnOrder(vers, boxCols) : null;
+  const nCols = colOrder ? colOrder.length : vers.length;
+  const wide = nCols > 1 && !prefs.oneColumn;
   $main.classList.toggle('wide', wide);
-  $main.style.setProperty('--nver', vers.length);
+  $main.style.setProperty('--nver', nCols);
   // 본문 언어를 lang으로 알린다. 일본어·중국어는 CSS가 줄바꿈 규칙을 바꾸고(keep-all이면 쉼표에서만 끊긴다), 글꼴도 맞는 것을 고른다
   if (vers.length === 1 && vers[0].lang) $verses.lang = vers[0].lang;
   else $verses.removeAttribute('lang');
-  if (vers.length === 1) {
+  if (vers.length === 1 && !colOrder) {
     $verses.className = rtlRows(chapters[0]) ? 'rtl' : ''; // 오른쪽 읽기 본문: 절 번호 '자동'이면 오른쪽, 본문은 rtl(css)
-    $verses.replaceChildren(...(chapters[0] || []).map(verseItem));
+    $verses.replaceChildren(...(chapters[0] || []).map((r) => withBoxes(verseItem(r))));
     shown = { rows: rowsOfSingle(chapters[0] || []), names: [vers[0].name], codes: [vers[0].code] };
   } else {
     $verses.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two');
     const names = vers.map((v) => v.name);
     const rows = alignChapters(chapters, S.missingVerse);
     const rtls = chapters.map(rtlRows);
-    $verses.replaceChildren(...rows.map((r) => compareItem(r, names, vers.map((v) => v.lang), rtls)));
+    // 단의 역본 이름은 짧은 이름이 있으면 그것(색 점 창에서 정함). 복사·전송 글(shown.names)은 원래 이름
+    const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
+    $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder))));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
   fitNumColumn();
   colorVerses();
+  if (cmtCodes.length && !colOrder && names.when === WHEN_SCREEN) markCmtNames();
   loadHighlights();
   loadMemos();
   playSlide(slide);
@@ -846,13 +913,70 @@ function colorVerses() {
   // 지금 배경과 대비가 3:1 미만인 색은 기본 글자색으로(sync-format 4a). 배경은 body(--page-bg)에서 읽는다
   const bg = cssColorToHex(getComputedStyle(document.body).backgroundColor);
   const colors = (shown.codes || []).map((c) => readableColor(verOrderOf(verOrder, c)?.color, bg) || '');
+  // 역본별 글자 모양(굵게·기울임·크기, 함께 읽을 성경 창의 색 점에서 정함, 앱 VerStyle 2026-12-19). 본문 글에만(절 번호는 그대로)
+  const styles = (shown.codes || []).map((c) => verStyleOf(prefs.verStyle, c));
+  const put = (node, st) => {
+    if (!node) return;
+    node.style.fontWeight = st.bold ? 'bold' : '';
+    node.style.fontStyle = st.italic ? 'italic' : '';
+    node.style.fontSize = st.size === 100 ? '' : st.size + '%';
+  };
   if (colors.length === 1) {
-    for (const li of $verses.children) li.style.color = colors[0];
+    for (const li of $verses.children) {
+      li.style.color = colors[0];
+      put(li.querySelector(':scope > .text'), styles[0]);
+    }
     return;
   }
   for (const li of $verses.children) {
-    li.querySelectorAll('.cell').forEach((cell, i) => { cell.style.color = colors[i] || ''; });
+    li.querySelectorAll('.cell').forEach((cell, n) => {
+      const i = verIndex(cell, n);
+      cell.style.color = colors[i] || '';
+      put(cell.querySelector('.cbody'), styles[i]);
+    });
   }
+}
+
+/** 대조 칸이 몇째 역본(shown.codes 번호)인가. 여러 단에 원문분해 칸이 끼면 칸 차례가 역본 차례와 달라 칸에 적어 둔다(data-vi) */
+function verIndex(cell, n) {
+  const vi = cell?.dataset.vi;
+  return vi != null ? Number(vi) : n;
+}
+
+/** 색 점의 색(정한 색 그대로, 정하지 않았으면 빈 글 = 본문 글자색) */
+const verDotColor = (key) => verOrderOf(verOrder, key)?.color || '';
+
+/**
+ * 함께 읽을 성경 창의 색 점(앱 ColorPickerDialog, 2026-12-19 JC: 앱처럼 처음부터 다). 색은 ver_setting(동기화),
+ * 글자 모양·짧은 이름은 이 기기에만(prefs.verStyle, 앱도 동기화하지 않음). 바꿨으면 true
+ */
+async function pickVerColor(item) {
+  const key = item.key;
+  const cs = getComputedStyle(document.body);
+  const fg = cssColorToHex(cs.color), bg = cssColorToHex(cs.backgroundColor);
+  const current = verDotColor(key) || null;
+  const res = await openColorPicker({
+    S, sample: item.name, current, style: verStyleOf(prefs.verStyle, key), boxed: !!item.comment || isLla(key),
+    fg, bg, basePx: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--verse-size')) || 18,
+  });
+  if (!res) return false;
+  // 초기화면 색도 지운다(null). 정한 색이 없던 역본은 확인만 눌러도 본문 글자색이 박히지 않게 색을 그대로 둔다
+  // (앱은 이때 본문 글자색을 정한 색으로 저장하는데, 그러면 어두운 화면에서 안 보일 수 있다)
+  const color = res.color == null ? null : !current && res.color === fg ? undefined : res.color;
+  prefs.verStyle = withVerStyle(prefs.verStyle, key, res.style);
+  savePrefs();
+  if (color !== undefined) {
+    const full = await fullVersionOrder();
+    if (item.comment && !full.includes(key)) full.push(key); // 주석 색도 같은 표에(차례는 주석 설정이 정하므로 끝에)
+    try {
+      await saveVerOrder(full, new Map([[key, color == null ? null : hexToAndroid(color)]]));
+      await loadVerOrder();
+    } catch (e) {
+      console.warn('ver_setting save', e);
+      showToast(e.message || String(e));
+    }
+  }
+  return true;
 }
 
 /**
@@ -897,29 +1021,59 @@ function rtlRows(rows) {
  * 2단이면 역본을 둘씩 나란히(앱의 VerseAdapterTwoParallel), 1단이면 위아래로. 배치는 CSS가 한다.
  * rtls[i]: 그 역본이 오른쪽부터 읽는 글인가(칸에 .rtl)
  */
-function compareItem(r, names, langs, rtls) {
+/**
+ * 여러 단의 칸 차례: 성경 칸(번호 i)과 상자 칸(원문분해·주석). 읽을 성경은 맨 앞, 나머지 성경과 원문분해는 역본 순서(ver_setting)로
+ * 섞고(함께 읽을 성경 창 drawPickList와 같다), 주석은 설정 > 주석 차례로 맨 뒤(앱 통합 보기의 보이는 차례)
+ */
+function boxColumnOrder(vers, boxCols) {
+  const rest = [...vers.slice(1).map((v, i) => ({ key: v.code, bible: i + 1 })),
+    ...boxCols.filter((c) => !c.cmt).map((c) => ({ key: c.key, box: c }))];
+  return [{ bible: 0 }, ...orderVersions(rest.map((x) => x.key), verOrder).map((k) => rest.find((x) => x.key === k)),
+    ...boxCols.filter((c) => c.cmt).map((c) => ({ box: c }))];
+}
+
+function compareItem(r, names, langs, rtls, colOrder) {
   const li = document.createElement('li');
   li.id = 'v' + r.verse;
   const cells = document.createElement('div');
   cells.className = 'cells';
+  if (colOrder) {
+    // 여러 단에 원문분해·주석 칸이 있을 때: 칸 차례대로. 상자 칸은 .cell이 아니라 .xcell(색·형광펜·복사는 성경 칸만 센다)
+    for (const c of colOrder) {
+      if (c.box) {
+        const x = document.createElement('div');
+        x.className = 'xcell';
+        x.dataset.key = c.box.key;
+        x.append(...(c.box.boxes.get(r.verse) || []));
+        cells.append(x);
+      } else {
+        cells.append(compareCell(r, r.cells[c.bible], c.bible, names, langs, rtls));
+      }
+    }
+    li.append(cells);
+    return li;
+  }
   // 절 번호는 역본 칸마다 붙인다(사용자 요청). 여러 단에서 오른쪽·아래 칸도 몇 절인지 바로 보이게.
   // 칸 안에서 번호와 본문을 나눠(단일 보기와 같게) 본문이 여러 줄이어도 번호 밑으로 들어가지 않는다
-  r.cells.forEach((c, i) => {
-    const cell = document.createElement('div');
-    cell.className = 'cell';
-    if (langs[i]) cell.lang = langs[i];
-    if (rtls[i]) cell.classList.add('rtl'); // 칸마다(히브리어와 한글을 나란히 둘 때 칸마다 다르게)
-    const vname = document.createElement('span');
-    vname.className = 'vname';
-    vname.textContent = names[i];
-    const body = document.createElement('span');
-    body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
-    body.append(vname, ' ', verseText(c.text, c.missing));
-    cell.append(verseNum(r.verse), ' ', body);
-    cells.append(cell);
-  });
+  r.cells.forEach((c, i) => cells.append(compareCell(r, c, i, names, langs, rtls)));
   li.append(cells);
   return li;
+}
+
+function compareCell(r, c, i, names, langs, rtls) {
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.dataset.vi = i;
+  if (langs[i]) cell.lang = langs[i];
+  if (rtls[i]) cell.classList.add('rtl'); // 칸마다(히브리어와 한글을 나란히 둘 때 칸마다 다르게)
+  const vname = document.createElement('span');
+  vname.className = 'vname';
+  vname.textContent = names[i];
+  const body = document.createElement('span');
+  body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
+  body.append(vname, ' ', verseText(c.text, c.missing));
+  cell.append(verseNum(r.verse), ' ', body);
+  return cell;
 }
 
 // ---- 절 고르기 ----
@@ -1131,7 +1285,8 @@ async function loadHighlights() {
 function paintHighlights() {
   for (const li of $verses.children) {
     const verse = Number(li.id.slice(1));
-    li.querySelectorAll('.text').forEach((el, i) => {
+    li.querySelectorAll('.text').forEach((el, n) => {
+      const i = verIndex(el.closest('.cell'), n);
       el.classList.toggle('hl', !el.classList.contains('missing') && !!marks.get(shown.codes[i])?.has(verse));
     });
   }
@@ -4536,16 +4691,9 @@ function drawVerList() {
   } else {
     parts.push(...groupedList(bibles, verRow));
   }
-  if (commentaries.length) {
-    const h = document.createElement('h3');
-    h.textContent = S.cmtPref;
-    const ul = document.createElement('ul');
-    ul.className = 'ver-list';
-    ul.append(...commentaries.map(verRow));
-    parts.push(h, ul);
-  }
+  // 주석은 읽을 성경이 될 수 없다(앱 통합 보기 '읽을 성경 선택'과 같다, 2026-12-19 JC). 주석은 함께 읽을 성경 창에서만
   $verList.replaceChildren(...parts);
-  $('verEmpty').hidden = list.length > 0;
+  $('verEmpty').hidden = bibles.length > 0;
   updateDraft();
 }
 
@@ -4578,18 +4726,63 @@ function verRow(v) {
 // ✕·Esc·창 밖을 누르면 고른 것을 적용하고(앱: 뒤로 가기·창 밖), 취소 단추는 버린다
 let pp = null; // { list(pickList), checked, before, moved }
 
+/** 고른 역본이 주석인가(서버 목록 종류, 또는 받아 둔 파일을 읽어 안 것) */
+function isCmtVersion(v) {
+  return isCommentaryEntry(versionList.find((x) => x.code === v.code) || v);
+}
+/** 지금 고른 것 가운데 주석으로 아는 코드들(주석인지 늦게 알면 다시 그리려고) */
+const cmtKey = () => prefs.versions.slice(1).filter(isCmtVersion).map((v) => v.code).join(',');
+let shownCmtKey = '';
+/** 역본 색·글자 모양(원문분해 병행 줄과 같은 규칙) */
+const ctxLook = (key) => ({
+  color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
+  style: verStyleOf(prefs.verStyle, key),
+});
+
+/**
+ * '화면마다 한 번'(앱 firstCommentSinceMark): 화면 높이로 이름 둘 절을 정하고(parallelNames.screenMarks),
+ * 그 절부터 다음 그런 절 앞까지에서 주석마다 처음 나오는 상자에 이름(.show-name). 장 첫 상자는 늘 이름
+ */
+function markCmtNames() {
+  const lis = [...$verses.children];
+  if (!lis.length) return;
+  const area = viewArea();
+  const marks = new Set(screenMarks(lis.length, (i) => {
+    const r = lis[i].getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom };
+  }, area.bottom - area.top));
+  const seen = new Set();
+  lis.forEach((li, i) => {
+    if (marks.has(i)) seen.clear();
+    for (const box of li.querySelectorAll('.cmt-box')) {
+      if (!seen.has(box.dataset.code)) box.classList.add('show-name');
+      seen.add(box.dataset.code);
+    }
+  });
+}
+
+/** 본문 화면에서 함께 읽을 원문분해 본문 키들('lla:<id>', 고른 차례). 지운 원문은 상자를 만들 때 건너뛴다 */
+function readLla() {
+  return Array.isArray(prefs.readLla) ? prefs.readLla.filter((k) => typeof k === 'string' && isLla(k)) : [];
+}
+
 function drawPickList(bibles, commentaries) {
   const main = prefs.versions[0];
   const not = (v) => v.code !== main?.code;
+  // 받아 둔 원문분해 본문도 역본 순서 한 목록에(앱 통합 보기와 같게 `* 이름`, 각주. 2026-12-19 JC). 고르면 절 아래 낱말 분해 상자
+  const vs = [...bibles.filter(not).map((v) => ({ key: v.code, name: v.name })), ...il.readingTexts()];
+  const at = new Map(vs.map((v) => [v.key, v]));
   const items = [
-    ...bibles.filter(not).map((v) => ({ key: v.code, name: v.name })),
+    ...orderVersions(vs.map((v) => v.key), verOrder).map((k) => at.get(k)),
     ...commentaries.filter(not).map((v) => ({ key: v.code, name: v.name, comment: true })),
   ];
   // 다시 그려도(받기 뒤 등) 고르던 것은 그대로
-  const checked = pp?.checked ?? new Set(prefs.versions.slice(1).map((v) => v.code));
+  const checked = pp?.checked ?? new Set([...prefs.versions.slice(1).map((v) => v.code), ...readLla()]);
   pp = { checked, before: pp?.before ?? new Set(checked), moved: pp?.moved || false, list: null };
   pp.list = createPickList({
-    items, checked, mainName: main?.name || '', foot: [], scroller: $('verBody'), S, label,
+    items, checked, mainName: main?.name || '', foot: il.footFor(items.map((it) => it.key)), scroller: $('verBody'), S, label,
+    colorOf: verDotColor,
+    onDot: async (it) => { if (await pickVerColor(it)) pp.moved = true; },
     onVersionOrder: (keys) => {
       pp.moved = true;
       saveVersionOrder(keys);
@@ -4608,11 +4801,15 @@ function drawPickList(bibles, commentaries) {
  * 역본 줄을 끌어 옮겼을 때: 고를 수 있는 일반 역본 전체 차례에서 목록에 있던 자리만 새 차례로(지금 읽는 성경은 제자리,
  * 앱 saveSubsetOrder) ver_setting에 저장한다. 동기화로 다른 기기에도 간다(sync-format 5a: 없는 역본의 행은 제자리)
  */
-async function saveVersionOrder(keys) {
+/** 역본 순서의 전체 차례: 일반 역본과 원문분해 본문을 한 목록으로(앱 versionKeysInOrder, sync-format 3절 'lla:<id>' 행) */
+async function fullVersionOrder() {
   const all = pickableVersions(versionList, cachedSet, prefs.versions.map((v) => v.code), cacheOk);
   const { bibles } = splitCommentaries(all, cmt.orderedCodes());
-  // 전체 차례는 일반 역본과 원문분해 본문을 한 목록으로(앱 versionKeysInOrder, sync-format 3절 'lla:<id>' 행)
-  const full = orderVersions([...bibles.map((v) => v.code), ...il.textKeys()], verOrder);
+  return orderVersions([...bibles.map((v) => v.code), ...il.textKeys()], verOrder);
+}
+
+async function saveVersionOrder(keys) {
+  const full = await fullVersionOrder();
   try {
     await saveVerOrder(subsetOrder(full, keys));
     await loadVerOrder();
@@ -4633,14 +4830,17 @@ function closePickList(apply) {
   const oneColumn = $oneColumn.checked !== !!prefs.oneColumn;
   if (apply && (!same || p.moved || oneColumn)) {
     prefs.oneColumn = $oneColumn.checked;
-    const picked = keys.filter((k) => p.checked.has(k)).map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
+    const picked = keys.filter((k) => p.checked.has(k) && !isLla(k)).map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
+    // 원문분해 본문은 prefs.versions(역본 파일 목록, 동기화 device 파일에도 쓴다)에 섞지 않고 따로
+    prefs.readLla = keys.filter((k) => p.checked.has(k) && isLla(k));
     useVersions([main, ...picked].filter(Boolean));
     render();
   } else if (p.moved) {
     // 취소해도 순서를 바꿨으면 고른 단들을 새 차례로(앱: 순서·색을 바꿨으면 닫을 때 다시 그린다)
     const rest = prefs.versions.slice(1);
-    const at = (v) => { const i = keys.indexOf(v.code); return i < 0 ? Infinity : i; };
+    const at = (v) => { const i = keys.indexOf(v.code ?? v); return i < 0 ? Infinity : i; };
     prefs.versions = [main, ...[...rest].sort((a, b) => at(a) - at(b))].filter(Boolean);
+    prefs.readLla = [...readLla()].sort((a, b) => at(a) - at(b));
     savePrefs();
     $verses.replaceChildren();
     render();
@@ -5761,6 +5961,28 @@ $('setVerseAlign').addEventListener('change', (e) => {
   savePrefs();
   applyView();
 });
+// 함께 읽을 성경 이름(앱 본문화면설정의 같은 두 항목). 원문분해보기의 함께 읽을 성경 창 아래 줄에서도 바꾼다
+$('parNamesLabel').textContent = S.parNames;
+$('parNamesHint').textContent = S.parNamesHelp;
+$('parNamesPosLabel').textContent = S.parNamesPos;
+$('setParNames').append(...NAME_WHENS.map((v) => option(v, S.parNamesWhens[v])));
+$('setParNamesPos').append(...NAME_WHERES.map((v) => option(v, S.parNamesWheres[v])));
+function showNamesPref() {
+  const p = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
+  $('setParNames').value = p.when;
+  $('setParNamesPos').value = p.where;
+  $('setParNamesPos').disabled = !namesOn(p.when); // 안 함이면 위치는 흐리게(앱 창과 같다)
+}
+showNamesPref();
+for (const id of ['setParNames', 'setParNamesPos']) {
+  $(id).addEventListener('change', () => {
+    prefs.parNamesWhen = $('setParNames').value;
+    prefs.parNamesWhere = $('setParNamesPos').value;
+    savePrefs();
+    showNamesPref();
+    if (il.on) render();
+  });
+}
 // 아래쪽 이동 버튼이 책·장 바에 가리지 않게 바 높이를 --bar-h로 알린다(폭에 따라 한 줄/두 줄로 바뀐다)
 new ResizeObserver(([e]) => {
   root.style.setProperty('--bar-h', `${Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight)}px`);

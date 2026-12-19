@@ -107,6 +107,22 @@ const STRINGS = {
     pickOneVersion: '읽을 성경 선택', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `읽을 성경: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: '모두 해제', // text_parallel_clear_all
+    colorTitle: '역본 본문 글자 색상', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: '초기화', // alert_dialog_basic
+    colorSaveAsk: '바뀐 색과 글자 모양을 저장할까요?', // text_color_save_changes
+    colorDiscard: '저장 안 함', // memo_discard_changes
+    styleShortName: '짧은 이름', // text_style_short_name
+    styleShortHelp: '이 성경 줄 앞에 보일 이름입니다. 비우면 원래 이름을 씁니다.', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: '굵게', // text_style_bold
+    styleItalic: '기울임', // text_style_italic
+    styleSize: (n) => `크기 ${n}%`, // text_style_size
+    styleBox: (n) => `상자 최대 높이 ${n}%`, // text_style_box_height
+    parNames: '함께 읽을 성경 이름', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: '이름 위치', // text_pref_parallel_names_pos
+    parNamesHelp: '원문분해보기에서 읽을 성경과 함께 읽을 성경 줄마다 어느 역본인지 이름을 보여 줍니다. 함께 읽을 성경이 있을 때만 보입니다.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `성경 이름 표시: ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: '표시 안 함', 1: '장 첫 절에만', 3: '화면마다 한 번', 2: '모든 절에' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: '글 앞에', line: '절 위 한 줄로' }, // entries_parallel_names_pos
     barBottom: '책·장·절 바를 아래에 표시', // text_pref_header_bottom
     viewerSettings: '본문화면설정', // text_title_pref_1
     groupScreen: '화면 구성', // pref_group_screen
@@ -595,6 +611,22 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     pickOneVersion: 'Main Bible', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `Main Bible: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: 'Clear all', // text_parallel_clear_all
+    colorTitle: 'Set Translation Text Color', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: 'Default', // alert_dialog_basic
+    colorSaveAsk: 'Save the color and text style changes?', // text_color_save_changes
+    colorDiscard: 'Don\'t save', // memo_discard_changes
+    styleShortName: 'Short name', // text_style_short_name
+    styleShortHelp: 'Shown before this Bible\'s lines. Leave empty to use the full name.', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: 'Bold', // text_style_bold
+    styleItalic: 'Italic', // text_style_italic
+    styleSize: (n) => `Size ${n}%`, // text_style_size
+    styleBox: (n) => `Max box height ${n}%`, // text_style_box_height
+    parNames: 'Names of parallel Bibles', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: 'Name position', // text_pref_parallel_names_pos
+    parNamesHelp: 'In Interlinear, show which translation each line is, for the main Bible and the parallel Bibles. Shown only when a parallel Bible is open.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `Bible names: ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: 'Don\'t show', 1: 'First verse of the chapter only', 3: 'Once per screen', 2: 'Every verse' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: 'Before the text', line: 'On its own line above' }, // entries_parallel_names_pos
     barBottom: 'Book/chapter bar at bottom', // text_pref_header_bottom
     viewerSettings: 'Viewer Settings', // text_title_pref_1
     groupScreen: 'Screen layout', // pref_group_screen
@@ -1082,6 +1114,22 @@ ${names}`,
     pickOneVersion: '読む聖書を選ぶ', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `読む聖書: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: 'すべて解除', // text_parallel_clear_all
+    colorTitle: '訳の文字の色', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: '既定', // alert_dialog_basic
+    colorSaveAsk: '変更した色と文字の形を保存しますか？', // text_color_save_changes
+    colorDiscard: '保存しない', // memo_discard_changes
+    styleShortName: '短い名前', // text_style_short_name
+    styleShortHelp: 'この聖書の行の前に表示する名前です。空にすると元の名前を使います。', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: '太字', // text_style_bold
+    styleItalic: '斜体', // text_style_italic
+    styleSize: (n) => `大きさ ${n}%`, // text_style_size
+    styleBox: (n) => `枠の最大の高さ ${n}%`, // text_style_box_height
+    parNames: '併記する聖書の名前', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: '名前の位置', // text_pref_parallel_names_pos
+    parNamesHelp: '原語分解で、読む聖書と併記する聖書の各行がどの訳かを名前で示します。併記する聖書があるときだけ表示します。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `聖書の名前: ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: '表示しない', 1: '章の最初の節だけ', 3: '画面ごとに一度', 2: 'すべての節' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: '本文の前に', line: '節の上に一行で' }, // entries_parallel_names_pos
     barBottom: '書・章バーを下に表示', // text_pref_header_bottom
     viewerSettings: '本文の設定', // text_title_pref_1
     groupScreen: '画面の構成', // pref_group_screen
@@ -1571,6 +1619,22 @@ ${names}`,
     pickOneVersion: '主要聖經', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `主要聖經：${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: '全部取消', // text_parallel_clear_all
+    colorTitle: '設定譯本文字顏色', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: '預設', // alert_dialog_basic
+    colorSaveAsk: '要儲存變更的顏色與文字樣式嗎？', // text_color_save_changes
+    colorDiscard: '不儲存', // memo_discard_changes
+    styleShortName: '簡稱', // text_style_short_name
+    styleShortHelp: '顯示於此聖經各行之前的名稱。留空則使用原名稱。', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: '粗體', // text_style_bold
+    styleItalic: '斜體', // text_style_italic
+    styleSize: (n) => `大小 ${n}%`, // text_style_size
+    styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
+    parNames: '並列聖經名稱', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: '名稱位置', // text_pref_parallel_names_pos
+    parNamesHelp: '在原文分解中，於閱讀的聖經與每行並列聖經前顯示是哪個譯本。只在有並列聖經時顯示。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `聖經名稱：${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: '不顯示', 1: '只在章的第一節', 3: '每個畫面一次', 2: '每一節' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: '在經文前', line: '在節上方單獨一行' }, // entries_parallel_names_pos
     barBottom: '書卷/章列置於下方', // text_pref_header_bottom
     viewerSettings: '閱讀器設定', // text_title_pref_1
     groupScreen: '畫面配置', // pref_group_screen
@@ -2060,6 +2124,22 @@ ${names}`,
     pickOneVersion: '主要圣经', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `主要圣经：${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: '全部取消', // text_parallel_clear_all
+    colorTitle: '设定译本文字颜色', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: '预设', // alert_dialog_basic
+    colorSaveAsk: '要保存变更的颜色与文字样式吗？', // text_color_save_changes
+    colorDiscard: '不储存', // memo_discard_changes
+    styleShortName: '简称', // text_style_short_name
+    styleShortHelp: '显示于此圣经各行之前的名称。留空则使用原名称。', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: '粗体', // text_style_bold
+    styleItalic: '斜体', // text_style_italic
+    styleSize: (n) => `大小 ${n}%`, // text_style_size
+    styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
+    parNames: '并列圣经名称', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: '名称位置', // text_pref_parallel_names_pos
+    parNamesHelp: '在原文分解中，于阅读的圣经与每行并列圣经前显示是哪个译本。只在有并列圣经时显示。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `圣经名称：${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: '不显示', 1: '只在章的第一节', 3: '每个画面一次', 2: '每一节' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: '在经文前', line: '在节上方单独一行' }, // entries_parallel_names_pos
     barBottom: '书卷/章列置于下方', // text_pref_header_bottom
     viewerSettings: '阅读器设定', // text_title_pref_1
     groupScreen: '画面配置', // pref_group_screen
@@ -2548,6 +2628,22 @@ ${names}`,
     pickOneVersion: 'Biblia principal', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `Biblia principal: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: 'Desmarcar todo', // text_parallel_clear_all
+    colorTitle: 'Color del texto de la versión', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: 'Predeterminado', // alert_dialog_basic
+    colorSaveAsk: '¿Guardar los cambios de color y estilo del texto?', // text_color_save_changes
+    colorDiscard: 'No guardar', // memo_discard_changes
+    styleShortName: 'Nombre corto', // text_style_short_name
+    styleShortHelp: 'Aparece antes de las líneas de esta Biblia. Déjelo vacío para usar el nombre completo.', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: 'Negrita', // text_style_bold
+    styleItalic: 'Cursiva', // text_style_italic
+    styleSize: (n) => `Tamaño ${n}%`, // text_style_size
+    styleBox: (n) => `Altura máxima del cuadro ${n}%`, // text_style_box_height
+    parNames: 'Nombres de las Biblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: 'Posición del nombre', // text_pref_parallel_names_pos
+    parNamesHelp: 'En la vista interlineal, muestra a qué versión pertenece cada línea, de la Biblia principal y de las Biblias paralelas. Solo aparece cuando hay una Biblia paralela abierta.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `Nombres de las Biblias: ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: 'No mostrar', 1: 'Solo en el primer versículo del capítulo', 3: 'Una vez por pantalla', 2: 'En todos los versículos' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: 'Antes del texto', line: 'En su propia línea arriba' }, // entries_parallel_names_pos
     barBottom: 'Barra de libro/capítulo abajo', // text_pref_header_bottom
     viewerSettings: 'Ajustes del lector', // text_title_pref_1
     groupScreen: 'Diseño de pantalla', // pref_group_screen
@@ -3036,6 +3132,22 @@ ${names}`,
     pickOneVersion: 'Bíblia principal', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `Bíblia principal: ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: 'Desmarcar tudo', // text_parallel_clear_all
+    colorTitle: 'Cor do texto da tradução', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: 'Padrão', // alert_dialog_basic
+    colorSaveAsk: 'Salvar as alterações de cor e estilo do texto?', // text_color_save_changes
+    colorDiscard: 'Não salvar', // memo_discard_changes
+    styleShortName: 'Nome curto', // text_style_short_name
+    styleShortHelp: 'Aparece antes das linhas desta Bíblia. Deixe vazio para usar o nome completo.', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: 'Negrito', // text_style_bold
+    styleItalic: 'Itálico', // text_style_italic
+    styleSize: (n) => `Tamanho ${n}%`, // text_style_size
+    styleBox: (n) => `Altura máxima da caixa ${n}%`, // text_style_box_height
+    parNames: 'Nomes das Bíblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: 'Posição do nome', // text_pref_parallel_names_pos
+    parNamesHelp: 'Na visão interlinear, mostra a que tradução pertence cada linha, da Bíblia principal e das Bíblias paralelas. Aparece só quando há uma Bíblia paralela aberta.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `Nomes das Bíblias: ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: 'Não mostrar', 1: 'Só no primeiro versículo do capítulo', 3: 'Uma vez por tela', 2: 'Em todos os versículos' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: 'Antes do texto', line: 'Numa linha própria acima' }, // entries_parallel_names_pos
     barBottom: 'Barra de livro/capítulo embaixo', // text_pref_header_bottom
     viewerSettings: 'Configurações do leitor', // text_title_pref_1
     groupScreen: 'Layout da tela', // pref_group_screen
@@ -3525,6 +3637,22 @@ ${names}`,
     pickOneVersion: 'Bible principale', // menu_interlinear_text(앱 통합 보기와 같은 이름, 2026-12-19 JC)
     mainBibleIs: (name) => `Bible principale : ${name}`, // text_main_bible_is(함께 읽을 성경 창 맨 위 고정 줄)
     parallelClearAll: 'Tout désélectionner', // text_parallel_clear_all
+    colorTitle: 'Couleur du texte de la version', // color_dialog_ver_text_color(함께 읽을 성경 창의 색 점)
+    colorDefault: 'Par défaut', // alert_dialog_basic
+    colorSaveAsk: 'Enregistrer les modifications de couleur et de style du texte ?', // text_color_save_changes
+    colorDiscard: 'Ne pas enregistrer', // memo_discard_changes
+    styleShortName: 'Nom court', // text_style_short_name
+    styleShortHelp: 'Affiché devant les lignes de cette Bible. Laissez vide pour utiliser le nom complet.', // text_style_short_name_help(웹 화면 이름이 없는 '통합 보기에서'는 뺌)
+    styleBold: 'Gras', // text_style_bold
+    styleItalic: 'Italique', // text_style_italic
+    styleSize: (n) => `Taille ${n} %`, // text_style_size
+    styleBox: (n) => `Hauteur max. du cadre ${n} %`, // text_style_box_height
+    parNames: 'Noms des Bibles parallèles', // text_pref_parallel_names(앱 parallel_names_preference)
+    parNamesPos: 'Position du nom', // text_pref_parallel_names_pos
+    parNamesHelp: 'Dans la vue interlinéaire, indique à quelle version appartient chaque ligne, de la Bible principale et des Bibles parallèles. Affiché seulement quand une Bible parallèle est ouverte.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesLink: (v) => `Noms des Bibles : ${v}`, // text_parallel_names_link
+    parNamesWhens: { 0: 'Ne pas afficher', 1: 'Premier verset du chapitre seulement', 3: 'Une fois par écran', 2: 'Chaque verset' }, // entries_parallel_names(값 0·1·3·2)
+    parNamesWheres: { inline: 'Devant le texte', line: 'Sur une ligne au-dessus' }, // entries_parallel_names_pos
     barBottom: 'Barre livre/chapitre en bas',
     viewerSettings: 'Réglages de lecture',
     groupScreen: "Disposition de l'écran",

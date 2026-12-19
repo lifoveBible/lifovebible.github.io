@@ -5,7 +5,7 @@
 
 import {
   isNone, paragraphBounds, boldEnd, NONE, ordered, enabled, hasNew, key, isCommentary, CommentaryFile, places, placeContains, placeLabel,
-  pickOpen,
+  pickOpen, chapterIntroEntry, bookIntroEntry, chapterRefsEntry, parseRefs, locate, introText,
 } from './commentary.js';
 import { parse as parseHeadwords, apply as applyHeadwords } from './commentaryHeadwords.js';
 import { BlobZip } from './zip.js';
@@ -78,8 +78,16 @@ export function createCommentary(ctx) {
   }
 
   let refreshSeq = 0;
+  let refreshing = null; // 훑는 중이면 그 약속(본문 상자가 첫 화면에서 목록을 기다린다)
   /** 받아 둔 역본을 훑어 주석을 찾는다. 받기·지우기·넣기 뒤에 부른다 */
-  async function refresh() {
+  function refresh() {
+    const p = scan();
+    refreshing = p;
+    p.finally(() => { if (refreshing === p) refreshing = null; }).catch(() => {});
+    return p;
+  }
+
+  async function scan() {
     const seq = ++refreshSeq;
     const found = [];
     for (const v of await ctx.versions()) {
@@ -164,7 +172,7 @@ export function createCommentary(ctx) {
    * (모두 없으면 맨 위 주석을 열어 '주석 없음'과 장 개요·책 서문 탭).
    * moved: ◀ ▶나 범위 링크로 옮겨 여는 것. 그 절을 팝업 바로 위로 움직일지는 설정 '옮긴 절을 팝업 바로 위에'를 따른다(앱 7.8.7)
    */
-  async function show(book0, chapter, verse, code, prefer, moved = false) {
+  async function show(book0, chapter, verse, code, prefer, moved = false, openTab = 0) {
     const seq = ++popSeq;
     const codes = on.map((v) => v.code);
     if (!codes.length) return;
@@ -250,7 +258,7 @@ export function createCommentary(ctx) {
     }
     mirrorArrows(arrows);
     $body.lang = v.lang || '';
-    select(0);
+    select(openTab > 0 && contents[openTab] ? openTab : 0); // 본문 화면 주석 상자의 장 개요·책 해설 단추로 열면 그 탭
 
     popVerse = verse;
     $pop.hidden = false;
@@ -524,11 +532,100 @@ export function createCommentary(ctx) {
     });
   }
 
+  // ---- 본문 화면의 주석 상자(앱 통합 보기 CommentCol·CommentBoxView, 2026-12-19 JC: 웹도 앱처럼 상자로) ----
+
+  /**
+   * 함께 읽을 성경으로 고른 주석(codes, 고른 차례)을 절 아래 상자로: Map<절 번호, Element[]>.
+   * 주석 글이 있는 절에만 상자(주석 없음 '-'은 뺀다, 앱 CommentaryText.isNone). 장마다 그 주석 상자가 처음 나오는 절(머리 절)의
+   * 상자에는 머리 줄: 주석 이름과, 장 개요가 있으면 [장 개요], 1장이고 책 해설이 있으면 [책 해설](누르면 주석 팝업의 그 탭).
+   * 장 개요·책 해설만 있고 첫 절에 주석이 없으면 첫 절에 머리 줄만 있는 상자. 이름은 '함께 읽을 성경 이름'의 언제(when)를 따른다:
+   * 머리 절은 늘, 모든 절에면 모든 상자, 화면마다 한 번이면 app.js가 그린 뒤 정한다(.show-name). 글은 팝업과 같이(문단, 굵은 표제어,
+   * 누르면 미리 보는 성경 참조). look(code) → {color, style}: 역본 색과 글자 모양(상자 최대 높이 style.box)
+   */
+  async function readingBoxes(book0, chapter, verseNumbers, codes, look, when) {
+    const out = new Map();
+    const add = (v, box) => {
+      if (!out.has(v)) out.set(v, []);
+      out.get(v).push(box);
+    };
+    // 처음 열 때는 주석 목록을 훑기 전에 본문을 그려 상자가 빠졌다(2026-12-19). 모르는 주석이 있으면 훑기를 기다린다
+    if (refreshing && codes.some((c) => !installed.some((x) => x.code === c))) await refreshing.catch(() => {});
+    for (const code of codes) {
+      const v = installed.find((x) => x.code === code);
+      const f = v && await fileFor(code).catch(() => null);
+      if (!f) continue;
+      let texts, lfb, rows = new Map(), hasChapter = false, hasBook = false, lfq = null;
+      try {
+        texts = await f.verses(book0, chapter);
+        lfb = f.lfbName(book0, chapter);
+        const read = (n) => (n ? f.zip.text(n).catch(() => null) : null);
+        const [cLfi, bLfi, cLfr, q] = await Promise.all([
+          read(lfb && chapterIntroEntry(lfb)), read(lfb && bookIntroEntry(lfb)), read(lfb && chapterRefsEntry(lfb)),
+          read(lfb && lfb.replace(/\.lfb$/i, '.lfq')),
+        ]);
+        rows = parseRefs(cLfr);
+        hasChapter = !!introText(cLfi);
+        hasBook = chapter === 1 && !!introText(bLfi);
+        lfq = q;
+      } catch (e) {
+        console.warn('commentary box unavailable', code, e);
+        continue;
+      }
+      const lk = look(code);
+      let head = true; // 아직 머리 줄을 두지 않았다
+      for (let i = 0; i < verseNumbers.length; i++) {
+        const n = verseNumbers[i];
+        let text = texts?.[n] ?? null;
+        const note = !isNone(text);
+        const intro = head && i === 0 && (hasChapter || hasBook);
+        if (!note && !intro) continue;
+        if (note && lfq != null) text = await headwordsFor(book0, chapter, n)(text, lfq).catch(() => text);
+        const box = el('div', 'cmt-box');
+        box.dataset.code = code;
+        const hd = el('div', 'cmt-box-head');
+        const name = el('span', 'cmt-box-name', v.name);
+        hd.append(name, el('span', 'spacer'));
+        if (head) {
+          box.classList.add('first', 'show-name');
+          for (const [ok, label, tab] of [[hasChapter, S.cmtChapter, 1], [hasBook, S.cmtBook, 2]]) {
+            if (!ok) continue;
+            const b = el('button', 'cmt-box-intro', label);
+            b.type = 'button';
+            b.addEventListener('click', (e) => {
+              e.stopPropagation();
+              show(book0, chapter, n, code, undefined, false, tab);
+            });
+            hd.append(b);
+          }
+        }
+        if (when === '2') box.classList.add('show-name');
+        if (!hd.querySelector('button')) hd.classList.add('only-name');
+        box.append(hd);
+        if (note) {
+          const body = el('div', 'cmt-box-text');
+          body.lang = v.lang || '';
+          body.style.maxHeight = lk.style.box + 'vh'; // 색 점 창의 '상자 최대 높이'(화면 높이의 %), 넘치면 안에서 스크롤
+          if (lk.color) body.style.color = lk.color;
+          if (lk.style.bold) body.style.fontWeight = 'bold';
+          if (lk.style.italic) body.style.fontStyle = 'italic';
+          if (lk.style.size !== 100) body.style.fontSize = lk.style.size + '%';
+          body.append(...formatted(text, locate(text, rows.get(String(n)))));
+          // 참조 링크를 누르면 미리 보기만(절 고르기로 넘기지 않는다)
+          body.addEventListener('click', (e) => { if (e.target.closest('a')) e.stopPropagation(); });
+          box.append(body);
+        }
+        head = false;
+        add(n, box);
+      }
+    }
+    return out;
+  }
+
   /** 설정 > 주석의 요약: 켠 주석 이름들(팝업 차례대로 한 줄에 하나), 없으면 '선택한 주석 없음' */
   const summary = () => (on.length ? on.map((v) => v.name).join('\n') : S.cmtPrefNone);
 
   return {
-    refresh, forget, show, close, openSettings, summary, refreshVersions,
+    refresh, forget, show, close, openSettings, summary, refreshVersions, readingBoxes,
     /** 설정 > 주석·원문분해 설정을 바꿨을 때 열린 팝업 높이를 다시 정한다(앱 refreshColors: 다시 열었다) */
     refit: () => fit(),
     /** 본문 동작 바에 [주석 보기]를 보일지: 켠 주석이 하나라도 있으면 */
