@@ -1,13 +1,22 @@
-// 본문화면 글자색·배경색(앱 설정 fontcolor, bgcolor). DOM을 쓰지 않는다.
-// 앱은 색·채도·명도 대화 상자로 고르지만 웹은 브라우저의 색 고르기(<input type="color">)와 빠른 선택 몇 가지.
-// 고르지 않았으면(null) 밝은/어두운 테마의 기본 색을 따른다
+// 본문화면 글자색·배경색(앱 설정 fontcolor, bgcolor)과 테마(앱 ReaderTheme, 7.7.2). DOM을 쓰지 않는다.
+// 앱은 색·채도·명도 대화 상자로 고르지만 웹은 브라우저의 색 고르기(<input type="color">)와 테마 목록.
+// 고르지 않았으면(null) 기기의 밝게/어둡게 모드의 기본 색을 따른다
+import { contrastRatio } from './compare.js';
 
-/** 빠른 선택. 이름은 strings.js의 colorPresets[key] */
-export const PRESETS = [
-  { key: 'light', fg: '#222222', bg: '#ffffff' },
-  { key: 'dark', fg: '#e6e6e6', bg: '#121212' },
-  { key: 'sepia', fg: '#5b4636', bg: '#f4ecd8' },
-  { key: 'green', fg: '#1f3b1f', bg: '#e2efda' },
+/**
+ * 앱 ReaderTheme.ALL 그대로(색은 앱에서 사람이 고르고 ReaderThemeTest가 읽히는지 확인한 것). 어두운 셋, 밝은 넷.
+ * memo: 메모 글자색, hlText: 형광펜 밑줄·글자 색(앱 underlinecolor), hlBg: 형광펜 배경 색(앱 highlightcolor).
+ * 앱의 절 구분선(divider)은 웹에 구분선 설정이 없어 두지 않았다. 이름은 strings.js의 themes[key].
+ * 2026-12-19 전에는 웹만의 빠른 선택 넷(밝게·어둡게·세피아·연두)이었다. 세피아는 앱과 같은 색이라 그대로 맞는다
+ */
+export const THEMES = [
+  { key: 'black', bg: '#000000', fg: '#cccccc', memo: '#aaaaaa', hlText: '#ebc83d', hlBg: '#333300' },
+  { key: 'darkgray', bg: '#1e1e1e', fg: '#d0d0d0', memo: '#8fc1ff', hlText: '#f2ce5b', hlBg: '#403c18' },
+  { key: 'navy', bg: '#0b1f3a', fg: '#e0e0e0', memo: '#6fd3c6', hlText: '#f2ce5b', hlBg: '#2f3a14' },
+  { key: 'white', bg: '#ffffff', fg: '#1a1a1a', memo: '#1f5fa8', hlText: '#a85400', hlBg: '#fff0a0' },
+  { key: 'sepia', bg: '#f4ecd8', fg: '#5b4636', memo: '#2f6b4f', hlText: '#8f4300', hlBg: '#e9d48a' },
+  { key: 'lightgray', bg: '#e8e8e8', fg: '#222222', memo: '#1f5fa8', hlText: '#9a4a00', hlBg: '#ffe98a' },
+  { key: 'green', bg: '#cce8cf', fg: '#2b2b2b', memo: '#7a3e00', hlText: '#8a3b00', hlBg: '#efe19a' },
 ];
 
 /** '#rrggbb'만 받는다(소문자로). 저장된 값이 깨졌으면 null(기본 색) */
@@ -15,8 +24,33 @@ export function validColor(c) {
   return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : null;
 }
 
-/** 지금 색이 빠른 선택 중 어느 것인가(없으면 null). 고른 단추를 표시하려고 */
-export function presetOf(fg, bg) {
+/**
+ * 지금 배경·글자색과 같은 테마의 key(없으면 null = 사용자 지정). 앱처럼 고른 테마 이름은 저장하지 않고 색으로 알아본다
+ * (앱 ReaderTheme.match). 메모·형광펜 색은 보지 않는다
+ */
+export function themeOf(fg, bg) {
   const f = validColor(fg), b = validColor(bg);
-  return PRESETS.find((p) => p.fg === f && p.bg === b)?.key ?? null;
+  return THEMES.find((t) => t.fg === f && t.bg === b)?.key ?? null;
+}
+
+/**
+ * 테마를 고르면 바꿀 prefs 값(앱 Settings.applyTheme). extra면 메모·형광펜 색도.
+ * 형광펜 '모양'과 읽음 색은 건드리지 않는다(앱과 같음)
+ */
+export function themePrefs(key, extra) {
+  const t = THEMES.find((x) => x.key === key);
+  if (!t) return {};
+  const out = { fontColor: t.fg, bgColor: t.bg };
+  if (extra) Object.assign(out, { memoColor: t.memo, hlColor: t.hlBg, hlTextColor: t.hlText });
+  return out;
+}
+
+/**
+ * 바·메뉴·창을 어두운 모양으로 할지(2026-12-19 JC: 바와 창도 테마를 따르게). 배경을 고르지 않았으면 null(기기 모드).
+ * 흰 글자와의 대비가 검은 글자와의 대비보다 크면 어두운 배경
+ */
+export function uiScheme(bg) {
+  const b = validColor(bg);
+  if (!b) return null;
+  return contrastRatio(b, '#ffffff') > contrastRatio(b, '#000000') ? 'dark' : 'light';
 }

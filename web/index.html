@@ -184,34 +184,35 @@
 
   <!-- 메뉴. 앱의 옵션 메뉴에 해당. 위쪽 ☰ 아래에 붙여 보인다 -->
   <dialog id="menu" class="menu">
-    <!-- 순서는 앱 메뉴를 따른다(검색, 다른성경보기, 역본대조보기 … 설정의 성경다운로드) -->
+    <!-- 기본 순서는 앱 메뉴를 따른다(검색, 다른성경보기, 역본대조보기 … 설정의 성경다운로드).
+         data-key가 있는 항목은 설정 > 메뉴 설정에서 숨기고 차례를 바꾼다(js/menuPrefs.js, 키는 저장에 쓰므로 바꾸지 않는다) -->
     <!-- 원문분해보기 모드(html.il-mode)에서만 보이는 항목들: 앱 InterlinearView의 옵션 메뉴 -->
     <button id="menuIlClose" class="il-only"></button>
     <button id="menuIlText" class="il-only"></button>
     <button id="menuIlLayers" class="il-only"></button>
     <button id="menuIlParallel" class="il-only"></button>
     <button id="menuIlDownload" class="il-only"></button>
-    <button id="menuAddBookmark" class="rd-only"></button>
+    <button id="menuAddBookmark" data-key="bookmark_add" class="rd-only"></button>
     <!-- 장 전체 복사·전송: 앱은 절을 꾹 눌러 나오는 메뉴에 있다. 웹 동작 바는 폰 폭에서 꽉 차서 여기에(사용자와 정함) -->
-    <button id="menuCopyChapter" class="rd-only"></button>
-    <button id="menuSendChapter" class="rd-only"></button>
+    <button id="menuCopyChapter" data-key="copy_chapter" class="rd-only"></button>
+    <button id="menuSendChapter" data-key="send_chapter" class="rd-only"></button>
     <!-- 본문 오류 신고: 앱은 절 메뉴. 고른 절이 있으면 그 절, 없으면 장 이름으로 메일을 연다 -->
-    <button id="menuReportError" class="rd-only"></button>
-    <button id="menuSearch" class="rd-only"></button>
-    <button id="menuOneVersion" class="rd-only"></button>
-    <button id="menuVersions" class="rd-only"></button>
+    <button id="menuReportError" data-key="report_verse_error" class="rd-only"></button>
+    <button id="menuSearch" data-key="search" class="rd-only"></button>
+    <button id="menuOneVersion" data-key="sel_one_ver" class="rd-only"></button>
+    <button id="menuVersions" data-key="sel_ver" class="rd-only"></button>
     <!-- 앱처럼 역본대조보기 바로 아래 -->
-    <button id="menuIl" class="rd-only"></button>
-    <button id="menuBookmarks"></button>
-    <button id="menuHighlights"></button>
-    <button id="menuMemoList"></button>
-    <button id="menuMemoToggle" hidden></button>
-    <button id="menuMemoMode" class="rd-only"></button>
-    <button id="menuStats"></button>
-    <button id="menuDownload"></button>
-    <button id="menuBackup"></button>
-    <button id="menuSettings"></button>
-    <button id="menuHelp"></button>
+    <button id="menuIl" data-key="interlinear" class="rd-only"></button>
+    <button id="menuBookmarks" data-key="bookmark"></button>
+    <button id="menuHighlights" data-key="underline_list"></button>
+    <button id="menuMemoList" data-key="memo_list"></button>
+    <button id="menuMemoToggle" data-key="memo_show" hidden></button>
+    <button id="menuMemoMode" data-key="memo_mode" class="rd-only"></button>
+    <button id="menuStats" data-key="read_check"></button>
+    <button id="menuDownload" data-key="download"></button>
+    <button id="menuBackup" data-key="data_manage"></button>
+    <button id="menuSettings" data-key="settings"></button>
+    <button id="menuHelp" data-key="help"></button>
   </dialog>
 
   <!-- 책갈피. 앱의 HistoryList(책갈피: 최근 추가순, 누르면 그 절로, 꾹 눌러 삭제)에 해당 -->
@@ -356,28 +357,46 @@
     <div id="helpBody" class="scroll help"></div>
   </dialog>
 
-  <!-- 본문화면설정. 앱 설정의 "본문화면설정" 화면(화면 구성, 색)에 해당. 앱처럼 바꾸면 바로 적용(확인 단추 없음) -->
+  <!-- 설정. 앱 설정처럼 첫 화면은 하위 화면 목록(#setMenu), 누르면 그 화면(.set-page)으로.
+       전에는 한 창에 묶음 8개를 이어 붙여 폰에서 너무 길었다(2026-12-19 사용자 요청으로 나눔).
+       앱처럼 바꾸면 바로 적용(확인 단추 없음). ←·Esc·뒤로 가기는 먼저 목록으로 -->
   <dialog id="settingsBox">
     <div class="picker-head">
+      <button id="settingsBack" class="icon">←</button>
       <h2 id="settingsTitle"></h2>
       <button id="settingsClose" class="icon">✕</button>
     </div>
-    <div class="scroll settings">
+    <div id="settingsBody" class="scroll settings">
+      <nav id="setMenu" class="set-page" data-page=""></nav>
+      <!-- 앱 text_title_pref_1 본문화면설정: 화면 구성, 이동과 터치 -->
+      <section class="set-page" data-page="screen" hidden>
       <h3 id="groupScreen"></h3>
       <label class="setting"><input type="checkbox" id="setBarBottom"> <span id="setBarBottomLabel"></span></label>
       <!-- 앱 7.8.1 verse_after_book_preference(기본 끔): 책 단추로 책·장을 고른 뒤 절 고르기도 이어서 -->
       <label class="setting"><input type="checkbox" id="setVerseAfterBook">
         <span><span id="setVerseAfterBookLabel"></span><small id="setVerseAfterBookHint"></small></span></label>
+      <!-- 앱 audio_button_preference: 본문화면설정 > 화면 구성(2026-12-19 전에는 음성 설정에 있었다) -->
+      <label class="setting"><input type="checkbox" id="setTtsBtn">
+        <span><span id="setTtsBtnLabel"></span><small id="setTtsBtnHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setOneColumn">
         <span><span id="setOneColumnLabel"></span><small id="setOneColumnHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setVerName">
         <span><span id="setVerNameLabel"></span><small id="setVerNameHint"></small></span></label>
-      <!-- 앱 8.0.4 책 이름 옵션 '역본의 책 이름'(lfa books 항목, sync-format 6e). 웹은 책 이름 옵션이 없어 켜고 끄는 칸 하나 -->
-      <label class="setting"><input type="checkbox" id="setBookNames">
-        <span><span id="setBookNamesLabel"></span><small id="setBookNamesHint"></small></span></label>
+      <h3 id="groupNav"></h3>
+      <label class="setting"><input type="checkbox" id="setSwipe">
+        <span><span id="setSwipeLabel"></span><small id="setSwipeHint"></small></span></label>
+      <label class="setting stack"><span><span id="navBarLabel"></span><small id="navBarHint"></small></span>
+        <select id="setNavBar"></select></label>
+      <label class="setting stack"><span id="navPosLabel"></span><select id="setNavPos"></select></label>
+      <label class="setting stack"><span id="navUnitLabel"></span><select id="setNavUnit"></select></label>
+      <!-- 앱 본문화면설정 > 읽음 기록(pref_group_reading)의 autoaudioreadcheck_preference -->
+      <h3 id="groupReading"></h3>
+      <label class="setting"><input type="checkbox" id="setTtsRead">
+        <span><span id="setTtsReadLabel"></span><small id="setTtsReadHint"></small></span></label>
+      </section>
       <!-- 앱 7.8.7 설정 > 주석·원문분해 설정(c8c4e97·e99aefb). 앱의 팝업 배치('따로 띄우기')와 데이터 받기·삭제는 웹에 없다
            (웹 팝업은 늘 아래에 고정, 받기는 성경다운로드·원문분해 받기 창). 바꾸면 열린 팝업에 바로 반영한다 -->
-      <h3 id="groupCmt"></h3>
+      <section class="set-page" data-page="popup" hidden>
       <!-- 앱 commentary_popup(받은 주석이 있을 때만). 요약은 켠 주석 이름을 한 줄에 하나 -->
       <button id="setCmt" type="button" class="setting nav" hidden>
         <span><span id="setCmtLabel"></span><small id="setCmtHint"></small></span></button>
@@ -390,8 +409,18 @@
         <span><span id="setPopupCrossLabel"></span><small id="setPopupCrossHint"></small></span></label>
       <label class="setting"><input type="checkbox" id="setPopupPlace">
         <span><span id="setPopupPlaceLabel"></span><small id="setPopupPlaceHint"></small></span></label>
-      <!-- 앱은 "글자"(글자 크기)와 "색"이 따로지만, 미리보기 하나로 크기와 색을 함께 보게 한 묶음으로 -->
-      <h3 id="groupColors"></h3>
+      </section>
+      <!-- 앱 text_title_pref_theme_text 테마와 글자. 앱은 "글자"(글자 크기)와 "색"이 따로지만, 미리보기 하나로 크기와 색을 함께 보게 한 묶음으로 -->
+      <section class="set-page" data-page="theme" hidden>
+      <!-- 앱 설정 > 테마와 글자 > 테마(ReaderTheme, 7.7.2): 줄마다 그 테마 색으로 그리고 메모·형광펜 견본. 지금 테마에 ✓,
+           맞는 것이 없으면 '사용자 지정'. 앱은 창을 띄우지만 웹은 이 화면에 바로 늘어놓는다 -->
+      <h3><span id="themeLabel"></span> <small id="themeNow" class="theme-now"></small></h3>
+      <div id="themeList" class="theme-list"></div>
+      <label class="setting"><input type="checkbox" id="themeExtra"> <span id="themeExtraLabel"></span></label>
+      <label class="setting color"><span id="fontColorLabel"></span><input type="color" id="fontColor"></label>
+      <label class="setting color"><span id="bgColorLabel"></span><input type="color" id="bgColor"></label>
+      <p id="colorSample" class="color-sample"></p>
+      <button id="colorReset"></button>
       <div class="setting color">
         <span id="fontSizeLabel"></span>
         <span class="stepper" role="group" id="fontGroup">
@@ -400,49 +429,52 @@
           <button id="larger" class="icon">+</button>
         </span>
       </div>
-      <label class="setting color"><span id="fontColorLabel"></span><input type="color" id="fontColor"></label>
-      <label class="setting color"><span id="bgColorLabel"></span><input type="color" id="bgColor"></label>
-      <div id="colorPresets" class="presets"></div>
-      <p id="colorSample" class="color-sample"></p>
-      <button id="colorReset"></button>
+      </section>
       <!-- 형광펜 모양·색. 앱 설정 > 형광펜 설정(HighlightStyle 네 가지를 여러 개, 형광펜 색, 밑줄·글자 색) -->
-      <h3 id="groupHighlight"></h3>
+      <section class="set-page" data-page="highlight" hidden>
       <p class="setting-hint"><span id="hlStyleLabel"></span><small id="hlStyleHint"></small></p>
       <div id="hlStyles"></div>
       <small id="hlNeedOne" class="hl-need" hidden></small>
-      <label class="setting color"><span id="hlColorLabel"></span><input type="color" id="hlColor"></label>
       <label class="setting color"><span id="hlTextColorLabel"></span><input type="color" id="hlTextColor"></label>
+      <label class="setting color"><span id="hlColorLabel"></span><input type="color" id="hlColor"></label>
       <p class="color-sample"><span id="hlSample" class="hl-sample"></span></p>
       <button id="hlReset"></button>
-      <h3 id="groupNav"></h3>
-      <label class="setting stack"><span><span id="navBarLabel"></span><small id="navBarHint"></small></span>
-        <select id="setNavBar"></select></label>
-      <label class="setting stack"><span id="navPosLabel"></span><select id="setNavPos"></select></label>
-      <label class="setting stack"><span id="navUnitLabel"></span><select id="setNavUnit"></select></label>
-      <label class="setting"><input type="checkbox" id="setSwipe">
-        <span><span id="setSwipeLabel"></span><small id="setSwipeHint"></small></span></label>
-      <!-- 앱은 설정 > 본문화면설정의 오디오 버튼 표시, 설정 > 오디오 성경 자동 읽음 체크 -->
-      <h3 id="groupTts"></h3>
-      <label class="setting"><input type="checkbox" id="setTtsBtn">
-        <span><span id="setTtsBtnLabel"></span><small id="setTtsBtnHint"></small></span></label>
-      <label class="setting"><input type="checkbox" id="setTtsRead">
-        <span><span id="setTtsReadLabel"></span><small id="setTtsReadHint"></small></span></label>
+      </section>
+      <!-- 음성(TTS) 설정. 음성 버튼 표시·오디오 자동 읽음 체크는 앱처럼 본문화면설정에.
+           브라우저에 음성 읽기가 없으면 목록 줄째 숨긴다 -->
+      <section class="set-page" data-page="tts" hidden>
       <!-- 앱 설정 > 음성(TTS) 설정의 목소리, 음성 데이터 설치/관리. 웹은 폰 설정 화면을 열 수 없어 설치는 도움말 안내로 -->
       <button id="setTtsVoice" type="button" class="setting nav">
         <span><span id="setTtsVoiceLabel"></span><small id="setTtsVoiceHint"></small></span></button>
       <button id="setTtsInstall" type="button" class="setting nav">
         <span><span id="setTtsInstallLabel"></span><small id="setTtsInstallHint"></small></span></button>
-      <!-- 앱은 설정 > 메모 설정 > 메모책. 웹은 설정 화면이 이것 하나라 여기 묶음으로 -->
-      <h3 id="groupMemo"></h3>
+      </section>
+      <!-- 앱 설정 > 메모 설정 > 메모책 -->
+      <section class="set-page" data-page="memo" hidden>
       <button id="setMemoBooks" type="button" class="setting nav">
         <span><span id="setMemoBooksLabel"></span><small id="setMemoBooksHint"></small></span></button>
       <!-- 앱 7.8.5 memo_mark_hidden_preference(기본 켬): 메모를 숨겼을 때 메모 있는 절의 연필. 메모가 많으면 거의 모든 절에 붙어 끌 수 있게 -->
       <label class="setting"><input type="checkbox" id="setMemoMark">
         <span><span id="setMemoMarkLabel"></span><small id="setMemoMarkHint"></small></span></label>
-      <!-- 앱 성경 데이터 관리의 '데이터 업데이트 안내'(update_notice_preference, 기본 켬) -->
-      <h3 id="groupUpdate"></h3>
-      <label class="setting"><input type="checkbox" id="setUpdateNotice">
-        <span><span id="setUpdateNoticeLabel"></span><small id="setUpdateNoticeHint"></small></span></label>
+      <!-- 앱 memocolor(메모 설정 > 메모 색). 고르지 않았으면 본문 글자색을 흐리게 한 색. 테마가 함께 바꾸기도 한다 -->
+      <label class="setting color"><span id="memoColorLabel"></span><input type="color" id="memoColorInput"></label>
+      <p class="color-sample"><span id="memoSample" class="memo-sample"></span></p>
+      <button id="memoColorReset"></button>
+      </section>
+      <!-- 앱 text_title_pref_2 목록 관리. 앱의 책 이름 옵션 1·2·크기, 읽음 색은 웹에 없어 지금은 이것 하나 -->
+      <section class="set-page" data-page="list" hidden>
+      <!-- 앱 8.0.4 책 이름 옵션 '역본의 책 이름'(lfa books 항목, sync-format 6e). 웹은 책 이름 옵션이 없어 켜고 끄는 칸 하나 -->
+      <label class="setting"><input type="checkbox" id="setBookNames">
+        <span><span id="setBookNamesLabel"></span><small id="setBookNamesHint"></small></span></label>
+      </section>
+      <!-- 앱 text_title_pref_5 메뉴 설정 > 메인 메뉴(MenuPrefs). 웹에는 절 팝업 메뉴가 없어 메인 메뉴만.
+           앱은 끌어서 차례를 바꾸지만, 웹은 폰에서 끌기가 스크롤과 부딪혀 메모책 목록처럼 ↑ ↓. 바꾸면 바로 저장 -->
+      <section class="set-page" data-page="menu" hidden>
+      <h3 id="groupMenuMain"></h3>
+      <p id="menuPrefsHint" class="hint"></p>
+      <ul id="menuPrefsList" class="menu-prefs"></ul>
+      <button id="menuPrefsReset"></button>
+      </section>
     </div>
   </dialog>
 
@@ -515,39 +547,45 @@
     </div>
   </dialog>
 
-  <!-- 원문분해: 원문·분해 항목 받기(앱 InterlinearDownload) -->
-  <dialog id="ilDl">
-    <div class="picker-head">
-      <h2 id="ilDlTitle"></h2>
-      <button id="ilDlClose" class="icon">✕</button>
-    </div>
-    <div class="scroll">
-      <p id="ilDlNote" class="hint error" hidden></p>
-      <div id="ilDlList"></div>
-    </div>
-    <div class="picker-foot">
-      <p id="ilDlStatus" class="foot-status" role="status"></p>
-      <span class="spacer"></span>
-      <button id="ilDlCancel"></button>
-      <button id="ilDlGo" class="primary" disabled></button>
-    </div>
-  </dialog>
-
+  <!-- 성경·주석 다운로드. 앱 8.0.0 데이터 관리(DataDownload)처럼 탭 넷: 성경, 주석, 원문분해, 기타(연구용)(2026-12-19 JC 요청).
+       성경·주석(.lfa)과 원문분해·기타(.lla, 앱 InterlinearDownload)는 받는 길이 달라 판(.dl-pane)이 둘이고, 탭에 따라 하나만 보인다.
+       lla 판은 전에는 따로 띄우던 원문분해 받기 창이었다(interlinear.js가 채운다) -->
   <dialog id="dlBox">
     <div class="picker-head">
       <h2 id="dlTitle"></h2>
       <button id="dlClose" class="icon">✕</button>
     </div>
-    <div id="dlBody" class="scroll">
+    <div id="dlTabs" class="tabs" role="tablist"></div>
+    <!-- 앱 받기 화면처럼 찾기 칸·상태 고르기·업데이트 띠(2026-12-19 JC 요청). 네 탭이 함께 쓴다 -->
+    <div class="dl-tools">
+      <input id="dlSearch" type="text" autocomplete="off" enterkeyhint="search"> <!-- search는 Esc로 글을 지우는 등 브라우저마다 달라 text(위 검색 칸과 같은 까닭) -->
+      <select id="dlState"></select>
+    </div>
+    <div id="dlUpdBar" class="dl-upd" hidden>
+      <div id="dlUpdText"></div>
+      <button id="dlUpdAll" type="button"></button>
+    </div>
+    <div id="dlBody" class="scroll dl-pane" data-pane="lfa">
       <p id="dlHint" class="hint"></p>
       <p id="dlNote" class="hint error" hidden></p>
       <div id="dlList"></div>
+      <p id="dlEmpty" class="empty" hidden></p>
     </div>
-    <div class="picker-foot">
+    <div class="picker-foot dl-pane" data-pane="lfa">
       <p id="dlStatus" class="foot-status" role="status"></p>
       <span class="spacer"></span>
       <button id="dlCancel"></button>
       <button id="dlGo" class="primary"></button>
+    </div>
+    <div id="ilDlBody" class="scroll dl-pane" data-pane="lla" hidden>
+      <p id="ilDlNote" class="hint error" hidden></p>
+      <div id="ilDlList"></div>
+    </div>
+    <div class="picker-foot dl-pane" data-pane="lla" hidden>
+      <p id="ilDlStatus" class="foot-status" role="status"></p>
+      <span class="spacer"></span>
+      <button id="ilDlCancel"></button>
+      <button id="ilDlGo" class="primary" disabled></button>
     </div>
   </dialog>
 
@@ -579,47 +617,58 @@
 
   <!-- 데이터 관리(앱 설정의 "데이터 관리" 묶음): 맨 위에 구글 드라이브 동기화(syncUi.js, 줄 아래에 켜짐·계정), 그 아래 데이터 백업 / 데이터 복구.
        백업 파일은 앱과 같은 SQLite라 서로 주고받는다. 동기화는 처음에 본문화면설정 맨 아래 있었는데 데이터 일이라 여기로 옮겼다(2026-11-28 사용자) -->
+  <!-- 데이터 관리. 앱 설정 > 데이터 관리(text_title_pref_3)처럼 첫 화면은 줄 목록(제목 + 설명), 백업·복구는 하위 화면(.dm-page).
+       동기화·성경 다운로드·파일 넣기는 각자의 창을 이 창 위에 띄운다(닫으면 여기로). 전에는 묶음을 한 창에 이어 붙였다(2026-12-19 JC 요청으로 나눔).
+       ←·Esc·뒤로 가기는 먼저 목록으로(설정 창과 같음) -->
   <dialog id="backupBox">
     <div class="picker-head">
+      <button id="backupBack" class="icon">←</button>
       <h2 id="backupTitle"></h2>
       <button id="backupClose" class="icon">✕</button>
     </div>
-    <div id="backupBody" class="scroll">
-      <h3 id="groupSync"></h3>
-      <!-- 동기화·성경 파일도 백업 실행처럼 단추로(2026-12-03 사용자 요청. 전에는 설정 줄 모양). 켜짐·계정은 단추 위 안내 줄에 -->
-      <p id="setSyncHint" class="hint backup-last"></p>
-      <div class="import">
-        <button id="setSyncOpen" type="button"><span id="setSyncLabel"></span></button>
+    <div id="backupBody" class="scroll settings">
+      <div class="dm-page" data-page="">
+        <!-- 차례는 앱과 같다: 동기화, 성경·주석 데이터 다운로드, 업데이트 안내, 백업, 복구, 다른 기기 파일 넣기 -->
+        <button id="setSyncOpen" type="button" class="setting nav">
+          <span><span id="setSyncLabel"></span><small id="setSyncHint"></small></span></button>
+        <button id="dmDownload" type="button" class="setting nav">
+          <span><span id="dmDownloadLabel"></span><small id="dmDownloadHint"></small></span></button>
+        <!-- 앱 성경 데이터 관리의 '데이터 업데이트 안내'(update_notice_preference, 기본 켬). 2026-12-19 본문화면설정에서 옮김 -->
+        <label class="setting"><input type="checkbox" id="setUpdateNotice">
+          <span><span id="setUpdateNoticeLabel"></span><small id="setUpdateNoticeHint"></small></span></label>
+        <button id="dmBackup" type="button" class="setting nav" data-page="backup">
+          <span><span id="dmBackupLabel"></span><small id="backupLast"></small></span></button>
+        <button id="dmRestore" type="button" class="setting nav" data-page="restore">
+          <span><span id="dmRestoreLabel"></span></span></button>
+        <!-- 성경 파일 넣기: 처음엔 ☰ 메뉴에 있었는데 데이터 일이라 여기로 옮겼다(2026-12-02 사용자 요청) -->
+        <button id="backupImportOpen" type="button" class="setting nav">
+          <span><span id="backupImportLabel"></span><small id="backupImportHint"></small></span></button>
       </div>
-      <h3 id="backupSaveTitle"></h3>
-      <p id="backupSaveHint" class="hint"></p>
-      <p id="backupLast" class="hint backup-last"></p>
-      <div class="import">
-        <button id="backupRun"></button>
-      </div>
-      <!-- 다른 기기의 앱·웹에서 복구해 이어 쓸 수 있다는 안내. 단추를 밀어내지 않게 단추 아래에 -->
-      <p id="backupMoveHint" class="hint"></p>
-      <!-- 기록 보관 안내: 웹 기록은 이 브라우저에만 있어 사라질 수 있다. 백업은 사용자가 관리한다(사용자와 정함).
-           백업 단추 아래에 둔다: 위에 두면 폰에서 단추가 화면 밖으로 밀려, 알림 바의 [백업]으로 들어온 사람이 찾기 어렵다 -->
-      <div class="backup-notice">
-        <h3 id="backupNoticeTitle"></h3>
-        <p id="backupNotice1"></p>
-        <p id="backupNotice2"></p>
-        <p id="backupNoticeSync"></p>
-        <p id="backupNotice3"></p>
-      </div>
-      <h3 id="restoreTitle"></h3>
-      <p id="restoreHint" class="hint"></p>
-      <div class="import">
-        <button id="restoreRun"></button>
-        <!-- accept를 두지 않는다: 앱 7.4.6 이하 백업은 확장자 없는 'lifovebible'이라 .db로 거르면 고를 수 없다 -->
-        <input type="file" id="restoreFile" hidden>
-      </div>
-      <!-- 성경 파일 넣기: 처음엔 ☰ 메뉴에 있었는데 데이터 일이라 여기로 옮겼다(2026-12-02 사용자 요청) -->
-      <h3 id="groupBibleFiles"></h3>
-      <div class="import">
-        <button id="backupImportOpen" type="button"><span id="backupImportLabel"></span></button>
-      </div>
+      <section class="dm-page" data-page="backup" hidden>
+        <p id="backupSaveHint" class="hint"></p>
+        <div class="import">
+          <button id="backupRun"></button>
+        </div>
+        <!-- 다른 기기의 앱·웹에서 복구해 이어 쓸 수 있다는 안내. 단추를 밀어내지 않게 단추 아래에 -->
+        <p id="backupMoveHint" class="hint"></p>
+        <!-- 기록 보관 안내: 웹 기록은 이 브라우저에만 있어 사라질 수 있다. 백업은 사용자가 관리한다(사용자와 정함).
+             백업 단추 아래에 둔다: 위에 두면 폰에서 단추가 화면 밖으로 밀려, 알림 바의 [백업]으로 들어온 사람이 찾기 어렵다 -->
+        <div class="backup-notice">
+          <h3 id="backupNoticeTitle"></h3>
+          <p id="backupNotice1"></p>
+          <p id="backupNotice2"></p>
+          <p id="backupNoticeSync"></p>
+          <p id="backupNotice3"></p>
+        </div>
+      </section>
+      <section class="dm-page" data-page="restore" hidden>
+        <p id="restoreHint" class="hint"></p>
+        <div class="import">
+          <button id="restoreRun"></button>
+          <!-- accept를 두지 않는다: 앱 7.4.6 이하 백업은 확장자 없는 'lifovebible'이라 .db로 거르면 고를 수 없다 -->
+          <input type="file" id="restoreFile" hidden>
+        </div>
+      </section>
     </div>
     <div class="picker-foot">
       <!-- 창이 알림(#toast)을 가리므로 결과는 여기에 -->

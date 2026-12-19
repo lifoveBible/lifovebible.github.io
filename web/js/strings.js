@@ -47,6 +47,13 @@ const STRINGS = {
     ilCommons: '공통 (사전)', // text_interlinear_commons
     ilSecInterlinear: '원문분해', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: '기타(연구용)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: '성경', // text_dl_tab_bible
+    dlTabCommentary: '주석', // text_dl_tab_commentary
+    dlEmpty: '해당하는 데이터가 없습니다', // text_dl_empty
+    dlSearchHint: '이름이나 코드로 찾기', // text_dl_search_hint
+    dlStates: ['전체', '받은 것', '업데이트 있음', '안 받은 것'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `업데이트 ${n}개`, // text_dl_updates
+    dlUpdateAll: '모두 업데이트', // text_dl_update_all
     ilGet: (n) => `받기 (${n})`, // text_interlinear_get
     ilInstalled: '설치됨', // text_interlinear_installed
     ilDeleteConfirm: (name) => `기기에서 “${name}”을(를) 삭제할까요?`, // text_interlinear_delete_confirm
@@ -97,7 +104,18 @@ const STRINGS = {
     barBottom: '책·장·절 바를 아래에 표시', // text_pref_header_bottom
     viewerSettings: '본문화면설정', // text_title_pref_1
     groupScreen: '화면 구성', // pref_group_screen
-    groupColors: '글자와 색', // 앱은 pref_group_text(글자)와 pref_group_colors(색)가 따로
+    settingsMenu: '설정', // menu_settings
+    prefThemeText: '테마와 글자', // text_title_pref_theme_text
+    prefMemo: '메모 설정', // text_title_pref_memo
+    prefList: '목록 관리', // text_title_pref_2
+    groupReading: '읽음 기록', // pref_group_reading
+    back: '뒤로', // 설정 하위 화면의 ← (앱은 시스템 뒤로)
+    prefMenu: '메뉴 설정', // text_title_pref_5
+    menuMain: '메인 메뉴', // text_pref_menu_main
+    menuAlwaysShown: '(항상 보임)', // text_menu_always_shown
+    menuReset: '기본값으로', // text_menu_reset
+    menuMainHint: '☰ 메뉴에서 보일 항목을 고르고, 오른쪽 ≡를 끌어 차례를 정합니다. (항상 보임) 항목은 숨길 수 없습니다.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 ≡의 이름(화면 읽기용)
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
     showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
     showVerNameHint: '여러 역본을 볼 때 칸마다 역본 이름을 보입니다.',
@@ -105,7 +123,11 @@ const STRINGS = {
     versionBookNamesHint: '보고 있는 성경 파일에 책 이름이 들어 있으면 그 이름으로 봅니다. 여러 역본을 볼 때는 첫 역본을 따릅니다.',
     fontColor: '글자색', // text_pref_fontcolor
     bgColor: '배경색', // text_pref_bgcolor
-    colorPresets: { light: '밝게', dark: '어둡게', sepia: '세피아', green: '연두' },
+    theme: '테마', // text_pref_theme
+    themeCustom: '사용자 지정', // text_theme_custom
+    themeExtra: '메모·형광펜 색도 함께 바꾸기', // text_theme_apply_extra
+    readerThemes: { black: '검정', darkgray: '짙은 회색', navy: '남색 밤', white: '흰색', sepia: '세피아', lightgray: '연한 회색', green: '눈 보호 녹색' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: '메모 색', // text_pref_memocolor
     colorSample: '태초에 하나님이 천지를 창조하시니라',
     colorReset: '기본 색으로',
     groupHighlight: '형광펜 설정', // text_title_pref_highlight
@@ -329,7 +351,6 @@ const STRINGS = {
     mlDeletedAll: '모든 메모를 삭제 하였습니다.', // text_deleted_all_my_memo
     mlDelete: (ref) => `${ref} 메모 지우기`,
     mlDeleteConfirm: (ref) => `${ref}의 메모를 지울까요?`,
-    groupMemo: '메모', // pref_group_memo
     memoBooks: '메모책', // text_memo_books
     memoBooksHint: '메모책을 추가하거나 이름·순서·입력 방식을 바꿉니다', // text_memo_books_summary
     memoMarkHidden: '숨긴 메모 연필 표시', // text_pref_memo_mark_hidden
@@ -360,7 +381,7 @@ const STRINGS = {
     backupFailed: '데이터 백업에 실패하였습니다.', // text_backup_failed
     backupLast: (when) => `마지막 백업: ${when}`,
     backupNever: '아직 백업한 적이 없습니다.',
-    backupMoveHint: '백업 파일은 다른 기기에서도 쓸 수 있습니다. 메일, 메신저, 클라우드 드라이브 등으로 파일을 옮긴 뒤 안드로이드 폰·태블릿의 Lifove Bible 앱에서는 설정 > 데이터 복구, 다른 기기나 브라우저의 웹 버전에서는 아래 [복구 실행]으로 그 파일을 고르면 형광펜, 메모 등을 이어서 쓸 수 있습니다.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
+    backupMoveHint: '백업 파일은 다른 기기에서도 쓸 수 있습니다. 메일, 메신저, 클라우드 드라이브 등으로 파일을 옮긴 뒤 안드로이드 폰·태블릿의 Lifove Bible 앱에서는 설정 > 데이터 복구, 다른 기기나 브라우저의 웹 버전에서는 데이터 관리 > 데이터 복구 > [복구 실행]으로 그 파일을 고르면 형광펜, 메모 등을 이어서 쓸 수 있습니다.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
     backupNoticeTitle: '꼭 읽어 주세요: 기록 보관 안내',
     backupNotice1: '형광펜, 메모, 책갈피, 읽기 기록은 이 기기의 이 브라우저 안에만 저장되며, 서버에는 따로 보관되지 않습니다. 브라우저의 사이트 데이터를 지우거나, 저장 공간이 부족하거나, 기기나 브라우저를 바꾸면 기록이 사라질 수 있고, 사라진 기록은 되살릴 방법이 없습니다. 아이폰·아이패드의 사파리는 홈 화면에 추가하지 않은 채 7일 넘게 열지 않으면 기록을 지울 수도 있습니다.',
     backupNotice2: '소중한 기록을 잃지 않도록 정기적으로 백업해 주시고, 받은 백업 파일은 PC나 클라우드 드라이브처럼 안전한 곳에 함께 보관해 주세요. 백업한 지 7일이 지나면 화면 위에 알려 드립니다.',
@@ -391,8 +412,8 @@ const STRINGS = {
     conflictStoppedSync: '고르지 않은 메모는 일단 이 기기 것을 그대로 두었습니다. 다음 동기화 때 다시 묻습니다.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `다른 메모책에 새로 온 메모가 있습니다: ${list}. 메모 목록에서 메모책을 바꿔 보세요.`, // text_sync_other_books
     // 구글 드라이브 동기화 화면(syncUi.js). 앱 7.7에 아직 화면이 없어 웹에서 먼저(2026-11-28)
-    groupSync: '동기화',
-    groupBibleFiles: '성경 파일',
+    dmDownloadHint: '성경·주석·원문분해 데이터를 받고, 업데이트하고, 지웁니다.', // text_pref_data_manage_summary
+    importRowHint: '가지고 있는 성경 파일(.lfa, .bdf)이나 다른 기기에서 보낸 .lifove 파일을 넣고, 넣은 성경을 관리합니다', // 데이터 관리 목록의 '성경 파일 넣기 및 관리' 줄 설명(웹)
     syncTitle: '구글 드라이브 동기화',
     syncRowOff: '꺼짐',
     syncRowOn: (email) => `켜짐 · ${email}`,
@@ -491,6 +512,13 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     ilCommons: 'Common (dictionaries)', // text_interlinear_commons
     ilSecInterlinear: 'Interlinear', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: 'Other (research)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: 'Bibles', // text_dl_tab_bible
+    dlTabCommentary: 'Commentaries', // text_dl_tab_commentary
+    dlEmpty: 'Nothing matches', // text_dl_empty
+    dlSearchHint: 'Search by name or code', // text_dl_search_hint
+    dlStates: ['All', 'Downloaded', 'Update available', 'Not downloaded'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `${n} updates`, // text_dl_updates
+    dlUpdateAll: 'Update all', // text_dl_update_all
     ilGet: (n) => `Download (${n})`, // text_interlinear_get
     ilInstalled: 'Installed', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Delete “${name}” from this device?`, // text_interlinear_delete_confirm
@@ -541,7 +569,18 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     barBottom: 'Book/chapter bar at bottom', // text_pref_header_bottom
     viewerSettings: 'Viewer Settings', // text_title_pref_1
     groupScreen: 'Screen layout', // pref_group_screen
-    groupColors: 'Text and colors', // app: pref_group_text + pref_group_colors
+    settingsMenu: 'Settings', // menu_settings
+    prefThemeText: 'Theme and Text', // text_title_pref_theme_text
+    prefMemo: 'Memo Settings', // text_title_pref_memo
+    prefList: 'List Management', // text_title_pref_2
+    groupReading: 'Reading record', // pref_group_reading
+    back: 'Back',
+    prefMenu: 'Menu Setting', // text_title_pref_5
+    menuMain: 'Main menu', // text_pref_menu_main
+    menuAlwaysShown: '(always shown)', // text_menu_always_shown
+    menuReset: 'Default', // text_menu_reset
+    menuMainHint: 'Choose which items appear in the ☰ menu and drag ≡ on the right to set their order. Items marked (always shown) cannot be hidden.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
     showVerName: 'Show version names',
     showVerNameHint: 'Show the version name in each column when reading several versions.',
@@ -549,7 +588,11 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     versionBookNamesHint: 'Use the book names stored in the Bible file when it has them. With several versions, the first one decides.',
     fontColor: 'Text color', // text_pref_fontcolor
     bgColor: 'Background color', // text_pref_bgcolor
-    colorPresets: { light: 'Light', dark: 'Dark', sepia: 'Sepia', green: 'Green' },
+    theme: 'Theme', // text_pref_theme
+    themeCustom: 'Custom', // text_theme_custom
+    themeExtra: 'Also change memo and highlight colors', // text_theme_apply_extra
+    readerThemes: { black: 'Black', darkgray: 'Dark gray', navy: 'Midnight blue', white: 'White', sepia: 'Sepia', lightgray: 'Light gray', green: 'Eye-care green' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: 'Memo color', // text_pref_memocolor
     colorSample: 'In the beginning God created the heaven and the earth.',
     colorReset: 'Default colors',
     groupHighlight: 'Highlight Settings', // text_title_pref_highlight
@@ -773,7 +816,6 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     mlDeletedAll: 'Deleted all my memos!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Delete the memo on ${ref}`,
     mlDeleteConfirm: (ref) => `Delete the memo on ${ref}?`,
-    groupMemo: 'Memos', // pref_group_memo
     memoBooks: 'Memo books', // text_memo_books
     memoBooksHint: 'Add memo books, or change their names, order and how you write in them', // text_memo_books_summary
     memoMarkHidden: 'Pencil mark for hidden memos', // text_pref_memo_mark_hidden
@@ -804,7 +846,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     backupFailed: 'Backup failed!', // text_backup_failed
     backupLast: (when) => `Last backup: ${when}`,
     backupNever: 'You have not made a backup yet.',
-    backupMoveHint: 'You can use the backup file on other devices too. Move the file by email, messenger, cloud drive, or similar, then pick it in the Lifove Bible app on an Android phone or tablet (Settings > Restore Data), or in the web version on another device or browser ([Proceed Restore] below), to keep using your highlights, memos, and more.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
+    backupMoveHint: 'You can use the backup file on other devices too. Move the file by email, messenger, cloud drive, or similar, then pick it in the Lifove Bible app on an Android phone or tablet (Settings > Restore Data), or in the web version on another device or browser (Data Management > Restore Data > [Proceed Restore]), to keep using your highlights, memos, and more.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
     backupNoticeTitle: 'Please read: keeping your records',
     backupNotice1: 'Your highlights, memos, bookmarks, and reading records are stored only in this browser on this device; they are not kept on our server. They can be lost if you clear the browser\'s site data, the device runs low on storage, or you change devices or browsers, and lost records cannot be recovered. Safari on iPhone and iPad may also delete them if the site is not added to the Home Screen and is not opened for more than 7 days.',
     backupNotice2: 'To keep your records safe, please back up regularly and keep the backup files in a safe place such as a computer or a cloud drive. If 7 days pass since your last backup, a reminder appears at the top of the screen.',
@@ -834,8 +876,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     conflictDeleted: '(deleted)', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: 'Memos you did not choose keep this device\'s version for now. You will be asked again at the next sync.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `New memos arrived in other memo books: ${list}. Switch the memo book in My Memo to see them.`, // text_sync_other_books
-    groupSync: 'Sync',
-    groupBibleFiles: 'Bible files',
+    dmDownloadHint: 'Download, update or delete Bibles, commentaries and interlinear data.', // text_pref_data_manage_summary
+    importRowHint: 'Add Bible files you have (.lfa, .bdf) or .lifove files sent from another device, and manage the Bibles you added',
     syncTitle: 'Google Drive sync',
     syncRowOff: 'Off',
     syncRowOn: (email) => `On · ${email}`,
@@ -934,6 +976,13 @@ ${names}`,
     ilCommons: '共通（辞書）', // text_interlinear_commons
     ilSecInterlinear: '原語分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: 'その他(研究用)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: '聖書', // text_dl_tab_bible
+    dlTabCommentary: '注解', // text_dl_tab_commentary
+    dlEmpty: '該当するデータがありません', // text_dl_empty
+    dlSearchHint: '名前やコードで検索', // text_dl_search_hint
+    dlStates: ['すべて', '取得済み', '更新あり', '未取得'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `更新 ${n}件`, // text_dl_updates
+    dlUpdateAll: 'すべて更新', // text_dl_update_all
     ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
     ilInstalled: 'インストール済み', // text_interlinear_installed
     ilDeleteConfirm: (name) => `この端末から「${name}」を削除しますか？`, // text_interlinear_delete_confirm
@@ -984,7 +1033,18 @@ ${names}`,
     barBottom: '書・章バーを下に表示', // text_pref_header_bottom
     viewerSettings: '本文の設定', // text_title_pref_1
     groupScreen: '画面の構成', // pref_group_screen
-    groupColors: '文字と色', // pref_group_text + pref_group_colors
+    settingsMenu: '設定', // menu_settings
+    prefThemeText: 'テーマと文字', // text_title_pref_theme_text
+    prefMemo: 'メモの設定', // text_title_pref_memo
+    prefList: '一覧の管理', // text_title_pref_2
+    groupReading: '既読の記録', // pref_group_reading
+    back: '戻る',
+    prefMenu: 'メニューの設定', // text_title_pref_5
+    menuMain: 'メインメニュー', // text_pref_menu_main
+    menuAlwaysShown: '（常に表示）', // text_menu_always_shown
+    menuReset: '既定に戻す', // text_menu_reset
+    menuMainHint: '☰ メニューに表示する項目を選び、右の ≡ をドラッグして順番を決めます。（常に表示）の項目は隠せません。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
     showVerName: '訳名を表示', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '複数の訳を表示するとき、列ごとに訳名を表示します。',
@@ -992,7 +1052,11 @@ ${names}`,
     versionBookNamesHint: '聖書ファイルに書名が入っていれば、その名前で表示します。複数の訳を表示するときは最初の訳に従います。',
     fontColor: '文字の色', // text_pref_fontcolor
     bgColor: '背景の色', // text_pref_bgcolor
-    colorPresets: { light: '明るい', dark: '暗い', sepia: 'セピア', green: '黄緑' },
+    theme: 'テーマ', // text_pref_theme
+    themeCustom: 'カスタム', // text_theme_custom
+    themeExtra: 'メモと線の色も一緒に変える', // text_theme_apply_extra
+    readerThemes: { black: 'ブラック', darkgray: 'ダークグレー', navy: 'ミッドナイトブルー', white: 'ホワイト', sepia: 'セピア', lightgray: 'ライトグレー', green: '目に優しいグリーン' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: 'メモの色', // text_pref_memocolor
     colorSample: '初めに、神が天と地を創造した。',
     colorReset: '標準の色に戻す',
     groupHighlight: 'マイラインの設定', // text_title_pref_highlight
@@ -1216,7 +1280,6 @@ ${names}`,
     mlDeletedAll: 'メモをすべて削除しました。', // text_deleted_all_my_memo
     mlDelete: (ref) => `${ref}のメモを削除`,
     mlDeleteConfirm: (ref) => `${ref}のメモを削除しますか?`,
-    groupMemo: 'メモ', // pref_group_memo
     memoBooks: 'メモ帳', // text_memo_books
     memoBooksHint: 'メモ帳の追加、名前・順番・入力方法の変更', // text_memo_books_summary
     memoMarkHidden: '隠したメモの鉛筆表示', // text_pref_memo_mark_hidden
@@ -1247,7 +1310,7 @@ ${names}`,
     backupFailed: 'バックアップに失敗しました。', // text_backup_failed
     backupLast: (when) => `最後のバックアップ: ${when}`,
     backupNever: 'まだバックアップしたことがありません。',
-    backupMoveHint: 'バックアップファイルはほかの端末でも使えます。メール、メッセンジャー、クラウドドライブなどでファイルを移し、AndroidスマートフォンやタブレットのLifove Bibleアプリでは[設定] > [データの復元]、ほかの端末やブラウザのウェブ版では下の[復元する]でそのファイルを選ぶと、線やメモなどを引き続き使えます。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
+    backupMoveHint: 'バックアップファイルはほかの端末でも使えます。メール、メッセンジャー、クラウドドライブなどでファイルを移し、AndroidスマートフォンやタブレットのLifove Bibleアプリでは[設定] > [データの復元]、ほかの端末やブラウザのウェブ版では[データ管理] > [データの復元] > [復元する]でそのファイルを選ぶと、線やメモなどを引き続き使えます。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
     // 기록 보관 안내·책임 안내(backupNotice1~3)는 사용자와 정한 문구. 뜻을 바꾸지 않고 정중하게 옮겼다
     backupNoticeTitle: '必ずお読みください: 記録の保管について',
     backupNotice1: '線、メモ、しおり、既読の記録は、この端末のこのブラウザの中にだけ保存され、サーバーには保管されません。ブラウザのサイトデータを消したり、保存容量が足りなくなったり、端末やブラウザを替えたりすると記録が失われることがあり、失われた記録を元に戻す方法はありません。iPhone・iPadのSafariでは、ホーム画面に追加しないまま7日以上開かないと、記録が削除されることもあります。',
@@ -1278,8 +1341,8 @@ ${names}`,
     conflictDeleted: '(削除済み)', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: '選ばなかったメモは、ひとまずこの端末のものをそのまま残しました。次の同期でもう一度確認します。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `他のメモ帳に新しいメモが届きました：${list}。メモの一覧でメモ帳を切り替えてご覧ください。`, // text_sync_other_books
-    groupSync: '同期',
-    groupBibleFiles: '聖書ファイル',
+    dmDownloadHint: '聖書・注解・原語分解データのダウンロード、更新、削除を行います。', // text_pref_data_manage_summary
+    importRowHint: '持っている聖書ファイル(.lfa、.bdf)やほかの端末から送られた .lifove ファイルを追加し、追加した聖書を管理します',
     syncTitle: 'Googleドライブ同期',
     syncRowOff: 'オフ',
     syncRowOn: (email) => `オン · ${email}`,
@@ -1379,6 +1442,13 @@ ${names}`,
     ilCommons: '共通（字典）', // text_interlinear_commons
     ilSecInterlinear: '原文分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: '其他（研究用）', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: '聖經', // text_dl_tab_bible
+    dlTabCommentary: '註釋', // text_dl_tab_commentary
+    dlEmpty: '沒有符合的資料', // text_dl_empty
+    dlSearchHint: '以名稱或代碼搜尋', // text_dl_search_hint
+    dlStates: ['全部', '已下載', '有更新', '未下載'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `${n} 項更新`, // text_dl_updates
+    dlUpdateAll: '全部更新', // text_dl_update_all
     ilGet: (n) => `下載（${n}）`, // text_interlinear_get
     ilInstalled: '已安裝', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要從此裝置刪除「${name}」嗎？`, // text_interlinear_delete_confirm
@@ -1429,7 +1499,18 @@ ${names}`,
     barBottom: '書卷/章列置於下方', // text_pref_header_bottom
     viewerSettings: '閱讀器設定', // text_title_pref_1
     groupScreen: '畫面配置', // pref_group_screen
-    groupColors: '文字與顏色', // pref_group_text + pref_group_colors
+    settingsMenu: '設定', // menu_settings
+    prefThemeText: '主題與文字', // text_title_pref_theme_text
+    prefMemo: '備忘設定', // text_title_pref_memo
+    prefList: '清單管理', // text_title_pref_2
+    groupReading: '閱讀紀錄', // pref_group_reading
+    back: '返回',
+    prefMenu: '選單設定', // text_title_pref_5
+    menuMain: '主選單', // text_pref_menu_main
+    menuAlwaysShown: '（一律顯示）', // text_menu_always_shown
+    menuReset: '還原預設', // text_menu_reset
+    menuMainHint: '選擇 ☰ 選單中要顯示的項目，並拖曳右側的 ≡ 調整順序。標示（一律顯示）的項目無法隱藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
     showVerName: '顯示譯本名稱', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '同時閱讀多個譯本時，在每一欄顯示譯本名稱。',
@@ -1437,7 +1518,11 @@ ${names}`,
     versionBookNamesHint: '聖經檔案內含書卷名時，以該名稱顯示。同時閱讀多個譯本時，以第一個譯本為準。',
     fontColor: '文字顏色', // text_pref_fontcolor
     bgColor: '背景顏色', // text_pref_bgcolor
-    colorPresets: { light: '淺色', dark: '深色', sepia: '復古', green: '淺綠' },
+    theme: '主題', // text_pref_theme
+    themeCustom: '自訂', // text_theme_custom
+    themeExtra: '一併變更備忘與精選的顏色', // text_theme_apply_extra
+    readerThemes: { black: '黑色', darkgray: '深灰色', navy: '午夜藍', white: '白色', sepia: '懷舊米黃', lightgray: '淺灰色', green: '護眼綠' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: '備忘顏色', // text_pref_memocolor
     colorSample: '起初，神創造天地。',
     colorReset: '恢復預設顏色',
     groupHighlight: '精選設定', // text_title_pref_highlight
@@ -1661,7 +1746,6 @@ ${names}`,
     mlDeletedAll: '已刪除所有我的備忘！', // text_deleted_all_my_memo
     mlDelete: (ref) => `刪除 ${ref} 的備忘`,
     mlDeleteConfirm: (ref) => `要刪除 ${ref} 的備忘嗎？`,
-    groupMemo: '備忘', // pref_group_memo
     memoBooks: '備忘冊', // text_memo_books
     memoBooksHint: '新增備忘冊，或變更名稱、順序與輸入方式', // text_memo_books_summary
     memoMarkHidden: '隱藏備忘時顯示鉛筆', // text_pref_memo_mark_hidden
@@ -1692,7 +1776,7 @@ ${names}`,
     backupFailed: '備份失敗！', // text_backup_failed
     backupLast: (when) => `上次備份：${when}`,
     backupNever: '尚未備份過。',
-    backupMoveHint: '備份檔也可以在其他裝置上使用。透過電子郵件、通訊軟體、雲端硬碟等方式移動檔案後，在 Android 手機或平板的 Lifove Bible App 中到「設定 > 恢復資料」，或在其他裝置或瀏覽器的網頁版中按下方的「進行恢復」，選擇該檔案，即可繼續使用精選、備忘等紀錄。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
+    backupMoveHint: '備份檔也可以在其他裝置上使用。透過電子郵件、通訊軟體、雲端硬碟等方式移動檔案後，在 Android 手機或平板的 Lifove Bible App 中到「設定 > 恢復資料」，或在其他裝置或瀏覽器的網頁版中到「資料管理 > 恢復資料」按「進行恢復」，選擇該檔案，即可繼續使用精選、備忘等紀錄。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
     // 기록 보관 안내·책임 안내(backupNotice1~3)는 사용자와 정한 문구. 뜻을 바꾸지 않고 정중하게 옮겼다
     backupNoticeTitle: '請務必閱讀：紀錄保存須知',
     backupNotice1: '精選、備忘、書籤和閱讀紀錄只儲存在這部裝置的這個瀏覽器中，不會另外保存在伺服器上。若清除瀏覽器的網站資料、儲存空間不足，或更換裝置或瀏覽器，紀錄可能會遺失，而遺失的紀錄無法復原。iPhone、iPad 的 Safari 若未加入主畫面，且超過 7 天沒有開啟，也可能會刪除紀錄。',
@@ -1723,8 +1807,8 @@ ${names}`,
     conflictDeleted: '（已刪除）', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: '未選擇的備忘暫時保留這個裝置的內容，下次同步時會再詢問。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `其他備忘冊有新的備忘：${list}。請在備忘列表中切換備忘冊查看。`, // text_sync_other_books
-    groupSync: '同步',
-    groupBibleFiles: '聖經檔案',
+    dmDownloadHint: '下載、更新或刪除聖經、註釋與原文分解資料。', // text_pref_data_manage_summary
+    importRowHint: '加入您擁有的聖經檔案（.lfa、.bdf）或其他裝置傳來的 .lifove 檔案，並管理已加入的聖經',
     syncTitle: 'Google 雲端硬碟同步',
     syncRowOff: '關閉',
     syncRowOn: (email) => `開啟 · ${email}`,
@@ -1824,6 +1908,13 @@ ${names}`,
     ilCommons: '共通（字典）', // text_interlinear_commons
     ilSecInterlinear: '原文分解', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: '其他（研究用）', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: '圣经', // text_dl_tab_bible
+    dlTabCommentary: '注释', // text_dl_tab_commentary
+    dlEmpty: '没有符合的资料', // text_dl_empty
+    dlSearchHint: '以名称或代码搜索', // text_dl_search_hint
+    dlStates: ['全部', '已下载', '有更新', '未下载'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `${n} 项更新`, // text_dl_updates
+    dlUpdateAll: '全部更新', // text_dl_update_all
     ilGet: (n) => `下载（${n}）`, // text_interlinear_get
     ilInstalled: '已安装', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要从此设备删除“${name}”吗？`, // text_interlinear_delete_confirm
@@ -1874,7 +1965,18 @@ ${names}`,
     barBottom: '书卷/章列置于下方', // text_pref_header_bottom
     viewerSettings: '阅读器设定', // text_title_pref_1
     groupScreen: '画面配置', // pref_group_screen
-    groupColors: '文字与颜色', // pref_group_text + pref_group_colors
+    settingsMenu: '设定', // menu_settings
+    prefThemeText: '主题与文字', // text_title_pref_theme_text
+    prefMemo: '备忘设定', // text_title_pref_memo
+    prefList: '清单管理', // text_title_pref_2
+    groupReading: '阅读纪录', // pref_group_reading
+    back: '返回',
+    prefMenu: '选单设定', // text_title_pref_5
+    menuMain: '主选单', // text_pref_menu_main
+    menuAlwaysShown: '（一律显示）', // text_menu_always_shown
+    menuReset: '还原预设', // text_menu_reset
+    menuMainHint: '选择 ☰ 选单中要显示的项目，并拖曳右侧的 ≡ 调整顺序。标示（一律显示）的项目无法隐藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
     showVerName: '显示译本名称', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: '同时阅读多个译本时，在每一栏显示译本名称。',
@@ -1882,7 +1984,11 @@ ${names}`,
     versionBookNamesHint: '圣经档案内含书卷名时，以该名称显示。同时阅读多个译本时，以第一个译本为准。',
     fontColor: '文字颜色', // text_pref_fontcolor
     bgColor: '背景颜色', // text_pref_bgcolor
-    colorPresets: { light: '浅色', dark: '深色', sepia: '复古', green: '浅绿' },
+    theme: '主题', // text_pref_theme
+    themeCustom: '自订', // text_theme_custom
+    themeExtra: '一并变更备忘与精选的颜色', // text_theme_apply_extra
+    readerThemes: { black: '黑色', darkgray: '深灰色', navy: '午夜蓝', white: '白色', sepia: '怀旧米黄', lightgray: '浅灰色', green: '护眼绿' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: '备忘颜色', // text_pref_memocolor
     colorSample: '起初，神创造天地。',
     colorReset: '恢复预设颜色',
     groupHighlight: '精选设定', // text_title_pref_highlight
@@ -2106,7 +2212,6 @@ ${names}`,
     mlDeletedAll: '已删除所有我的备忘！', // text_deleted_all_my_memo
     mlDelete: (ref) => `删除 ${ref} 的备忘`,
     mlDeleteConfirm: (ref) => `要删除 ${ref} 的备忘吗？`,
-    groupMemo: '备忘', // pref_group_memo
     memoBooks: '备忘册', // text_memo_books
     memoBooksHint: '新增备忘册，或变更名称、顺序与输入方式', // text_memo_books_summary
     memoMarkHidden: '隐藏备忘时显示铅笔', // text_pref_memo_mark_hidden
@@ -2137,7 +2242,7 @@ ${names}`,
     backupFailed: '备份失败！', // text_backup_failed
     backupLast: (when) => `上次备份：${when}`,
     backupNever: '尚未备份过。',
-    backupMoveHint: '备份档也可以在其他装置上使用。透过电子邮件、通讯软体、云端硬碟等方式移动档案后，在 Android 手机或平板的 Lifove Bible App 中到「设定 > 恢复资料」，或在其他装置或浏览器的网页版中按下方的「进行恢复」，选择该档案，即可继续使用精选、备忘等纪录。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
+    backupMoveHint: '备份档也可以在其他装置上使用。透过电子邮件、通讯软体、云端硬碟等方式移动档案后，在 Android 手机或平板的 Lifove Bible App 中到「设定 > 恢复资料」，或在其他装置或浏览器的网页版中到「资料管理 > 恢复资料」按「进行恢复」，选择该档案，即可继续使用精选、备忘等纪录。', // 다른 기기의 앱·웹에서 복구해 이어 쓰기(사용자 요청 2026-11-26)
     // 기록 보관 안내·책임 안내(backupNotice1~3)는 사용자와 정한 문구. 뜻을 바꾸지 않고 정중하게 옮겼다
     backupNoticeTitle: '请务必阅读：纪录保存须知',
     backupNotice1: '精选、备忘、书签和阅读纪录只储存在这部装置的这个浏览器中，不会另外保存在伺服器上。若清除浏览器的网站资料、储存空间不足，或更换装置或浏览器，纪录可能会遗失，而遗失的纪录无法复原。iPhone、iPad 的 Safari 若未加入主画面，且超过 7 天没有开启，也可能会删除纪录。',
@@ -2168,8 +2273,8 @@ ${names}`,
     conflictDeleted: '（已删除）', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: '未选择的备忘暂时保留这个装置的内容，下次同步时会再询问。', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `其他备忘册有新的备忘：${list}。请在备忘列表中切换备忘册查看。`, // text_sync_other_books
-    groupSync: '同步',
-    groupBibleFiles: '圣经档案',
+    dmDownloadHint: '下载、更新或删除圣经、注释与原文分解资料。', // text_pref_data_manage_summary
+    importRowHint: '加入您拥有的圣经档案（.lfa、.bdf）或其他装置传来的 .lifove 档案，并管理已加入的圣经',
     syncTitle: 'Google 云端硬碟同步',
     syncRowOff: '关闭',
     syncRowOn: (email) => `开启 · ${email}`,
@@ -2268,6 +2373,13 @@ ${names}`,
     ilCommons: 'Común (diccionarios)', // text_interlinear_commons
     ilSecInterlinear: 'Interlineal', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: 'Otros (investigación)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: 'Biblias', // text_dl_tab_bible
+    dlTabCommentary: 'Comentarios', // text_dl_tab_commentary
+    dlEmpty: 'No hay resultados', // text_dl_empty
+    dlSearchHint: 'Buscar por nombre o código', // text_dl_search_hint
+    dlStates: ['Todos', 'Descargados', 'Actualización disponible', 'No descargados'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `${n} actualizaciones`, // text_dl_updates
+    dlUpdateAll: 'Actualizar todo', // text_dl_update_all
     ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `¿Eliminar “${name}” de este dispositivo?`, // text_interlinear_delete_confirm
@@ -2318,7 +2430,18 @@ ${names}`,
     barBottom: 'Barra de libro/capítulo abajo', // text_pref_header_bottom
     viewerSettings: 'Ajustes del lector', // text_title_pref_1
     groupScreen: 'Diseño de pantalla', // pref_group_screen
-    groupColors: 'Texto y colores', // pref_group_text + pref_group_colors
+    settingsMenu: 'Ajustes', // menu_settings
+    prefThemeText: 'Tema y texto', // text_title_pref_theme_text
+    prefMemo: 'Ajustes de notas', // text_title_pref_memo
+    prefList: 'Gestión de listas', // text_title_pref_2
+    groupReading: 'Registro de lectura', // pref_group_reading
+    back: 'Atrás',
+    prefMenu: 'Ajustes del menú', // text_title_pref_5
+    menuMain: 'Menú principal', // text_pref_menu_main
+    menuAlwaysShown: '(siempre visible)', // text_menu_always_shown
+    menuReset: 'Predeterminado', // text_menu_reset
+    menuMainHint: 'Elige qué elementos aparecen en el menú ☰ y arrastra ≡ a la derecha para ordenarlos. Los elementos (siempre visible) no se pueden ocultar.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
     showVerName: 'Mostrar nombre de la versión', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: 'Muestra el nombre de la versión en cada columna al leer varias versiones.',
@@ -2326,7 +2449,11 @@ ${names}`,
     versionBookNamesHint: 'Usa los nombres de los libros guardados en el archivo de la Biblia, si los tiene. Con varias versiones, manda la primera.',
     fontColor: 'Color del texto', // text_pref_fontcolor
     bgColor: 'Color de fondo', // text_pref_bgcolor
-    colorPresets: { light: 'Claro', dark: 'Oscuro', sepia: 'Sepia', green: 'Verde' },
+    theme: 'Tema', // text_pref_theme
+    themeCustom: 'Personalizado', // text_theme_custom
+    themeExtra: 'Cambiar también los colores de las notas y los resaltados', // text_theme_apply_extra
+    readerThemes: { black: 'Negro', darkgray: 'Gris oscuro', navy: 'Azul medianoche', white: 'Blanco', sepia: 'Sepia', lightgray: 'Gris claro', green: 'Verde para la vista' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: 'Color de las notas', // text_pref_memocolor
     colorSample: 'En el principio creó Dios los cielos y la tierra.',
     colorReset: 'Colores predeterminados',
     groupHighlight: 'Ajustes de resaltados', // text_title_pref_highlight
@@ -2550,7 +2677,6 @@ ${names}`,
     mlDeletedAll: '¡Se eliminaron todas las notas!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Eliminar la nota de ${ref}`,
     mlDeleteConfirm: (ref) => `¿Eliminar la nota de ${ref}?`,
-    groupMemo: 'Notas', // pref_group_memo
     memoBooks: 'Cuadernos de notas', // text_memo_books
     memoBooksHint: 'Añade cuadernos de notas o cambia su nombre, su orden y la forma de escribir', // text_memo_books_summary
     memoMarkHidden: 'Lápiz en las notas ocultas', // text_pref_memo_mark_hidden
@@ -2581,7 +2707,7 @@ ${names}`,
     backupFailed: '¡Error en la copia de seguridad!', // text_backup_failed
     backupLast: (when) => `Última copia: ${when}`,
     backupNever: 'Todavía no has hecho ninguna copia de seguridad.',
-    backupMoveHint: 'También puedes usar el archivo de copia en otros dispositivos. Pásalo por correo, mensajería, una unidad en la nube o similar y elígelo en la aplicación Lifove Bible de un teléfono o tableta Android (Ajustes > Restaurar datos), o en la versión web de otro dispositivo o navegador ([Restaurar] más abajo), para seguir usando tus resaltados, notas y demás.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기
+    backupMoveHint: 'También puedes usar el archivo de copia en otros dispositivos. Pásalo por correo, mensajería, una unidad en la nube o similar y elígelo en la aplicación Lifove Bible de un teléfono o tableta Android (Ajustes > Restaurar datos), o en la versión web de otro dispositivo o navegador (Gestión de datos > Restaurar datos > [Restaurar]), para seguir usando tus resaltados, notas y demás.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기
     // 기록 보관 안내·책임 안내(backupNotice1~3)는 사용자와 정한 문구. 뜻을 바꾸지 않고 정중하게(여기만 usted) 옮겼다
     backupNoticeTitle: 'Lea esto, por favor: cómo conservar sus registros',
     backupNotice1: 'Sus resaltados, notas, marcadores y registros de lectura se guardan solo en este navegador de este dispositivo; no se conservan en nuestro servidor. Pueden perderse si borra los datos del sitio del navegador, si el dispositivo se queda sin espacio o si cambia de dispositivo o de navegador, y los registros perdidos no se pueden recuperar. Safari en iPhone y iPad también puede borrarlos si el sitio no se ha añadido a la pantalla de inicio y no se abre durante más de 7 días.',
@@ -2612,8 +2738,8 @@ ${names}`,
     conflictDeleted: '(eliminada)', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: 'Las notas que no elegiste conservan por ahora la versión de este dispositivo. Se te preguntará de nuevo en la próxima sincronización.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `Llegaron notas nuevas a otros cuadernos de notas: ${list}. Cambia el cuaderno en la lista de notas para verlas.`, // text_sync_other_books
-    groupSync: 'Sincronización',
-    groupBibleFiles: 'Archivos de la Biblia',
+    dmDownloadHint: 'Descargue, actualice o elimine Biblias, comentarios y datos interlineales.', // text_pref_data_manage_summary
+    importRowHint: 'Añade archivos de Biblia que tengas (.lfa, .bdf) o archivos .lifove enviados desde otro dispositivo, y gestiona las Biblias añadidas',
     syncTitle: 'Sincronización con Google Drive',
     syncRowOff: 'Desactivada',
     syncRowOn: (email) => `Activada · ${email}`,
@@ -2712,6 +2838,13 @@ ${names}`,
     ilCommons: 'Comum (dicionários)', // text_interlinear_commons
     ilSecInterlinear: 'Interlinear', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: 'Outros (pesquisa)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: 'Bíblias', // text_dl_tab_bible
+    dlTabCommentary: 'Comentários', // text_dl_tab_commentary
+    dlEmpty: 'Nada encontrado', // text_dl_empty
+    dlSearchHint: 'Buscar por nome ou código', // text_dl_search_hint
+    dlStates: ['Todos', 'Baixados', 'Atualização disponível', 'Não baixados'], // text_dl_state_all·installed·update·new
+    dlUpdates: (n) => `${n} atualizações`, // text_dl_updates
+    dlUpdateAll: 'Atualizar tudo', // text_dl_update_all
     ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Excluir “${name}” deste dispositivo?`, // text_interlinear_delete_confirm
@@ -2762,7 +2895,18 @@ ${names}`,
     barBottom: 'Barra de livro/capítulo embaixo', // text_pref_header_bottom
     viewerSettings: 'Configurações do leitor', // text_title_pref_1
     groupScreen: 'Layout da tela', // pref_group_screen
-    groupColors: 'Texto e cores', // pref_group_text + pref_group_colors
+    settingsMenu: 'Configurações', // menu_settings
+    prefThemeText: 'Tema e texto', // text_title_pref_theme_text
+    prefMemo: 'Configurações de notas', // text_title_pref_memo
+    prefList: 'Gerenciamento de listas', // text_title_pref_2
+    groupReading: 'Registro de leitura', // pref_group_reading
+    back: 'Voltar',
+    prefMenu: 'Configurações do menu', // text_title_pref_5
+    menuMain: 'Menu principal', // text_pref_menu_main
+    menuAlwaysShown: '(sempre visível)', // text_menu_always_shown
+    menuReset: 'Padrão', // text_menu_reset
+    menuMainHint: 'Escolha quais itens aparecem no menu ☰ e arraste ≡ à direita para definir a ordem. Os itens (sempre visível) não podem ser ocultados.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
     showVerName: 'Mostrar nome da tradução', // 앱은 반대 뜻의 text_pref_nomargin_preferences
     showVerNameHint: 'Mostra o nome da tradução em cada coluna ao ler várias traduções.',
@@ -2770,7 +2914,11 @@ ${names}`,
     versionBookNamesHint: 'Usa os nomes dos livros gravados no arquivo da Bíblia, quando houver. Com várias traduções, vale a primeira.',
     fontColor: 'Cor do texto', // text_pref_fontcolor
     bgColor: 'Cor de fundo', // text_pref_bgcolor
-    colorPresets: { light: 'Claro', dark: 'Escuro', sepia: 'Sépia', green: 'Verde' },
+    theme: 'Tema', // text_pref_theme
+    themeCustom: 'Personalizado', // text_theme_custom
+    themeExtra: 'Mudar também as cores das notas e dos destaques', // text_theme_apply_extra
+    readerThemes: { black: 'Preto', darkgray: 'Cinza escuro', navy: 'Azul-meia-noite', white: 'Branco', sepia: 'Sépia', lightgray: 'Cinza claro', green: 'Verde para os olhos' }, // text_theme_<key>(앱 ReaderTheme)
+    memoColor: 'Cor das notas', // text_pref_memocolor
     colorSample: 'No princípio criou Deus os céus e a terra.',
     colorReset: 'Cores padrão',
     groupHighlight: 'Configurações de destaques', // text_title_pref_highlight
@@ -2994,7 +3142,6 @@ ${names}`,
     mlDeletedAll: 'Todas as notas foram excluídas!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Excluir a nota de ${ref}`,
     mlDeleteConfirm: (ref) => `Excluir a nota de ${ref}?`,
-    groupMemo: 'Notas', // pref_group_memo
     memoBooks: 'Cadernos de notas', // text_memo_books
     memoBooksHint: 'Adicione cadernos de notas ou mude o nome, a ordem e o modo de escrever', // text_memo_books_summary
     memoMarkHidden: 'Lápis nas notas ocultas', // text_pref_memo_mark_hidden
@@ -3025,7 +3172,7 @@ ${names}`,
     backupFailed: 'Falha no backup!', // text_backup_failed
     backupLast: (when) => `Último backup: ${when}`,
     backupNever: 'Você ainda não fez nenhum backup.',
-    backupMoveHint: 'Você também pode usar o arquivo de backup em outros dispositivos. Passe o arquivo por e-mail, mensageiro, armazenamento na nuvem ou algo parecido e escolha-o no aplicativo Lifove Bible de um celular ou tablet Android (Configurações > Restaurar dados) ou na versão web de outro dispositivo ou navegador ([Restaurar] abaixo) para continuar usando seus destaques, notas e mais.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기
+    backupMoveHint: 'Você também pode usar o arquivo de backup em outros dispositivos. Passe o arquivo por e-mail, mensageiro, armazenamento na nuvem ou algo parecido e escolha-o no aplicativo Lifove Bible de um celular ou tablet Android (Configurações > Restaurar dados) ou na versão web de outro dispositivo ou navegador (Gerenciamento de dados > Restaurar dados > [Restaurar]) para continuar usando seus destaques, notas e mais.', // 다른 기기의 앱·웹에서 복구해 이어 쓰기
     // 기록 보관 안내·책임 안내(backupNotice1~3)는 사용자와 정한 문구. 뜻을 바꾸지 않고 정중하게 옮겼다
     backupNoticeTitle: 'Leia, por favor: como guardar seus registros',
     backupNotice1: 'Seus destaques, notas, marcadores e registros de leitura ficam salvos apenas neste navegador, neste dispositivo; eles não são guardados em nosso servidor. Eles podem se perder se você apagar os dados do site no navegador, se o dispositivo ficar sem espaço ou se você trocar de dispositivo ou de navegador, e os registros perdidos não podem ser recuperados. O Safari no iPhone e no iPad também pode apagá-los se o site não tiver sido adicionado à Tela de Início e não for aberto por mais de 7 dias.',
@@ -3056,8 +3203,8 @@ ${names}`,
     conflictDeleted: '(excluída)', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: 'As notas que você não escolheu ficam por enquanto com a versão deste aparelho. Vamos perguntar de novo na próxima sincronização.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `Chegaram notas novas em outros cadernos de notas: ${list}. Troque o caderno na lista de notas para vê-las.`, // text_sync_other_books
-    groupSync: 'Sincronização',
-    groupBibleFiles: 'Arquivos da Bíblia',
+    dmDownloadHint: 'Baixe, atualize ou exclua Bíblias, comentários e dados interlineares.', // text_pref_data_manage_summary
+    importRowHint: 'Adicione arquivos de Bíblia que você tem (.lfa, .bdf) ou arquivos .lifove enviados de outro dispositivo e gerencie as Bíblias adicionadas',
     syncTitle: 'Sincronização com o Google Drive',
     syncRowOff: 'Desativada',
     syncRowOn: (email) => `Ativada · ${email}`,
@@ -3157,6 +3304,13 @@ ${names}`,
     ilCommons: 'Commun (dictionnaires)', // text_interlinear_commons
     ilSecInterlinear: 'Interlinéaire', // text_dl_tab_interlinear(받기 창의 묶음 제목, 앱은 데이터 관리 탭)
     ilSecOther: 'Autres (recherche)', // text_dl_tab_other(외경·번호가 다른 본문 등 연구용 본문)
+    dlTabBible: 'Bibles',
+    dlTabCommentary: 'Commentaires',
+    dlEmpty: 'Aucun résultat',
+    dlSearchHint: 'Rechercher par nom ou code',
+    dlStates: ['Tout', 'Téléchargés', 'Mise à jour disponible', 'Non téléchargés'],
+    dlUpdates: (n) => `${n} mises à jour`,
+    dlUpdateAll: 'Tout mettre à jour',
     ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
     ilInstalled: 'Installé', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Supprimer « ${name} » de cet appareil ?`, // text_interlinear_delete_confirm
@@ -3207,7 +3361,18 @@ ${names}`,
     barBottom: 'Barre livre/chapitre en bas',
     viewerSettings: 'Réglages de lecture',
     groupScreen: "Disposition de l'écran",
-    groupColors: 'Texte et couleurs',
+    settingsMenu: 'Réglages',
+    prefThemeText: 'Thème et texte',
+    prefMemo: 'Réglages des notes',
+    prefList: 'Gestion des listes',
+    groupReading: 'Historique de lecture',
+    back: 'Retour',
+    prefMenu: 'Réglages du menu',
+    menuMain: 'Menu principal',
+    menuAlwaysShown: '(toujours affiché)',
+    menuReset: 'Par défaut',
+    menuMainHint: 'Choisissez les éléments affichés dans le menu ☰ et faites glisser ≡ à droite pour les ordonner. Les éléments (toujours affiché) ne peuvent pas être masqués.',
+    menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
     showVerName: 'Afficher le nom des versions',
     showVerNameHint: 'Afficher le nom de la version dans chaque colonne quand vous lisez plusieurs versions.',
@@ -3215,7 +3380,11 @@ ${names}`,
     versionBookNamesHint: "Utiliser les noms des livres enregistrés dans le fichier de la Bible, s'il en contient. Avec plusieurs versions, la première décide.",
     fontColor: 'Couleur du texte',
     bgColor: 'Couleur du fond',
-    colorPresets: { light: 'Clair', dark: 'Sombre', sepia: 'Sépia', green: 'Vert' },
+    theme: 'Thème',
+    themeCustom: 'Personnalisé',
+    themeExtra: 'Changer aussi les couleurs des notes et du surlignage',
+    readerThemes: { black: 'Noir', darkgray: 'Gris foncé', navy: 'Bleu nuit', white: 'Blanc', sepia: 'Sépia', lightgray: 'Gris clair', green: 'Vert apaisant' },
+    memoColor: 'Couleur des notes',
     colorSample: 'Au commencement, Dieu créa les cieux et la terre.',
     colorReset: 'Couleurs par défaut',
     groupHighlight: 'Réglages du surlignage',
@@ -3439,7 +3608,6 @@ ${names}`,
     mlDeletedAll: 'Toutes vos notes ont été supprimées !',
     mlDelete: (ref) => `Supprimer la note de ${ref}`,
     mlDeleteConfirm: (ref) => `Supprimer la note de ${ref} ?`,
-    groupMemo: 'Notes',
     memoBooks: 'Carnets de notes',
     memoBooksHint: "Ajoutez des carnets, ou changez leur nom, leur ordre et la façon d'y écrire",
     memoMarkHidden: 'Crayon pour les notes masquées', // text_pref_memo_mark_hidden
@@ -3470,7 +3638,7 @@ ${names}`,
     backupFailed: 'Échec de la sauvegarde !',
     backupLast: (when) => `Dernière sauvegarde : ${when}`,
     backupNever: "Vous n'avez encore fait aucune sauvegarde.",
-    backupMoveHint: "Le fichier de sauvegarde s'utilise aussi sur d'autres appareils. Transférez-le par e-mail, messagerie, stockage en ligne ou autre, puis choisissez-le dans l'application Lifove Bible sur un téléphone ou une tablette Android (Réglages > Restaurer les données), ou dans la version web sur un autre appareil ou navigateur ([Lancer la restauration] ci-dessous), pour continuer à utiliser vos surlignages, vos notes et le reste.",
+    backupMoveHint: "Le fichier de sauvegarde s'utilise aussi sur d'autres appareils. Transférez-le par e-mail, messagerie, stockage en ligne ou autre, puis choisissez-le dans l'application Lifove Bible sur un téléphone ou une tablette Android (Réglages > Restaurer les données), ou dans la version web sur un autre appareil ou navigateur (Gestion des données > Restaurer les données > [Lancer la restauration]), pour continuer à utiliser vos surlignages, vos notes et le reste.",
     backupNoticeTitle: 'À lire : conservation de vos données',
     backupNotice1: "Vos surlignages, notes, signets et lectures sont enregistrés uniquement dans ce navigateur, sur cet appareil ; ils ne sont pas conservés sur notre serveur. Ils peuvent être perdus si vous effacez les données du site dans le navigateur, si l'appareil manque d'espace, ou si vous changez d'appareil ou de navigateur, et les données perdues ne peuvent pas être récupérées. Sur iPhone et iPad, Safari peut aussi les supprimer si le site n'est pas ajouté à l'écran d'accueil et n'est pas ouvert pendant plus de 7 jours.",
     backupNotice2: "Pour protéger vos données, veuillez faire des sauvegardes régulièrement et garder les fichiers en lieu sûr, par exemple sur un ordinateur ou un stockage en ligne. Si 7 jours passent depuis votre dernière sauvegarde, un rappel apparaît en haut de l'écran.",
@@ -3500,8 +3668,8 @@ ${names}`,
     conflictDeleted: '(supprimée)', // memo_conflict_deleted(앱 7.7)
     conflictStoppedSync: 'Les notes que vous n\'avez pas choisies gardent pour l\'instant la version de cet appareil. La question vous sera reposée à la prochaine synchronisation.', // memo_conflict_stopped_sync
     syncOtherBooks: (list) => `De nouvelles notes sont arrivées dans d'autres carnets de notes : ${list}. Changez de carnet dans la liste des notes pour les voir.`, // text_sync_other_books
-    groupSync: 'Synchronisation',
-    groupBibleFiles: 'Fichiers de la Bible',
+    dmDownloadHint: 'Téléchargez, mettez à jour ou supprimez des Bibles, des commentaires et des données interlinéaires.',
+    importRowHint: 'Ajoutez vos fichiers de Bible (.lfa, .bdf) ou des fichiers .lifove envoyés depuis un autre appareil, et gérez les Bibles ajoutées',
     syncTitle: 'Synchronisation Google Drive',
     syncRowOff: 'Désactivée',
     syncRowOn: (email) => `Activée · ${email}`,

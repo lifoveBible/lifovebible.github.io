@@ -21,7 +21,7 @@ import {
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
-import { PRESETS, validColor, presetOf } from './viewColors.js';
+import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme } from './viewColors.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
@@ -57,6 +57,9 @@ import { browserModel } from './drive.js';
 import { suggestPosition, suggestTranslations } from './syncMerge.js';
 import { highlightMap, targetsOf, highlightActions, highlightList, highlightsText } from './highlight.js';
 import { bookmarkList } from './bookmark.js';
+import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
+import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
+import { MAIN_KEYS, MAIN_REQUIRED, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
 import {
   SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
@@ -74,6 +77,8 @@ const DATA_ROOT = 'https://lifovebible.github.io/data/';
 const PREFS_KEY = 'lifove.reading';
 // 받은 biblelist.txt 원문. 오프라인일 때 역본 고르기 창에 쓴다(6KB 남짓)
 const LIST_KEY = 'lifove.biblelist';
+// 받은 서버 언어 이름표(sync-format 6f). base.txt(26KB)와 화면 언어 파일 하나. 오프라인이거나 못 받으면 받아 둔 것
+const LANGNAMES_KEY = 'lifove.langnames.';
 // 최근목록(이동 버튼 ↶ ↷). 앱은 history.txt에 둔다. 화면 설정(prefs)과 따로 두어 자주 쓰여도 작게
 const HISTORY_KEY = 'lifove.history';
 // 처음 쓸 때 역본. 앱은 받은 역본 중 첫째를 쓰지만 웹은 받은 것이 없으므로 언어로 정한다
@@ -204,6 +209,9 @@ const il = createInterlinear({
   setSlide: (dir) => { slideDir = dir; },
   afterRender: (slide) => { updateSideNav(); loadMemos(); playSlide(slide); updateVerseBtn(); },
   onOpenDownload: () => markUpdateNewsShown(),
+  openDownloadTab: (tab) => openDownload([], tab), // 원문분해 받기는 받기 창의 원문분해 탭
+  dlFilter: () => ({ query: dlQuery, state: dlStateFilter }), // 받기 창의 찾기·상태 고르기(원문분해 탭도 같이)
+  onDownloadDrawn: () => drawUpdateBar(),
 });
 // ---- 주석 팝업(앱 7.8.5) ----
 // 받아 둔 역본 중 biblename 셋째 줄이 commentary인 것. 팝업은 원문분해 팝업과 같은 자리(#ilDock)
@@ -248,7 +256,7 @@ label($('menuBtn'), S.menu);
 $('menuDownload').textContent = S.download;
 $('menuVersions').textContent = S.pickVersions;
 $('menuOneVersion').textContent = S.pickOneVersion;
-$('menuSettings').textContent = S.viewerSettings;
+$('menuSettings').textContent = S.settingsMenu;
 $('menuSearch').textContent = S.search;
 $('menuHelp').textContent = S.help;
 $('helpTitle').textContent = S.help;
@@ -317,6 +325,7 @@ async function loadVersionList() {
     old = true;
     if (!text && !prefs.versions.length) setStatus(S.listFailed + ': ' + e.message, true);
   }
+  if (!old) loadLangNames(); // 기다리지 않는다(본문 보기를 늦추지 않게). 받으면 열린 받기 창을 다시 그린다
   let list = [];
   try { list = text ? parseBibleList(text) : []; } catch { list = []; }
   listOld = old;
@@ -2549,7 +2558,6 @@ $('mbEditCancel').textContent = S.cancel;
 $('mbEditSave').textContent = S.save;
 $('mbEditDel').textContent = S.del;
 label($mbName, S.memoBookName);
-$('groupMemo').textContent = S.groupMemo;
 $('setMemoBooksLabel').textContent = S.memoBooks;
 $('setMemoBooksHint').textContent = S.memoBooksHint;
 
@@ -2951,6 +2959,18 @@ function applyView() {
   const fg = validColor(prefs.fontColor), bg = validColor(prefs.bgColor);
   if (fg) root.style.setProperty('--page-fg', fg); else root.style.removeProperty('--page-fg');
   if (bg) root.style.setProperty('--page-bg', bg); else root.style.removeProperty('--page-bg');
+  // 바·메뉴·창도 고른 배경의 밝기를 따른다(2026-12-19 JC, 앱 '상태바를 본문 배경색으로'와 비슷하게).
+  // 배경을 고르지 않았으면 기기 모드 그대로. css 맨 위의 :root.ui-dark / .ui-light
+  const ui = uiScheme(prefs.bgColor);
+  root.classList.toggle('ui-dark', ui === 'dark');
+  root.classList.toggle('ui-light', ui === 'light');
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+    const dark = ui ? ui === 'dark' : m.media.includes('dark');
+    m.content = dark ? '#1e1e1e' : '#f6f6f6'; // --bar 색(브라우저 주소창·상태바)
+  }
+  // 메모 글자색(앱 memocolor). 고르지 않았으면 css가 본문 글자색을 흐리게(--page-muted)
+  const mc = validColor(prefs.memoColor);
+  if (mc) root.style.setProperty('--memo-fg', mc); else root.style.removeProperty('--memo-fg');
   // 형광펜 모양·색. 고르지 않은 색은 CSS가 바탕색에 맞춰 섞는다(css "형광펜")
   for (const [cls, on] of styleClasses(prefs.hlStyle)) root.classList.toggle(cls, on);
   const hb = validColor(prefs.hlColor), hf = validColor(prefs.hlTextColor);
@@ -2966,13 +2986,69 @@ applyView();
 // 배경을 고르지 않았으면 테마(밝게/어둡게)를 따르므로, 기기 테마가 바뀔 때도 다시 본다
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colorVerses);
 
-$('settingsTitle').textContent = S.viewerSettings;
 label($('settingsClose'), S.close);
+label($('settingsBack'), S.back);
 $('groupScreen').textContent = S.groupScreen;
-$('groupColors').textContent = S.groupColors;
+$('groupReading').textContent = S.groupReading;
+
+// 설정의 하위 화면. 순서와 이름은 앱 preferences.xml의 PreferenceScreen(본문화면설정, 테마와 글자, 주석·원문분해 팝업,
+// 메모, 형광펜, 음성, 목록 관리, 메뉴). 앱의 데이터 관리 화면은 웹에서는 ☰ 데이터 관리 창이라 여기 두지 않는다
+const SET_PAGES = [
+  ['screen', S.viewerSettings],
+  ['theme', S.prefThemeText],
+  ['popup', S.groupCmt],
+  ['memo', S.prefMemo],
+  ['highlight', S.groupHighlight],
+  ['tts', S.groupTts],
+  ['list', S.prefList],
+  ['menu', S.prefMenu],
+];
+$('setMenu').replaceChildren(...SET_PAGES.map(([page, title]) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'setting nav';
+  b.dataset.page = page;
+  b.textContent = title;
+  b.addEventListener('click', () => showSetPage(page));
+  return b;
+}));
+function setMenuRow(page) {
+  return $('setMenu').querySelector(`[data-page="${page}"]`);
+}
+
+/**
+ * 창 안의 첫 화면(목록)과 하위 화면 바꾸기. 설정 창과 데이터 관리 창이 같이 쓴다(앱 설정 화면처럼).
+ * pages: 하위 화면 요소들(data-page, 첫 화면은 data-page=""), title(page): 머리 줄 제목, row(page): 목록의 그 줄.
+ * ← 단추와 Esc(뒤로 가기)는 하위 화면이면 먼저 목록으로. 돌려주는 show(page)는 ''이면 목록
+ */
+function pagedBox({ box, back, heading, body, pages, title, row, onShow }) {
+  function show(page) {
+    const from = box.dataset.page || '';
+    box.dataset.page = page;
+    for (const el of box.querySelectorAll(pages)) el.hidden = el.dataset.page !== page;
+    heading.textContent = title(page);
+    back.classList.toggle('off', !page); // 숨기지 않고 자리는 남긴다(제목이 가운데에 있게)
+    body.scrollTop = 0;
+    onShow?.(page);
+    // 목록으로 돌아오면 방금 본 줄에 초점(키보드로 다음 화면을 고르기 쉽게)
+    if (!page && from) row(from)?.focus();
+  }
+  back.addEventListener('click', () => show(''));
+  box.addEventListener('cancel', (e) => {
+    if (!box.dataset.page) return;
+    e.preventDefault();
+    show('');
+  });
+  return show;
+}
+const showSetPage = pagedBox({
+  box: $('settingsBox'), back: $('settingsBack'), heading: $('settingsTitle'), body: $('settingsBody'), pages: '.set-page',
+  title: (page) => (page ? SET_PAGES.find(([p]) => p === page)[1] : S.settingsMenu),
+  row: setMenuRow,
+  onShow: (page) => { if (page === 'menu') drawMenuPrefs(); },
+});
 $('setBarBottomLabel').textContent = S.barBottom;
 $('setVerseAfterBookLabel').textContent = S.verseAfterBook;
-$('groupUpdate').textContent = S.newsUpdateTitle;
 $('setUpdateNoticeLabel').textContent = S.updateNotice;
 $('setUpdateNoticeHint').textContent = S.updateNoticeHint;
 $('setVerseAfterBookHint').textContent = S.verseAfterBookHint;
@@ -2988,18 +3064,77 @@ $('fontColorLabel').textContent = S.fontColor;
 $('bgColorLabel').textContent = S.bgColor;
 $('colorSample').textContent = S.colorSample;
 $('colorReset').textContent = S.colorReset;
-$('colorPresets').replaceChildren(...PRESETS.map((p) => {
-  const b = document.createElement('button');
-  b.dataset.key = p.key;
-  b.textContent = S.colorPresets[p.key];
-  b.style.color = p.fg; // 단추 자체가 그 색의 견본
-  b.style.background = p.bg;
-  b.addEventListener('click', () => setColors(p.fg, p.bg));
-  return b;
-}));
+$('themeLabel').textContent = S.theme;
+$('themeExtraLabel').textContent = S.themeExtra;
+$('themeExtra').addEventListener('change', (e) => {
+  prefs.themeExtra = e.target.checked; // 앱 PREF_THEME_EXTRA, 기본 켬. 앱은 테마를 고를 때 저장하지만 웹은 바로
+  savePrefs();
+});
+
+/** 테마 목록(앱 showThemeDialog): 줄마다 그 테마의 배경·글자색으로, 이름 뒤에 메모 색 Aa와 형광펜 견본 Aa. 지금 테마에 ✓ */
+function drawThemes() {
+  const cur = themeOf(prefs.fontColor, prefs.bgColor);
+  const chosen = validColor(prefs.fontColor) || validColor(prefs.bgColor);
+  // 색을 고르지 않았으면(기기 모드) 아무것도 쓰지 않는다: '사용자 지정'은 직접 고른 색일 때만
+  $('themeNow').textContent = cur ? S.readerThemes[cur] : chosen ? S.themeCustom : '';
+  $('themeList').replaceChildren(...READER_THEMES.map((t) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'theme';
+    b.dataset.key = t.key;
+    b.style.background = t.bg;
+    b.style.color = t.fg;
+    b.setAttribute('aria-pressed', String(cur === t.key));
+    const name = document.createElement('span');
+    name.className = 'tname';
+    name.textContent = (cur === t.key ? '✓ ' : '') + S.readerThemes[t.key];
+    const memoAa = document.createElement('span');
+    memoAa.textContent = 'Aa';
+    memoAa.style.color = t.memo;
+    const hlAa = document.createElement('span');
+    hlAa.className = 'thl';
+    hlAa.textContent = 'Aa';
+    hlAa.style.color = t.hlText;
+    hlAa.style.background = t.hlBg;
+    memoAa.setAttribute('aria-hidden', 'true');
+    hlAa.setAttribute('aria-hidden', 'true');
+    b.append(name, memoAa, hlAa);
+    b.addEventListener('click', () => pickTheme(t.key));
+    return b;
+  }));
+}
+
+/** 테마 고르기(앱 applyTheme): 배경·글자색, 함께 바꾸기면 메모·형광펜 색도. 형광펜 모양·읽음 색은 그대로 */
+function pickTheme(key) {
+  Object.assign(prefs, themePrefs(key, prefs.themeExtra !== false));
+  savePrefs();
+  applyView();
+  showColorInputs();
+  $('themeList').querySelector(`[data-key="${key}"]`)?.focus(); // 다시 그려도 고른 줄에 초점
+}
+
+// 메모 색(앱 memocolor, 메모 설정)
+$('memoColorLabel').textContent = S.memoColor;
+$('memoSample').textContent = S.colorSample;
+$('memoColorReset').textContent = S.colorReset;
+/** 고르지 않았으면 지금 보이는 메모 색(본문 글자색을 흐리게 한 색)을 견본에서 읽어 넣는다 */
+function showMemoColorInput() {
+  $('memoColorInput').value = validColor(prefs.memoColor)
+    || cssColorToHex(getComputedStyle($('memoSample')).color) || '#888888';
+}
+$('memoColorInput').addEventListener('input', (e) => {
+  prefs.memoColor = e.target.value;
+  savePrefs();
+  applyView();
+});
+$('memoColorReset').addEventListener('click', () => {
+  delete prefs.memoColor;
+  savePrefs();
+  applyView();
+  showMemoColorInput();
+});
 
 // 형광펜 설정. 앱은 고르지 않은 채 끄려 하면 알림(Toast)이지만 웹 창은 알림을 가리므로 묶음 안에 문구로
-$('groupHighlight').textContent = S.groupHighlight;
 $('hlStyleLabel').textContent = S.hlStyle;
 $('hlStyleHint').textContent = S.hlStyleHint;
 $('hlColorLabel').textContent = S.hlColor;
@@ -3064,7 +3199,6 @@ function openSettings() {
   $('hlNeedOne').hidden = true;
   $('setBarBottom').checked = !prefs.barTop;
   $('setVerseAfterBook').checked = !!prefs.verseAfterBook;
-  $('setUpdateNotice').checked = prefs.updateNotice !== false;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
   $('setBookNames').checked = !!prefs.versionBookNames;
@@ -3083,7 +3217,9 @@ function openSettings() {
   $('setTtsBtn').checked = prefs.ttsButton !== false;
   $('setTtsRead').checked = !!prefs.ttsReadCheck;
   if (synth) $('setTtsVoiceHint').textContent = voiceSummary(ttsLangNow());
+  $('themeExtra').checked = prefs.themeExtra !== false;
   showColorInputs();
+  showSetPage(''); // 열 때마다 첫 화면(목록)부터
   $('settingsBox').showModal();
 }
 
@@ -3093,9 +3229,9 @@ function showColorInputs() {
   const now = (name, saved) => validColor(saved) || toHex(cs.getPropertyValue(name)) || '#000000';
   $('fontColor').value = now('--fg', prefs.fontColor);
   $('bgColor').value = now('--bg', prefs.bgColor);
-  const cur = presetOf(prefs.fontColor, prefs.bgColor);
-  for (const b of $('colorPresets').children) b.classList.toggle('current', b.dataset.key === cur);
+  drawThemes();
   showHighlightInputs(); // 형광펜 기본 색은 배경·글자색에 섞으므로 함께 바뀐다
+  showMemoColorInput(); // 고르지 않은 메모 색은 본문 글자색을 흐리게 한 색이라 함께
 }
 
 /** CSS 변수에 쓴 #fff 같은 값을 #ffffff로 */
@@ -3165,10 +3301,22 @@ $('settingsBox').addEventListener('click', (e) => { if (e.target === $('settings
 // 파일은 앱과 같은 SQLite(DB 12, appBackup.js)라 앱에서 바로 복구할 수 있다. sql.js는 이 창에서만 불러온다
 const $backupBox = $('backupBox'), $backupNote = $('backupNote');
 $('menuBackup').textContent = S.backupMenu;
-$('backupTitle').textContent = S.backupMenu;
 label($('backupClose'), S.close);
+label($('backupBack'), S.back);
 $('backupDone').textContent = S.close;
-$('backupSaveTitle').textContent = S.backupSaveTitle;
+// 첫 화면 줄 이름(앱 데이터 관리 화면의 줄과 같은 차례). 동기화 줄은 syncUi.js가 채운다
+$('dmDownloadLabel').textContent = S.download;
+$('dmDownloadHint').textContent = S.dmDownloadHint;
+$('dmBackupLabel').textContent = S.backupSaveTitle;
+$('dmRestoreLabel').textContent = S.restoreTitle;
+$('dmDownload').addEventListener('click', () => openDownload()); // 받기 창을 이 창 위에(닫으면 여기로)
+const DM_TITLES = { backup: S.backupSaveTitle, restore: S.restoreTitle };
+const showDmPage = pagedBox({
+  box: $backupBox, back: $('backupBack'), heading: $('backupTitle'), body: $('backupBody'), pages: '.dm-page',
+  title: (page) => DM_TITLES[page] || S.backupMenu,
+  row: (page) => $backupBox.querySelector(`.dm-page[data-page=""] [data-page="${page}"]`),
+});
+for (const id of ['dmBackup', 'dmRestore']) $(id).addEventListener('click', (e) => showDmPage(e.currentTarget.dataset.page));
 $('backupSaveHint').textContent = S.backupSaveHint;
 $('backupRun').textContent = S.backupRun;
 $('backupMoveHint').textContent = S.backupMoveHint;
@@ -3203,8 +3351,11 @@ function showBackupLast() {
     : S.backupNever;
 }
 
-function openBackupBox() {
+/** page: 'backup'이면 백업 화면으로 바로(위쪽 알림 바의 [백업]). 없으면 목록부터 */
+function openBackupBox(page = '') {
   backupNote('');
+  showDmPage(page);
+  $('setUpdateNotice').checked = prefs.updateNotice !== false;
   showBackupLast();
   $backupBox.showModal();
   loadSqlJs().catch(() => {}); // 미리 불러 둔다(누를 때 기다리지 않게). 실패는 누를 때 알린다
@@ -3249,8 +3400,8 @@ $('backupRun').addEventListener('click', async () => {
 });
 $('backupClose').addEventListener('click', () => $backupBox.close());
 $('backupDone').addEventListener('click', () => $backupBox.close());
-$('groupBibleFiles').textContent = S.groupBibleFiles;
 $('backupImportLabel').textContent = S.importTitle;
+$('backupImportHint').textContent = S.importRowHint;
 // 동기화 줄처럼 데이터 관리 창 위에 넣기 창을 띄운다(닫으면 데이터 관리로 돌아온다)
 $('backupImportOpen').addEventListener('click', () => openImport());
 $backupBox.addEventListener('click', (e) => { if (e.target === $backupBox) $backupBox.close(); });
@@ -3259,7 +3410,6 @@ $backupBox.addEventListener('click', (e) => { if (e.target === $backupBox) $back
 // 계산은 appBackup.js(openBackup·readBackup·planMerge·planReplace), 쓰기는 한 거래(putUserRows·replaceUserRows)라
 // 중간에 실패하면 지금 데이터는 그대로다
 const $restoreAsk = $('restoreAsk'), $restoreResult = $('restoreResult'), $conflictBox = $('conflictBox');
-$('restoreTitle').textContent = S.restoreTitle;
 $('restoreHint').textContent = S.restoreHint;
 $('restoreRun').textContent = S.restoreRun;
 $('restoreAskTitle').textContent = S.restoreTitle;
@@ -3597,6 +3747,7 @@ $conflictBox.addEventListener('cancel', () => {
 // ---- 메뉴 ----
 // 앱의 옵션 메뉴처럼 오른쪽 위 ☰. 받기·넣기는 여기서만 한다(본문 화면의 역본 고르기는 받은 것만)
 function openMenu() {
+  applyMenuLayout();
   // 메모 보이기/숨기기는 장에 메모가 있을 때만(앱 onPrepareOptionsMenu)
   $('menuMemoToggle').hidden = !memos.size || memoMode; // 메모 모드는 메모를 늘 보이므로 숨기기는 감춘다
   $('menuMemoToggle').textContent = memoShown() ? S.memoHide : S.memoShow;
@@ -3608,7 +3759,138 @@ function openMenu() {
     $('menuIlParallel').hidden = !st.parallel;
   }
   $menu.showModal();
-  $menu.querySelector('button')?.focus();
+  // 첫 항목을 숨겼을 수 있어 보이는 것 중 첫째에(display: none은 offsetParent가 없다)
+  [...$menu.querySelectorAll('button')].find((b) => b.offsetParent)?.focus();
+}
+
+/**
+ * 설정 > 메뉴 설정대로 ☰ 메뉴를 늘어놓는다(앱 MenuPrefs.apply). 키가 있는 항목만 차례대로 끝에 다시 붙이므로
+ * 원문분해 모드 항목(il-only, 키 없음)은 맨 위 그대로. 숨김은 클래스로: hidden 속성은 화면 조건(메모 보이기 등)이 쓴다
+ */
+function applyMenuLayout() {
+  const { order, hidden } = menuLayout(prefs);
+  const btns = new Map([...$menu.querySelectorAll('button[data-key]')].map((b) => [b.dataset.key, b]));
+  for (const k of order) {
+    const b = btns.get(k);
+    if (!b) continue;
+    $menu.append(b);
+    b.classList.toggle('user-off', hidden.has(k));
+  }
+}
+
+// 설정 > 메뉴 설정 > 메인 메뉴의 이름. 메모 보이기·메모 모드는 바뀌는 이름이라 앱처럼 켜는 쪽 이름으로
+const MENU_LABELS = {
+  bookmark_add: S.addBookmark, copy_chapter: S.copyChapter, send_chapter: S.sendChapter,
+  report_verse_error: S.reportVerseError, search: S.search, sel_one_ver: S.pickOneVersion, sel_ver: S.pickVersions,
+  interlinear: S.ilMenu, bookmark: S.bookmarks, underline_list: S.myHighlights, memo_list: S.myMemos,
+  memo_show: S.memoShow, memo_mode: S.memoModeOn, read_check: S.readStats, download: S.download,
+  data_manage: S.backupMenu, settings: S.settingsMenu, help: S.help,
+};
+$('groupMenuMain').textContent = S.menuMain;
+$('menuPrefsHint').textContent = S.menuMainHint;
+$('menuPrefsReset').textContent = S.menuReset;
+$('menuPrefsReset').addEventListener('click', () => {
+  saveMenuLayout(prefs, MAIN_KEYS.slice(), new Set());
+  savePrefs();
+  drawMenuPrefs();
+});
+
+/** 메뉴 설정 목록: 체크(보일지) + 손잡이 ≡(차례, 앱 LayerOrderList처럼 끌어서). 앱처럼 숨길 수 없는 항목은 흐린 체크와
+ *  '(항상 보임)'. 바꾸면 바로 저장. focusKey: 옮긴 뒤 다시 그려도 그 항목의 손잡이에 초점이 남게 */
+function drawMenuPrefs(focusKey) {
+  const { order, hidden } = menuLayout(prefs);
+  const save = (o, h) => {
+    saveMenuLayout(prefs, o, h);
+    savePrefs();
+  };
+  $('menuPrefsList').replaceChildren(...order.map((k, i) => {
+    const li = document.createElement('li');
+    const row = document.createElement('label');
+    row.className = 'setting';
+    const c = document.createElement('input');
+    c.type = 'checkbox';
+    const locked = MAIN_REQUIRED.has(k);
+    c.checked = locked || !hidden.has(k);
+    c.disabled = locked;
+    c.addEventListener('change', () => {
+      const h = new Set(hidden);
+      if (c.checked) h.delete(k); else h.add(k);
+      save(order, h);
+      drawMenuPrefs();
+    });
+    const t = document.createElement('span');
+    t.textContent = MENU_LABELS[k];
+    if (locked) {
+      const sm = document.createElement('small');
+      sm.textContent = S.menuAlwaysShown;
+      t.append(sm);
+    }
+    row.append(c, t);
+    const grip = document.createElement('button');
+    grip.type = 'button';
+    grip.className = 'grip';
+    grip.textContent = '≡';
+    label(grip, S.menuDragItem(MENU_LABELS[k]));
+    // 끌기는 손잡이에서만(touch-action: none): 줄의 다른 곳은 목록 스크롤 그대로
+    grip.addEventListener('pointerdown', (e) => dragMenuItem(e, li, hidden));
+    // 키보드: 손잡이에 초점을 두고 ↑ ↓로 한 칸씩
+    grip.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      if (i + dir < 0 || i + dir >= order.length) return;
+      save(moveMenuKey(order, i, dir), hidden);
+      drawMenuPrefs(k);
+    });
+    li.dataset.key = k;
+    li.append(row, grip);
+    return li;
+  }));
+  if (focusKey) $('menuPrefsList').querySelector(`li[data-key="${focusKey}"] .grip`)?.focus();
+}
+
+/**
+ * 손잡이를 끄는 동안 그 줄을 DOM에서 직접 옮긴다(손가락이 이웃 줄의 가운데를 넘으면 자리를 바꿈). 놓으면 저장.
+ * 목록 창 위·아래 끝 가까이에서는 저절로 스크롤한다(18줄이라 폰에서는 한 화면에 다 안 들어간다)
+ */
+function dragMenuItem(e, li, hidden) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const list = $('menuPrefsList'), scroller = $('settingsBody'), grip = e.currentTarget;
+  grip.setPointerCapture(e.pointerId);
+  li.classList.add('dragging');
+  let y = e.clientY;
+  // 끄는 줄(li)은 DOM에서 떼지 않고 이웃 줄을 앞뒤로 옮긴다. li를 옮기면 손잡이가 잠깐 문서에서 빠져
+  // pointer capture가 풀리고, 그 뒤 움직임이 오지 않았다(2026-12-19 위로 끌기가 안 되던 것)
+  const place = () => {
+    let prev = li.previousElementSibling, next = li.nextElementSibling;
+    while (prev && y < mid(prev)) { list.insertBefore(prev, li.nextElementSibling); prev = li.previousElementSibling; }
+    while (next && y > mid(next)) { list.insertBefore(next, li); next = li.nextElementSibling; }
+  };
+  const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  const EDGE = 48;
+  const timer = setInterval(() => {
+    const r = scroller.getBoundingClientRect();
+    const step = y < r.top + EDGE ? -8 : y > r.bottom - EDGE ? 8 : 0;
+    if (!step) return;
+    scroller.scrollTop += step;
+    place();
+  }, 16);
+  const move = (ev) => { y = ev.clientY; place(); };
+  const end = () => {
+    clearInterval(timer);
+    grip.removeEventListener('pointermove', move);
+    grip.removeEventListener('pointerup', end);
+    grip.removeEventListener('pointercancel', end);
+    li.classList.remove('dragging');
+    const order = [...list.children].map((x) => x.dataset.key);
+    saveMenuLayout(prefs, order, hidden);
+    savePrefs();
+    drawMenuPrefs(li.dataset.key);
+  };
+  grip.addEventListener('pointermove', move);
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
 }
 
 /** 메뉴를 닫고 고른 창을 연다 */
@@ -3621,7 +3903,7 @@ function fromMenu(open) {
 
 $('menuBtn').addEventListener('click', openMenu);
 $('menuDownload').addEventListener('click', fromMenu(openDownload));
-$('menuBackup').addEventListener('click', fromMenu(openBackupBox));
+$('menuBackup').addEventListener('click', fromMenu(() => openBackupBox()));
 $('menuSettings').addEventListener('click', fromMenu(openSettings));
 $('menuOneVersion').addEventListener('click', fromMenu(() => openVerPicker('one')));
 $('menuVersions').addEventListener('click', fromMenu(() => openVerPicker('multi')));
@@ -3759,24 +4041,58 @@ async function loadHelp() {
 $('helpClose').addEventListener('click', () => $helpBox.close());
 $helpBox.addEventListener('click', (e) => { if (e.target === $helpBox) $helpBox.close(); });
 
-/** 묶음 제목에 쓸 언어 이름 */
-function langNameOf() {
+// ---- 언어 이름 ----
+/** 받아 둔 이름표 파일 하나. 없으면 null */
+function storedLangNames(file) {
+  try { return file ? localStorage.getItem(LANGNAMES_KEY + file) : null; } catch { return null; }
+}
+let langNames = makeLangNames(storedLangNames('base.txt'), storedLangNames(langNamesFile(lang)));
+
+/** 서버 이름표를 받아 둔다. 하나라도 못 받으면 그 파일은 받아 둔 것(앱 LangNames.fetchOrCache와 같다) */
+async function loadLangNames() {
+  const fetchOne = async (file) => {
+    if (!file) return null;
+    try {
+      const res = await fetch(LANGNAMES_URL + file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      try { localStorage.setItem(LANGNAMES_KEY + file, text); } catch { /* 없어도 된다 */ }
+      return text;
+    } catch {
+      return storedLangNames(file);
+    }
+  };
+  const [base, ui] = await Promise.all([fetchOne('base.txt'), fetchOne(langNamesFile(lang))]);
+  langNames = makeLangNames(base, ui);
+  if ($dlBox.open && !dlRun && !isLlaTab(dlTab)) drawDownload();
+}
+
+/** 브라우저가 아는 언어 이름. 모르면 null(Intl.DisplayNames는 모르는 코드를 그대로 돌려준다) */
+function systemLangNameOf() {
   const names = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames([lang], { type: 'language' }) : null;
   return (code) => {
-    try { return names?.of(code) || code; } catch { return code || '?'; }
+    try { const n = names?.of(code); return n && n.toLowerCase() !== code.toLowerCase() ? n : null; } catch { return null; }
   };
+}
+
+/** 언어 이름: 서버 이름표(화면 언어 → 영어) → 브라우저 이름 → 코드 */
+function langNameOf() {
+  const sys = systemLangNameOf();
+  return (code) => (code ? tableLangName(langNames, code, sys) : '?');
 }
 
 /** 언어별로 묶은 목록(h3 + ul). 직접 넣은 역본 묶음(언어 '')은 맨 앞 */
 function groupedList(list, rowOf) {
-  const langName = langNameOf();
+  const sys = systemLangNameOf();
+  const langName = (code) => langLabel(langNames, code, sys); // 현지 이름이 다르면 함께(스와힐리어 · Kiswahili)
   const groups = groupByLang(list, lang);
   groups.sort((a, b) => (a.lang === '' ? 0 : 1) - (b.lang === '' ? 0 : 1));
   const parts = [];
   for (const g of groups) {
     const h = document.createElement('h3');
     h.textContent = g.lang === '' ? S.localGroup : langName(g.lang);
+    h.dataset.lang = g.lang; // 업데이트 띠의 언어를 누르면 이 묶음으로 굴린다
     const ul = document.createElement('ul');
     ul.className = 'ver-list';
     for (const v of g.items) ul.append(rowOf(v));
@@ -3945,24 +4261,194 @@ let dlRun = null; // 받는 중이면 { codes, done, failed, now: {name, got, to
 let dlResult = ''; // 마지막 받기 결과 문구
 
 /** @param preselect 처음부터 체크해 둘 코드(동기화의 "없는 역본을 받을까요?"에서 예) */
-async function openDownload(preselect = []) {
+// 받기 창의 탭(앱 DataDownload TAB_BIBLE·TAB_COMMENTARY·TAB_INTERLINEAR·TAB_OTHER, 2026-12-19 JC 요청).
+// 성경·주석은 이 파일(.lfa), 원문분해·기타는 interlinear.js(.lla)가 그린다. 판(.dl-pane)이 탭에 따라 바뀐다
+const DL_TABS = [['bible', S.dlTabBible], ['cmt', S.dlTabCommentary], ['il', S.ilSecInterlinear], ['other', S.ilSecOther]];
+const isLlaTab = (tab) => tab === 'il' || tab === 'other';
+let dlTab = 'bible';
+let dlLlaLoaded = false; // 이번에 창을 열고 원문분해 목록을 읽었나(처음 그 탭들을 볼 때 읽는다)
+$('dlTabs').replaceChildren(...DL_TABS.map(([tab, text]) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('role', 'tab');
+  b.dataset.tab = tab;
+  b.textContent = text;
+  b.addEventListener('click', () => selectDlTab(tab));
+  return b;
+}));
+$('ilDlCancel').textContent = S.close;
+
+// 찾기 칸·상태 고르기(앱 DataDownload의 찾기와 상태 스피너). 창을 열 때마다 비우고 '전체'로
+let dlQuery = '', dlStateFilter = 'all';
+$('dlSearch').placeholder = S.dlSearchHint;
+$('dlSearch').setAttribute('aria-label', S.dlSearchHint);
+$('dlState').replaceChildren(...DL_STATES.map((v, i) => {
+  const o = document.createElement('option');
+  o.value = v;
+  o.textContent = S.dlStates[i];
+  return o;
+}));
+$('dlSearch').addEventListener('input', () => {
+  dlQuery = normQuery($('dlSearch').value);
+  redrawDlPane();
+});
+$('dlState').addEventListener('change', () => {
+  dlStateFilter = $('dlState').value;
+  redrawDlPane();
+});
+$('dlUpdAll').textContent = S.dlUpdateAll;
+$('dlUpdAll').addEventListener('click', updateAllDownloads);
+
+function resetDlFilter() {
+  dlQuery = '';
+  dlStateFilter = 'all';
+  $('dlSearch').value = '';
+  $('dlState').value = 'all';
+}
+
+/** 지금 탭의 목록을 다시 그린다(찾기·상태가 바뀌었을 때) */
+function redrawDlPane() {
+  if (isLlaTab(dlTab)) il.showDownload(dlTab, false);
+  else drawDownload();
+}
+
+/** 받기 목록의 성경·주석 상태(상태 고르기·업데이트 띠). 직접 넣은 것은 받은 것으로 친다 */
+const lfaState = (v) => (v.local ? 'installed'
+  : cacheOk && isCached(v, cachedSet) ? (isCached(v, outdatedSet) ? 'update' : 'installed') : 'new');
+
+/** 찾기에 쓸 언어 이름들: 서버 이름표(현지·영어·화면 언어)와 브라우저 이름 */
+function dlLangTextOf() {
+  const sys = systemLangNameOf();
+  return (l) => langNames.searchText(l) + '\n' + (sys(l) || '').toLowerCase();
+}
+
+/**
+ * 업데이트 띠(앱 DataDownload updateBar): 모든 탭을 합친 개수, 탭마다 한 줄에 언어별 개수.
+ * 탭·언어를 누르면 그 탭을 '업데이트 있음'으로 거른다. 받는 중에는 숨긴다(앱과 같다)
+ */
+function drawUpdateBar() {
+  const ups = versionList.filter((v) => !v.local && lfaState(v) === 'update' && serverList.some((x) => x.code === v.code))
+    .map((v) => ({ tab: isCommentaryEntry(v) ? 'cmt' : 'bible', lang: v.lang || '' }));
+  ups.push(...il.downloadUpdates());
+  const nameOf = langNameOf();
+  const sum = updateSummary(ups, lang, nameOf);
+  const bar = $('dlUpdBar');
+  bar.hidden = !sum.total || !!dlRun || il.downloadBusy();
+  if (bar.hidden) return;
+  const link = (text, tab, l) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'linkish';
+    b.textContent = text;
+    b.addEventListener('click', () => showUpdates(tab, l));
+    return b;
+  };
+  const head = document.createElement('strong');
+  head.textContent = S.dlUpdates(sum.total);
+  const lines = [head];
+  const tabName = Object.fromEntries(DL_TABS);
+  for (const t of sum.tabs) {
+    const line = document.createElement('div');
+    line.append(link(tabName[t.tab] + ' ' + t.count, t.tab, ''));
+    if (t.langs.length) {
+      line.append(' (');
+      t.langs.forEach((x, i) => {
+        if (i) line.append(' \u00B7 ');
+        const label = (x.lang ? nameOf(x.lang) : S.localGroup) + ' ' + x.count;
+        line.append(x.lang ? link(label, t.tab, x.lang) : label); // 언어를 모르는 것은 그 묶음으로 굴릴 수 없어 글만
+      });
+      line.append(')');
+    }
+    lines.push(line);
+  }
+  $('dlUpdText').replaceChildren(...lines);
+}
+
+/** 띠의 탭·언어를 눌렀을 때: 그 탭을 '업데이트 있음'으로, 언어를 눌렀으면 그 언어 묶음으로 굴린다 */
+function showUpdates(tab, l) {
+  resetDlFilter();
+  dlStateFilter = 'update';
+  $('dlState').value = 'update';
+  selectDlTab(tab);
+  if (l) $dlList.querySelector(`h3[data-lang="${CSS.escape(l)}"]`)?.scrollIntoView({ block: 'start' });
+}
+
+/** '모두 업데이트': 성경·주석 다음 원문분해. 받는 쪽 탭으로 옮겨 진행이 보이게 한다 */
+async function updateAllDownloads() {
+  if (dlRun || il.downloadBusy()) return;
+  const codes = versionList.filter((v) => !v.local && lfaState(v) === 'update').map((v) => v.code);
+  if (codes.length) {
+    if (isLlaTab(dlTab)) selectDlTab(codes.every((c) => isCommentaryEntry(versionList.find((v) => v.code === c))) ? 'cmt' : 'bible');
+    dlChecked = new Set(codes);
+    await runDownload();
+  }
+  if (il.downloadUpdates().length) {
+    if (!isLlaTab(dlTab)) selectDlTab(il.downloadUpdates().every((u) => u.tab === 'other') ? 'other' : 'il');
+    await il.updateAllDownloads();
+  }
+  drawUpdateBar();
+}
+
+function selectDlTab(tab) {
+  dlTab = tab;
+  for (const b of $('dlTabs').children) {
+    b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    // 프랑스어처럼 탭 이름이 길면 탭 줄이 옆으로 밀리므로, 고른 탭(원문분해 메뉴로 열 때 등)이 보이게 한다
+    if (b.dataset.tab === tab) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  const lla = isLlaTab(tab);
+  for (const el of $dlBox.querySelectorAll('.dl-pane')) el.hidden = (el.dataset.pane === 'lla') !== lla;
+  if (lla) {
+    il.showDownload(tab, !dlLlaLoaded);
+    dlLlaLoaded = true;
+  } else {
+    drawDownload();
+  }
+}
+
+/** 받기 목록의 주석(서버 목록 종류 칸 commentary, 또는 받아 둔 파일이 주석) */
+const isCommentaryEntry = (v) => v.kind === 'commentary' || cmt.isCommentary(v.code);
+
+/**
+ * preselect: 체크해 둘 역본 코드(업데이트 안내). tab: 처음 보일 탭. 없으면 성경, 체크해 둘 것이 모두 주석이면 주석
+ */
+async function openDownload(preselect = [], tab) {
   markUpdateNewsShown(); // 받기 창을 직접 열어도 업데이트 안내를 본 것으로(확인과 안내 사이에 받은 것을 또 안내하지 않게, 앱과 같다)
+  const pre = Array.isArray(preselect) ? preselect : []; // 단추에 바로 걸면 클릭 이벤트가 온다
   if (!dlRun) {
-    dlChecked = new Set(Array.isArray(preselect) ? preselect : []);
+    dlChecked = new Set(pre);
     dlResult = '';
   }
+  dlLlaLoaded = false;
+  resetDlFilter();
+  $('dlUpdBar').hidden = true;
   $dlList.replaceChildren();
   $dlBox.showModal();
+  const first = typeof tab === 'string' ? tab
+    : pre.length && pre.every((c) => isCommentaryEntry(versionList.find((v) => v.code === c) || { code: c })) ? 'cmt' : 'bible';
+  selectDlTab(first);
+  // 업데이트 띠가 원문분해 쪽도 세도록 그 목록도 읽어 둔다(앱도 창을 열 때 모두 읽는다). 기다리지 않는다
+  if (!dlLlaLoaded) {
+    il.showDownload('il', true);
+    dlLlaLoaded = true;
+  }
+  // 원문분해 탭으로 열어도 성경·주석 쪽 준비는 한다(나중에 그 탭을 누르면 바로 맞는 상태로)
   await refreshCached();
   if (holdUntil && !holdLeft() && !dlRun) updateCheck = checkUpdates(); // 쉬던 시간이 지났으면 다시 확인
   await updateCheck; // 처음 한 번은 받아 둔 파일의 MD5를 계산한다(파일마다 수십 ms)
-  drawDownload();
+  if (!isLlaTab(dlTab)) drawDownload();
 }
 
 function drawDownload() {
-  // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에)
-  const server = versionList.filter((v) => !v.local || serverList.some((x) => x.code === v.code));
+  // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에). 탭에 맞는 것(성경 또는 주석)만
+  const langText = dlLangTextOf();
+  const server = versionList.filter((v) => (!v.local || serverList.some((x) => x.code === v.code))
+    && isCommentaryEntry(v) === (dlTab === 'cmt')
+    && matchesState(dlStateFilter, lfaState(v)) && matchesQuery(dlQuery, v, langText));
   $dlList.replaceChildren(...groupedList(server, dlRow));
+  $('dlEmpty').textContent = S.dlEmpty;
+  $('dlEmpty').hidden = server.length > 0;
+  drawUpdateBar();
   const note = [listOld ? S.listOld : '', cacheOk ? '' : S.noCache, holdLeft() ? S.updateHold(holdMinutes(holdLeft())) : '']
     .filter(Boolean).join('\n');
   $('dlNote').textContent = note;
@@ -4727,7 +5213,6 @@ $('setNavUnit').addEventListener('change', (e) => {
   savePrefs();
 });
 // ---- 설정 > 주석·원문분해 설정(앱 7.8.7). 값은 prefs.popup(popupPrefs.js). 바꾸면 열린 팝업에 바로 반영한다(앱 a63add2는 다시 열었다) ----
-$('groupCmt').textContent = S.groupCmt;
 $('popupBgLabel').textContent = S.popupBg;
 $('dictPosLabel').textContent = S.dictPos;
 $('popupHeightLabel').textContent = S.popupHeight;
@@ -4765,7 +5250,6 @@ $('setSwipe').addEventListener('change', (e) => {
 });
 // 음성(TTS) 설정. 앱 audio_button_preference(기본 켬), autoaudioreadcheck_preference(기본 끔).
 // 브라우저에 음성 읽기가 없으면 묶음째 숨긴다
-$('groupTts').textContent = S.groupTts;
 $('setTtsBtnLabel').textContent = S.ttsButton;
 $('setTtsBtnHint').textContent = S.ttsButtonHint;
 $('setTtsReadLabel').textContent = S.ttsReadCheck;
@@ -4776,8 +5260,10 @@ $('setTtsInstallHint').textContent = S.ttsInstallHint;
 $('setTtsVoice').addEventListener('click', () => openVoiceBox());
 $('setTtsInstall').addEventListener('click', () => openHelp('helpVoices'));
 if (!synth) {
-  for (const id of ['groupTts', 'setTtsBtn', 'setTtsRead']) $(id).closest('h3, label').hidden = true;
-  $('setTtsVoice').hidden = $('setTtsInstall').hidden = true;
+  setMenuRow('tts').hidden = true; // 하위 화면째(목록 줄) 숨긴다
+  // 본문화면설정에 있는 음성 버튼 표시·오디오 자동 읽음 체크(읽음 기록 묶음은 이것뿐이라 제목도)
+  for (const id of ['setTtsBtn', 'setTtsRead']) $(id).closest('label').hidden = true;
+  $('groupReading').hidden = true;
 }
 $('setTtsBtn').addEventListener('change', (e) => {
   prefs.ttsButton = e.target.checked;
@@ -4828,7 +5314,6 @@ $('menuIlText').textContent = S.ilText;
 $('menuIlLayers').textContent = S.ilLayers;
 $('menuIlParallel').textContent = S.ilParallel;
 $('menuIlDownload').textContent = S.ilDownload;
-$('ilDlTitle').textContent = S.ilDownload;
 $('ilDlCancel').textContent = S.close;
 $('selIl').textContent = S.ilMenu;
 label($('selIl'), S.ilMenu);
@@ -4837,7 +5322,6 @@ label($('ilDictClose'), S.close);
 label($('ilPopupClose'), S.close);
 $('ilPopupCmt').textContent = S.cmtButton;
 label($('ilPopupCmt'), S.cmtMenu);
-label($('ilDlClose'), S.close);
 
 // ---- 시작 ----
 async function start() {
@@ -4897,7 +5381,7 @@ function hideUpdateBar() {
 
 const sw = registerServiceWorker(() => showUpdateBar('update'));
 $('updateBtn').addEventListener('click', () => {
-  if (updateBarKind === 'backup') openBackupBox();
+  if (updateBarKind === 'backup') openBackupBox('backup');
   else sw.applyUpdate();
 });
 $('updateLater').addEventListener('click', () => {

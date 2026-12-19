@@ -18,6 +18,7 @@ import {
 } from './llaCatalog.js';
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
 import { readChapter } from './chapterLines.js';
+import { matchesState, matchesQuery } from './dlFilter.js';
 import { CHAPTERS } from './books.js';
 import { holdLeftMs, holdMinutes } from './updateNotice.js';
 import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
@@ -1115,7 +1116,8 @@ export function createInterlinear(ctx) {
   }
 
   // ---- 받기 화면 (앱 InterlinearDownload) ----
-  const dl = { all: [], selected: new Set(), busy: false, cancelled: false };
+  // tab: 받기 창의 어느 탭인가('il' 원문분해, 'other' 기타(연구용)). 받기 창은 app.js가 띄운다(성경·주석과 한 창)
+  const dl = { all: [], selected: new Set(), busy: false, cancelled: false, tab: 'il' };
   let listHoldUntil = 0; // 마지막으로 받은 목록 기준, 서버 배포 뒤 업데이트를 쉬는 끝 시각(앱 sListHoldMs, 7.8.9)
   const listHoldLeft = () => Math.max(0, listHoldUntil - Date.now());
   /** 목록 응답의 헤더로 쉬는 시간을 정한다 */
@@ -1139,13 +1141,25 @@ export function createInterlinear(ctx) {
     return parseCatalog(await res.text()).filter((e) => state(e, have) === UPDATE).map((e) => e.id);
   }
 
-  async function openDownload() {
+  /** 원문분해 보기의 받기(메뉴·빈 화면 단추·업데이트 안내): 받기 창을 원문분해 탭으로 연다(app.js openDownload) */
+  function openDownload() {
+    ctx.openDownloadTab('il');
+  }
+
+  /**
+   * 받기 창의 원문분해·기타 탭을 보일 때(app.js가 부른다). fresh면 서버 목록을 새로 읽는다(창을 열고 처음 이 탭들을 볼 때).
+   * 전에는 이 판이 따로 띄우던 창(#ilDl)이었다
+   */
+  async function showDownload(tab, fresh) {
+    dl.tab = tab;
+    if (!fresh) {
+      if (dl.all.length) drawDownload();
+      return;
+    }
     ctx.onOpenDownload?.(); // 받기 창을 직접 열어도 업데이트 안내를 본 것으로(앱과 같다)
-    const box = $('ilDl');
     $('ilDlNote').hidden = true;
     $('ilDlList').replaceChildren();
     $('ilDlStatus').textContent = S.ilLoading;
-    if (!box.open) box.showModal();
     dl.selected = new Set();
     if (!(await canStoreLla())) {
       $('ilDlStatus').textContent = '';
@@ -1162,6 +1176,8 @@ export function createInterlinear(ctx) {
       $('ilDlStatus').textContent = '';
       $('ilDlNote').textContent = S.ilListFailed(e.message);
       $('ilDlNote').hidden = false;
+      dl.all = []; // 지난번 목록의 업데이트를 띠에 세지 않게
+      ctx.onDownloadDrawn?.();
       return;
     }
     await refreshInstalled();
@@ -1186,8 +1202,18 @@ export function createInterlinear(ctx) {
   };
   const size = (bytes) => (bytes < 1024 ? bytes + ' B' : bytes < 1048576 ? Math.round(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB');
 
+  /** 받기 창 상태 고르기에 쓰는 항목 상태 */
+  const stateName = (e, have) => {
+    const st = state(e, have);
+    return st === INSTALLED ? 'installed' : st === UPDATE ? 'update' : 'new';
+  };
+
   function drawDownload() {
     const have = installedMd5();
+    // 받기 창의 찾기·상태 고르기(app.js가 정한다). 원문분해 항목은 언어로 찾지 않는다(앱도 성경·주석 탭만)
+    const f = ctx.dlFilter?.() || { query: '', state: 'all' };
+    const pass = (e) => matchesState(f.state, stateName(e, have));
+    const hit = (e, name) => matchesQuery(f.query, { name, code: e.id });
     const parts = [];
     const header = (text) => el('h3', 'il-dl-head', text);
     const row = (e, name, isLayer) => {
@@ -1216,30 +1242,56 @@ export function createInterlinear(ctx) {
     };
     const group = (g) => {
       const name = g.text ? entryName(g.text, tag) : g.baseId;
-      parts.push(header(name));
-      if (g.text) parts.push(row(g.text, name, false));
-      for (const l of g.layers) parts.push(row(l, entryName(l, tag), true));
+      // 원문 이름이 찾는 글에 맞으면 그 원문에 얹는 층도 모두 보인다(예: 'SBLGNT'로 찾으면 그 뜻·문법 층까지)
+      const groupHit = g.text ? hit(g.text, name) : hit({ id: g.baseId }, name);
+      const rows = [];
+      if (g.text && pass(g.text) && groupHit) rows.push(row(g.text, name, false));
+      for (const l of g.layers) {
+        const ln = entryName(l, tag);
+        if (pass(l) && (groupHit || hit(l, ln))) rows.push(row(l, ln, true));
+      }
+      if (rows.length) parts.push(header(name), ...rows);
     };
-    // 앱 8.0.0 데이터 관리의 탭처럼 원문분해와 기타(연구용)로 묶는다(2026-12-15 JC: 탭 대신 큰 제목 둘, 기타는 맨 아래).
-    // 외경·DRC가 원문 사이에 같은 모양으로 섞여 연구용임이 전해지지 않았다. 기타 본문이 없으면 묶음 제목을 두지 않는다
+    // 앱 8.0.0 데이터 관리의 탭처럼 원문분해와 기타(연구용)를 나눈다. 외경·DRC가 원문 사이에 같은 모양으로 섞여
+    // 연구용임이 전해지지 않았다. 2026-12-15에는 한 창에 큰 제목 둘이었고, 2026-12-19 JC 요청으로 앱처럼 탭(받기 창과 한 창)
     const all = groups(dl.all);
-    const others = all.filter((g) => isOther(g.text));
-    const section = (text) => parts.push(el('h2', 'il-dl-section', text));
-    if (others.length) section(S.ilSecInterlinear);
-    all.filter((g) => !isOther(g.text)).forEach(group);
-    const cs = commons(dl.all);
-    if (cs.length) {
-      parts.push(header(S.ilCommons));
-      for (const d of cs) parts.push(row(d, entryName(d, tag), false));
+    if (dl.tab === 'other') {
+      all.filter((g) => isOther(g.text)).forEach(group);
+    } else {
+      all.filter((g) => !isOther(g.text)).forEach(group);
+      const cs = commons(dl.all).filter((d) => pass(d) && hit(d, entryName(d, tag)));
+      if (cs.length) {
+        parts.push(header(S.ilCommons));
+        for (const d of cs) parts.push(row(d, entryName(d, tag), false));
+      }
     }
-    if (others.length) {
-      section(S.ilSecOther);
-      others.forEach(group);
-    }
+    if (!parts.length) parts.push(el('p', 'empty', S.dlEmpty)); // 앱 text_dl_empty
     $('ilDlList').replaceChildren(...parts);
     const n = toDownload(dl.all, [...dl.selected], have).length;
     $('ilDlGo').textContent = S.ilGet(n);
     $('ilDlGo').disabled = dl.busy || n === 0;
+    ctx.onDownloadDrawn?.(); // 업데이트 띠를 다시 센다
+  }
+
+  /** 받기 창 업데이트 띠에 셀 것: 업데이트가 있는 원문분해 항목의 탭(배포 뒤 쉬는 중이면 없음) */
+  function downloadUpdates() {
+    const have = installedMd5();
+    const out = [];
+    for (const g of groups(dl.all)) {
+      const tab = g.text && isOther(g.text) ? 'other' : 'il';
+      for (const e of [g.text, ...g.layers]) if (e && state(e, have) === UPDATE) out.push({ tab });
+    }
+    for (const d of commons(dl.all)) if (state(d, have) === UPDATE) out.push({ tab: 'il' });
+    return out;
+  }
+
+  /** 업데이트 띠의 '모두 업데이트': 업데이트가 있는 원문분해 항목을 모두 받는다 */
+  async function updateAllDownloads() {
+    if (dl.busy) return;
+    const have = installedMd5();
+    let any = false;
+    for (const e of dl.all) if (state(e, have) === UPDATE) { dl.selected.add(e.id); any = true; }
+    if (any) await startDownload();
   }
 
   function toggle(e, checked) {
@@ -1306,8 +1358,7 @@ export function createInterlinear(ctx) {
   }
 
   $('ilDlGo').addEventListener('click', startDownload);
-  $('ilDlCancel').addEventListener('click', () => $('ilDl').close());
-  $('ilDlClose').addEventListener('click', () => $('ilDl').close());
+  $('ilDlCancel').addEventListener('click', () => $('dlBox').close());
   $('ilBoxCancel').addEventListener('click', () => $('ilBox').close());
   $('ilBoxClose').addEventListener('click', () => $('ilBox').close());
   $('ilDictClose').addEventListener('click', closeDict);
@@ -1320,7 +1371,7 @@ export function createInterlinear(ctx) {
     get on() { return il.on; },
     // refit: 설정 > 주석·원문분해 설정을 바꿨을 때 열린 판(높이·사전 위치)을 다시 정한다
     refit: () => updateDock(false),
-    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, openBox, closeBox: () => $('ilBox').close(), openDownload, pickText, pickLayers, pickParallel,
+    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickText, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,

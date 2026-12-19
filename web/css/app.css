@@ -17,8 +17,10 @@
   /* 절 번호, (없음) 같은 흐린 글자는 고른 글자색을 배경 쪽으로 흐리게 */
   --page-muted: color-mix(in srgb, var(--page-fg) 60%, var(--page-bg));
 }
+/* 어두운 모양: 기기가 어두운 모드일 때, 또는 고른 배경이 어두울 때(.ui-dark, app.js applyView의 uiScheme).
+   밝은 배경을 고르면(.ui-light) 기기가 어두운 모드여도 밝은 모양. 같은 값을 두 곳에 둔다(CSS에 묶음 재사용이 없어서) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.ui-light) {
     --bg: #121212;
     --fg: #e6e6e6;
     --muted: #9a9a9a;
@@ -29,9 +31,21 @@
     --error: #ff6b81;
   }
 }
+:root.ui-dark {
+  --bg: #121212;
+  --fg: #e6e6e6;
+  --muted: #9a9a9a;
+  --line: #333;
+  --bar: #1e1e1e;
+  --accent: #8ab4f8;
+  --accent-bg: #23324a;
+  --error: #ff6b81;
+}
 
 * { box-sizing: border-box; }
 html { color-scheme: light dark; }
+html.ui-dark { color-scheme: dark; } /* 스크롤바·색 고르기·체크 같은 브라우저 부품도 */
+html.ui-light { color-scheme: light; }
 body {
   margin: 0;
   /* 책·장 바를 아래에 둘 때 내용이 짧아도 바가 화면 맨 아래에 붙게 */
@@ -349,6 +363,23 @@ button.link { border: 0; background: none; color: var(--accent); padding: 4px 0;
   background: none; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer;
 }
 .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.dl-pane[hidden] { display: none; } /* 받기 창: 탭에 따라 성경·주석 판과 원문분해 판 중 하나(.picker-foot의 display를 덮는다) */
+#dlEmpty[hidden] { display: none; }
+/* 받기 창 찾기 칸·상태 고르기(앱 DataDownload). 폰 폭에서는 찾기 칸이 넓게, 고르기는 이름 길이만큼 */
+.dl-tools { display: flex; gap: 6px; padding: 8px 12px 0; flex: none; }
+.dl-tools input {
+  flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 4px 8px;
+  font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+}
+.dl-tools select { flex: 0 1 auto; min-width: 0; max-width: 36%; }
+/* 업데이트 띠: 모든 탭을 합친 개수. 탭·언어 이름은 누르는 글(밑줄) */
+.dl-upd { display: flex; align-items: center; gap: 8px; margin: 8px 12px 0; padding: 6px 10px; flex: none;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; line-height: 1.6; }
+.dl-upd[hidden] { display: none; }
+.dl-upd > div { flex: 1 1 auto; min-width: 0; }
+.dl-upd button.linkish { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px; font-size: inherit; }
+.dl-upd > button { flex: none; }
 .help details { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 0 12px; }
 .help details[open] { padding-bottom: 8px; }
 .help summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
@@ -485,6 +516,8 @@ dialog.menu {
 }
 .bar-top dialog.menu { inset: 52px 8px auto auto; }
 dialog.menu::backdrop { background: transparent; }
+/* 설정 > 메뉴 설정에서 숨긴 항목. [hidden](메모가 없을 때 메모 보이기 등)도: 아래 display: block이 덮어 늘 보였다 */
+dialog.menu button:is(.user-off, [hidden]) { display: none; }
 dialog.menu button {
   display: block;
   width: 100%;
@@ -590,7 +623,7 @@ dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--b
    고른 글자색·배경색에 맞추려고 흐린 글자(--page-muted)를 쓴다. 줄바꿈은 쓴 그대로 */
 #verses .memo {
   font-size: 0.8em;
-  color: var(--page-muted);
+  color: var(--memo-fg, var(--page-muted)); /* --memo-fg: 메모 설정 > 메모 색(앱 memocolor), 테마가 바꾸기도 */
   white-space: pre-wrap;
   /* 절 쪽으로 붙인다(앱 7.8.8): 절 마지막 줄 아래 줄 간격(1.7)의 반이 남아 절→메모가 메모→다음 절만큼 벌면
      메모가 다음 절의 메모처럼 보였다. 메모 줄 간격도 조금 줄인다 */
@@ -670,8 +703,22 @@ dialog.ask { width: min(360px, calc(100vw - 32px)); padding: 16px; }
 dialog.ask p { margin: 0 0 14px; }
 .ask-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
-/* ---- 본문화면설정 ---- */
+/* ---- 설정(첫 화면 목록과 하위 화면) ---- */
 .settings { padding-bottom: 16px; }
+/* 첫 화면에서는 ←를 숨기되 자리는 남긴다(✕와 짝이 맞아 제목이 가운데에 있게) */
+:is(#settingsBack, #backupBack).off { visibility: hidden; }
+#setMenu .setting.nav, .dm-page .setting.nav { justify-content: space-between; font-size: 1rem; }
+#setMenu .setting.nav::after, .dm-page .setting.nav::after { content: '›'; color: var(--muted); font-size: 1.3rem; padding: 0 4px; }
+/* 메뉴 설정 > 메인 메뉴: 체크 줄 + 손잡이 ≡(앱처럼 끌어서 차례). 손잡이만 touch-action: none이라 줄의 다른 곳은 스크롤 */
+.menu-prefs { list-style: none; margin: 0 0 12px; padding: 0; }
+.menu-prefs li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.menu-prefs .setting { flex: 1; min-width: 0; border-bottom: 0; }
+.menu-prefs .setting small { display: inline; margin-left: 4px; }
+.menu-prefs .setting:has(input:disabled) { cursor: default; }
+.menu-prefs .grip { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted);
+  font-size: 1.4rem; cursor: grab; touch-action: none; user-select: none; }
+.menu-prefs li.dragging { background: var(--bar); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); position: relative; z-index: 1; }
+.menu-prefs li.dragging .grip { cursor: grabbing; color: var(--accent); }
 .setting {
   display: flex;
   align-items: center;
@@ -696,9 +743,15 @@ dialog.ask p { margin: 0 0 14px; }
   background: var(--bg);
   cursor: pointer;
 }
-.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
-.presets button { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-size: 0.9rem; } /* 폰 폭에서도 넷이 한 줄 */
-.presets button.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 테마 목록(앱 테마 창처럼 줄마다 그 테마 색). 색은 app.js drawThemes가 style로 */
+.theme-now { font-weight: normal; }
+.theme-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
+.theme-list .theme { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 1.05rem; text-align: left; }
+.theme-list .theme .tname { flex: 1; min-width: 0; }
+.theme-list .theme .thl { padding: 0 4px; border-radius: 2px; }
+.theme-list .theme[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 600; }
+.memo-sample { font-size: 0.8em; color: var(--memo-fg, var(--page-muted)); }
 .color-sample {
   margin: 8px 0 12px;
   padding: 10px 12px;
@@ -759,8 +812,9 @@ dialog.ask p { margin: 0 0 14px; }
 #searchResults .sref { color: var(--accent); font-weight: 600; font-size: 0.9em; white-space: nowrap; }
 mark { background: #ffe066; color: #222; border-radius: 2px; }
 @media (prefers-color-scheme: dark) {
-  mark { background: #8a6d00; color: #fff; }
+  :root:not(.ui-light) mark { background: #8a6d00; color: #fff; }
 }
+:root.ui-dark mark { background: #8a6d00; color: #fff; }
 #searchMore { display: block; width: 100%; margin-top: 8px; }
 #searchMore[hidden] { display: none; }
 
@@ -1040,8 +1094,6 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
 .il-sub-note { font-size: 0.78rem; color: var(--muted); }
 .il-dl-head { margin: 0.9em 0 0.2em; font-size: 0.95rem; }
 /* 받기 창의 큰 묶음(원문분해 · 기타(연구용), 앱 8.0.0 데이터 관리 탭 대신). 본문 제목(.il-dl-head)보다 크게, 위에 줄 */
-.il-dl-section { margin: 1.4em 0 0; padding-top: 0.6em; border-top: 1px solid var(--line); font-size: 1.1rem; }
-.il-dl-section:first-child { margin-top: 0.3em; padding-top: 0; border-top: 0; }
 /* 데이터 업데이트 안내 창의 줄(누르면 받기 창). 앱처럼 밑줄 글 + › */
 .news-rows { display: flex; flex-direction: column; padding: 4px 0; }
 .news-row { min-height: 44px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit;

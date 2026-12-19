@@ -150,7 +150,6 @@ export function setupSync($, S, hooks) {
 
   $('syncTitle').textContent = S.syncTitle;
   $('setSyncLabel').textContent = S.syncTitle;
-  $('groupSync').textContent = S.groupSync;
   $('syncAbout').textContent = S.syncAbout;
   $('syncOnLabel').textContent = S.syncOn;
   $('syncOnHint').textContent = S.syncOnHint;
