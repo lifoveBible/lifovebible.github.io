@@ -340,16 +340,20 @@ const QUICK_ICON = {
   all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
 };
 /**
- * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 연다. 띠는 단추 가운데에,
- * 줄(alignRight)은 오른쪽 끝을 단추 오른쪽 끝에 맞춰 왼쪽으로 펴진다(JC: PC에서도 번개 바로 위에 붙게)
+ * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 놓는다. 띠는 단추 가운데에,
+ * 줄(alignRight)은 오른쪽 끝을 바의 오른쪽 끝(☰ 단추 오른쪽)에 맞춰 왼쪽으로 펴진다(JC: 오른쪽 끝까지 붙게).
+ * 줄은 right로 놓아 창 폭이 바뀌어도 바 끝에 붙어 따라가고, 창 크기가 바뀌면 열린 창을 다시 놓는다
  */
-function openAtQuick(pop, alignRight = false) {
+function placeAtQuick(pop, alignRight) {
   const r = $('searchBtn').getBoundingClientRect();
-  pop.showModal();
   const w = pop.offsetWidth;
-  const want = alignRight ? r.right - w : r.left + r.width / 2 - w / 2;
-  pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, want)) + 'px';
-  pop.style.right = 'auto';
+  if (alignRight) {
+    pop.style.right = Math.max(4, innerWidth - $('menuBtn').getBoundingClientRect().right) + 'px';
+    pop.style.left = 'auto';
+  } else {
+    pop.style.left = Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px';
+    pop.style.right = 'auto';
+  }
   if (prefs.barTop) {
     pop.style.top = (r.bottom + 4) + 'px';
     pop.style.bottom = 'auto';
@@ -358,6 +362,14 @@ function openAtQuick(pop, alignRight = false) {
     pop.style.top = 'auto';
   }
 }
+function openAtQuick(pop, alignRight = false) {
+  pop.showModal();
+  placeAtQuick(pop, alignRight);
+}
+addEventListener('resize', () => {
+  if ($('quickPop').open) placeAtQuick($('quickPop'), true);
+  if ($('fontPop').open) placeAtQuick($('fontPop'), false);
+});
 const openFontPop = () => openAtQuick($('fontPop'));
 /** 밝게/어둡게: 지금과 반대쪽의, 마지막에 고른 테마로(viewColors flipThemeKey) */
 function flipTheme() {
