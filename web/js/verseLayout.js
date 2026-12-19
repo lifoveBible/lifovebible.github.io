@@ -1,0 +1,49 @@
+// 절 번호 위치와 절 정렬(설정 > 테마와 글자, 웹에만 있는 설정, 2026-12-19 JC). DOM을 쓰지 않는다.
+// 앱에는 없다. 앱은 원문분해 보기에서만 히브리어 원문을 오른쪽에 붙이고, 일반 본문은 늘 왼쪽이다.
+// 배치는 CSS가 한다: applyView가 뿌리에 num-left/num-right(자동이면 둘 다 없음)와 align-<값>을 붙이고,
+// 오른쪽 읽기 본문의 줄(단일 보기 #verses, 대조 보기 칸)에는 render가 .rtl을 붙인다(isRtlText)
+
+/** 절 번호 위치. 자동: 오른쪽부터 읽는 역본이면 오른쪽, 아니면 왼쪽. 화면에 보이는 순서. 문구는 strings.js numSides[값] */
+export const NUM_SIDES = ['auto', 'left', 'right'];
+/** 절 정렬. 자동은 글이 시작하는 쪽(왼쪽부터 읽는 본문은 왼쪽, 오른쪽부터는 오른쪽. 이 설정 전과 같은 모양).
+ *  양쪽 정렬은 넣었다가 뺐다(2026-12-19 JC): 폰 폭에서 한글(keep-all) 낱말 사이가 크게 벌어진다.
+ *  화면에 보이는 순서. 문구는 strings.js verseAligns[값] */
+export const VERSE_ALIGNS = ['auto', 'left', 'right', 'center'];
+
+/** 저장된 값을 검사한다. 모르는 값이면 자동 */
+export const numSide = (v) => (NUM_SIDES.includes(v) ? v : 'auto');
+export const verseAlign = (v) => (VERSE_ALIGNS.includes(v) ? v : 'auto');
+
+// 오른쪽부터 쓰는 문자. 히브리·아랍(페르시아·우르두·쿠르드 소라니 포함)·시리아·타나(디베히)·응코·사마리아·만다·아들람
+const RTL_CHAR = /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Mandaic}\p{Script=Adlam}]/u;
+const LETTER = /\p{L}/u;
+const SAMPLE = 200; // 글자를 이만큼 세면 그만(한 장 전체를 다 볼 것 없다)
+
+/**
+ * 오른쪽부터 읽는 본문인가: 앞쪽 글자 가운데 오른쪽부터 쓰는 문자가 더 많으면.
+ * 언어 코드로 정하지 않는 까닭: 서버의 우르두어(ur) 역본 중 로마자판(urdgvr)·데바나가리판(urdgvh, urdirv)은
+ * 왼쪽부터 쓰고, 넣은 역본은 언어가 추측이거나 비어 있다
+ * @param {Iterable<string>} texts 앞쪽 몇 절의 본문
+ */
+export function isRtlText(texts) {
+  let rtl = 0, other = 0;
+  for (const t of texts) {
+    for (const ch of t || '') {
+      if (!LETTER.test(ch)) continue;
+      if (RTL_CHAR.test(ch)) rtl++;
+      else other++;
+      if (rtl + other >= SAMPLE) return rtl > other;
+    }
+  }
+  return rtl > other;
+}
+
+// 오른쪽부터 쓰는 언어(BCP 47 앞부분). 원문분해에서 일반 역본을 열 때(interlinear.js openBible) 본문을 읽기 전에 정하는 데만 쓴다.
+// 히브리어(옛 코드 iw, 성경 히브리어 hbo), 아랍어, 페르시아어, 우르두어, 이디시어, 파슈토어, 시리아어, 디베히어, 소라니 쿠르드어
+const RTL_LANGS = new Set(['he', 'iw', 'hbo', 'ar', 'fa', 'ur', 'yi', 'ps', 'syr', 'dv', 'ckb']);
+
+/** 오른쪽부터 읽는 언어인가. 역본 언어(biblelist 4열, 넣은 역본은 추측한 언어) */
+export function isRtlLang(lang) {
+  if (typeof lang !== 'string' || !lang) return false;
+  return RTL_LANGS.has(lang.toLowerCase().split(/[-_]/)[0]);
+}

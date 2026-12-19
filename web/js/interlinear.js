@@ -22,6 +22,7 @@ import { matchesState, matchesQuery } from './dlFilter.js';
 import { CHAPTERS } from './books.js';
 import { holdLeftMs } from './updateNotice.js';
 import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
+import { isRtlLang } from './verseLayout.js';
 
 /** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
 const BIBLE = 'lfa:';
@@ -177,7 +178,7 @@ export function createInterlinear(ctx) {
    */
   function openBible(v) {
     const lang = v.lang || 'und';
-    const rtl = /^(he|ar|fa|ur)/i.test(lang);
+    const rtl = isRtlLang(lang); // 예전 /^(he|ar|fa|ur)/는 'her' 같은 다른 언어 코드도 잡았다
     const meta = parseMeta(JSON.stringify({
       format: 1, id: BIBLE + v.code, type: 'text', name: v.name, lang, dir: rtl ? 'rtl' : 'ltr', rev: 1, scope: 'ALL',
       books: CHAPTERS.map((_, i) => ({ n: i + 1 })),

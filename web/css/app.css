@@ -964,14 +964,38 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar, #searchBtn) { display: none; }
    (dir=rtl은 상속되어 단어 흐름은 그대로). 번호 폭이 절마다 달라도 칸이 알아서 맞는다.
    그리스어 등 왼쪽→오른쪽은 번호가 1열(왼쪽), 히브리어(.il-rtl)는 번호가 2열(오른쪽)이라 칸 순서만 거꾸로다 */
 #verses.il li.il-verse { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7em; }
-#verses.il li.il-rtl { grid-template-columns: minmax(0, 1fr) auto; }
 #verses.il li.il-verse > .il-flow { display: contents; }
 #verses.il li.il-verse .il-num { grid-column: 1; grid-row: 1; }
 #verses.il li.il-verse .il-words { grid-column: 2; grid-row: 1; }
 #verses.il li.il-verse > .il-par { grid-column: 2; grid-row: 2; }
 #verses.il li.il-verse > .memo { grid-column: 2; grid-row: 3; } /* 번역문과 겹치지 않게 그 아래 줄 */
-#verses.il li.il-rtl .il-num { grid-column: 2; }
-#verses.il li.il-rtl .il-words, #verses.il li.il-rtl > .il-par, #verses.il li.il-rtl > .memo { grid-column: 1; }
+/* 번호가 오른쪽인 줄: 절 번호 위치가 자동이면 히브리어(.il-rtl)만, 오른쪽이면 모두(설정 > 테마와 글자) */
+:is(:root:not(.num-left) #verses.il li.il-rtl, .num-right #verses.il li.il-verse) { grid-template-columns: minmax(0, 1fr) auto; }
+:is(:root:not(.num-left) #verses.il li.il-rtl, .num-right #verses.il li.il-verse) .il-num { grid-column: 2; }
+:is(:root:not(.num-left) #verses.il li.il-rtl, .num-right #verses.il li.il-verse) .il-words,
+:is(:root:not(.num-left) #verses.il li.il-rtl, .num-right #verses.il li.il-verse) > :is(.il-par, .memo) { grid-column: 1; }
+
+/* ---- 절 번호 위치·절 정렬(설정 > 테마와 글자, 웹에만. app.js applyView, verseLayout.js) ----
+   번호를 오른쪽에 둘 줄(단일 보기 li, 대조 보기 칸)은 direction: rtl로 격자 칸 차례만 뒤집는다(번호 칸이 오른쪽).
+   안의 글은 ltr로 되돌린다: 그대로 두면 한글·영어 문장 끝의 마침표가 앞으로 간다. 오른쪽 읽기 역본(.rtl)의 본문만 rtl.
+   자동(num-left·num-right 둘 다 없음)이면 오른쪽 읽기 역본 줄만 오른쪽 */
+:is(.num-right #verses:not(.compare, .il) > li, :root:not(.num-left) #verses.rtl:not(.compare, .il) > li,
+    .num-right #verses.compare .cell, :root:not(.num-left) #verses.compare .cell.rtl) { direction: rtl; }
+:is(.num-right #verses:not(.compare, .il) > li, :root:not(.num-left) #verses.rtl:not(.compare, .il) > li,
+    .num-right #verses.compare .cell, :root:not(.num-left) #verses.compare .cell.rtl) > .num { text-align: left; } /* 본문 쪽에 붙게 */
+:is(#verses:not(.compare, .il) > li, #verses.compare .cell) > * { direction: ltr; }
+:is(#verses.rtl:not(.compare, .il) > li > .text, #verses.compare .cell.rtl > .cbody) { direction: rtl; }
+/* 정렬: 본문(단일 보기 .text, 대조 보기 칸의 .cbody), 메모, 원문분해의 번역문.
+   자동(align-auto)은 따로 정하지 않아 글의 시작 쪽(rtl 본문은 오른쪽). 오른쪽 읽기 줄의 한글 메모(ltr)는 오른쪽(.memo-rtl처럼).
+   양쪽 정렬은 넣었다가 뺐다(폰 폭에서 한글 낱말 사이가 크게 벌어져서) */
+.align-auto #verses.rtl:not(.compare, .il) > li > .memo { text-align: right; }
+.align-left :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: left; }
+.align-right :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: right; }
+.align-center :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: center; }
+/* 원문분해의 단어 칸(flex). 히브리어(dir=rtl, 흐름이 거꾸로)면 flex 시작·끝도 거꾸로다 */
+.align-left #verses.il .il-words, .align-right #verses.il .il-flow[dir="rtl"] .il-words { justify-content: flex-start; }
+.align-right #verses.il .il-words, .align-left #verses.il .il-flow[dir="rtl"] .il-words { justify-content: flex-end; }
+.align-center #verses.il .il-words { justify-content: center; }
 /* ---- 원문분해 사전·팝업 판(#ilDock, 앱 InterlinearPopup '아래에 고정') ----
    메모 입력판 바로 위(입력판이 없으면 책·장 바 위)에 붙는다. 본문과 같은 바탕이고 어둡게 하지 않는다.
    높이는 app.js가 재서 --dock-h에 넣고, 동작 바·이동 버튼·알림·본문 아래 여백이 그 위로 간다 */

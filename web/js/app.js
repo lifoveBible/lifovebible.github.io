@@ -27,6 +27,7 @@ import {
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
 } from './navBar.js';
 import { swipeDirection } from './swipe.js';
+import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, isRtlText } from './verseLayout.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
@@ -146,6 +147,7 @@ const prefs = loadPrefs();
 // prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop,
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
+//          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
 //          swipeChapter(옆으로 밀어 장 넘기기. 없으면 켬), memoShown, memoBook(지금 메모책 uid. 없으면 기본),
 //          hlStyle(형광펜 모양 배열, highlightStyle.STYLES), hlColor(형광펜 색), hlTextColor(밑줄·글자 색),
 //          posAt(읽던 장을 옮긴 시각, 동기화 device 파일), syncPosSeen·syncVersSeen·syncFilesSeen(이미 물어본 동기화 제안. syncFilesSeen은 역본 파일의 "코드@넣은 시각") }
@@ -576,14 +578,15 @@ async function render() {
   if (vers.length === 1 && vers[0].lang) $verses.lang = vers[0].lang;
   else $verses.removeAttribute('lang');
   if (vers.length === 1) {
-    $verses.className = '';
+    $verses.className = rtlRows(chapters[0]) ? 'rtl' : ''; // 오른쪽 읽기 본문: 절 번호 '자동'이면 오른쪽, 본문은 rtl(css)
     $verses.replaceChildren(...(chapters[0] || []).map(verseItem));
     shown = { rows: rowsOfSingle(chapters[0] || []), names: [vers[0].name], codes: [vers[0].code] };
   } else {
     $verses.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two');
     const names = vers.map((v) => v.name);
     const rows = alignChapters(chapters, S.missingVerse);
-    $verses.replaceChildren(...rows.map((r) => compareItem(r, names, vers.map((v) => v.lang))));
+    const rtls = chapters.map(rtlRows);
+    $verses.replaceChildren(...rows.map((r) => compareItem(r, names, vers.map((v) => v.lang), rtls)));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
   colorVerses();
@@ -706,11 +709,17 @@ function verseItem(r) {
   return li;
 }
 
+/** 한 역본의 장이 오른쪽부터 읽는 글인가(앞 몇 절의 글자로. verseLayout.isRtlText) */
+function rtlRows(rows) {
+  return isRtlText((rows || []).slice(0, 5).map((r) => r.text || ''));
+}
+
 /**
  * 대조 보기 한 절. 앱처럼 역본마다 이름을 붙인다.
- * 2단이면 역본을 둘씩 나란히(앱의 VerseAdapterTwoParallel), 1단이면 위아래로. 배치는 CSS가 한다
+ * 2단이면 역본을 둘씩 나란히(앱의 VerseAdapterTwoParallel), 1단이면 위아래로. 배치는 CSS가 한다.
+ * rtls[i]: 그 역본이 오른쪽부터 읽는 글인가(칸에 .rtl)
  */
-function compareItem(r, names, langs) {
+function compareItem(r, names, langs, rtls) {
   const li = document.createElement('li');
   li.id = 'v' + r.verse;
   const cells = document.createElement('div');
@@ -721,10 +730,12 @@ function compareItem(r, names, langs) {
     const cell = document.createElement('div');
     cell.className = 'cell';
     if (langs[i]) cell.lang = langs[i];
+    if (rtls[i]) cell.classList.add('rtl'); // 칸마다(히브리어와 한글을 나란히 둘 때 칸마다 다르게)
     const vname = document.createElement('span');
     vname.className = 'vname';
     vname.textContent = names[i];
     const body = document.createElement('span');
+    body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
     body.append(vname, ' ', verseText(c.text, c.missing));
     cell.append(verseNum(r.verse), ' ', body);
     cells.append(cell);
@@ -2971,6 +2982,12 @@ function applyView() {
   if (bg) root.style.setProperty('--page-bg', bg); else root.style.removeProperty('--page-bg');
   // 바·메뉴·창도 고른 배경의 밝기를 따른다(2026-12-19 JC, 앱 '상태바를 본문 배경색으로'와 비슷하게).
   // 배경을 고르지 않았으면 기기 모드 그대로. css 맨 위의 :root.ui-dark / .ui-light
+  // 절 번호 위치(자동이면 클래스 없음: 오른쪽 읽기 줄만 오른쪽)와 절 정렬. 배치는 css "절 번호 위치·절 정렬"
+  const side = numSide(prefs.numSide);
+  root.classList.toggle('num-left', side === 'left');
+  root.classList.toggle('num-right', side === 'right');
+  const align = verseAlign(prefs.verseAlign);
+  for (const a of VERSE_ALIGNS) root.classList.toggle('align-' + a, a === align);
   const ui = uiScheme(prefs.bgColor);
   root.classList.toggle('ui-dark', ui === 'dark');
   root.classList.toggle('ui-light', ui === 'light');
@@ -3227,6 +3244,8 @@ function openSettings() {
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
   $('setNavUnit').value = NAV_UNITS.includes(prefs.navUnit) ? prefs.navUnit : NAV_UNIT_DEFAULT;
   $('setNavPos').value = navPosition(prefs.navPos);
+  $('setNumSide').value = numSide(prefs.numSide);
+  $('setVerseAlign').value = verseAlign(prefs.verseAlign);
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
   $('setDictPos').value = pp.dict;
@@ -5324,6 +5343,21 @@ $('setNavPos').addEventListener('change', (e) => {
   updateSideNav();
 });
 updateSideNav();
+// 설정 > 테마와 글자의 절 번호 위치·절 정렬(웹에만, verseLayout.js). 바꾸면 바로 보인다(css만 바뀐다)
+$('numSideLabel').textContent = S.numSide;
+$('verseAlignLabel').textContent = S.verseAlign;
+$('setNumSide').append(...NUM_SIDES.map((v) => option(v, S.numSides[v])));
+$('setVerseAlign').append(...VERSE_ALIGNS.map((v) => option(v, S.verseAligns[v])));
+$('setNumSide').addEventListener('change', (e) => {
+  prefs.numSide = e.target.value;
+  savePrefs();
+  applyView();
+});
+$('setVerseAlign').addEventListener('change', (e) => {
+  prefs.verseAlign = e.target.value;
+  savePrefs();
+  applyView();
+});
 // 아래쪽 이동 버튼이 책·장 바에 가리지 않게 바 높이를 --bar-h로 알린다(폭에 따라 한 줄/두 줄로 바뀐다)
 new ResizeObserver(([e]) => {
   root.style.setProperty('--bar-h', `${Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight)}px`);
