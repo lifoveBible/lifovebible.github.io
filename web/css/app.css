@@ -164,6 +164,8 @@ main.wide { max-width: calc(var(--nver, 2) * var(--verse-size) * 34 + 80px); }
   .nav-left main.wide { padding-right: 16px; padding-left: 48px; } /* 이동 버튼을 왼쪽에 둘 때 */
 }
 main { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; color: var(--page-fg); }
+/* 폰처럼 좁은 화면은 좌우 여백을 줄여 본문 칸을 넓힌다 */
+@media (max-width: 599px) { main { padding-left: 10px; padding-right: 10px; } }
 /* 아래쪽 동작 바(#selBar)가 마지막 절을 가리지 않게 */
 html:not(.bar-top) main { padding-bottom: calc(24px + var(--sel-h, 0px) + var(--memo-h, 0px) + var(--dock-h, 0px)); }
 .bar-top main { padding-bottom: calc(24px + var(--memo-h, 0px) + var(--dock-h, 0px)); }
@@ -178,12 +180,14 @@ html:not(.bar-top) main { padding-bottom: calc(24px + var(--sel-h, 0px) + var(--
    번호 칸은 세 자리(시 119:176)가 들어가는 고정 폭이라 절마다 본문 시작 위치가 같다 */
 #verses li {
   display: grid;
-  grid-template-columns: 1.6em minmax(0, 1fr); /* minmax: 긴 낱말이 칸을 넓히지 않게 */
+  /* 번호 칸은 이 장의 가장 긴 번호 글자 수(--num-n, app.js fitNumColumn)만큼. 번호 글자가 0.7em이라 한 자에 0.7ch쯤.
+     예전 1.6em 고정은 본문 글자 기준이라 한두 자리 번호면 왼쪽이 20px 넘게 비었다 */
+  grid-template-columns: calc(var(--num-n, 3) * 0.7ch + 0.15em) minmax(0, 1fr); /* minmax: 긴 낱말이 칸을 넓히지 않게 */
   column-gap: 0.4em;
   align-items: baseline;
   padding: 0.25em 0;
 }
-#verses .num { color: var(--page-muted); font-size: 0.7em; text-align: right; }
+#verses .num { color: var(--page-muted); font-size: 0.7em; text-align: right; font-variant-numeric: tabular-nums; } /* 숫자 폭을 같게(번호 칸 폭 계산) */
 /* 절을 누르면 고른다(app.js 절 고르기). manipulation: 두 번 눌러 확대를 꺼서 누를 때 늦지 않게(두 손가락 확대는 된다) */
 #verses li { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #verses { touch-action: manipulation; }
@@ -320,7 +324,7 @@ ul.hl-list { list-style: none; margin: 0; padding: 0 0 8px; word-break: keep-all
 #verses.compare li { display: block; padding: 0.45em 0; border-bottom: 1px solid var(--line); }
 #verses.compare .cell {
   display: grid;
-  grid-template-columns: 1.6em minmax(0, 1fr); /* 단일 보기의 절 줄과 같은 번호 칸 */
+  grid-template-columns: calc(var(--num-n, 3) * 0.7ch + 0.15em) minmax(0, 1fr); /* 단일 보기의 절 줄과 같은 번호 칸 */
   column-gap: 0.4em;
   align-items: baseline;
   min-width: 0;

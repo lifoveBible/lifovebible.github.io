@@ -729,6 +729,7 @@ async function render() {
     $verses.replaceChildren(...rows.map((r) => compareItem(r, names, vers.map((v) => v.lang), rtls)));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
+  fitNumColumn();
   colorVerses();
   loadHighlights();
   loadMemos();
@@ -826,6 +827,17 @@ function colorVerses() {
   for (const li of $verses.children) {
     li.querySelectorAll('.cell').forEach((cell, i) => { cell.style.color = colors[i] || ''; });
   }
+}
+
+/**
+ * 절 번호 칸 폭을 이 장에서 가장 긴 번호의 글자 수(--num-n)에 맞춘다(css #verses li).
+ * 예전에는 세 자리(시 119:176)가 들어가는 1.6em 고정이라 한두 자리 장에서 폰 왼쪽 여백이 너무 넓었다.
+ * 한 장 안에서는 같은 폭이라 절마다 본문 시작 위치는 그대로 같다
+ */
+function fitNumColumn() {
+  let n = 1;
+  for (const el of $verses.querySelectorAll('.num')) n = Math.max(n, el.textContent.length);
+  $verses.style.setProperty('--num-n', n);
 }
 
 function verseNum(verse) {
