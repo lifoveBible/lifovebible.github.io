@@ -57,7 +57,7 @@ import { browserModel } from './drive.js';
 import { suggestPosition, suggestTranslations } from './syncMerge.js';
 import { highlightMap, targetsOf, highlightActions, highlightList, highlightsText } from './highlight.js';
 import { bookmarkList } from './bookmark.js';
-import { notesHtml, welcomeHtml, releaseNoteState } from './releaseNotes.js';
+import { notesHtml, welcomeHtml, noticeTabHtml, isNewUser, releaseNoteState } from './releaseNotes.js';
 import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
@@ -136,9 +136,12 @@ function savePrefs() {
 // 새 판 안내(releaseNotes.js): 이번에 열기 전부터 이 브라우저에서 쓰던 사람인가(처음 온 사람에게는 띄우지 않는다).
 // 설정을 읽어 저장하기 전에 본다
 const RELEASE_SEEN_KEY = 'lifove.releaseSeen';
+const RELEASE_WELCOME_KEY = 'lifove.releaseWelcome'; // 환영 안내를 본 판의 번호(도움말 공지 탭에서 새 사용자를 가린다)
 const hadDataBefore = (() => {
   try { return localStorage.getItem(PREFS_KEY) !== null || localStorage.getItem(LIST_KEY) !== null; } catch { return false; }
 })();
+// 시작할 때 본 공지 번호(도움말 공지 탭이 공지 창보다 먼저 열려도 새 사용자를 가리게)
+const releaseSeenAtStart = (() => { try { return localStorage.getItem(RELEASE_SEEN_KEY); } catch { return null; } })();
 const prefs = loadPrefs();
 // prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop,
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
@@ -3968,7 +3971,9 @@ async function openHelp(section) {
   await loadHelp();
   // 메뉴에서 열면 section 자리에 클릭 이벤트가 온다. 그때 false가 되지 않게 null로
   const target = (typeof section === 'string' && $helpBody.querySelector('#' + section)) || null;
-  showHelpTab(target?.closest('section[data-tab]')?.dataset.tab);
+  // 그냥 열면 지금까지처럼 설치 탭부터(맨 앞의 공지 탭은 공지 창의 '공지 전체 보기'로 연다)
+  showHelpTab(target?.closest('section[data-tab]')?.dataset.tab || 'install');
+  if (target?.id === 'helpNotice') return; // 탭 맨 위부터
   if (target) target.scrollIntoView({ block: 'start' });
 }
 
@@ -4026,6 +4031,23 @@ async function fetchFaq() {
   return null;
 }
 
+/**
+ * 도움말 맨 앞의 공지 탭(앱 도움말의 공지 탭 자리, 2026-12-19 JC): 이번 판 안내 다음에 환영 안내. 이번 판에서 처음 온 사람은
+ * 환영 안내만. 지난 판 글은 쌓지 않으므로 늘 최신 공지 하나
+ */
+function noticeSection() {
+  const sec = document.createElement('section');
+  sec.id = 'helpNotice';
+  sec.dataset.tab = 'notice';
+  sec.dataset.label = S.noticeTitle;
+  sec.className = 'release-notes';
+  let welcomeId = null;
+  try { welcomeId = localStorage.getItem(RELEASE_WELCOME_KEY); } catch { /* 모르면 전부터 쓰던 사람으로 */ }
+  const isNew = isNewUser(welcomeId) || (!hadDataBefore && !releaseSeenAtStart);
+  sec.innerHTML = noticeTabHtml(lang, S, isNew, isStandalone(window)); // 우리가 쓴 고정 글(releaseNotes.js)
+  return sec;
+}
+
 function drawHelpTabs() {
   $helpTabs.replaceChildren(...[...$helpBody.querySelectorAll('section[data-tab]')].map((s) => {
     const b = document.createElement('button');
@@ -4043,6 +4065,7 @@ async function loadHelp() {
     const res = await fetch(`help/${lang}.html`);
     if (!res.ok) throw new Error(res.status);
     $helpBody.innerHTML = await res.text();
+    $helpBody.prepend(noticeSection());
     helpLoaded = true;
     drawHelpTabs();
   } catch {
@@ -5557,6 +5580,9 @@ function showReleaseNotes() {
   try { seen = localStorage.getItem(RELEASE_SEEN_KEY); } catch { return; }
   const { show, save } = releaseNoteState(seen, hadDataBefore);
   if (!show) return;
+  if (show === 'welcome') {
+    try { localStorage.setItem(RELEASE_WELCOME_KEY, save); } catch { /* 없어도 된다(공지 탭에 업데이트 내용도 보일 뿐) */ }
+  }
   if (anyDialogOpen()) {
     document.addEventListener('close', () => setTimeout(showReleaseNotes, 600), { capture: true, once: true });
     return;
@@ -5565,7 +5591,8 @@ function showReleaseNotes() {
   body.className = 'release-notes';
   // 우리가 쓴 고정 글(releaseNotes.js). 설치한 앱으로 열었으면 환영 안내에서 설치 권유를 뺀다
   body.innerHTML = show === 'welcome' ? welcomeHtml(lang, S, isStandalone(window)) : notesHtml(lang, S);
-  il.openBox({ title: S.noticeTitle, body });
+  // 앱처럼 '공지 전체 보기' → 도움말 공지 탭
+  il.openBox({ title: S.noticeTitle, body, okText: S.fullNotice, onOk: () => openHelp('helpNotice') });
   // 창을 어떻게 닫든 본 것으로(창을 띄우기만 하고 닫지 않은 채 떠나면 다음에 다시)
   $('ilBox').addEventListener('close', () => {
     try { localStorage.setItem(RELEASE_SEEN_KEY, save); } catch { /* 없어도 된다 */ }

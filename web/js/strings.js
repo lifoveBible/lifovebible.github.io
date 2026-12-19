@@ -165,6 +165,7 @@ const STRINGS = {
     verseAfterBookHint: '책 버튼으로 책과 장을 고른 뒤 절 선택창도 이어서 엽니다', // text_pref_verse_after_book_summary
     newsUpdateTitle: '데이터 업데이트', // text_news_update_title
     noticeTitle: '공지', // help_notice(새 판 안내 창 제목)
+    fullNotice: '공지 전체 보기', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `성경·주석 업데이트 ${n}개`, // text_news_bible_updates
     newsLayerUpdates: (n) => `원문분해 데이터 업데이트 ${n}개`, // text_news_layer_updates
     updateNotice: '데이터 업데이트 안내', // text_pref_update_notice
@@ -630,6 +631,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     verseAfterBookHint: 'After picking a book and chapter with the book button, also open the verse picker', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Data updates', // text_news_update_title
     noticeTitle: 'Notices', // help_notice(새 판 안내 창 제목)
+    fullNotice: 'All notices', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `Bible and commentary updates: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Interlinear data updates: ${n}`, // text_news_layer_updates
     updateNotice: 'Data update notice', // text_pref_update_notice
@@ -1094,6 +1096,7 @@ ${names}`,
     verseAfterBookHint: '書名ボタンで書と章を選んだあと、節の選択画面も続けて開きます', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'データの更新', // text_news_update_title
     noticeTitle: 'お知らせ', // help_notice(새 판 안내 창 제목)
+    fullNotice: 'お知らせをすべて見る', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `聖書・注解の更新 ${n}件`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解データの更新 ${n}件`, // text_news_layer_updates
     updateNotice: 'データ更新のお知らせ', // text_pref_update_notice
@@ -1560,6 +1563,7 @@ ${names}`,
     verseAfterBookHint: '以書卷按鈕選好書卷與章後，接著開啟節選擇視窗', // text_pref_verse_after_book_summary
     newsUpdateTitle: '資料更新', // text_news_update_title
     noticeTitle: '公告', // help_notice(새 판 안내 창 제목)
+    fullNotice: '查看全部公告', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `聖經與註釋更新 ${n} 項`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解資料更新 ${n} 項`, // text_news_layer_updates
     updateNotice: '資料更新提示', // text_pref_update_notice
@@ -2026,6 +2030,7 @@ ${names}`,
     verseAfterBookHint: '用书卷按钮选好书卷与章后，接着打开节选择窗口', // text_pref_verse_after_book_summary
     newsUpdateTitle: '资料更新', // text_news_update_title
     noticeTitle: '公告', // help_notice(새 판 안내 창 제목)
+    fullNotice: '查看全部公告', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `圣经与注释更新 ${n} 项`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解资料更新 ${n} 项`, // text_news_layer_updates
     updateNotice: '资料更新提示', // text_pref_update_notice
@@ -2491,6 +2496,7 @@ ${names}`,
     verseAfterBookHint: 'Tras elegir libro y capítulo con el botón del libro, abre también el selector de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Actualizaciones de datos', // text_news_update_title
     noticeTitle: 'Avisos', // help_notice(새 판 안내 창 제목)
+    fullNotice: 'Ver todos los avisos', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `Actualizaciones de Biblias y comentarios: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Actualizaciones de datos interlineales: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de actualización de datos', // text_pref_update_notice
@@ -2956,6 +2962,7 @@ ${names}`,
     verseAfterBookHint: 'Depois de escolher livro e capítulo pelo botão do livro, abre também a seleção de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Atualizações de dados', // text_news_update_title
     noticeTitle: 'Avisos', // help_notice(새 판 안내 창 제목)
+    fullNotice: 'Ver todos os avisos', // text_news_full_notice(공지 창 → 도움말 공지 탭)
     newsBibleUpdates: (n) => `Atualizações de Bíblias e comentários: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Atualizações de dados interlineares: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de atualização de dados', // text_pref_update_notice
@@ -3422,6 +3429,7 @@ ${names}`,
     verseAfterBookHint: 'Après avoir choisi un livre et un chapitre avec le bouton du livre, ouvre aussi la sélection du verset', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Mises à jour des données', // text_news_update_title
     noticeTitle: 'Avis',
+    fullNotice: 'Voir tous les avis',
     newsBibleUpdates: (n) => `Mises à jour des Bibles et commentaires : ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Mises à jour des données interlinéaires : ${n}`, // text_news_layer_updates
     updateNotice: 'Avis de mise à jour des données', // text_pref_update_notice
