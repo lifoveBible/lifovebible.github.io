@@ -980,7 +980,13 @@ function updateSelBar() {
   if ($count.scrollWidth > $count.clientWidth) $count.textContent = String(n);
   // 그래도 단추 글이 잘리면 두 줄로 놓는다: 원문분해·주석 단추까지 나오는 폰 폭(360px)에서 단추가 모두 "형…"처럼
   // 한 글자만 남아 알아볼 수 없었다. 높이는 --sel-h로 재므로 본문 여백·이동 버튼이 따라간다
-  const cut = [...$selBar.querySelectorAll('button:not([hidden])')].some((b) => b.scrollWidth > b.clientWidth + 1);
+  // 단추마다 잘렸는지 보던 때(scrollWidth > clientWidth + 1)는 '원문분해'로 줄인 뒤 넘침이 몇 px뿐이라 단추 여럿이
+  // 1px 밑으로 나눠 줄어 못 알아채고 모두 "…"로 보였다(2026-12-19). 단추를 줄이지 않은 채(.measure) 마지막 단추(✕)의
+  // 오른쪽 끝이 바 안쪽을 넘는지 소수점까지 잰다
+  $selBar.classList.add('measure');
+  const inner = $selBar.getBoundingClientRect().right - parseFloat(getComputedStyle($selBar).paddingRight);
+  const cut = $('selClear').getBoundingClientRect().right > inner + 0.01;
+  $selBar.classList.remove('measure');
   $selBar.classList.toggle('wrap', cut);
 }
 
