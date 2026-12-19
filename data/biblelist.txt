@@ -23,8 +23,8 @@ ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定�
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW,,1895551
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN,,1893294
 ckjvsimpgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimpgod.lfa,中文英皇钦定本神版简体,zh-CN,,1898731
-chnncv,https://lifove-dl.lifovebible.workers.dev/data/chnncv.lfa,新译本简体,zh-CN,,2021247
-chnncvtr,https://lifove-dl.lifovebible.workers.dev/data/chnncvtr.lfa,新译本繁體,zh-TW,,2032478
+chnncv,https://lifove-dl.lifovebible.workers.dev/data/chnncv.lfa,新译本简体,zh-CN,,1985884
+chnncvtr,https://lifove-dl.lifovebible.workers.dev/data/chnncvtr.lfa,新译本繁體,zh-TW,,1997177
 chunisimp,https://lifove-dl.lifovebible.workers.dev/data/chunisimp.lfa,和合本简体字版(Chinese Union Simplified),zh-CN,,1883694
 chnunisimpnospace,https://lifove-dl.lifovebible.workers.dev/data/chnunisimpnospace.lfa,和合本简体字版 无空格(Chinese Union Simplified no spaces),zh-CN,,1900018
 chuni,https://lifove-dl.lifovebible.workers.dev/data/chuni.lfa,和合本繁體字版(Chinese Union Traditional),zh-TW,,1880640
