@@ -164,6 +164,7 @@ const STRINGS = {
     verseAfterBook: '책을 고른 뒤 절까지 선택', // text_pref_verse_after_book
     verseAfterBookHint: '책 버튼으로 책과 장을 고른 뒤 절 선택창도 이어서 엽니다', // text_pref_verse_after_book_summary
     newsUpdateTitle: '데이터 업데이트', // text_news_update_title
+    noticeTitle: '공지', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `성경·주석 업데이트 ${n}개`, // text_news_bible_updates
     newsLayerUpdates: (n) => `원문분해 데이터 업데이트 ${n}개`, // text_news_layer_updates
     updateNotice: '데이터 업데이트 안내', // text_pref_update_notice
@@ -385,7 +386,7 @@ const STRINGS = {
     backupNoticeTitle: '꼭 읽어 주세요: 기록 보관 안내',
     backupNotice1: '형광펜, 메모, 책갈피, 읽기 기록은 이 기기의 이 브라우저 안에만 저장되며, 서버에는 따로 보관되지 않습니다. 브라우저의 사이트 데이터를 지우거나, 저장 공간이 부족하거나, 기기나 브라우저를 바꾸면 기록이 사라질 수 있고, 사라진 기록은 되살릴 방법이 없습니다. 아이폰·아이패드의 사파리는 홈 화면에 추가하지 않은 채 7일 넘게 열지 않으면 기록을 지울 수도 있습니다.',
     backupNotice2: '소중한 기록을 잃지 않도록 정기적으로 백업해 주시고, 받은 백업 파일은 PC나 클라우드 드라이브처럼 안전한 곳에 함께 보관해 주세요. 백업한 지 7일이 지나면 화면 위에 알려 드립니다.',
-    backupNoticeSync: '구글 드라이브 동기화(☰ → 데이터 관리 맨 위)를 켜면 기록이 본인의 구글 드라이브에도 저장되어 다른 기기에서도 이어서 쓸 수 있습니다. 동기화를 켜 두고 7일 안에 동기화되었으면 백업 알림은 띄우지 않습니다. 그래도 백업 파일을 함께 보관해 두시면 더 안전합니다.', // 동기화를 켜면(2026-11-28 사용자 승인, 기록 보관 안내에 더함)
+    backupNoticeSync: '구글 드라이브 동기화(설정 → 데이터 관리 맨 위)를 켜면 기록이 본인의 구글 드라이브에도 저장되어 다른 기기에서도 이어서 쓸 수 있습니다. 동기화를 켜 두고 7일 안에 동기화되었으면 백업 알림은 띄우지 않습니다. 그래도 백업 파일을 함께 보관해 두시면 더 안전합니다.', // 동기화를 켜면(2026-11-28 사용자 승인, 기록 보관 안내에 더함)
     backupNotice3: '백업과 백업 파일 보관은 사용자께서 직접 관리해 주셔야 합니다. 백업하지 않아 사라진 기록은 저희가 되돌려 드릴 수 없으며, 그 책임은 사용자께 있다는 점을 너그러이 양해해 주시기 바랍니다.',
     reminderNever: '아직 백업하지 않은 기록이 있습니다. 기록이 사라지지 않도록 백업해 주세요.',
     reminderDays: (n) => `마지막 백업 후 ${n}일이 지났습니다. 기록이 사라지지 않도록 백업해 주세요.`,
@@ -629,6 +630,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     verseAfterBook: 'Choose verse after book', // text_pref_verse_after_book
     verseAfterBookHint: 'After picking a book and chapter with the book button, also open the verse picker', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Data updates', // text_news_update_title
+    noticeTitle: 'Notices', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `Bible and commentary updates: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Interlinear data updates: ${n}`, // text_news_layer_updates
     updateNotice: 'Data update notice', // text_pref_update_notice
@@ -850,7 +852,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     backupNoticeTitle: 'Please read: keeping your records',
     backupNotice1: 'Your highlights, memos, bookmarks, and reading records are stored only in this browser on this device; they are not kept on our server. They can be lost if you clear the browser\'s site data, the device runs low on storage, or you change devices or browsers, and lost records cannot be recovered. Safari on iPhone and iPad may also delete them if the site is not added to the Home Screen and is not opened for more than 7 days.',
     backupNotice2: 'To keep your records safe, please back up regularly and keep the backup files in a safe place such as a computer or a cloud drive. If 7 days pass since your last backup, a reminder appears at the top of the screen.',
-    backupNoticeSync: 'If you turn on Google Drive sync (at the top of ☰ → Data Management), your records are also saved in your own Google Drive and you can continue on your other devices. While sync is on and has run within the last 7 days, the backup reminder does not appear. Keeping backup files as well is still safer.',
+    backupNoticeSync: 'If you turn on Google Drive sync (at the top of Settings → Data Management), your records are also saved in your own Google Drive and you can continue on your other devices. While sync is on and has run within the last 7 days, the backup reminder does not appear. Keeping backup files as well is still safer.',
     backupNotice3: 'Making backups and keeping the files is up to you. We cannot restore records that were lost without a backup, and we kindly ask for your understanding that this responsibility rests with you.',
     reminderNever: 'Some of your records have not been backed up yet. Please back up so they are not lost.',
     reminderDays: (n) => `It has been ${n} days since your last backup. Please back up so your records are not lost.`,
@@ -1093,6 +1095,7 @@ ${names}`,
     verseAfterBook: '書名のあとに節も選ぶ', // text_pref_verse_after_book
     verseAfterBookHint: '書名ボタンで書と章を選んだあと、節の選択画面も続けて開きます', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'データの更新', // text_news_update_title
+    noticeTitle: 'お知らせ', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `聖書・注解の更新 ${n}件`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解データの更新 ${n}件`, // text_news_layer_updates
     updateNotice: 'データ更新のお知らせ', // text_pref_update_notice
@@ -1315,7 +1318,7 @@ ${names}`,
     backupNoticeTitle: '必ずお読みください: 記録の保管について',
     backupNotice1: '線、メモ、しおり、既読の記録は、この端末のこのブラウザの中にだけ保存され、サーバーには保管されません。ブラウザのサイトデータを消したり、保存容量が足りなくなったり、端末やブラウザを替えたりすると記録が失われることがあり、失われた記録を元に戻す方法はありません。iPhone・iPadのSafariでは、ホーム画面に追加しないまま7日以上開かないと、記録が削除されることもあります。',
     backupNotice2: '大切な記録を失わないよう、定期的にバックアップし、バックアップファイルはパソコンやクラウドドライブなど安全な場所にあわせて保管してください。最後のバックアップから7日が過ぎると、画面の上でお知らせします。',
-    backupNoticeSync: 'Googleドライブ同期(☰ → データ管理の一番上)をオンにすると、記録はご自分のGoogleドライブにも保存され、ほかの端末でも続けて使えます。同期をオンにして7日以内に同期されていれば、バックアップのお知らせは表示しません。それでもバックアップファイルも一緒に保管しておくと、より安全です。',
+    backupNoticeSync: 'Googleドライブ同期(設定 → データ管理の一番上)をオンにすると、記録はご自分のGoogleドライブにも保存され、ほかの端末でも続けて使えます。同期をオンにして7日以内に同期されていれば、バックアップのお知らせは表示しません。それでもバックアップファイルも一緒に保管しておくと、より安全です。',
     backupNotice3: 'バックアップとバックアップファイルの保管は、ご自身で管理していただく必要があります。バックアップしなかったために失われた記録を私たちが元に戻すことはできず、その責任はご利用者様にあることを、どうかご了承ください。',
     reminderNever: 'まだバックアップしていない記録があります。記録が失われないようバックアップしてください。',
     reminderDays: (n) => `最後のバックアップから${n}日が過ぎました。記録が失われないようバックアップしてください。`,
@@ -1559,6 +1562,7 @@ ${names}`,
     verseAfterBook: '選書後接著選節', // text_pref_verse_after_book
     verseAfterBookHint: '以書卷按鈕選好書卷與章後，接著開啟節選擇視窗', // text_pref_verse_after_book_summary
     newsUpdateTitle: '資料更新', // text_news_update_title
+    noticeTitle: '公告', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `聖經與註釋更新 ${n} 項`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解資料更新 ${n} 項`, // text_news_layer_updates
     updateNotice: '資料更新提示', // text_pref_update_notice
@@ -1781,7 +1785,7 @@ ${names}`,
     backupNoticeTitle: '請務必閱讀：紀錄保存須知',
     backupNotice1: '精選、備忘、書籤和閱讀紀錄只儲存在這部裝置的這個瀏覽器中，不會另外保存在伺服器上。若清除瀏覽器的網站資料、儲存空間不足，或更換裝置或瀏覽器，紀錄可能會遺失，而遺失的紀錄無法復原。iPhone、iPad 的 Safari 若未加入主畫面，且超過 7 天沒有開啟，也可能會刪除紀錄。',
     backupNotice2: '為了避免遺失寶貴的紀錄，請定期備份，並將備份檔一併保存在電腦或雲端硬碟等安全的地方。距離上次備份超過 7 天時，會在畫面上方提醒您。',
-    backupNoticeSync: '開啟 Google 雲端硬碟同步（☰ → 資料管理的最上方）後，紀錄也會儲存在您自己的 Google 雲端硬碟中，可以在其他裝置上接著使用。開啟同步且 7 天內完成過同步時，不會顯示備份提醒。不過，同時保存備份檔案會更安全。',
+    backupNoticeSync: '開啟 Google 雲端硬碟同步（設定 → 資料管理的最上方）後，紀錄也會儲存在您自己的 Google 雲端硬碟中，可以在其他裝置上接著使用。開啟同步且 7 天內完成過同步時，不會顯示備份提醒。不過，同時保存備份檔案會更安全。',
     backupNotice3: '備份及備份檔的保存需要由您自行管理。因未備份而遺失的紀錄，我們無法為您復原，此責任由使用者自行承擔，敬請見諒。',
     reminderNever: '還有尚未備份的紀錄。為了避免紀錄遺失，請進行備份。',
     reminderDays: (n) => `距離上次備份已經 ${n} 天了。為了避免紀錄遺失，請進行備份。`,
@@ -2025,6 +2029,7 @@ ${names}`,
     verseAfterBook: '选书后接着选节', // text_pref_verse_after_book
     verseAfterBookHint: '用书卷按钮选好书卷与章后，接着打开节选择窗口', // text_pref_verse_after_book_summary
     newsUpdateTitle: '资料更新', // text_news_update_title
+    noticeTitle: '公告', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `圣经与注释更新 ${n} 项`, // text_news_bible_updates
     newsLayerUpdates: (n) => `原文分解资料更新 ${n} 项`, // text_news_layer_updates
     updateNotice: '资料更新提示', // text_pref_update_notice
@@ -2247,7 +2252,7 @@ ${names}`,
     backupNoticeTitle: '请务必阅读：纪录保存须知',
     backupNotice1: '精选、备忘、书签和阅读纪录只储存在这部装置的这个浏览器中，不会另外保存在伺服器上。若清除浏览器的网站资料、储存空间不足，或更换装置或浏览器，纪录可能会遗失，而遗失的纪录无法复原。iPhone、iPad 的 Safari 若未加入主画面，且超过 7 天没有开启，也可能会删除纪录。',
     backupNotice2: '为了避免遗失宝贵的纪录，请定期备份，并将备份档一并保存在电脑或云端硬碟等安全的地方。距离上次备份超过 7 天时，会在画面上方提醒您。',
-    backupNoticeSync: '开启 Google 云端硬碟同步（☰ → 资料管理的最上方）后，纪录也会储存在您自己的 Google 云端硬碟中，可以在其他装置上接著使用。开启同步且 7 天内完成过同步时，不会显示备份提醒。不过，同时保存备份档案会更安全。',
+    backupNoticeSync: '开启 Google 云端硬碟同步（设定 → 资料管理的最上方）后，纪录也会储存在您自己的 Google 云端硬碟中，可以在其他装置上接著使用。开启同步且 7 天内完成过同步时，不会显示备份提醒。不过，同时保存备份档案会更安全。',
     backupNotice3: '备份及备份档的保存需要由您自行管理。因未备份而遗失的纪录，我们无法为您复原，此责任由使用者自行承担，敬请见谅。',
     reminderNever: '还有尚未备份的纪录。为了避免纪录遗失，请进行备份。',
     reminderDays: (n) => `距离上次备份已经 ${n} 天了。为了避免纪录遗失，请进行备份。`,
@@ -2490,6 +2495,7 @@ ${names}`,
     verseAfterBook: 'Elegir versículo tras el libro', // text_pref_verse_after_book
     verseAfterBookHint: 'Tras elegir libro y capítulo con el botón del libro, abre también el selector de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Actualizaciones de datos', // text_news_update_title
+    noticeTitle: 'Avisos', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `Actualizaciones de Biblias y comentarios: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Actualizaciones de datos interlineales: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de actualización de datos', // text_pref_update_notice
@@ -2712,7 +2718,7 @@ ${names}`,
     backupNoticeTitle: 'Lea esto, por favor: cómo conservar sus registros',
     backupNotice1: 'Sus resaltados, notas, marcadores y registros de lectura se guardan solo en este navegador de este dispositivo; no se conservan en nuestro servidor. Pueden perderse si borra los datos del sitio del navegador, si el dispositivo se queda sin espacio o si cambia de dispositivo o de navegador, y los registros perdidos no se pueden recuperar. Safari en iPhone y iPad también puede borrarlos si el sitio no se ha añadido a la pantalla de inicio y no se abre durante más de 7 días.',
     backupNotice2: 'Para no perder sus registros, haga copias de seguridad con regularidad y guarde los archivos en un lugar seguro, como una computadora o una unidad en la nube. Si pasan 7 días desde la última copia, aparecerá un aviso en la parte superior de la pantalla.',
-    backupNoticeSync: 'Si activa la sincronización con Google Drive (arriba en ☰ → Gestión de datos), sus registros también se guardan en su propio Google Drive y puede seguir usándolos en sus otros dispositivos. Mientras la sincronización esté activada y se haya realizado en los últimos 7 días, no aparecerá el aviso de copia de seguridad. Aun así, es más seguro conservar también los archivos de copia de seguridad.',
+    backupNoticeSync: 'Si activa la sincronización con Google Drive (arriba en Ajustes → Gestión de datos), sus registros también se guardan en su propio Google Drive y puede seguir usándolos en sus otros dispositivos. Mientras la sincronización esté activada y se haya realizado en los últimos 7 días, no aparecerá el aviso de copia de seguridad. Aun así, es más seguro conservar también los archivos de copia de seguridad.',
     backupNotice3: 'Hacer las copias y guardar los archivos queda a su cargo. No podemos recuperar los registros que se pierdan sin una copia, y le pedimos amablemente que comprenda que esta responsabilidad es suya.',
     reminderNever: 'Algunos de tus registros todavía no tienen copia. Haz una copia para no perderlos.',
     reminderDays: (n) => `Han pasado ${n} días desde tu última copia. Haz una copia para no perder tus registros.`,
@@ -2955,6 +2961,7 @@ ${names}`,
     verseAfterBook: 'Escolher versículo após o livro', // text_pref_verse_after_book
     verseAfterBookHint: 'Depois de escolher livro e capítulo pelo botão do livro, abre também a seleção de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Atualizações de dados', // text_news_update_title
+    noticeTitle: 'Avisos', // help_notice(새 판 안내 창 제목)
     newsBibleUpdates: (n) => `Atualizações de Bíblias e comentários: ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Atualizações de dados interlineares: ${n}`, // text_news_layer_updates
     updateNotice: 'Aviso de atualização de dados', // text_pref_update_notice
@@ -3177,7 +3184,7 @@ ${names}`,
     backupNoticeTitle: 'Leia, por favor: como guardar seus registros',
     backupNotice1: 'Seus destaques, notas, marcadores e registros de leitura ficam salvos apenas neste navegador, neste dispositivo; eles não são guardados em nosso servidor. Eles podem se perder se você apagar os dados do site no navegador, se o dispositivo ficar sem espaço ou se você trocar de dispositivo ou de navegador, e os registros perdidos não podem ser recuperados. O Safari no iPhone e no iPad também pode apagá-los se o site não tiver sido adicionado à Tela de Início e não for aberto por mais de 7 dias.',
     backupNotice2: 'Para não perder seus registros, faça backup regularmente e guarde os arquivos em um lugar seguro, como um computador ou um armazenamento na nuvem. Se passarem 7 dias desde o último backup, um aviso aparecerá no topo da tela.',
-    backupNoticeSync: 'Se você ativar a sincronização com o Google Drive (no alto de ☰ → Gerenciamento de dados), seus registros também ficam salvos no seu próprio Google Drive e você pode continuar nos seus outros dispositivos. Enquanto a sincronização estiver ativada e tiver sido feita nos últimos 7 dias, o aviso de backup não aparece. Mesmo assim, guardar também os arquivos de backup é mais seguro.',
+    backupNoticeSync: 'Se você ativar a sincronização com o Google Drive (no alto de Configurações → Gerenciamento de dados), seus registros também ficam salvos no seu próprio Google Drive e você pode continuar nos seus outros dispositivos. Enquanto a sincronização estiver ativada e tiver sido feita nos últimos 7 dias, o aviso de backup não aparece. Mesmo assim, guardar também os arquivos de backup é mais seguro.',
     backupNotice3: 'Fazer os backups e guardar os arquivos fica sob sua responsabilidade. Não podemos recuperar registros perdidos sem backup e pedimos, gentilmente, sua compreensão de que essa responsabilidade é sua.',
     reminderNever: 'Alguns dos seus registros ainda não têm backup. Faça um backup para não perdê-los.',
     reminderDays: (n) => `Já se passaram ${n} dias desde o seu último backup. Faça um backup para não perder seus registros.`,
@@ -3421,6 +3428,7 @@ ${names}`,
     verseAfterBook: 'Choisir le verset après le livre', // text_pref_verse_after_book
     verseAfterBookHint: 'Après avoir choisi un livre et un chapitre avec le bouton du livre, ouvre aussi la sélection du verset', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Mises à jour des données', // text_news_update_title
+    noticeTitle: 'Avis',
     newsBibleUpdates: (n) => `Mises à jour des Bibles et commentaires : ${n}`, // text_news_bible_updates
     newsLayerUpdates: (n) => `Mises à jour des données interlinéaires : ${n}`, // text_news_layer_updates
     updateNotice: 'Avis de mise à jour des données', // text_pref_update_notice
@@ -3642,7 +3650,7 @@ ${names}`,
     backupNoticeTitle: 'À lire : conservation de vos données',
     backupNotice1: "Vos surlignages, notes, signets et lectures sont enregistrés uniquement dans ce navigateur, sur cet appareil ; ils ne sont pas conservés sur notre serveur. Ils peuvent être perdus si vous effacez les données du site dans le navigateur, si l'appareil manque d'espace, ou si vous changez d'appareil ou de navigateur, et les données perdues ne peuvent pas être récupérées. Sur iPhone et iPad, Safari peut aussi les supprimer si le site n'est pas ajouté à l'écran d'accueil et n'est pas ouvert pendant plus de 7 jours.",
     backupNotice2: "Pour protéger vos données, veuillez faire des sauvegardes régulièrement et garder les fichiers en lieu sûr, par exemple sur un ordinateur ou un stockage en ligne. Si 7 jours passent depuis votre dernière sauvegarde, un rappel apparaît en haut de l'écran.",
-    backupNoticeSync: 'Si vous activez la synchronisation Google Drive (en haut de ☰ → Gestion des données), vos données sont aussi enregistrées dans votre propre Google Drive et vous pouvez continuer sur vos autres appareils. Tant que la synchronisation est activée et a eu lieu au cours des 7 derniers jours, le rappel de sauvegarde ne s\'affiche pas. Conserver aussi des fichiers de sauvegarde reste toutefois plus sûr.',
+    backupNoticeSync: 'Si vous activez la synchronisation Google Drive (en haut de Réglages → Gestion des données), vos données sont aussi enregistrées dans votre propre Google Drive et vous pouvez continuer sur vos autres appareils. Tant que la synchronisation est activée et a eu lieu au cours des 7 derniers jours, le rappel de sauvegarde ne s\'affiche pas. Conserver aussi des fichiers de sauvegarde reste toutefois plus sûr.',
     backupNotice3: "La sauvegarde et la conservation des fichiers relèvent de votre responsabilité. Nous ne pouvons pas restaurer des données perdues sans sauvegarde, et nous vous remercions de bien vouloir comprendre que cette responsabilité vous incombe.",
     reminderNever: "Certaines de vos données n'ont pas encore été sauvegardées. Veuillez faire une sauvegarde pour ne pas les perdre.",
     reminderDays: (n) => `${n} jours se sont écoulés depuis votre dernière sauvegarde. Veuillez faire une sauvegarde pour ne pas perdre vos données.`,

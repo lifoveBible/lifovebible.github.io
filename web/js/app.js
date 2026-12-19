@@ -57,9 +57,10 @@ import { browserModel } from './drive.js';
 import { suggestPosition, suggestTranslations } from './syncMerge.js';
 import { highlightMap, targetsOf, highlightActions, highlightList, highlightsText } from './highlight.js';
 import { bookmarkList } from './bookmark.js';
+import { notesHtml, welcomeHtml, releaseNoteState } from './releaseNotes.js';
 import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
-import { MAIN_KEYS, MAIN_REQUIRED, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
+import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
 import {
   SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
@@ -132,6 +133,12 @@ function savePrefs() {
   } catch { /* 저장 못 해도 읽기는 된다 */ }
 }
 
+// 새 판 안내(releaseNotes.js): 이번에 열기 전부터 이 브라우저에서 쓰던 사람인가(처음 온 사람에게는 띄우지 않는다).
+// 설정을 읽어 저장하기 전에 본다
+const RELEASE_SEEN_KEY = 'lifove.releaseSeen';
+const hadDataBefore = (() => {
+  try { return localStorage.getItem(PREFS_KEY) !== null || localStorage.getItem(LIST_KEY) !== null; } catch { return false; }
+})();
 const prefs = loadPrefs();
 // prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop,
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
@@ -3012,6 +3019,17 @@ $('setMenu').replaceChildren(...SET_PAGES.map(([page, title]) => {
   b.addEventListener('click', () => showSetPage(page));
   return b;
 }));
+// 데이터 관리(앱 설정 맨 끝 text_title_pref_3, 메뉴 설정 다음). 하위 화면이 아니라 데이터 관리 창을 설정 위에 띄운다
+// (닫으면 설정으로). 2026-12-19 ☰의 성경·주석 다운로드·데이터 관리를 처음부터 숨기면서 들어가는 길로 넣었다
+{
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'setting nav';
+  b.id = 'setDataManage';
+  b.textContent = S.backupMenu;
+  b.addEventListener('click', () => openBackupBox());
+  $('setMenu').append(b);
+}
 function setMenuRow(page) {
   return $('setMenu').querySelector(`[data-page="${page}"]`);
 }
@@ -3790,7 +3808,7 @@ $('groupMenuMain').textContent = S.menuMain;
 $('menuPrefsHint').textContent = S.menuMainHint;
 $('menuPrefsReset').textContent = S.menuReset;
 $('menuPrefsReset').addEventListener('click', () => {
-  saveMenuLayout(prefs, MAIN_KEYS.slice(), new Set());
+  saveMenuLayout(prefs, MAIN_KEYS.slice(), new Set(MAIN_DEFAULT_HIDDEN)); // 기본값: 처음부터 숨기는 항목은 숨김
   savePrefs();
   drawMenuPrefs();
 });
@@ -5528,9 +5546,37 @@ function showUpdateNews() {
   $('ilBox').addEventListener('close', markUpdateNewsShown, { once: true });
 }
 
+/**
+ * 공지 창(releaseNotes.js): 처음 온 사람에게는 환영 안내(설치 권유·도움말·사용 허가), 전부터 쓰던 사람에게는
+ * 새 판으로 바뀐 뒤 처음 열 때 이번 판 안내(RELEASE_ID가 바뀌었을 때) 한 번. 다른 창이 떠 있으면 닫힌 뒤에.
+ * 데이터 업데이트 안내보다 먼저(그 창은 이 창이 닫힌 뒤에 뜬다)
+ */
+function showReleaseNotes() {
+  let seen = null;
+  try { seen = localStorage.getItem(RELEASE_SEEN_KEY); } catch { return; }
+  const { show, save } = releaseNoteState(seen, hadDataBefore);
+  if (!show) return;
+  if (anyDialogOpen()) {
+    document.addEventListener('close', () => setTimeout(showReleaseNotes, 600), { capture: true, once: true });
+    return;
+  }
+  const body = document.createElement('div');
+  body.className = 'release-notes';
+  // 우리가 쓴 고정 글(releaseNotes.js). 설치한 앱으로 열었으면 환영 안내에서 설치 권유를 뺀다
+  body.innerHTML = show === 'welcome' ? welcomeHtml(lang, S, isStandalone(window)) : notesHtml(lang, S);
+  il.openBox({ title: S.noticeTitle, body });
+  // 창을 어떻게 닫든 본 것으로(창을 띄우기만 하고 닫지 않은 채 떠나면 다음에 다시)
+  $('ilBox').addEventListener('close', () => {
+    try { localStorage.setItem(RELEASE_SEEN_KEY, save); } catch { /* 없어도 된다 */ }
+  }, { once: true });
+}
+
 const started = start();
 // 본문을 다 그린 뒤 조금 기다렸다가(앱 600ms). 기다리지 않으면 첫 화면보다 먼저 뜬다
-started.then(() => setTimeout(() => checkUpdateNews().catch((e) => console.warn('update news', e)), 600));
+started.then(() => setTimeout(() => {
+  showReleaseNotes();
+  checkUpdateNews().catch((e) => console.warn('update news', e));
+}, 600));
 setTimeout(checkBackupReminder, 3000);
 setTimeout(maybeReportOwned, 5000);
 document.addEventListener('visibilitychange', () => {

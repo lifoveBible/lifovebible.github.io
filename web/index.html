@@ -192,23 +192,26 @@
     <button id="menuIlLayers" class="il-only"></button>
     <button id="menuIlParallel" class="il-only"></button>
     <button id="menuIlDownload" class="il-only"></button>
+    <!-- 기본 차례는 js/menuPrefs.js MAIN_KEYS와 같게(2026-12-19 JC가 정리). 장 전체 복사·전송, 성경·주석 다운로드,
+         데이터 관리는 처음부터 숨김(MAIN_DEFAULT_HIDDEN, 메뉴 설정에서 켠다) -->
     <button id="menuAddBookmark" data-key="bookmark_add" class="rd-only"></button>
+    <button id="menuBookmarks" data-key="bookmark"></button>
     <!-- 장 전체 복사·전송: 앱은 절을 꾹 눌러 나오는 메뉴에 있다. 웹 동작 바는 폰 폭에서 꽉 차서 여기에(사용자와 정함) -->
     <button id="menuCopyChapter" data-key="copy_chapter" class="rd-only"></button>
     <button id="menuSendChapter" data-key="send_chapter" class="rd-only"></button>
-    <!-- 본문 오류 신고: 앱은 절 메뉴. 고른 절이 있으면 그 절, 없으면 장 이름으로 메일을 연다 -->
-    <button id="menuReportError" data-key="report_verse_error" class="rd-only"></button>
-    <button id="menuSearch" data-key="search" class="rd-only"></button>
     <button id="menuOneVersion" data-key="sel_one_ver" class="rd-only"></button>
     <button id="menuVersions" data-key="sel_ver" class="rd-only"></button>
     <!-- 앱처럼 역본대조보기 바로 아래 -->
     <button id="menuIl" data-key="interlinear" class="rd-only"></button>
-    <button id="menuBookmarks" data-key="bookmark"></button>
+    <!-- 본문 오류 신고: 앱은 절 메뉴. 고른 절이 있으면 그 절, 없으면 장 이름으로 메일을 연다 -->
+    <button id="menuReportError" data-key="report_verse_error" class="rd-only"></button>
+    <button id="menuStats" data-key="read_check"></button>
+    <button id="menuSearch" data-key="search" class="rd-only"></button>
+    <!-- 형광펜·메모 목록은 메모 보이기·메모 모드와 한데(2026-12-19 JC) -->
     <button id="menuHighlights" data-key="underline_list"></button>
     <button id="menuMemoList" data-key="memo_list"></button>
     <button id="menuMemoToggle" data-key="memo_show" hidden></button>
     <button id="menuMemoMode" data-key="memo_mode" class="rd-only"></button>
-    <button id="menuStats" data-key="read_check"></button>
     <button id="menuDownload" data-key="download"></button>
     <button id="menuBackup" data-key="data_manage"></button>
     <button id="menuSettings" data-key="settings"></button>
