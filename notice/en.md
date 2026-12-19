@@ -11,6 +11,17 @@
 - Fixed Manage data making you wait again for updates that were already available, and the original-language popup showing an "Other (research)" text
 - 8.0.7 added translation names on each line when parallel Bibles are open, and short names for each Bible
 
+## 196 Bibles in many languages have been added.
+
+To support the work of missionaries, we have added 196 Bibles in 183 languages from eBible.org that may be freely shared. Find them by language name in Menu (≡) > Manage data > Download Bible & Commentary Data.
+
+- Major languages of countries where many Korean missionaries serve: Telugu, Tamil, Nepali, Uyghur, Tibetan, Swahili, Hausa, Yoruba, Urdu and more
+- Minority languages of Asia: about 120 minority languages of the Philippines, Indonesia, India, Myanmar, Nepal, Bangladesh, China and Vietnam
+- 15 languages of Ethiopia: Dawro, Gamo, Gofa, Wolaytta and more. Where a language has both an Ethiopic-script and a Latin-script edition, both are available.
+- Widely read free translations: BSB, WEB and BBE (English), 当代译本 (Chinese), and contemporary versions in Hindi, Bengali, Persian and Vietnamese
+
+60 of them have the whole Bible; the others have the New Testament or some books only. The 51 small New Testament files can be downloaded in version 8.0.4 or later, so please update the app if you do not see them in the list. The copyright and source of each translation are on the [Bible data copyright and licenses](https://lifovebible.github.io/licenses.html) page.
+
 ## Commentaries and cross-references
 
 You can download the following commentaries and cross-references from Menu (≡) > Manage data > Download Bible & Commentary Data. From 7.8.5, long-press a verse and choose Commentary to read its notes in a popup at the bottom of the screen. From 8.0.0, pick a commentary in 'Parallel Bibles & commentaries' in the Unified view to read its notes in a box under the Bible line on each verse it covers.
