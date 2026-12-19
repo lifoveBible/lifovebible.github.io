@@ -118,8 +118,9 @@ const STRINGS = {
     menuReverse: '바가 아래일 때 메인 메뉴 뒤집기', // 앱 text_pref_menu_reverse
     menuReverseHint: '책·장·절 바를 아래에 두었을 때 ☰ 메뉴를 거꾸로 보여 맨 앞 항목이 바 바로 위에 옵니다.', // 앱 text_pref_menu_reverse_summary
     quickMenu: '퀵 메뉴', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '책·장·절 바에 둘 기능을 고릅니다. 하나만 고르면 그 단추가 바에 바로 나오고, 둘 이상이면 ⚡\uFE0E 단추를 눌렀을 때 고른 것이 한 줄로 펼쳐집니다(맨 끝 ⚡\uFE0E는 이 설정). 하나도 고르지 않으면 단추를 숨깁니다.',
+    quickMenuHint: '책·장·절 바에 둘 기능을 고릅니다. 하나만 고르면 그 단추가 바에 바로 나오고, 둘 이상이면 ⚡\uFE0E 단추를 눌렀을 때 고른 것이 한 줄로 펼쳐집니다. 오른쪽 ≡를 잡고 끌면 순서가 바뀝니다. 하나도 고르지 않으면 단추를 숨깁니다.',
     quickSettings: '퀵 메뉴 설정',
+    quickDrag: '순서 바꾸기',
     quickMemo: '메모 모드 켜고 끄기', // 웹에만(퀵 메뉴)
     quickTheme: '밝게/어둡게 바꾸기',
     quickNone: '없음(단추 숨김)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -599,8 +600,9 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     menuReverse: 'Reverse main menu when the bar is at the bottom', // 앱 text_pref_menu_reverse
     menuReverseHint: 'With the book/chapter bar at the bottom, show the ☰ menu in reverse order so its first item sits right above the bar.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Quick menu', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choose what to put on the book/chapter bar. Pick one and its button sits right on the bar; pick two or more and the ⚡\uFE0E button spreads them out in a row (the last ⚡\uFE0E opens these settings). Pick none to hide the button.',
+    quickMenuHint: 'Choose what to put on the book/chapter bar. Pick one and its button sits right on the bar; pick two or more and the ⚡\uFE0E button spreads them out in a row. Drag ≡ on the right to change the order. Pick none to hide the button.',
     quickSettings: 'Quick menu settings',
+    quickDrag: 'Change order',
     quickMemo: 'Memo mode on/off', // 웹에만(퀵 메뉴)
     quickTheme: 'Light/dark',
     quickNone: 'None (button hidden)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -1079,8 +1081,9 @@ ${names}`,
     menuReverse: 'バーが下のときメインメニューを逆順に', // 앱 text_pref_menu_reverse
     menuReverseHint: '書・章バーを下に表示しているとき、☰ メニューを逆順に表示し、先頭の項目がバーのすぐ上に来ます。', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'クイックメニュー', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '書・章バーに置く機能を選びます。一つだけ選ぶとそのボタンがバーに直接出て、二つ以上なら⚡\uFE0Eボタンを押すと選んだものが一列に並びます(最後の ⚡\uFE0E はこの設定)。何も選ばないとボタンを隠します。',
+    quickMenuHint: '書・章バーに置く機能を選びます。一つだけ選ぶとそのボタンがバーに直接出て、二つ以上なら⚡\uFE0Eボタンを押すと選んだものが一列に並びます。右の ≡ をドラッグすると順番を変えられます。何も選ばないとボタンを隠します。',
     quickSettings: 'クイックメニューの設定',
+    quickDrag: '順番を変える',
     quickMemo: 'メモモードのオン/オフ', // 웹에만(퀵 메뉴)
     quickTheme: '明るく/暗く',
     quickNone: 'なし(ボタンを隠す)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -1561,8 +1564,9 @@ ${names}`,
     menuReverse: '列在下方時反轉主選單', // 앱 text_pref_menu_reverse
     menuReverseHint: '書卷/章列置於下方時，☰ 選單以相反順序顯示，第一個項目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     quickMenu: '快速選單', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '選擇要放在書卷/章列上的功能。只選一個時，該按鈕會直接出現在列上；選兩個以上時，按⚡\uFE0E按鈕會把選好的排成一列展開(最後的 ⚡\uFE0E 是這個設定)。都不選則隱藏按鈕。',
+    quickMenuHint: '選擇要放在書卷/章列上的功能。只選一個時，該按鈕會直接出現在列上；選兩個以上時，按⚡\uFE0E按鈕會把選好的排成一列展開。拖曳右側的 ≡ 可調整順序。都不選則隱藏按鈕。',
     quickSettings: '快速選單設定',
+    quickDrag: '調整順序',
     quickMemo: '開啟/關閉備忘模式', // 웹에만(퀵 메뉴)
     quickTheme: '亮色/暗色切換',
     quickNone: '無(隱藏按鈕)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -2043,8 +2047,9 @@ ${names}`,
     menuReverse: '列在下方时反转主选单', // 앱 text_pref_menu_reverse
     menuReverseHint: '书卷/章列置于下方时，☰ 选单以相反顺序显示，第一个项目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     quickMenu: '快速选单', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '选择要放在书卷/章列上的功能。只选一个时，该按钮会直接出现在列上；选两个以上时，按⚡\uFE0E按钮会把选好的排成一列展开(最后的 ⚡\uFE0E 是这个设定)。都不选则隐藏按钮。',
+    quickMenuHint: '选择要放在书卷/章列上的功能。只选一个时，该按钮会直接出现在列上；选两个以上时，按⚡\uFE0E按钮会把选好的排成一列展开。拖曳右侧的 ≡ 可调整顺序。都不选则隐藏按钮。',
     quickSettings: '快速选单设定',
+    quickDrag: '调整顺序',
     quickMemo: '开启/关闭备忘模式', // 웹에만(퀵 메뉴)
     quickTheme: '亮色/暗色切换',
     quickNone: '无(隐藏按钮)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -2524,8 +2529,9 @@ ${names}`,
     menuReverse: 'Invertir el menú principal con la barra abajo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Con la barra de libro/capítulo abajo, muestra el menú ☰ en orden inverso, con el primer elemento justo encima de la barra.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menú rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Elija qué poner en la barra de libro/capítulo. Con una opción, su botón queda directamente en la barra; con dos o más, el botón ⚡\uFE0E las despliega en una fila (el último ⚡\uFE0E abre estos ajustes). Sin ninguna, el botón se oculta.',
+    quickMenuHint: 'Elija qué poner en la barra de libro/capítulo. Con una opción, su botón queda directamente en la barra; con dos o más, el botón ⚡\uFE0E las despliega en una fila. Arrastre ≡ a la derecha para cambiar el orden. Sin ninguna, el botón se oculta.',
     quickSettings: 'Ajustes del menú rápido',
+    quickDrag: 'Cambiar el orden',
     quickMemo: 'Modo de notas sí/no', // 웹에만(퀵 메뉴)
     quickTheme: 'Claro/oscuro',
     quickNone: 'Ninguna (botón oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -3005,8 +3011,9 @@ ${names}`,
     menuReverse: 'Inverter o menu principal com a barra embaixo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Com a barra de livro/capítulo embaixo, mostra o menu ☰ em ordem inversa, com o primeiro item logo acima da barra.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menu rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Escolha o que colocar na barra de livro/capítulo. Com uma opção, o botão dela fica direto na barra; com duas ou mais, o botão ⚡\uFE0E as abre em uma linha (o último ⚡\uFE0E abre estas configurações). Sem nenhuma, o botão fica oculto.',
+    quickMenuHint: 'Escolha o que colocar na barra de livro/capítulo. Com uma opção, o botão dela fica direto na barra; com duas ou mais, o botão ⚡\uFE0E as abre em uma linha. Arraste ≡ à direita para mudar a ordem. Sem nenhuma, o botão fica oculto.',
     quickSettings: 'Configurações do menu rápido',
+    quickDrag: 'Mudar a ordem',
     quickMemo: 'Modo de notas liga/desliga', // 웹에만(퀵 메뉴)
     quickTheme: 'Claro/escuro',
     quickNone: 'Nenhuma (botão oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
@@ -3487,8 +3494,9 @@ ${names}`,
     menuReverse: 'Inverser le menu principal si la barre est en bas', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Quand la barre livre/chapitre est en bas, le menu ☰ s’affiche dans l’ordre inverse, son premier élément juste au-dessus de la barre.', // 앱 text_pref_menu_reverse_summary
     quickMenu: 'Menu rapide', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choisissez ce qui va dans la barre livre/chapitre. Avec une seule fonction, son bouton est directement dans la barre ; avec deux ou plus, le bouton ⚡\uFE0E les affiche sur une ligne (le dernier ⚡\uFE0E ouvre ces réglages). Sans aucune, le bouton est masqué.',
+    quickMenuHint: 'Choisissez ce qui va dans la barre livre/chapitre. Avec une seule fonction, son bouton est directement dans la barre ; avec deux ou plus, le bouton ⚡\uFE0E les affiche sur une ligne. Faites glisser ≡ à droite pour changer l’ordre. Sans aucune, le bouton est masqué.',
     quickSettings: 'Réglages du menu rapide',
+    quickDrag: 'Changer l’ordre',
     quickMemo: 'Mode notes activé/désactivé', // 웹에만(퀵 메뉴)
     quickTheme: 'Clair/sombre',
     quickNone: 'Aucune (bouton masqué)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래

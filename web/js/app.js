@@ -22,7 +22,7 @@ import {
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
 import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, flipThemeKey } from './viewColors.js';
-import { QUICK_ITEMS, quickItems, usableQuick, quickBarMode } from './quickMenu.js';
+import { QUICK_ITEMS, quickItems, quickOrder, moveItem, usableQuick, quickBarMode } from './quickMenu.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
@@ -424,7 +424,12 @@ function applyQuick() {
     else btn.innerHTML = m ? QUICK_ICON[m] : '';
     label(btn, m ? quickName(m) : S.quickMenu);
   }
-  for (const b of $('quickPop').querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
+  // 정한 순서대로 다시 놓고(append는 옮기기), 퀵 메뉴 설정 앞에 보이는 단추가 있을 때만 세로선
+  const pop = $('quickPop');
+  pop.append(...quickOrder(prefs).map((k) => pop.querySelector(`[data-quick=${k}]`)));
+  for (const b of pop.querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
+  const qb = pop.querySelector('[data-quick=quick]');
+  qb.classList.toggle('sep', now.indexOf('quick') > 0);
   if (!m && $('quickPop').open) $('quickPop').close();
   btn.classList.toggle('on', m === 'memo' && memoMode);
   btn.setAttribute('aria-pressed', String(m === 'memo' && memoMode));
@@ -3235,8 +3240,11 @@ for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEvent
 $('setMenuMainRow').textContent = S.menuMain;
 $('setQuickRow').textContent = S.quickMenu;
 $('quickHint').textContent = S.quickMenuHint;
-// 기능마다 체크. 줄마다 바에 보일 모양을 앞에
-$('quickList').replaceChildren(...QUICK_ITEMS.map((m) => {
+// 기능마다 체크. 줄마다 바에 보일 모양을 앞에, 오른쪽 끝에 순서 손잡이 ≡(JC 2026-12-19, 앱과 같음)
+const quickRows = new Map(QUICK_ITEMS.map((m) => {
+  const row = document.createElement('div');
+  row.className = 'quick-row';
+  row.dataset.quick = m;
   const l = document.createElement('label');
   l.className = 'setting quick-opt';
   const r = document.createElement('input');
@@ -3255,10 +3263,70 @@ $('quickList').replaceChildren(...QUICK_ITEMS.map((m) => {
   const name = document.createElement('span');
   name.textContent = quickName(m);
   l.append(r, ' ', icon, ' ', name);
-  return l;
+  const grip = document.createElement('button');
+  grip.type = 'button';
+  grip.className = 'icon quick-grip';
+  grip.innerHTML = svgIcon('M20 9H4v2h16V9zM4 15h16v-2H4v2z');
+  label(grip, `${S.quickDrag}: ${quickName(m)}`);
+  dragQuickRow(row, grip);
+  row.append(l, grip);
+  return [m, row];
 }));
+/** 지금 목록 차례를 순서로 저장하고 바·펼친 줄에 바로 반영 */
+function saveQuickOrder() {
+  prefs.quickOrder = [...$('quickList').children].map((r) => r.dataset.quick);
+  savePrefs();
+  applyQuick();
+  drawQuickPrefs();
+}
+/**
+ * 손잡이를 잡고 끌기(마우스·터치 모두 pointer 이벤트): 손가락이 이웃 줄의 가운데를 넘으면 그 줄과 자리를 바꾼다.
+ * 놓으면 저장. 키보드는 손잡이에서 ↑↓로 한 칸씩
+ */
+function dragQuickRow(row, grip) {
+  let dragging = false;
+  grip.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    grip.setPointerCapture(e.pointerId);
+    row.classList.add('dragging');
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const prev = row.previousElementSibling, next = row.nextElementSibling;
+    // 잡은 줄을 옮기면 손잡이가 문서에서 잠깐 빠져 pointer capture가 풀리므로 이웃 줄을 반대편으로 옮긴다
+    if (prev) { const b = prev.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { row.after(prev); return; } }
+    if (next) { const b = next.getBoundingClientRect(); if (e.clientY > b.top + b.height / 2) row.before(next); }
+    // 창 끝 가까이면 그쪽으로 스크롤
+    let sc = $('quickList').parentElement;
+    while (sc && !(sc.scrollHeight > sc.clientHeight && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+    if (!sc) return;
+    const r = sc.getBoundingClientRect();
+    if (e.clientY < r.top + 40) sc.scrollTop -= 8;
+    else if (e.clientY > r.bottom - 40) sc.scrollTop += 8;
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    row.classList.remove('dragging');
+    saveQuickOrder();
+  };
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
+  grip.addEventListener('keydown', (e) => {
+    const list = [...$('quickList').children], i = list.indexOf(row);
+    const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : -1;
+    if (to < 0 || to >= list.length) return;
+    e.preventDefault();
+    $('quickList').replaceChildren(...moveItem(list, i, to));
+    grip.focus();
+    saveQuickOrder();
+  });
+}
 function drawQuickPrefs() {
   const items = quickItems(prefs);
+  const list = $('quickList'), order = quickOrder(prefs);
+  if ([...list.children].map((r) => r.dataset.quick).join() !== order.join()) list.replaceChildren(...order.map((m) => quickRows.get(m)));
   for (const r of document.querySelectorAll('input[name=quickItem]')) r.checked = items.includes(r.value);
   $('setQuickNow').textContent = items.length ? items.map(quickName).join(', ') : S.quickNone;
 }

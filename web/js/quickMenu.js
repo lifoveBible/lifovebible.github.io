@@ -2,7 +2,7 @@
 // 설정 > 메뉴 설정 > 퀵 메뉴에서 기능마다 체크로 고른다(처음에는 모두). 바의 단추는 쓸 수 있는 것이 하나면 그 기능,
 // 둘 이상이면 ⚡(누르면 고른 것을 한 줄로 펼침), 없으면 숨김. 앱 QuickMenu와 같은 규칙
 
-/** 기능 차례(고르기 화면과 펼친 줄의 차례) */
+/** 기능 차례(처음 순서. 바꾼 순서는 prefs.quickOrder, quickOrder로 읽는다) */
 // 읽을 성경(text)·여러 역본(parallel)·원문분해보기(original)는 JC가 더함(2026-12-19: 하나만 골라 두면 한 번에 간다)
 // quick(퀵 메뉴 설정, 번개)도 한 항목이라 뺄 수 있다. 펼친 줄에서는 맨 끝 세로선 뒤(JC 2026-12-19, 앱과 같음)
 export const QUICK_ITEMS = ['search', 'text', 'parallel', 'original', 'font', 'memo', 'theme', 'bookmark', 'settings', 'quick'];
@@ -14,12 +14,34 @@ export const QUICK_RD = new Set(['search', 'original', 'memo', 'bookmark']);
  * 기능 하나면 그것만, 'none'이면 없음, 'all'이나 고른 적이 없으면 모두
  */
 export function quickItems(prefs) {
+  const order = quickOrder(prefs);
   const saved = prefs?.quickItems;
-  if (Array.isArray(saved)) return QUICK_ITEMS.filter((k) => saved.includes(k));
+  if (Array.isArray(saved)) return order.filter((k) => saved.includes(k));
   const old = prefs?.quickMenu;
   if (QUICK_ITEMS.includes(old)) return [old];
   if (old === 'none') return [];
-  return QUICK_ITEMS.slice();
+  return order;
+}
+
+/**
+ * 모든 기능의 순서(JC 2026-12-19: 설정의 손잡이 ≡로 순서를 바꾼다, 앱 quick_menu_order와 같음).
+ * 저장한 순서에서 모르는 값·겹친 값은 빼고, 빠진 기능(새로 더한 것)은 QUICK_ITEMS 차례로 뒤에
+ */
+export function quickOrder(prefs) {
+  const saved = Array.isArray(prefs?.quickOrder) ? prefs.quickOrder : [];
+  const out = [];
+  for (const k of saved) if (QUICK_ITEMS.includes(k) && !out.includes(k)) out.push(k);
+  for (const k of QUICK_ITEMS) if (!out.includes(k)) out.push(k);
+  return out;
+}
+
+/** 목록에서 from 자리의 것을 to 자리로 옮긴 새 목록 */
+export function moveItem(list, from, to) {
+  const out = list.slice();
+  if (from < 0 || from >= out.length) return out;
+  const [x] = out.splice(from, 1);
+  out.splice(Math.max(0, Math.min(out.length, to)), 0, x);
+  return out;
 }
 
 /** 지금 쓸 수 있는 고른 기능. 원문분해 모드(il)면 그 모드에 없는 것을 뺀다 */
