@@ -516,6 +516,11 @@ dialog.menu {
 }
 .bar-top dialog.menu { inset: 52px 8px auto auto; }
 dialog.menu::backdrop { background: transparent; }
+/* 메인 메뉴 뒤집기(설정 > 메뉴 설정, 바가 아래일 때만): 앞 항목이 ☰ 바로 위에. column-reverse라 길어서 스크롤되면
+   처음부터 아래 끝(☰ 쪽)이 보인다. [open]에만: 닫힌 dialog의 display: none을 덮지 않게 */
+.menu-rev dialog.menu[open] { display: flex; flex-direction: column-reverse; }
+/* flex 안에서는 width: 100%가 max-content 폭 계산과 맞물려 메뉴가 글자 하나 폭으로 줄었다. 늘이기는 flex가 한다 */
+.menu-rev dialog.menu[open] button { width: auto; }
 /* 설정 > 메뉴 설정에서 숨긴 항목. [hidden](메모가 없을 때 메모 보이기 등)도: 아래 display: block이 덮어 늘 보였다 */
 dialog.menu button:is(.user-off, [hidden]) { display: none; }
 dialog.menu button {

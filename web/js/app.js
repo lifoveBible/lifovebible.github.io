@@ -144,7 +144,7 @@ const hadDataBefore = (() => {
 // 시작할 때 본 공지 번호(도움말 공지 탭이 공지 창보다 먼저 열려도 새 사용자를 가리게)
 const releaseSeenAtStart = (() => { try { return localStorage.getItem(RELEASE_SEEN_KEY); } catch { return null; } })();
 const prefs = loadPrefs();
-// prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop,
+// prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기),
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
@@ -2976,6 +2976,8 @@ const root = document.documentElement;
 
 function applyView() {
   root.classList.toggle('bar-top', !!prefs.barTop);
+  // 바가 아래면 ☰ 메뉴가 ☰ 위로 펼쳐지므로 차례를 뒤집어 앞 항목을 ☰ 가까이(앱 8.0.8 menu_main_reverse_preference)
+  root.classList.toggle('menu-rev', !!prefs.menuReverse && !prefs.barTop);
   root.classList.toggle('show-vname', !!prefs.showVerName);
   const fg = validColor(prefs.fontColor), bg = validColor(prefs.bgColor);
   if (fg) root.style.setProperty('--page-fg', fg); else root.style.removeProperty('--page-fg');
@@ -3086,6 +3088,8 @@ const showSetPage = pagedBox({
   onShow: (page) => { if (page === 'menu') drawMenuPrefs(); },
 });
 $('setBarBottomLabel').textContent = S.barBottom;
+$('setMenuReverseLabel').textContent = S.menuReverse;
+$('setMenuReverseHint').textContent = S.menuReverseHint;
 $('setVerseAfterBookLabel').textContent = S.verseAfterBook;
 $('setUpdateNoticeLabel').textContent = S.updateNotice;
 $('setUpdateNoticeHint').textContent = S.updateNoticeHint;
@@ -3236,6 +3240,7 @@ $('hlReset').addEventListener('click', () => {
 function openSettings() {
   $('hlNeedOne').hidden = true;
   $('setBarBottom').checked = !prefs.barTop;
+  $('setMenuReverse').checked = !!prefs.menuReverse;
   $('setVerseAfterBook').checked = !!prefs.verseAfterBook;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
@@ -3292,6 +3297,11 @@ function setColors(fg, bg) {
 
 $('setBarBottom').addEventListener('change', (e) => {
   prefs.barTop = !e.target.checked;
+  savePrefs();
+  applyView();
+});
+$('setMenuReverse').addEventListener('change', (e) => {
+  prefs.menuReverse = e.target.checked;
   savePrefs();
   applyView();
 });
