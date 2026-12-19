@@ -1,4 +1,4 @@
-234
+245
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027899
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018866
@@ -135,6 +135,17 @@ hiligaynon,https://lifove-dl.lifovebible.workers.dev/data/hiligaynon.lfa,Hiligay
 kikuyu,https://lifove-dl.lifovebible.workers.dev/data/kikuyu.lfa,Kikuyu,ki,,2105514
 dholuo,https://lifove-dl.lifovebible.workers.dev/data/dholuo.lfa,Dholuo,luo,,1803180
 oromo,https://lifove-dl.lifovebible.workers.dev/data/oromo.lfa,Oromo,om,,1990722
+dwre,https://lifove-dl.lifovebible.workers.dev/data/dwre.lfa,Dawro(Ethiopic),dwr,,2044168
+dwrl,https://lifove-dl.lifovebible.workers.dev/data/dwrl.lfa,Dawro(Latin),dwr,,1930317
+gax,https://lifove-dl.lifovebible.workers.dev/data/gax.lfa,Oromo(Guji),gax,,1955624
+gmve,https://lifove-dl.lifovebible.workers.dev/data/gmve.lfa,Gamo(Ethiopic),gmv,,1995875
+gmvl,https://lifove-dl.lifovebible.workers.dev/data/gmvl.lfa,Gamo(Latin),gmv,,1835576
+gofe,https://lifove-dl.lifovebible.workers.dev/data/gofe.lfa,Gofa(Ethiopic),gof,,1890159
+gofl,https://lifove-dl.lifovebible.workers.dev/data/gofl.lfa,Gofa(Latin),gof,,1688977
+gyl,https://lifove-dl.lifovebible.workers.dev/data/gyl.lfa,Gayil,gyl,,704781
+mdy,https://lifove-dl.lifovebible.workers.dev/data/mdy.lfa,Maale,mdy,,2217152
+udu,https://lifove-dl.lifovebible.workers.dev/data/udu.lfa,Uduk,udu,,1000101
+wal,https://lifove-dl.lifovebible.workers.dev/data/wal.lfa,Wolaytta,wal,,1697130
 somali,https://lifove-dl.lifovebible.workers.dev/data/somali.lfa,Somali,so,,2030882
 hausa,https://lifove-dl.lifovebible.workers.dev/data/hausa.lfa,Hausa,ha,,1849615
 igbo,https://lifove-dl.lifovebible.workers.dev/data/igbo.lfa,Igbo,ig,,2105970
@@ -284,3 +295,13 @@ mni,https://lifove-dl.lifovebible.workers.dev/data/mni.lfa,Meitei,mni,,668232
 sce,https://lifove-dl.lifovebible.workers.dev/data/sce.lfa,Dongxiang,sce,,554473
 pll,https://lifove-dl.lifovebible.workers.dev/data/pll.lfa,Palaung(Shwe),pll,,254130
 tgk,https://lifove-dl.lifovebible.workers.dev/data/tgk.lfa,Tajik,tg,,509920
+alw,https://lifove-dl.lifovebible.workers.dev/data/alw.lfa,Alaba-Kabeena,alw,,677294
+amf,https://lifove-dl.lifovebible.workers.dev/data/amf.lfa,Hamer-Banna,amf,,645430
+bsw,https://lifove-dl.lifovebible.workers.dev/data/bsw.lfa,Baiso,bsw,,673643
+bwo,https://lifove-dl.lifovebible.workers.dev/data/bwo.lfa,Borna,bwo,,640411
+jnje,https://lifove-dl.lifovebible.workers.dev/data/jnje.lfa,Yemsa(Ethiopic),jnj,,678777
+jnjl,https://lifove-dl.lifovebible.workers.dev/data/jnjl.lfa,Yemsa(Latin),jnj,,619620
+mfxe,https://lifove-dl.lifovebible.workers.dev/data/mfxe.lfa,Melo(Ethiopic),mfx,,633973
+mfxl,https://lifove-dl.lifovebible.workers.dev/data/mfxl.lfa,Melo(Latin),mfx,,592569
+oyde,https://lifove-dl.lifovebible.workers.dev/data/oyde.lfa,Oyda(Ethiopic),oyd,,629551
+oydl,https://lifove-dl.lifovebible.workers.dev/data/oydl.lfa,Oyda(Latin),oyd,,589666
