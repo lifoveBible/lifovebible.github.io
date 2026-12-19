@@ -172,10 +172,13 @@
       <p id="verHint" class="hint"></p>
       <div id="verList"></div>
       <p id="verEmpty" class="hint" hidden></p>
-      <!-- 받은 역본만 보이므로 더 받으러 가는 길을 둔다 -->
-      <p class="more-link"><button id="verDownload" class="link"></button></p>
     </div>
     <div class="picker-foot">
+      <!-- 목록을 스크롤해도 늘 보이게 아래 줄에(JC 2026-12-20, 예전엔 목록 끝): 이름 표시 설정, 받은 역본만 보이므로 더 받으러 가는 길 -->
+      <div class="foot-links">
+        <button id="verNames" class="link pick-names" type="button" hidden></button>
+        <button id="verDownload" class="link" type="button"></button>
+      </div>
       <label class="check"><input type="checkbox" id="oneColumn"> <span id="oneColumnLabel"></span></label>
       <span class="spacer"></span>
       <button id="verCancel"></button>
@@ -573,6 +576,7 @@
     </div>
     <div id="ilBoxBody" class="scroll"></div>
     <div class="picker-foot">
+      <div id="ilBoxLinks" class="foot-links"></div>
       <span class="spacer"></span>
       <button id="ilBoxCancel"></button>
       <button id="ilBoxOk" class="primary"></button>

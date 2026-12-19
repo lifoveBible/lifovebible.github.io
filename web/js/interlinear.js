@@ -1202,11 +1202,12 @@ export function createInterlinear(ctx) {
   // ---- 대화상자 ----
   // onDismiss: ✕·창 밖·Esc로 닫을 때(함께 읽을 성경 창은 그때 고른 것을 적용, 앱과 같다). onCancel: 취소 단추
   let boxDismiss = null, boxCancel = null;
-  function openBox({ title, body, okText, onOk, cancelText, onDismiss, onCancel }) {
+  function openBox({ title, body, links, okText, onOk, cancelText, onDismiss, onCancel }) {
     boxDismiss = onDismiss || null;
     boxCancel = onCancel || null;
     $('ilBoxTitle').textContent = title;
     $('ilBoxBody').replaceChildren(body);
+    $('ilBoxLinks').replaceChildren(...(links || [])); // 목록을 스크롤해도 보이는 아래 줄의 링크(JC 2026-12-20)
     $('ilBoxOk').textContent = okText || S.ok;
     $('ilBoxOk').hidden = !onOk;
     $('ilBoxCancel').textContent = cancelText || (onOk ? S.cancel : S.close);
@@ -1344,10 +1345,11 @@ export function createInterlinear(ctx) {
       moved = true;
     });
     const body = el('div');
-    body.append(pl.el, namesLink);
+    body.append(pl.el);
     openBox({
       title: S.ilParallel,
       body,
+      links: [namesLink],
       onOk: () => apply(checked),
       onDismiss: () => { if (!same() || moved) apply(checked); },
       // 취소해도 순서를 바꿨으면 고른 것을 새 차례로(앱: 순서를 바꿨으면 닫을 때 다시 그린다)

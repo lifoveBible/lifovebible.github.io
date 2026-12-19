@@ -4739,6 +4739,7 @@ async function openVerPicker(mode) {
   $('verHint').hidden = !one;
   pp = null;
   $oneColumn.closest('label').hidden = one; // 1단/2단은 대조 보기에만
+  $('verNames').hidden = true; // 이름 표시는 함께 읽을 성경 창에만(drawPickList가 켠다)
   draft = one ? prefs.versions.slice(0, 1).map((v) => v.code) : prefs.versions.map((v) => v.code);
   $oneColumn.checked = !!prefs.oneColumn;
   $verList.replaceChildren();
@@ -4867,22 +4868,10 @@ function drawPickList(bibles, commentaries) {
       cmt.saveOrder(keys);
     },
   });
-  // 목록 아래 '성경 이름 표시: …' 줄(앱 통합 보기 namesLink, 원문분해보기 창과 같다): 바꾸면 닫을 때 다시 그린다
-  const namesLink = document.createElement('button');
-  namesLink.type = 'button';
-  namesLink.className = 'link pick-names';
-  namesLink.textContent = namesSummary(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
-  namesLink.addEventListener('click', async () => {
-    const p = await openNamesDialog(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
-    if (!p) return;
-    prefs.parNamesWhen = p.when;
-    prefs.parNamesWhere = p.where;
-    savePrefs();
-    showNamesPref();
-    namesLink.textContent = namesSummary(S, p);
-    if (pp) pp.moved = true;
-  });
-  $verList.replaceChildren(pp.list.el, namesLink);
+  // 아래 줄의 '성경 이름 표시: …'(앱 통합 보기 namesLink, 원문분해보기 창과 같다): 바꾸면 닫을 때 다시 그린다
+  $('verNames').textContent = namesSummary(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
+  $('verNames').hidden = false;
+  $verList.replaceChildren(pp.list.el);
   $('verEmpty').hidden = items.length > 0;
   $verOk.disabled = false; // 함께 읽을 성경은 하나도 안 골라도 된다(읽을 성경만)
 }
@@ -4988,6 +4977,16 @@ $verPicker.addEventListener('cancel', (e) => {
   if (verMode !== 'multi') return;
   e.preventDefault();
   closePickList(true);
+});
+$('verNames').addEventListener('click', async () => {
+  const p = await openNamesDialog(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
+  if (!p) return;
+  prefs.parNamesWhen = p.when;
+  prefs.parNamesWhere = p.where;
+  savePrefs();
+  showNamesPref();
+  $('verNames').textContent = namesSummary(S, p);
+  if (pp) pp.moved = true;
 });
 $('verDownload').addEventListener('click', () => {
   $verPicker.close();
