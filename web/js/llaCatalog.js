@@ -95,7 +95,16 @@ export function groups(all) {
     if (e.type === 'text') g.text = e;
     else g.layers.push(e);
   }
-  return [...map.values()];
+  // 구약 원문(히브리어·아람어) 묶음을 먼저, 나머지는 목록 순서(앱 8.0.8과 같음, 2026-12-19 JC: 받기 창에서 구약이 맨 위에).
+  // 서버 목록은 SBLGNT가 먼저라 신약·구약·신약 차례로 보였다. 목록에는 책 범위가 없어 원문의 언어로 가린다
+  const gs = [...map.values()];
+  return [...gs.filter((g) => otText(g.text)), ...gs.filter((g) => !otText(g.text))];
+}
+
+/** 구약 원문인가: 히브리어(hbo·he)·아람어(arc) 본문. 외경·기타 본문은 아니다(앱 LlaCatalog.otText) */
+export function otText(t) {
+  if (!t || t.type !== 'text' || (t.kind && t.kind !== 'interlinear')) return false;
+  return ['hbo', 'he', 'arc'].includes(t.lang);
 }
 
 /**
