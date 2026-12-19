@@ -17,7 +17,10 @@ import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createPickList } from './pickList.js';
 import { subsetOrder, isLla } from './verOrder.js';
 import { styleOf as verStyleOf, withStyle as withVerStyle, shownName, hexToAndroid } from './verStyle.js';
-import { namesPref, namesOn, screenMarks, WHEN_SCREEN, WHENS as NAME_WHENS, WHERES as NAME_WHERES } from './parallelNames.js';
+import {
+  namesPref, namesOn, screenMarks, showName as showNameTag, nameLabel as tagLabel, enough as namesEnough, namesSummary, openNamesDialog, WHEN_SCREEN, WHERE_LINE,
+  WHENS as NAME_WHENS, WHERES as NAME_WHERES,
+} from './parallelNames.js';
 import { openColorPicker } from './colorPicker.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
@@ -488,6 +491,7 @@ $('fontRange').addEventListener('input', () => {
   applyFont();
   queueVerseBtn();
   il.queueNames();
+  queueNameRows();
 });
 $('fontRange').addEventListener('change', () => savePrefs());
 $('fontPop').addEventListener('click', (e) => { if (e.target === $('fontPop')) $('fontPop').close(); });
@@ -499,6 +503,7 @@ function changeFont(delta) {
   applyFont();
   queueVerseBtn(); // 글자 크기가 바뀌면 맨 위 절도 바뀔 수 있다
   il.queueNames(); // 원문분해보기 '화면마다 한 번' 이름 자리도
+  queueNameRows(); // 본문 화면도
 }
 
 // ---- 역본 ----
@@ -818,11 +823,15 @@ async function render() {
     const rtls = chapters.map(rtlRows);
     // 단의 역본 이름은 짧은 이름이 있으면 그것(색 점 창에서 정함). 복사·전송 글(shown.names)은 원래 이름
     const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
-    $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder))));
+    const tags = nameTags(vers, rows, !prefs.oneColumn);
+    $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder, tags))));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
   fitNumColumn();
   colorVerses();
+  // 성경 이름 표 '화면마다 한 번'(1단·여러 단 모두): 이름 둘 절(li.named)을 정하고 나머지는 CSS로 감춘다
+  $verses.classList.toggle('names-screen', !!$verses.querySelector('.il-namebox') && names.when === WHEN_SCREEN);
+  markNameRows();
   if (cmtCodes.length && !colOrder && names.when === WHEN_SCREEN) markCmtNames();
   loadHighlights();
   loadMemos();
@@ -1032,7 +1041,72 @@ function boxColumnOrder(vers, boxCols) {
     ...boxCols.filter((c) => c.cmt).map((c) => ({ box: c }))];
 }
 
-function compareItem(r, names, langs, rtls, colOrder) {
+/**
+ * 본문 화면 대조 보기의 성경 이름 표(앱 통합 보기 ParallelNames, JC 2026-12-19). 함께 읽을 성경(읽을 성경 말고)이 이 장에
+ * 글이 하나라도 있을 때만, 그때는 읽을 성경 칸에도. 1단은 설정대로 글 앞 또는 절 위 한 줄. 여러 단은 칸이 좁아 늘 절 위 한 줄
+ * ('언제'는 1단과 같다). 주석 상자 이름은 따로(cmt.readingBoxes)
+ */
+function nameTags(vers, rows, columns) {
+  const p = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
+  const firstOf = vers.map((v, i) => rows.find((r) => !r.cells[i]?.missing && r.cells[i]?.text)?.verse);
+  const plainCount = firstOf.slice(1).filter((v) => v != null).length;
+  if (!namesOn(p.when) || !namesEnough(plainCount)) return null;
+  const own = columns || p.where === WHERE_LINE;
+  return {
+    own,
+    // 여러 단도 '언제'는 이름 그대로(앱은 여러 단의 '모든 절에'를 칸 첫 절 한 번으로 했는데 JC가 이름대로 하자고 함, 2026-12-20)
+    show: (i, verse) => showNameTag(p.when, firstOf[i] === verse, plainCount),
+    label: (i) => tagLabel(vers[i].name, verStyleOf(prefs.verStyle, vers[i].code).shortName, !own),
+  };
+}
+
+/** 이름 표(원문분해보기와 같은 모양 .il-namebox). 색은 칸의 역본 색을 따른다(테두리 currentColor) */
+function nameTagEl(text, own) {
+  const box = document.createElement('span');
+  box.className = own ? 'il-namebox own' : 'il-namebox';
+  const tag = document.createElement('span');
+  tag.className = 'il-name';
+  tag.textContent = text;
+  box.append(tag);
+  if (own) box.append(document.createElement('br'));
+  return box;
+}
+
+/** '화면마다 한 번': 이름 둘 절을 화면 높이로 정한다(원문분해보기 markScreenNames와 같다). 창·글자 크기가 바뀌면 다시 */
+function markNameRows() {
+  if (il.on || !$verses.classList.contains('names-screen')) return;
+  const lis = [...$verses.children];
+  for (const li of lis) li.classList.remove('named');
+  const area = viewArea();
+  screenMarks(lis.length, (i, named) => {
+    if (named) lis[i].classList.add('named');
+    const r = lis[i].getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom };
+  }, area.bottom - area.top);
+}
+let nameRowsTimer = 0;
+const queueNameRows = () => {
+  clearTimeout(nameRowsTimer);
+  nameRowsTimer = setTimeout(markNameRows, 200);
+};
+window.addEventListener('resize', queueNameRows);
+
+// 상자(주석·원문분해) 위에서 휠을 굴리다 상자 끝에 닿으면 남은 휠을 바로 본문 스크롤로(JC 2026-12-19). 브라우저는 한 번 굴리기를
+// 처음 상자에 묶어 두어서, 끝에 닿아도 휠을 잠깐 멈췄다 다시 굴려야 본문이 움직였다. 터치는 브라우저 규칙 그대로
+$verses.addEventListener('wheel', (e) => {
+  if (e.ctrlKey || !e.deltaY) return; // ctrl+휠은 확대
+  const box = e.target.closest('.cmt-box-text, .il-wbox');
+  if (!box || box.scrollHeight <= box.clientHeight) return;
+  const atEnd = e.deltaY > 0
+    ? box.scrollTop + box.clientHeight >= box.scrollHeight - 1
+    : box.scrollTop <= 0;
+  if (!atEnd) return;
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  window.scrollBy(0, e.deltaY * unit);
+}, { passive: false });
+
+function compareItem(r, names, langs, rtls, colOrder, tags) {
   const li = document.createElement('li');
   li.id = 'v' + r.verse;
   const cells = document.createElement('div');
@@ -1047,7 +1121,7 @@ function compareItem(r, names, langs, rtls, colOrder) {
         x.append(...(c.box.boxes.get(r.verse) || []));
         cells.append(x);
       } else {
-        cells.append(compareCell(r, r.cells[c.bible], c.bible, names, langs, rtls));
+        cells.append(compareCell(r, r.cells[c.bible], c.bible, names, langs, rtls, tags));
       }
     }
     li.append(cells);
@@ -1055,12 +1129,12 @@ function compareItem(r, names, langs, rtls, colOrder) {
   }
   // 절 번호는 역본 칸마다 붙인다(사용자 요청). 여러 단에서 오른쪽·아래 칸도 몇 절인지 바로 보이게.
   // 칸 안에서 번호와 본문을 나눠(단일 보기와 같게) 본문이 여러 줄이어도 번호 밑으로 들어가지 않는다
-  r.cells.forEach((c, i) => cells.append(compareCell(r, c, i, names, langs, rtls)));
+  r.cells.forEach((c, i) => cells.append(compareCell(r, c, i, names, langs, rtls, tags)));
   li.append(cells);
   return li;
 }
 
-function compareCell(r, c, i, names, langs, rtls) {
+function compareCell(r, c, i, names, langs, rtls, tags) {
   const cell = document.createElement('div');
   cell.className = 'cell';
   cell.dataset.vi = i;
@@ -1071,6 +1145,7 @@ function compareCell(r, c, i, names, langs, rtls) {
   vname.textContent = names[i];
   const body = document.createElement('span');
   body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
+  if (tags && !c.missing && c.text && tags.show(i, r.verse)) body.append(nameTagEl(tags.label(i), tags.own));
   body.append(vname, ' ', verseText(c.text, c.missing));
   cell.append(verseNum(r.verse), ' ', body);
   return cell;
@@ -4792,7 +4867,22 @@ function drawPickList(bibles, commentaries) {
       cmt.saveOrder(keys);
     },
   });
-  $verList.replaceChildren(pp.list.el);
+  // 목록 아래 '성경 이름 표시: …' 줄(앱 통합 보기 namesLink, 원문분해보기 창과 같다): 바꾸면 닫을 때 다시 그린다
+  const namesLink = document.createElement('button');
+  namesLink.type = 'button';
+  namesLink.className = 'link pick-names';
+  namesLink.textContent = namesSummary(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
+  namesLink.addEventListener('click', async () => {
+    const p = await openNamesDialog(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
+    if (!p) return;
+    prefs.parNamesWhen = p.when;
+    prefs.parNamesWhere = p.where;
+    savePrefs();
+    showNamesPref();
+    namesLink.textContent = namesSummary(S, p);
+    if (pp) pp.moved = true;
+  });
+  $verList.replaceChildren(pp.list.el, namesLink);
   $('verEmpty').hidden = items.length > 0;
   $verOk.disabled = false; // 함께 읽을 성경은 하나도 안 골라도 된다(읽을 성경만)
 }
@@ -5980,7 +6070,7 @@ for (const id of ['setParNames', 'setParNamesPos']) {
     prefs.parNamesWhere = $('setParNamesPos').value;
     savePrefs();
     showNamesPref();
-    if (il.on) render();
+    render(); // 원문분해보기와 본문 화면 모두(본문 화면 이름 표 2026-12-19)
   });
 }
 // 아래쪽 이동 버튼이 책·장 바에 가리지 않게 바 높이를 --bar-h로 알린다(폭에 따라 한 줄/두 줄로 바뀐다)

@@ -1118,6 +1118,10 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
   position: fixed;
   left: 0;
   right: 0;
+  /* 판은 내용 폭(최대 760px)만큼만, 가운데. 예전엔 화면 폭 전체에 바탕을 깔아 넓은 화면에서 양옆이 빈 띠로 보였다(JC 2026-12-19) */
+  max-width: 760px;
+  margin: 0 auto;
+  box-sizing: border-box;
   bottom: calc(var(--bar-h, 0px) + var(--memo-h, 0px));
   z-index: 3;
   display: flex;
@@ -1126,6 +1130,7 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
   background: var(--popup-bg);
   color: var(--page-fg);
   border-top: 1px solid var(--line);
+  border-inline: 1px solid var(--line); /* 폭이 화면보다 좁을 때 본문과 가르는 선 */
   /* 주석·원문분해·사전 팝업 바탕(앱 7.8.7 popupBg): 본문 배경에 글자색을 조금 섞는다. 고른 색·테마를 따라 밝은 바탕은 조금 어둡게,
      어두운 바탕은 조금 밝게. 비율 --popup-mix는 설정(같게 0%, 살짝 12%, 뚜렷 20%)에서 app.js가 넣는다 */
   --popup-bg: color-mix(in srgb, var(--page-fg) var(--popup-mix, 12%), var(--page-bg));
@@ -1243,11 +1248,11 @@ dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
 /* 원문분해보기 줄마다 역본 이름 표(앱 NameLabel: 글보다 작은 굵은 글자를 역본 색으로, 둥근 테두리) */
 .il-name { display: inline-block; font-size: 0.72em; font-weight: bold; line-height: 1.35; padding: 0 0.5em; border: 1px solid currentColor;
   border-radius: 0.8em; white-space: nowrap; vertical-align: 0.12em; font-style: normal; }
-.il-par-line .il-namebox:not(.own) .il-name { margin-inline-end: 0.4em; }
+:is(.il-par-line, .cbody) .il-namebox:not(.own) .il-name { margin-inline-end: 0.4em; }
 .il-words > .il-namebox { align-self: center; }
 .il-words > .il-namebox.own { flex-basis: 100%; }
 /* '화면마다 한 번': 이름 둘 절(li.named)이 아니면 감춘다 */
-#verses.il.names-screen li:not(.named) .il-namebox { display: none; }
+#verses.names-screen li:not(.named) .il-namebox { display: none; } /* 원문분해보기와 본문 화면 대조 보기 */
 .color-prev { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
 .cp-sample { flex: 1; min-width: 0; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* .color-sample은 설정의 색 미리보기가 쓴다 */
 .cp-hex { flex: none; font-size: 0.85rem; }
