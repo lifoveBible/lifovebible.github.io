@@ -320,13 +320,14 @@ function applyFont() {
 // ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능 ----
 // all은 누르면 나머지 모두가 단추 위(바가 위면 아래)에 가로 한 줄로 펴진다(#quickPop). 부채꼴은 본문을 가리고
 // 손가락 닿는 자리가 들쭉날쭉해 가로 줄로 했다
-const QUICK = ['search', 'font', 'memo', 'theme', 'bookmark', 'settings', 'all'];
+// none은 숨기기(JC: 퀵 메뉴가 필요 없는 사람도 있다): 바에서 단추를 뺀다
+const QUICK = ['search', 'font', 'memo', 'theme', 'bookmark', 'settings', 'all', 'none'];
 // 원문분해 모드에 없는 기능(메뉴에서도 .rd-only): 이 기능이면 그 모드에서 단추를 숨긴다
 const QUICK_RD = new Set(['search', 'memo', 'bookmark']);
 const quickMode = () => (QUICK.includes(prefs.quickMenu) ? prefs.quickMenu : 'search');
 const quickName = (m) => ({
   search: S.search, font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
-  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickAll,
+  bookmark: S.addBookmark, settings: S.settingsMenu, all: S.quickAll, none: S.quickNone,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 모양은 Material 아이콘. all은 '빠른'의 번개
@@ -390,7 +391,7 @@ function runQuick(m) {
   else openSearch();
 }
 // 모두 펼치기 줄: all을 뺀 기능 모두. 원문분해 모드에 없는 것은 .rd-only로 그 모드에서 숨는다
-$('quickPop').replaceChildren(...QUICK.filter((m) => m !== 'all').map((m) => {
+$('quickPop').replaceChildren(...QUICK.filter((m) => m !== 'all' && m !== 'none').map((m) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'icon' + (QUICK_RD.has(m) ? ' rd-only' : '');
@@ -408,8 +409,9 @@ $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop'))
 function applyQuick() {
   const m = quickMode(), btn = $('searchBtn');
   btn.classList.toggle('rd-only', QUICK_RD.has(m));
+  btn.classList.toggle('quick-none', m === 'none');
   if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
-  else btn.innerHTML = QUICK_ICON[m];
+  else btn.innerHTML = QUICK_ICON[m] ?? '';
   label(btn, quickName(m));
   btn.classList.toggle('on', m === 'memo' && memoMode);
   btn.setAttribute('aria-pressed', String(m === 'memo' && memoMode));
@@ -3236,7 +3238,7 @@ $('quickList').replaceChildren(...QUICK.map((m) => {
   });
   const icon = document.createElement('span');
   icon.className = 'quick-icon';
-  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m];
+  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m] ?? ''; // 숨기기는 빈 칸(이름 줄을 맞추려고)
   const name = document.createElement('span');
   name.textContent = quickName(m);
   l.append(r, ' ', icon, ' ', name);

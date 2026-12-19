@@ -545,6 +545,7 @@ dialog.quick-pop { position: fixed; margin: 0; width: max-content; max-width: ca
 dialog.quick-pop[open] { display: flex; flex-direction: row; gap: 0; }
 dialog.quick-pop::backdrop { background: transparent; }
 .quick-pop .icon { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; }
+#searchBtn.quick-none { display: none; } /* 퀵 메뉴 숨기기 */
 /* 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 :is(#searchBtn, .quick-pop .icon).on { color: var(--accent); }
 .quick-opt .quick-icon { display: inline-flex; vertical-align: middle; width: 22px; justify-content: center; }
