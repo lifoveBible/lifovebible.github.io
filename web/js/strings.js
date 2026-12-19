@@ -55,6 +55,9 @@ const STRINGS = {
     dlUpdates: (n) => `업데이트 ${n}개`, // text_dl_updates
     dlUpdateAll: '모두 업데이트', // text_dl_update_all
     ilGet: (n) => `받기 (${n})`, // text_interlinear_get
+    ilOtOriginal: '구약 원문', // text_interlinear_ot_original
+    ilNtOriginal: '신약 원문', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `${s} 데이터를 받으세요.`, // text_original_get
     ilInstalled: '설치됨', // text_interlinear_installed
     ilDeleteConfirm: (name) => `기기에서 “${name}”을(를) 삭제할까요?`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `이 원문에 얹은 분해 항목 ${n}개도 함께 삭제됩니다.`, // text_interlinear_delete_with
@@ -537,6 +540,9 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     dlUpdates: (n) => `${n} updates`, // text_dl_updates
     dlUpdateAll: 'Update all', // text_dl_update_all
     ilGet: (n) => `Download (${n})`, // text_interlinear_get
+    ilOtOriginal: 'Old Testament original', // text_interlinear_ot_original
+    ilNtOriginal: 'New Testament original', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `Please download the ${s} data.`, // text_original_get
     ilInstalled: 'Installed', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Delete “${name}” from this device?`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `${n} breakdown item(s) built on it will be deleted too.`, // text_interlinear_delete_with
@@ -1018,6 +1024,9 @@ ${names}`,
     dlUpdates: (n) => `更新 ${n}件`, // text_dl_updates
     dlUpdateAll: 'すべて更新', // text_dl_update_all
     ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
+    ilOtOriginal: '旧約の原語', // text_interlinear_ot_original
+    ilNtOriginal: '新約の原語', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `${s}のデータをダウンロードしてください。`, // text_original_get
     ilInstalled: 'インストール済み', // text_interlinear_installed
     ilDeleteConfirm: (name) => `この端末から「${name}」を削除しますか？`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `これに基づく分解項目 ${n} 件も一緒に削除されます。`, // text_interlinear_delete_with
@@ -1501,6 +1510,9 @@ ${names}`,
     dlUpdates: (n) => `${n} 項更新`, // text_dl_updates
     dlUpdateAll: '全部更新', // text_dl_update_all
     ilGet: (n) => `下載（${n}）`, // text_interlinear_get
+    ilOtOriginal: '舊約原文', // text_interlinear_ot_original
+    ilNtOriginal: '新約原文', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `請下載${s}資料。`, // text_original_get
     ilInstalled: '已安裝', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要從此裝置刪除「${name}」嗎？`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `以此為基礎的 ${n} 個分解項目也會一併刪除。`, // text_interlinear_delete_with
@@ -1984,6 +1996,9 @@ ${names}`,
     dlUpdates: (n) => `${n} 项更新`, // text_dl_updates
     dlUpdateAll: '全部更新', // text_dl_update_all
     ilGet: (n) => `下载（${n}）`, // text_interlinear_get
+    ilOtOriginal: '旧约原文', // text_interlinear_ot_original
+    ilNtOriginal: '新约原文', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `请下载${s}资料。`, // text_original_get
     ilInstalled: '已安装', // text_interlinear_installed
     ilDeleteConfirm: (name) => `要从此设备删除“${name}”吗？`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `以此为基础的 ${n} 个分解项目也会一并删除。`, // text_interlinear_delete_with
@@ -2466,6 +2481,9 @@ ${names}`,
     dlUpdates: (n) => `${n} actualizaciones`, // text_dl_updates
     dlUpdateAll: 'Actualizar todo', // text_dl_update_all
     ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
+    ilOtOriginal: 'Original del Antiguo Testamento', // text_interlinear_ot_original
+    ilNtOriginal: 'Original del Nuevo Testamento', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `Descargue los datos del ${s}.`, // text_original_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `¿Eliminar “${name}” de este dispositivo?`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `También se eliminarán ${n} elemento(s) de análisis basados en él.`, // text_interlinear_delete_with
@@ -2948,6 +2966,9 @@ ${names}`,
     dlUpdates: (n) => `${n} atualizações`, // text_dl_updates
     dlUpdateAll: 'Atualizar tudo', // text_dl_update_all
     ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
+    ilOtOriginal: 'Original do Antigo Testamento', // text_interlinear_ot_original
+    ilNtOriginal: 'Original do Novo Testamento', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `Baixe os dados do ${s}.`, // text_original_get
     ilInstalled: 'Instalado', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Excluir “${name}” deste dispositivo?`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `${n} item(ns) de análise baseado(s) nele também será(ão) excluído(s).`, // text_interlinear_delete_with
@@ -3431,6 +3452,9 @@ ${names}`,
     dlUpdates: (n) => `${n} mises à jour`,
     dlUpdateAll: 'Tout mettre à jour',
     ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
+    ilOtOriginal: 'Original de l’Ancien Testament', // text_interlinear_ot_original
+    ilNtOriginal: 'Original du Nouveau Testament', // text_interlinear_nt_original
+    ilGetOriginal: (s) => `Téléchargez les données de l’${s}.`, // text_original_get
     ilInstalled: 'Installé', // text_interlinear_installed
     ilDeleteConfirm: (name) => `Supprimer « ${name} » de cet appareil ?`, // text_interlinear_delete_confirm
     ilDeleteWith: (n) => `${n} élément(s) d’analyse basé(s) dessus sera/seront aussi supprimé(s).`, // text_interlinear_delete_with

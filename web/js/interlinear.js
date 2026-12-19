@@ -9,7 +9,7 @@
 
 import {
   openLayer, openDict, combine, attachable, displayName, bookName, chooseDicts, dictCard, morphLines, numbers, FormatError,
-  parseMeta, virtualLayer, bookIn,
+  bookIn,
 } from './llaLayer.js';
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter } from './llaMap.js';
 import {
@@ -19,10 +19,8 @@ import {
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
 import { readChapter } from './chapterLines.js';
 import { matchesState, matchesQuery } from './dlFilter.js';
-import { CHAPTERS } from './books.js';
 import { holdLeftMs } from './updateNotice.js';
 import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
-import { isRtlLang } from './verseLayout.js';
 
 /** 설정 il.text 안에서 일반 역본(lfa)을 가리키는 접두사. 그 본문의 id도 이 값(앱 InterlinearView.BIBLE, 7.8.9) */
 const BIBLE = 'lfa:';
@@ -64,7 +62,6 @@ export function createInterlinear(ctx) {
   const lfaCache = new Map(); // 병행 역본: url → LfaFile (세 개까지)
   let memoVerses = new Map(); // 원문 절 번호 → KJV 절 번호(메모가 붙는 곳). -1은 메모 못 씀
   let versions = []; // 받아 둔 일반 역본(설정의 역본 차례). 그릴 때마다 loadData가 한 번 새로 읽는다
-  let bibles = []; // '다른 역본 보기'에 원문분해 본문 다음으로 나올 받아 둔 일반 역본(설정의 역본 차례, 주석 제외)
   let candidates = []; // 병행 역본 보기 후보 [{key, name}](지금 본문과 함께 볼 수 있는 것만)
 
   // ---- 설정 (앱 SharedPreferences의 interlinear_*) ----
@@ -74,6 +71,51 @@ export function createInterlinear(ctx) {
   const getOrder = () => P().order || [];
   const getParallel = () => P().parallel || [];
   const put = (k, v) => { P()[k] = v; savePrefs(); };
+
+  // ---- 구약·신약 원문 (앱 원문 모드, 2026-12-19 JC) ----
+  // 원문분해 모드는 66권을 원문으로 보는 곳이라 읽을 원문은 책에 따라 저절로 정한다. 쪽마다 마지막에 읽은 원문을 기억한다
+  const sideKey = (b) => (b >= 1 && b <= 39 ? 'textOt' : b >= 40 && b <= 66 ? 'textNt' : 'textOther');
+  const covers = (m, b) => !m.books.length || m.books.some((x) => x.n === b);
+  // 분해 항목이 붙는 본문이 원문(앱 LlaFolder.isOriginal). 외경·DRC 같은 연구용 본문보다 먼저 고른다
+  // (웹의 받은 meta에는 kind가 없어 이것으로 가른다)
+  const hasLayers = (m) => layersFor(metas, m).length > 0;
+  /**
+   * 책 b를 읽을 본문의 meta: 저장한 원문 → 그 쪽에서 마지막에 읽은 원문 → 첫 원문. 없으면 null(받기 안내).
+   * 66권은 원문만(DRC만 받아 두었으면 구약 원문을 받으라고 한다, 앱과 같음), 외경은 그 책이 있는 아무 본문
+   */
+  function textFor(b) {
+    const texts = textMetas(metas).filter((m) => covers(m, b) && (b > 66 || hasLayers(m)));
+    return [getText(), P()[sideKey(b)]].map((id) => texts.find((m) => m.id === id)).find(Boolean) || texts[0] || null;
+  }
+  /** 책 b가 있는 본문: 지금 본문 먼저 */
+  const textOfBook = (b) => (il.text?.books().includes(b) ? il.text.meta : textFor(b));
+  let waitBook = 0; // 받기 안내로 받기 창을 연 책. 창을 닫을 때 그 원문이 생겼으면 그 책으로 간다
+
+  /** 그 책 쪽의 원문을 받으라는 안내와 받기 창(원문분해 탭)(앱 askOriginalDownload) */
+  function askOriginal(b) {
+    if (ctx.$picker.open) ctx.$picker.close();
+    ctx.showToast(S.ilGetOriginal(b >= 40 && b <= 66 ? S.ilNtOriginal : S.ilOtOriginal));
+    waitBook = b;
+    openDownload();
+  }
+
+  /** 다른 본문에 있는 책 b로(last면 끝 장). 그 본문의 장 목록이 있어야 간다 */
+  async function goBook(b, last) {
+    const m = textFor(b);
+    const layer = m && await getLayer(m.id).catch(() => null);
+    const cs = layer?.chapters(b) || [];
+    if (!cs.length) return false;
+    put('text', m.id);
+    return go(b, last ? cs[cs.length - 1] : cs[0]);
+  }
+
+  $('dlBox').addEventListener('close', async () => {
+    const b = waitBook;
+    waitBook = 0;
+    if (!b || !il.on) return;
+    await refreshInstalled();
+    if (textFor(b)) goBook(b, false); // 안 받았으면 보던 곳 그대로
+  });
 
   // ---- 받아 둔 층 ----
   async function refreshInstalled() {
@@ -107,20 +149,11 @@ export function createInterlinear(ctx) {
     il.allChapters = [];
     il.available = [];
     versions = await ctx.installedVersions();
-    bibles = versions.filter((v) => !ctx.isCommentary?.(v.code));
-    // '다른 역본 보기'로 고른 일반 역본: 낱말 칸 없이 본문만(분해 항목은 원문분해 본문에만 붙는다). 66권뿐이라
-    // 외경 주소(#o67:1)로 오면 아래의 원문분해 본문으로 넘어간다
-    const bible = bibles.find((v) => BIBLE + v.code === getText());
-    if (bible && !(il.book > 66)) {
-      il.text = openBible(bible);
-      finishOpen();
-      return null;
-    }
     const texts = textMetas(metas);
     if (!texts.length) return null;
-    // 저장한 원문을 먼저 쓰되, 가려는 책이 그 원문에 없고 다른 원문에 있으면 그쪽으로(구약 주소로 열었는데 신약 원문만 저장돼 있을 때)
-    const hasBook = (m) => !il.book || !m.books.length || m.books.some((b) => b.n === il.book);
-    const t = [texts.find((m) => m.id === getText()), ...texts].find((m) => m && hasBook(m)) || texts[0];
+    // 가려는 책이 있는 원문(textFor). 일반 역본을 본문으로 여는 '다른 역본 보기'는 뺐다(2026-12-19 JC: 66권을 원문으로 보는 곳).
+    // 예전에 고른 일반 역본(lfa:)이 저장돼 있으면 textFor가 찾지 못해 원문으로 연다
+    const t = (il.book && textFor(il.book)) || texts.find((m) => m.id === getText()) || texts.find(hasLayers) || texts[0];
     let error = null;
     try {
       il.text = await getLayer(t.id);
@@ -170,23 +203,6 @@ export function createInterlinear(ctx) {
     } catch (e) {
       return e.partial || [];
     }
-  }
-
-  /**
-   * 일반 역본을 원문분해 본문처럼 연다(앱 openBible, 7.8.9): 66권·KJV 장 수, 절마다 공백으로 낱말을 나눈다.
-   * 대응표가 없으므로 메모·병행은 KJV 절 번호 그대로
-   */
-  function openBible(v) {
-    const lang = v.lang || 'und';
-    const rtl = isRtlLang(lang); // 예전 /^(he|ar|fa|ur)/는 'her' 같은 다른 언어 코드도 잡았다
-    const meta = parseMeta(JSON.stringify({
-      format: 1, id: BIBLE + v.code, type: 'text', name: v.name, lang, dir: rtl ? 'rtl' : 'ltr', rev: 1, scope: 'ALL',
-      books: CHAPTERS.map((_, i) => ({ n: i + 1 })),
-    }));
-    return virtualLayer(meta, CHAPTERS, async (book, chapter) => {
-      const text = await (await lfaOf(v)).chapterText(book - 1, chapter);
-      return text == null ? null : rowsOf(text, book - 1, chapter).map((r) => r.text);
-    });
   }
 
   /**
@@ -464,6 +480,8 @@ export function createInterlinear(ctx) {
     document.title = `${S.ref(nameOfBook(il.book), il.chapter)} - ${S.ilMenu} - Lifove Bible`;
     put('book', il.book);
     put('chapter', il.chapter);
+    P()[sideKey(il.book)] = il.text.meta.id; // 그 쪽(구약·신약)에서 마지막에 읽은 원문
+    put('text', il.text.meta.id);
     ctx.setStatus(error || (verses.length ? '' : S.noChapter), !!error);
     ctx.afterRender(slide);
     showPending();
@@ -480,16 +498,30 @@ export function createInterlinear(ctx) {
 
   // ---- 이동 ----
   const indexOfChapter = () => il.allChapters.findIndex(([b, c]) => b === il.book && c === il.chapter);
-  const hasPrev = () => indexOfChapter() > 0;
-  const hasNext = () => {
+  const hasNextIn = () => {
     const i = indexOfChapter();
     return i >= 0 && i < il.allChapters.length - 1;
   };
+  // 원문의 처음·끝에서도 66권 안이면 이웃 책으로 넘어간다(말라기 끝 → 마태복음 1장, 앱 원문 모드와 같음)
+  const crossBook = (dir) => indexOfChapter() >= 0 && il.book >= 1 && il.book <= 66
+    && (dir === 'next' ? il.book < 66 : il.book > 1);
+  const hasPrev = () => indexOfChapter() > 0 || crossBook('prev');
+  const hasNext = () => hasNextIn() || crossBook('next');
 
   /** 이웃 장으로(주소를 바꾸면 hashchange에서 그린다). 없으면 false */
   function goChapter(dir) {
     const i = indexOfChapter() + (dir === 'next' ? 1 : -1);
-    if (i < 0 || i >= il.allChapters.length) return false;
+    if (i < 0 || i >= il.allChapters.length) {
+      if (!crossBook(dir)) return false;
+      const nb = il.book + (dir === 'next' ? 1 : -1);
+      if (!textFor(nb)) {
+        askOriginal(nb); // 그 쪽 원문이 없으면 받기 안내(받고 창을 닫으면 그 책으로)
+        return false;
+      }
+      ctx.setSlide(dir);
+      goBook(nb, dir !== 'next');
+      return true;
+    }
     ctx.setSlide(dir);
     return go(...il.allChapters[i]);
   }
@@ -504,7 +536,7 @@ export function createInterlinear(ctx) {
   /** 메모가 가리키는 책(0부터)·장 */
   const memoPos = () => ({ book: il.book - 1, chapter: il.chapter });
   /** 메모 연속 입력(다음 절)이 쓸 이웃 장 {book(0부터), chapter}. 없으면 null */
-  const nextPos = () => (hasNext() ? { book: il.allChapters[indexOfChapter() + 1][0] - 1, chapter: il.allChapters[indexOfChapter() + 1][1] } : null);
+  const nextPos = () => (hasNextIn() ? { book: il.allChapters[indexOfChapter() + 1][0] - 1, chapter: il.allChapters[indexOfChapter() + 1][1] } : null);
   /** 메모 번호(KJV 절)가 놓인 줄 */
   const rowOfMemo = (kjvVerse) => $verses.querySelector(`[data-mv="${kjvVerse}"]`);
   /** 이 장에서 메모를 쓸 수 있는 마지막 KJV 절 번호(연속 입력의 끝) */
@@ -513,39 +545,64 @@ export function createInterlinear(ctx) {
   // ---- 책·장·절 고르기 (앱 pickBook·pickChapter·pickVerse) ----
   const gridOf = (cls) => el('div', 'grid ' + cls);
 
+  /**
+   * 66권 모두(2026-12-19 JC, 앱 원문 모드와 같음): 신약 원문을 볼 때 구약도 고를 수 있다. 지금 원문에 없는 책은 그 책이 있는
+   * 원문으로 바꾸고, 기기에 없으면(흐리게 보임) 받기 안내. 외경처럼 66권 밖의 책은 받아 둔 본문에 있을 때만 '기타'로
+   */
   function showBooks() {
     ctx.$pickerTitle.textContent = S.pickBook;
     ctx.$pickerBack.hidden = true;
-    const grid = gridOf('books');
-    for (const b of il.text.books()) {
-      const btn = el('button', b === il.book ? 'current' : '', nameOfBook(b));
-      btn.addEventListener('click', () => {
-        if (il.text.chapters(b).length === 1) pickChapter(b, il.text.chapters(b)[0]);
-        else showChapters(b);
-      });
-      grid.append(btn);
-    }
-    ctx.$pickerBody.replaceChildren(grid);
-    ctx.fitLongBookNames(grid.querySelectorAll('button'));
+    const extra = new Set();
+    for (const m of textMetas(metas)) for (const x of m.books) if (x.n > 66) extra.add(x.n);
+    const section = (title, books) => {
+      const grid = gridOf('books');
+      for (const b of books) {
+        const m = textOfBook(b);
+        const btn = el('button', b === il.book ? 'current' : '', (m && bookName(m, b, tag)) || nameOfBook(b));
+        if (!m) btn.classList.add('absent');
+        btn.addEventListener('click', () => pickBook(b));
+        grid.append(btn);
+      }
+      return books.length ? [el('h3', null, title), grid] : [];
+    };
+    const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    ctx.$pickerBody.replaceChildren(...section(S.ot, range(1, 39)), ...section(S.nt, range(40, 66)),
+      ...section(S.ilSecOther, [...extra].sort((a, b) => a - b)));
+    ctx.fitLongBookNames(ctx.$pickerBody.querySelectorAll('.grid.books button'));
     ctx.$pickerBody.scrollTop = 0;
     ctx.$pickerBody.querySelector('.current')?.scrollIntoView({ block: 'center' });
   }
 
-  function showChapters(book) {
-    ctx.$pickerTitle.textContent = nameOfBook(book);
+  /** 책을 누름: 그 책이 있는 원문의 장으로. 원문이 없으면 받기 안내 */
+  async function pickBook(b) {
+    const m = textOfBook(b);
+    const layer = m && (m.id === il.text?.meta.id ? il.text : await getLayer(m.id).catch(() => null));
+    if (!layer || !layer.chapters(b).length) {
+      askOriginal(b);
+      return;
+    }
+    const cs = layer.chapters(b);
+    if (cs.length === 1) pickChapter(b, cs[0], m.id);
+    else showChapters(b, layer);
+  }
+
+  /** layer: 장 목록을 가진 본문(다른 원문의 책을 고른 경우 그 원문). 장을 고르면 그 원문으로 연다 */
+  function showChapters(book, layer = il.text) {
+    ctx.$pickerTitle.textContent = bookName(layer.meta, book, tag) || nameOfBook(book);
     ctx.$pickerBack.hidden = false;
     const grid = gridOf('chapters');
-    for (const c of il.text.chapters(book)) {
+    for (const c of layer.chapters(book)) {
       const btn = el('button', book === il.book && c === il.chapter ? 'current' : '', c);
-      btn.addEventListener('click', () => pickChapter(book, c));
+      btn.addEventListener('click', () => pickChapter(book, c, layer.meta.id));
       grid.append(btn);
     }
     ctx.$pickerBody.replaceChildren(grid);
     ctx.$pickerBody.scrollTop = 0;
   }
 
-  function pickChapter(book, chapter) {
+  function pickChapter(book, chapter, textId) {
     ctx.$picker.close();
+    if (textId) put('text', textId);
     go(book, chapter);
   }
 
@@ -999,48 +1056,6 @@ export function createInterlinear(ctx) {
     $('ilBox').showModal();
   }
 
-  /**
-   * '다른 역본 보기'(앱 7.8.9): 원문분해 본문들 다음에 받아 둔 일반 역본(설정의 역본 차례, 주석 제외)을 고른다.
-   * 판본이 바뀌면 그 판의 층만 보이고, 책·장은 있으면 그대로 둔다
-   */
-  function pickText() {
-    const texts = textMetas(metas);
-    const list = el('div', 'il-list');
-    const row = (name, checked, onPick) => {
-      const label = el('label', 'il-row');
-      const radio = el('input');
-      radio.type = 'radio';
-      radio.name = 'ilText';
-      radio.checked = checked;
-      radio.addEventListener('change', () => {
-        $('ilBox').close();
-        onPick();
-        render();
-      });
-      label.append(radio, ' ', name);
-      list.append(label);
-    };
-    for (const m of texts) {
-      row(displayName(m, tag), m.id === il.text?.meta.id, () => {
-        put('text', m.id);
-        // 지금 보는 책이 고른 원문에 없으면 그 원문의 첫 책으로 옮긴다. 안 옮기면 loadData의 hasBook이
-        // 고른 원문을 건너뛰고 구약 원문으로 되돌려, 신약 원문을 고를 수 없었다
-        if (m.books.length && !m.books.some((b) => b.n === il.book)) {
-          il.book = m.books[0].n;
-          il.chapter = 1;
-        }
-      });
-    }
-    for (const v of bibles) {
-      row(v.name, BIBLE + v.code === il.text?.meta.id, () => {
-        put('text', BIBLE + v.code);
-        il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 보던 절에서(앱 currentVerse)
-        if (il.book > 66) il.book = il.chapter = 0; // 외경을 보던 중이면 처음 장(요한복음 3장)으로
-      });
-    }
-    openBox({ title: S.ilText, body: list });
-  }
-
   /** 층 고르기: 이 원문에 얹을 수 있는 층만 나열한다. 켜고 끄고 ▲▼로 순서를 바꾼다(끌기보다 확실하고 접근성에 낫다) */
   function pickLayers() {
     let work = [...il.available];
@@ -1071,9 +1086,33 @@ export function createInterlinear(ctx) {
       }));
     };
     draw();
+    // 같은 책이 있는 원문이 여럿이면(SBLGNT·StatResGNT) 위에서 읽을 원문을 고른다(앱 원문 모드의 '이 원문으로 읽기',
+    // 2026-12-19: 다른 역본 보기 메뉴를 빼서 원문을 바꿀 곳이 여기뿐). 고르면 바로 그 원문으로 다시 그린다(층 목록이 원문마다 다르다)
+    const texts = textMetas(metas).filter((m) => covers(m, il.book) && hasLayers(m));
+    const body = el('div');
+    if (texts.length > 1) {
+      const pick = el('div', 'il-list');
+      for (const m of texts) {
+        const label = el('label', 'il-row');
+        const radio = el('input');
+        radio.type = 'radio';
+        radio.name = 'ilText';
+        radio.checked = m.id === il.text?.meta.id;
+        radio.addEventListener('change', () => {
+          $('ilBox').close();
+          put('text', m.id);
+          il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 보던 절에서
+          render();
+        });
+        label.append(radio, ' ', displayName(m, tag));
+        pick.append(label);
+      }
+      body.append(el('h3', null, il.book >= 40 && il.book <= 66 ? S.ilNtOriginal : S.ilOtOriginal), pick, el('h3', null, S.ilLayers));
+    }
+    body.append(list);
     openBox({
       title: S.ilLayers,
-      body: list,
+      body,
       onOk: () => {
         // 이 원문에 얹을 수 없는 다른 판의 층 기록은 그대로 두고, 이 목록의 것만 바꾼다
         const ids = work.map((m) => m.id);
@@ -1367,15 +1406,15 @@ export function createInterlinear(ctx) {
     get on() { return il.on; },
     // refit: 설정 > 주석·원문분해 설정을 바꿨을 때 열린 판(높이·사전 위치)을 다시 정한다
     refit: () => updateDock(false),
-    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickText, pickLayers, pickParallel,
+    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,
     /** 메뉴를 열 때: 고를 것이 없으면 항목을 감춘다 */
     menuState: () => ({
-      text: textMetas(metas).length + bibles.length > 1,
       parallel: candidates.length > 0, // 병행으로 볼 것이 없으면(외경 원문인데 다른 외경 본문이 없는 등) 감춘다
-      layers: il.available.length > 0,
+      // 분해 항목이 없어도 고를 원문이 여럿이면 보인다(그 창에서 원문을 고른다)
+      layers: il.available.length > 0 || textMetas(metas).filter((m) => covers(m, il.book) && hasLayers(m)).length > 1,
     }),
   };
 }

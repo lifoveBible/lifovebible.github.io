@@ -216,7 +216,6 @@ const il = createInterlinear({
     return orderVersions(pickableVersions(versionList, cachedSet, [], cacheOk), verOrder);
   },
   openVersion,
-  isCommentary: (code) => cmt.isCommentary(code), // '다른 역본 보기'에서 주석은 뺀다(주석은 주석 팝업으로 본다)
   stopTts: () => { if (tts) ttsStop(); },
   takeSlide: () => { const d = slideDir; slideDir = null; return d; },
   setSlide: (dir) => { slideDir = dir; },
@@ -394,7 +393,7 @@ function runQuick(m) {
   else if (m === 'quick') openSettings('quick'); // 퀵 메뉴 설정 바로(펼친 줄 맨 끝 번개)
   else if (m === 'all') openAtQuick($('quickPop'), true);
   // 읽을 성경·여러 역본: 본문이면 다른성경보기·역본대조보기, 원문분해 모드면 그 모드의 다른 역본·병행 역본 고르기(메뉴와 같은 대응)
-  else if (m === 'text') { if (il.on) il.pickText(); else openVerPicker('one'); }
+  else if (m === 'text') openVerPicker('one'); // 원문분해 모드에는 없다(QUICK_RD)
   else if (m === 'parallel') { if (il.on) il.pickParallel(); else openVerPicker('multi'); }
   else if (m === 'original') il.openFromReading(pos.book, pos.chapter, Number(firstVisible()?.id.slice(1)) || 1, $verses.childElementCount);
   else openSearch();
@@ -4063,7 +4062,6 @@ function openMenu() {
   $('menuMemoMode').textContent = memoMode ? S.memoModeOff : S.memoModeOn;
   if (il.on) { // 원문분해 모드: 고를 것이 없으면 감춘다(앱 onPrepareOptionsMenu)
     const st = il.menuState();
-    $('menuIlText').hidden = !st.text;
     $('menuIlLayers').hidden = !st.layers;
     $('menuIlParallel').hidden = !st.parallel;
   }
@@ -4229,7 +4227,6 @@ $('menuSearch').addEventListener('click', fromMenu(openSearch));
 $('menuIl').addEventListener('click', fromMenu(() => il.openFromReading(
   pos.book, pos.chapter, Number(firstVisible()?.id.slice(1)) || 1, $verses.childElementCount)));
 $('menuIlClose').addEventListener('click', fromMenu(() => go(pos)));
-$('menuIlText').addEventListener('click', fromMenu(() => il.pickText()));
 $('menuIlLayers').addEventListener('click', fromMenu(() => il.pickLayers()));
 $('menuIlParallel').addEventListener('click', fromMenu(() => il.pickParallel()));
 $('menuIlDownload').addEventListener('click', fromMenu(() => il.openDownload()));
@@ -5666,7 +5663,6 @@ document.addEventListener('keydown', (e) => {
 $('ilEmptyBtn').textContent = S.ilEmpty;
 $('menuIl').textContent = S.ilMenu;
 $('menuIlClose').textContent = S.ilBack;
-$('menuIlText').textContent = S.ilText;
 $('menuIlLayers').textContent = S.ilLayers;
 $('menuIlParallel').textContent = S.ilParallel;
 $('menuIlDownload').textContent = S.ilDownload;
