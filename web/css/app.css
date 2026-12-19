@@ -557,8 +557,6 @@ dialog.quick-pop::backdrop { background: transparent; }
 #searchBtn.quick-none { display: none; } /* 퀵 메뉴 숨기기 */
 /* 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 :is(#searchBtn, .quick-pop .icon).on { color: var(--accent); }
-/* 퀵 메뉴 설정(번개)은 앞에 보이는 단추가 있으면 얇은 선으로 나눈다(.sep은 applyQuick이 붙임, 순서를 바꿔 맨 앞이면 선 없음) */
-.quick-pop .icon.sep { border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 0; }
 /* 퀵 메뉴 설정 줄: 체크 줄 + 오른쪽 끝 순서 손잡이 ≡(잡고 끌면 자리를 바꾼다). 끄는 동안 화면이 스크롤되지 않게 touch-action: none */
 .quick-row { display: flex; align-items: center; }
 .quick-row .quick-opt { flex: 1; min-width: 0; }

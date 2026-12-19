@@ -30,7 +30,7 @@ import {
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
 import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, flipThemeKey } from './viewColors.js';
-import { QUICK_ITEMS, quickItems, quickOrder, moveItem, usableQuick, quickBarMode } from './quickMenu.js';
+import { QUICK_ITEMS, QUICK_TOGGLES, quickItems, quickOrder, moveItem, usableQuick, quickBarMode, nextValue } from './quickMenu.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
@@ -368,6 +368,8 @@ const quickName = (m) => ({
   search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, original: S.ilMenu,
   font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
   bookmark: S.addBookmark, settings: S.settingsMenu, quick: S.quickSettings, all: S.quickMenu,
+  bar_bottom: S.barBottom, verse_after_book: S.verseAfterBook, one_column: S.oneColumn, ver_name: S.showVerName,
+  par_names: S.parNames, par_names_pos: S.parNamesPos,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 모양은 Material 아이콘. all은 '빠른'의 번개
@@ -383,7 +385,22 @@ const QUICK_ICON = {
   settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
   all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
   quick: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'), // 퀵 메뉴 설정: 번개 그대로
+  // 바 위/아래는 누르면 갈 쪽 화살표(JC 2026-12-20: 바가 아래면 위로 가는 모양, 앱과 같음). bar_top은 바가 아래일 때
+  bar_bottom: svgIcon('M16 13h-3V3h-2v10H8l4 4 4-4zM4 19v2h16v-2H4z'),
+  bar_top: svgIcon('M8 11h3v10h2V11h3l-4-4-4 4zM4 3v2h16V3H4z'),
+  verse_after_book: svgIcon('M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z'),
+  one_column: svgIcon('M4 18h17v-6H4v6zM4 5v6h17V5H4z'),
+  ver_name: svgIcon('M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'),
+  par_names: svgIcon('M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z'),
+  par_names_pos: svgIcon('M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3 3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z'),
 };
+/** 아이콘: 바 위/아래만 지금 바 자리에 따라 */
+const quickIcon = (m) => QUICK_ICON[m === 'bar_bottom' && !prefs.barTop ? 'bar_top' : m];
+/** 켜고 끄는 단추가 켜져 있는가 */
+const quickOn = (m) => m === 'memo' ? memoMode
+  : m === 'verse_after_book' ? !!prefs.verseAfterBook
+  : m === 'one_column' ? !!prefs.oneColumn
+  : m === 'ver_name' ? !!prefs.showVerName : false;
 /**
  * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 놓는다. 띠는 단추 가운데에,
  * 줄(alignRight)은 오른쪽 끝을 바의 오른쪽 끝(☰ 단추 오른쪽)에 맞춰 왼쪽으로 펴진다(JC: 오른쪽 끝까지 붙게).
@@ -425,8 +442,45 @@ function flipTheme() {
   applyView();
   showToast(S.readerThemes[key]);
 }
+/**
+ * 설정을 바로 바꾸는 단추(2026-12-20 JC). 설정 화면의 같은 항목과 같은 값을 바꾸고 같은 일을 한다.
+ * 화면에 바로 안 보이는 것은 "이름: 값" 안내
+ */
+function quickToggle(m) {
+  if (m === 'bar_bottom') {
+    prefs.barTop = !prefs.barTop;
+    savePrefs();
+    applyView();
+  } else if (m === 'verse_after_book') {
+    prefs.verseAfterBook = !prefs.verseAfterBook;
+    savePrefs();
+    showToast(S.quickOnOff(S.verseAfterBook, prefs.verseAfterBook));
+  } else if (m === 'one_column') {
+    prefs.oneColumn = !prefs.oneColumn;
+    savePrefs();
+    if (prefs.versions.length > 1) render(); // 대조 보기일 때만 모양이 바뀐다
+    else showToast(S.quickOnOff(S.oneColumn, prefs.oneColumn));
+  } else if (m === 'ver_name') {
+    prefs.showVerName = !prefs.showVerName;
+    savePrefs();
+    applyView();
+    showToast(S.quickOnOff(S.showVerName, prefs.showVerName));
+  } else if (m === 'par_names' || m === 'par_names_pos') {
+    const p = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
+    if (m === 'par_names') prefs.parNamesWhen = nextValue(NAME_WHENS, p.when);
+    else prefs.parNamesWhere = nextValue(NAME_WHERES, p.where);
+    savePrefs();
+    showNamesPref();
+    render();
+    showToast(m === 'par_names' ? `${S.parNames}: ${S.parNamesWhens[prefs.parNamesWhen]}`
+      : `${S.parNamesPos}: ${S.parNamesWheres[prefs.parNamesWhere]}`);
+  }
+  applyQuick(); // 눌린 모양·바 위치 화살표
+}
+const QUICK_SETS = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'ver_name', 'par_names', 'par_names_pos']);
 function runQuick(m) {
-  if (m === 'font') openFontPop();
+  if (QUICK_SETS.has(m)) quickToggle(m);
+  else if (m === 'font') openFontPop();
   else if (m === 'memo') toggleMemoMode();
   else if (m === 'theme') flipTheme();
   else if (m === 'bookmark') saveBookmark();
@@ -445,7 +499,7 @@ $('quickPop').replaceChildren(...QUICK_ITEMS.map((m) => {
   b.type = 'button';
   b.className = 'icon';
   b.dataset.quick = m;
-  b.innerHTML = QUICK_ICON[m];
+  b.innerHTML = quickIcon(m);
   label(b, quickName(m));
   b.addEventListener('click', () => {
     $('quickPop').close();
@@ -458,24 +512,29 @@ $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop'))
 function applyQuick() {
   const now = quickNow(), m = quickBarMode(now), btn = $('searchBtn');
   btn.classList.toggle('quick-none', !m);
-  if (btn.dataset.mode !== (m ?? '')) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
-    btn.dataset.mode = m ?? '';
+  const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : m ?? ''; // 바 위/아래는 화살표가 바뀐다
+  if (btn.dataset.mode !== look) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
+    btn.dataset.mode = look;
     if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
-    else btn.innerHTML = m ? QUICK_ICON[m] : '';
+    else btn.innerHTML = m ? quickIcon(m) : '';
     label(btn, m ? quickName(m) : S.quickMenu);
   }
-  // 정한 순서대로 다시 놓고(append는 옮기기), 퀵 메뉴 설정 앞에 보이는 단추가 있을 때만 세로선
+  // 정한 순서대로 다시 놓는다(append는 옮기기). 퀵 메뉴 설정 앞 세로선은 없앴다(JC 2026-12-20)
   const pop = $('quickPop');
   pop.append(...quickOrder(prefs).map((k) => pop.querySelector(`[data-quick=${k}]`)));
   for (const b of pop.querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
-  const qb = pop.querySelector('[data-quick=quick]');
-  qb.classList.toggle('sep', now.indexOf('quick') > 0);
+  pop.querySelector('[data-quick=bar_bottom]').innerHTML = quickIcon('bar_bottom');
   if (!m && $('quickPop').open) $('quickPop').close();
-  btn.classList.toggle('on', m === 'memo' && memoMode);
-  btn.setAttribute('aria-pressed', String(m === 'memo' && memoMode));
-  const mb = $('quickPop').querySelector('[data-quick=memo]');
-  mb.classList.toggle('on', memoMode);
-  mb.setAttribute('aria-pressed', String(memoMode));
+  // 켜진 메모 모드·켜진 설정 단추는 눌린 모양
+  const pressable = (k) => k === 'memo' || QUICK_TOGGLES.has(k);
+  btn.classList.toggle('on', pressable(m) && quickOn(m));
+  if (pressable(m)) btn.setAttribute('aria-pressed', String(quickOn(m)));
+  else btn.removeAttribute('aria-pressed');
+  for (const k of ['memo', ...QUICK_TOGGLES]) {
+    const b = pop.querySelector(`[data-quick=${k}]`);
+    b.classList.toggle('on', quickOn(k));
+    b.setAttribute('aria-pressed', String(quickOn(k)));
+  }
 }
 $('fontRange').min = FONT_MIN;
 $('fontRange').max = FONT_MAX;
@@ -3530,7 +3589,7 @@ const quickRows = new Map(QUICK_ITEMS.map((m) => {
   });
   const icon = document.createElement('span');
   icon.className = 'quick-icon';
-  icon.innerHTML = m === 'search' ? '🔍' : QUICK_ICON[m];
+  icon.innerHTML = m === 'search' ? '🔍' : quickIcon(m);
   const name = document.createElement('span');
   name.textContent = quickName(m);
   l.append(r, ' ', icon, ' ', name);
@@ -3599,6 +3658,7 @@ function drawQuickPrefs() {
   const list = $('quickList'), order = quickOrder(prefs);
   if ([...list.children].map((r) => r.dataset.quick).join() !== order.join()) list.replaceChildren(...order.map((m) => quickRows.get(m)));
   for (const r of document.querySelectorAll('input[name=quickItem]')) r.checked = items.includes(r.value);
+  quickRows.get('bar_bottom').querySelector('.quick-icon').innerHTML = quickIcon('bar_bottom'); // 지금 바 자리에 따른 화살표
   $('setQuickNow').textContent = items.length ? items.map(quickName).join(', ') : S.quickNone;
 }
 $('setBarBottomLabel').textContent = S.barBottom;

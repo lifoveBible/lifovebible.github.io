@@ -144,6 +144,7 @@ const STRINGS = {
     quickSettings: '퀵 메뉴 설정',
     quickDrag: '순서 바꾸기',
     quickMemo: '메모 모드 켜고 끄기', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}: ${on ? '켬' : '끔'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: '밝게/어둡게 바꾸기',
     quickNone: '없음(단추 숨김)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 ≡의 이름(화면 읽기용)
@@ -648,6 +649,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     quickSettings: 'Quick menu settings',
     quickDrag: 'Change order',
     quickMemo: 'Memo mode on/off', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}: ${on ? 'on' : 'off'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: 'Light/dark',
     quickNone: 'None (button hidden)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
@@ -1151,6 +1153,7 @@ ${names}`,
     quickSettings: 'クイックメニューの設定',
     quickDrag: '順番を変える',
     quickMemo: 'メモモードのオン/オフ', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}:${on ? 'オン' : 'オフ'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: '明るく/暗く',
     quickNone: 'なし(ボタンを隠す)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
@@ -1656,6 +1659,7 @@ ${names}`,
     quickSettings: '快速選單設定',
     quickDrag: '調整順序',
     quickMemo: '開啟/關閉備忘模式', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}:${on ? '開啟' : '關閉'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: '亮色/暗色切換',
     quickNone: '無(隱藏按鈕)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
@@ -2161,6 +2165,7 @@ ${names}`,
     quickSettings: '快速选单设定',
     quickDrag: '调整顺序',
     quickMemo: '开启/关闭备忘模式', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}:${on ? '开启' : '关闭'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: '亮色/暗色切换',
     quickNone: '无(隐藏按钮)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
@@ -2665,6 +2670,7 @@ ${names}`,
     quickSettings: 'Ajustes del menú rápido',
     quickDrag: 'Cambiar el orden',
     quickMemo: 'Modo de notas sí/no', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}: ${on ? 'activado' : 'desactivado'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: 'Claro/oscuro',
     quickNone: 'Ninguna (botón oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
@@ -3169,6 +3175,7 @@ ${names}`,
     quickSettings: 'Configurações do menu rápido',
     quickDrag: 'Mudar a ordem',
     quickMemo: 'Modo de notas liga/desliga', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n}: ${on ? 'ligado' : 'desligado'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: 'Claro/escuro',
     quickNone: 'Nenhuma (botão oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
@@ -3674,6 +3681,7 @@ ${names}`,
     quickSettings: 'Réglages du menu rapide',
     quickDrag: 'Changer l’ordre',
     quickMemo: 'Mode notes activé/désactivé', // 웹에만(퀵 메뉴)
+    quickOnOff: (n, on) => `${n} : ${on ? 'activé' : 'désactivé'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
     quickTheme: 'Clair/sombre',
     quickNone: 'Aucune (bouton masqué)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
