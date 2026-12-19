@@ -293,7 +293,6 @@ $('importFolderBtn').textContent = S.importFolder;
 $('importHint').textContent = S.importHint;
 $('dropText').textContent = S.dropHere;
 $('verCancel').textContent = S.cancel;
-label($('searchBtn'), S.search);
 label($('searchClose'), S.close);
 $('searchTitle').textContent = S.search;
 $('searchGo').textContent = S.search;
@@ -312,7 +311,34 @@ function applyFont() {
   $('smaller').disabled = size <= FONT_MIN;
   $('larger').disabled = size >= FONT_MAX;
   $('fontSizeNow').textContent = size; // 본문화면설정의 글자 크기 칸. 미리보기 글도 --verse-size를 따른다
+  $('fontRange').value = size;           // 퀵 메뉴 글자 크기 띠
+  $('fontPopNow').textContent = size;
 }
+
+// ---- 퀵 메뉴(2026-12-19 JC): 바의 🔍 자리 단추 하나. 검색(처음 값) 또는 글자 크기 ----
+const quickMode = () => (prefs.quickMenu === 'font' ? 'font' : 'search');
+const FONT_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg>';
+function applyQuick() {
+  const font = quickMode() === 'font';
+  root.classList.toggle('quick-font', font);
+  if (font) $('searchBtn').innerHTML = FONT_ICON;
+  else $('searchBtn').textContent = '🔍';
+  label($('searchBtn'), font ? S.textSize : S.search);
+}
+$('fontRange').min = FONT_MIN;
+$('fontRange').max = FONT_MAX;
+$('fontRange').step = FONT_STEP;
+label($('fontRange'), S.textSize);
+$('fontPopSmall').textContent = S.fontGlyph;
+$('fontPopBig').textContent = S.fontGlyph;
+// 움직이는 동안 바로 바꾸고, 놓으면 저장한다(밀 때마다 저장하지 않게)
+$('fontRange').addEventListener('input', () => {
+  prefs.fontSize = Number($('fontRange').value);
+  applyFont();
+  queueVerseBtn();
+});
+$('fontRange').addEventListener('change', () => savePrefs());
+$('fontPop').addEventListener('click', (e) => { if (e.target === $('fontPop')) $('fontPop').close(); });
 
 function changeFont(delta) {
   const now = Number.isFinite(prefs.fontSize) ? prefs.fontSize : FONT_DEFAULT;
@@ -3061,7 +3087,9 @@ function setMenuRow(page) {
  * pages: 하위 화면 요소들(data-page, 첫 화면은 data-page=""), title(page): 머리 줄 제목, row(page): 목록의 그 줄.
  * ← 단추와 Esc(뒤로 가기)는 하위 화면이면 먼저 목록으로. 돌려주는 show(page)는 ''이면 목록
  */
-function pagedBox({ box, back, heading, body, pages, title, row, onShow }) {
+function pagedBox({ box, back, heading, body, pages, title, row, onShow, parent }) {
+  // parent(page): 하위 화면 안의 하위 화면이면 그 위 화면(메뉴 설정 > 메인 메뉴·퀵 메뉴). 없으면 목록('')
+  const up = (page) => (page && parent?.(page)) || '';
   function show(page) {
     const from = box.dataset.page || '';
     box.dataset.page = page;
@@ -3071,22 +3099,47 @@ function pagedBox({ box, back, heading, body, pages, title, row, onShow }) {
     body.scrollTop = 0;
     onShow?.(page);
     // 목록으로 돌아오면 방금 본 줄에 초점(키보드로 다음 화면을 고르기 쉽게)
-    if (!page && from) row(from)?.focus();
+    if (from && up(from) === page) (page ? box.querySelector(`[data-sub="${from}"]`) : row(from))?.focus();
   }
-  back.addEventListener('click', () => show(''));
+  back.addEventListener('click', () => show(up(box.dataset.page)));
   box.addEventListener('cancel', (e) => {
     if (!box.dataset.page) return;
     e.preventDefault();
-    show('');
+    show(up(box.dataset.page));
   });
   return show;
 }
 const showSetPage = pagedBox({
   box: $('settingsBox'), back: $('settingsBack'), heading: $('settingsTitle'), body: $('settingsBody'), pages: '.set-page',
-  title: (page) => (page ? SET_PAGES.find(([p]) => p === page)[1] : S.settingsMenu),
+  title: (page) => (!page ? S.settingsMenu : SET_SUB[page] ? SET_SUB[page][1] : SET_PAGES.find(([p]) => p === page)[1]),
   row: setMenuRow,
-  onShow: (page) => { if (page === 'menu') drawMenuPrefs(); },
+  parent: (page) => SET_SUB[page]?.[0],
+  onShow: (page) => {
+    if (page === 'menuMain') drawMenuPrefs();
+    if (page === 'menu' || page === 'quick') drawQuickPrefs();
+  },
 });
+// 메뉴 설정 안의 하위 화면: 페이지 → [위 화면, 제목]
+const SET_SUB = { menuMain: ['menu', S.menuMain], quick: ['menu', S.quickMenu] };
+for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEventListener('click', () => showSetPage(b.dataset.sub));
+$('setMenuMainRow').textContent = S.menuMain;
+$('setQuickRow').textContent = S.quickMenu;
+$('quickHint').textContent = S.quickMenuHint;
+$('quickSearchLabel').textContent = S.search;
+$('quickFontLabel').textContent = S.textSize;
+function drawQuickPrefs() {
+  const q = quickMode();
+  for (const r of document.querySelectorAll('input[name=quickMenu]')) r.checked = r.value === q;
+  $('setQuickNow').textContent = q === 'font' ? S.textSize : S.search;
+}
+for (const r of document.querySelectorAll('input[name=quickMenu]')) {
+  r.addEventListener('change', () => {
+    prefs.quickMenu = r.value;
+    savePrefs();
+    applyQuick();
+    drawQuickPrefs();
+  });
+}
 $('setBarBottomLabel').textContent = S.barBottom;
 $('setMenuReverseLabel').textContent = S.menuReverse;
 $('setMenuReverseHint').textContent = S.menuReverseHint;
@@ -3836,7 +3889,6 @@ const MENU_LABELS = {
   memo_show: S.memoShow, memo_mode: S.memoModeOn, read_check: S.readStats, download: S.download,
   data_manage: S.backupMenu, settings: S.settingsMenu, help: S.help,
 };
-$('groupMenuMain').textContent = S.menuMain;
 $('menuPrefsHint').textContent = S.menuMainHint;
 $('menuPrefsReset').textContent = S.menuReset;
 $('menuPrefsReset').addEventListener('click', () => {
@@ -5084,7 +5136,10 @@ function resultItem(r, words, versemap) {
   return li;
 }
 
-$('searchBtn').addEventListener('click', openSearch);
+$('searchBtn').addEventListener('click', () => {
+  if (quickMode() === 'font') $('fontPop').showModal();
+  else openSearch();
+});
 $('searchForm').addEventListener('submit', (e) => {
   e.preventDefault();
   runSearch();
@@ -5414,6 +5469,7 @@ async function start() {
   // 받은 역본과 (나중의) 사용자 데이터를 브라우저가 함부로 지우지 않게 요청한다
   navigator.storage?.persist?.().catch(() => {});
   applyFont();
+  applyQuick();
   setStatus('');
   await loadVerOrder();
   await loadVersionList();

@@ -117,6 +117,9 @@ const STRINGS = {
     menuMainHint: '☰ 메뉴에서 보일 항목을 고르고, 오른쪽 ≡를 끌어 차례를 정합니다. (항상 보임) 항목은 숨길 수 없습니다.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '바가 아래일 때 메인 메뉴 뒤집기', // 앱 text_pref_menu_reverse
     menuReverseHint: '책·장·절 바를 아래에 두었을 때 ☰ 메뉴를 거꾸로 보여 맨 앞 항목이 바 바로 위에 옵니다.', // 앱 text_pref_menu_reverse_summary
+    quickMenu: '퀵 메뉴', // 웹에만(2026-12-19 JC)
+    quickMenuHint: '책·장·절 바의 단추 하나(처음에는 🔍 검색)에 둘 기능을 고릅니다.',
+    fontGlyph: '가', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 ≡의 이름(화면 읽기용)
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
     showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
@@ -592,6 +595,9 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     menuMainHint: 'Choose which items appear in the ☰ menu and drag ≡ on the right to set their order. Items marked (always shown) cannot be hidden.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Reverse main menu when the bar is at the bottom', // 앱 text_pref_menu_reverse
     menuReverseHint: 'With the book/chapter bar at the bottom, show the ☰ menu in reverse order so its first item sits right above the bar.', // 앱 text_pref_menu_reverse_summary
+    quickMenu: 'Quick menu', // 웹에만(2026-12-19 JC)
+    quickMenuHint: 'Choose what the one button on the book/chapter bar does (🔍 search at first).',
+    fontGlyph: 'A', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
     showVerName: 'Show version names',
@@ -1066,6 +1072,9 @@ ${names}`,
     menuMainHint: '☰ メニューに表示する項目を選び、右の ≡ をドラッグして順番を決めます。（常に表示）の項目は隠せません。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'バーが下のときメインメニューを逆順に', // 앱 text_pref_menu_reverse
     menuReverseHint: '書・章バーを下に表示しているとき、☰ メニューを逆順に表示し、先頭の項目がバーのすぐ上に来ます。', // 앱 text_pref_menu_reverse_summary
+    quickMenu: 'クイックメニュー', // 웹에만(2026-12-19 JC)
+    quickMenuHint: '書・章バーのボタン一つ(最初は🔍検索)に置く機能を選びます。',
+    fontGlyph: 'あ', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
     showVerName: '訳名を表示', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -1542,6 +1551,9 @@ ${names}`,
     menuMainHint: '選擇 ☰ 選單中要顯示的項目，並拖曳右側的 ≡ 調整順序。標示（一律顯示）的項目無法隱藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '列在下方時反轉主選單', // 앱 text_pref_menu_reverse
     menuReverseHint: '書卷/章列置於下方時，☰ 選單以相反順序顯示，第一個項目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
+    quickMenu: '快速選單', // 웹에만(2026-12-19 JC)
+    quickMenuHint: '選擇書卷/章列上那一個按鈕(起初是🔍搜尋)的功能。',
+    fontGlyph: '字', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
     showVerName: '顯示譯本名稱', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -2018,6 +2030,9 @@ ${names}`,
     menuMainHint: '选择 ☰ 选单中要显示的项目，并拖曳右侧的 ≡ 调整顺序。标示（一律显示）的项目无法隐藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '列在下方时反转主选单', // 앱 text_pref_menu_reverse
     menuReverseHint: '书卷/章列置于下方时，☰ 选单以相反顺序显示，第一个项目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
+    quickMenu: '快速选单', // 웹에만(2026-12-19 JC)
+    quickMenuHint: '选择书卷/章列上那一个按钮(起初是🔍搜寻)的功能。',
+    fontGlyph: '字', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
     showVerName: '显示译本名称', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -2493,6 +2508,9 @@ ${names}`,
     menuMainHint: 'Elige qué elementos aparecen en el menú ☰ y arrastra ≡ a la derecha para ordenarlos. Los elementos (siempre visible) no se pueden ocultar.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Invertir el menú principal con la barra abajo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Con la barra de libro/capítulo abajo, muestra el menú ☰ en orden inverso, con el primer elemento justo encima de la barra.', // 앱 text_pref_menu_reverse_summary
+    quickMenu: 'Menú rápido', // 웹에만(2026-12-19 JC)
+    quickMenuHint: 'Elige qué hace el botón de la barra de libro/capítulo (al principio, 🔍 buscar).',
+    fontGlyph: 'A', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
     showVerName: 'Mostrar nombre de la versión', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -2968,6 +2986,9 @@ ${names}`,
     menuMainHint: 'Escolha quais itens aparecem no menu ☰ e arraste ≡ à direita para definir a ordem. Os itens (sempre visível) não podem ser ocultados.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Inverter o menu principal com a barra embaixo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Com a barra de livro/capítulo embaixo, mostra o menu ☰ em ordem inversa, com o primeiro item logo acima da barra.', // 앱 text_pref_menu_reverse_summary
+    quickMenu: 'Menu rápido', // 웹에만(2026-12-19 JC)
+    quickMenuHint: 'Escolha o que faz o botão da barra de livro/capítulo (no início, 🔍 pesquisar).',
+    fontGlyph: 'A', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
     showVerName: 'Mostrar nome da tradução', // 앱은 반대 뜻의 text_pref_nomargin_preferences
@@ -3444,6 +3465,9 @@ ${names}`,
     menuMainHint: 'Choisissez les éléments affichés dans le menu ☰ et faites glisser ≡ à droite pour les ordonner. Les éléments (toujours affiché) ne peuvent pas être masqués.',
     menuReverse: 'Inverser le menu principal si la barre est en bas', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Quand la barre livre/chapitre est en bas, le menu ☰ s’affiche dans l’ordre inverse, son premier élément juste au-dessus de la barre.', // 앱 text_pref_menu_reverse_summary
+    quickMenu: 'Menu rapide', // 웹에만(2026-12-19 JC)
+    quickMenuHint: 'Choisissez la fonction du bouton de la barre livre/chapitre (au départ, 🔍 rechercher).',
+    fontGlyph: 'A', // 글자 크기 띠의 작은·큰 글자
     menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
     showVerName: 'Afficher le nom des versions',

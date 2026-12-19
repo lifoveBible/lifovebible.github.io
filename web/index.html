@@ -29,6 +29,7 @@
       <label class="read-check"><input type="checkbox" id="readCheck"></label>
     </div>
     <div class="tools">
+      <!-- 퀵 메뉴(2026-12-19 JC): 설정 > 메뉴 설정 > 퀵 메뉴에서 고른 기능. 검색(🔍, 처음 값)이나 글자 크기(누르면 #fontPop) -->
       <button id="searchBtn" class="icon">🔍</button>
     </div>
     <!-- 앱의 메뉴처럼 오른쪽 위 끝. 폰 폭에서도 첫 줄 끝에 오게 CSS order로 자리를 정한다 -->
@@ -183,6 +184,14 @@
   </dialog>
 
   <!-- 메뉴. 앱의 옵션 메뉴에 해당. 위쪽 ☰ 아래에 붙여 보인다 -->
+  <!-- 퀵 메뉴 '글자 크기'(2026-12-19 JC): 바 옆에 붙는 띠 하나, 밀대를 움직이면 본문 글자가 바로 바뀐다. 바깥을 누르면 닫힘 -->
+  <dialog id="fontPop" class="font-pop">
+    <span id="fontPopSmall" class="font-a small" aria-hidden="true"></span>
+    <input type="range" id="fontRange">
+    <span id="fontPopBig" class="font-a big" aria-hidden="true"></span>
+    <output id="fontPopNow"></output>
+  </dialog>
+
   <dialog id="menu" class="menu">
     <!-- 기본 순서는 앱 메뉴를 따른다(검색, 다른성경보기, 역본대조보기 … 설정의 성경다운로드).
          data-key가 있는 항목은 설정 > 메뉴 설정에서 숨기고 차례를 바꾼다(js/menuPrefs.js, 키는 저장에 쓰므로 바꾸지 않는다) -->
@@ -475,14 +484,24 @@
       </section>
       <!-- 앱 text_title_pref_5 메뉴 설정 > 메인 메뉴(MenuPrefs). 웹에는 절 팝업 메뉴가 없어 메인 메뉴만.
            앱은 끌어서 차례를 바꾸지만, 웹은 폰에서 끌기가 스크롤과 부딪혀 메모책 목록처럼 ↑ ↓. 바꾸면 바로 저장 -->
+      <!-- 메뉴 설정은 세 줄(2026-12-19 JC, 앱 메뉴 설정처럼): 메인 메뉴(하위 화면), 메인 메뉴 뒤집기(체크), 퀵 메뉴(하위 화면).
+           하위 화면의 ←는 메뉴 설정으로 돌아온다(pagedBox의 parent) -->
       <section class="set-page" data-page="menu" hidden>
-      <h3 id="groupMenuMain"></h3>
-      <p id="menuPrefsHint" class="hint"></p>
-      <ul id="menuPrefsList" class="menu-prefs"></ul>
-      <button id="menuPrefsReset"></button>
+      <button type="button" class="setting nav" data-sub="menuMain"><span><span id="setMenuMainRow"></span></span></button>
       <!-- 앱 8.0.8 '바가 아래일 때 메인 메뉴 뒤집기'(menu_main_reverse_preference, 기본 꺼짐) -->
       <label class="setting"><input type="checkbox" id="setMenuReverse">
         <span><span id="setMenuReverseLabel"></span><small id="setMenuReverseHint"></small></span></label>
+      <button type="button" class="setting nav" data-sub="quick"><span><span id="setQuickRow"></span><small id="setQuickNow"></small></span></button>
+      </section>
+      <section class="set-page" data-page="menuMain" hidden>
+      <p id="menuPrefsHint" class="hint"></p>
+      <ul id="menuPrefsList" class="menu-prefs"></ul>
+      <button id="menuPrefsReset"></button>
+      </section>
+      <section class="set-page" data-page="quick" hidden>
+      <p id="quickHint" class="hint"></p>
+      <label class="setting"><input type="radio" name="quickMenu" value="search"> <span id="quickSearchLabel"></span></label>
+      <label class="setting"><input type="radio" name="quickMenu" value="font"> <span id="quickFontLabel"></span></label>
       </section>
     </div>
   </dialog>
