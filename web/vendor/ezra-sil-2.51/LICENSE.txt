@@ -1,0 +1,7 @@
+Ezra SIL 2.51 (2007), the same file as the Android app's assets/fonts/hebrew.ttf.
+
+Hebrew layout intelligence copyright (c) 2003 & 2007 Ralph Hancock and John Hudson,
+licensed under the MIT/X11 License.
+All other font software is copyright (c) 1997-2007, SIL International, and is licensed
+under the SIL Open Font License, version 1.1 (https://openfontlicense.org), with Reserved
+Font Names "SIL" and "Ezra".

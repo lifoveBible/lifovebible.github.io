@@ -1,3 +1,11 @@
+/* 히브리어는 Ezra SIL(앱 fonts/hebrew.ttf와 같은 파일, 2026-12-20 JC). unicode-range라 히브리어 글자만 이 글꼴이고
+   한글·라틴·숫자는 그대로 시스템 글꼴이다. 히브리어가 없는 화면에서는 받지도 않는다 */
+@font-face {
+  font-family: "Lifove Hebrew";
+  src: url("../vendor/ezra-sil-2.51/SILEOT.ttf") format("truetype");
+  unicode-range: U+0591-05F4, U+FB1D-FB4F;
+  font-display: swap;
+}
 :root {
   /* 읽음 색(앱 DEFAULT_COLOR_FOR_CHECKED)과 읽는 중 색(DEFAULT_COLOR_FOR_READING). 라이트·다크 같게 */
   --read: #9e3737;
@@ -54,7 +62,7 @@ body {
   min-height: 100dvh;
   background: var(--page-bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-family: "Lifove Hebrew", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   line-height: 1.7;
 }
 button, select { font: inherit; color: inherit; }
