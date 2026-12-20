@@ -903,6 +903,7 @@ async function render() {
     $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder, tags))));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
+  markTwoCols();
   fitNumColumn();
   colorVerses();
   // 성경 이름 표 '화면마다 한 번'(1단·여러 단 모두): 이름 둘 절(li.named)을 정하고 나머지는 CSS로 감춘다
@@ -925,6 +926,19 @@ async function render() {
   afterMove = null;
   if (m && m.book === pos.book && m.chapter === pos.chapter) m.then($verses.childElementCount);
 }
+
+/**
+ * 여러 단이 딱 2단일 때 칸이 홀수면 마지막 칸이 두 단을 다 쓴다(JC 2026-12-20, 앱 통합 보기·다역본 보기와 같음: 2단이면 혼자 남은
+ * 역본이 줄 전체, 3단 이상은 단을 맞추려고 남는 자리를 비운다). 단 수는 auto-fit이 화면 폭·글자 크기로 정하므로 CSS만으로는
+ * 알 수 없어, 그려진 격자의 칸 수를 재서 #verses.cols2를 단다(CSS가 마지막 홀수 칸을 1 / -1로)
+ */
+function markTwoCols() {
+  const cells = $verses.classList.contains('two') && $verses.querySelector('.cells');
+  const cols = cells ? getComputedStyle(cells).gridTemplateColumns.split(' ').filter(Boolean).length : 0;
+  $verses.classList.toggle('cols2', cols === 2);
+}
+// 창 폭·글자 크기가 바뀌면 단 수도 바뀐다(글자를 키우면 본문 높이가 바뀌어 여기로 온다). 같은 값이면 클래스가 그대로라 되풀이되지 않는다
+new ResizeObserver(() => markTwoCols()).observe($verses);
 
 let afterMove = null; // {book, chapter, then(절 수)}: moveTo로 옮긴 장을 다 그린 뒤 할 일
 
