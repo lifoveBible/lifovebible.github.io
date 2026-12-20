@@ -1021,6 +1021,33 @@ function fitRef() {
 window.addEventListener('resize', fitRef);
 
 // ---- 본문 ----
+/**
+ * 장의 원문분해·주석 상자(본문 그리기와 옆 장 미리 보기가 같이 쓴다, 2026-12-20 JC: 넘길 때 상자가 늦게 붙었다).
+ * 상자는 본문마다 따로 만든다: 1단이면 절 아래에 모아 붙이고(boxes: 절 → 상자들), 여러 단이면 본문마다 칸 하나(colOrder, 앱 통합 보기 parallelCols)
+ */
+async function chapterBoxes(p, vers, mainRows, parOff, cmtCodes) {
+  const verseNos = mainRows.filter((r) => !r.missing).map((r) => r.verse);
+  const llaKeys = p.book < 66 && !parOff ? readLla() : [];
+  const names = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
+  const boxSets = await Promise.all([
+    ...llaKeys.map((k) => il.readingBoxes(p.book, p.chapter, verseNos, mainRows.length, [k])
+      .catch((e) => { console.warn('reading boxes failed', e); return new Map(); })),
+    ...cmtCodes.map((c) => cmt.readingBoxes(p.book, p.chapter, verseNos, [c], ctxLook, names.when)
+      .catch((e) => { console.warn('commentary boxes failed', e); return new Map(); })),
+  ]);
+  // 이 장에 상자가 하나도 없는 본문은 칸도 두지 않는다(앱: 글도 장 개요·책 해설도 없으면 칸 없음)
+  const boxCols = [...llaKeys, ...cmtCodes].map((key, i) => ({ key, cmt: i >= llaKeys.length, boxes: boxSets[i] }))
+    .filter((c) => c.boxes.size);
+  // 여러 단: 성경과 원문분해는 역본 순서(ver_setting) 한 줄로(함께 읽을 성경 창과 같은 차례, 읽을 성경은 맨 앞), 주석은 그 뒤
+  const columns = !prefs.oneColumn && boxCols.length;
+  const boxes = new Map();
+  if (!columns) {
+    // 원문 상자 뒤에 주석 상자(앱과 같은 차례)
+    for (const c of boxCols) for (const [v, bs] of c.boxes) boxes.set(v, [...(boxes.get(v) || []), ...bs]);
+  }
+  return { boxes, colOrder: columns ? boxColumnOrder(vers, boxCols) : null, names };
+}
+
 async function render() {
   const seq = ++renderSeq;
   const slide = slideDir; // 이번 그리기에만 쓴다(뒤로 가기 등 다른 길로 그릴 때는 움직이지 않게)
@@ -1087,29 +1114,9 @@ async function render() {
     return r.reason.partial?.length ? r.reason.partial : null;
   });
 
-  // 함께 읽을 원문분해 본문: 절 아래 낱말 분해 상자(il.readingBoxes). 그린 뒤에 붙이면 줄 높이가 바뀌어 보던 절이 밀리므로 먼저 만든다
-  const mainRows = chapters[0] || [];
-  const verseNos = mainRows.filter((r) => !r.missing).map((r) => r.verse);
-  // 상자는 본문마다 따로 만든다: 1단이면 절 아래에 모아 붙이고, 여러 단이면 본문마다 칸 하나(앱 통합 보기 parallelCols, JC 2026-12-19)
-  const llaKeys = pos.book < 66 && !parOff ? readLla() : [];
-  const names = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
-  const boxSets = await Promise.all([
-    ...llaKeys.map((k) => il.readingBoxes(pos.book, pos.chapter, verseNos, mainRows.length, [k])
-      .catch((e) => { console.warn('reading boxes failed', e); return new Map(); })),
-    ...cmtCodes.map((c) => cmt.readingBoxes(pos.book, pos.chapter, verseNos, [c], ctxLook, names.when)
-      .catch((e) => { console.warn('commentary boxes failed', e); return new Map(); })),
-  ]);
+  // 함께 읽을 원문분해 본문·주석: 절 아래 상자. 그린 뒤에 붙이면 줄 높이가 바뀌어 보던 절이 밀리므로 먼저 만든다
+  const { boxes, colOrder, names } = await chapterBoxes(pos, vers, chapters[0] || [], parOff, cmtCodes);
   if (seq !== renderSeq) return;
-  // 이 장에 상자가 하나도 없는 본문은 칸도 두지 않는다(앱: 글도 장 개요·책 해설도 없으면 칸 없음)
-  const boxCols = [...llaKeys, ...cmtCodes].map((key, i) => ({ key, cmt: i >= llaKeys.length, boxes: boxSets[i] }))
-    .filter((c) => c.boxes.size);
-  // 여러 단: 성경과 원문분해는 역본 순서(ver_setting) 한 줄로(함께 읽을 성경 창과 같은 차례, 읽을 성경은 맨 앞), 주석은 그 뒤
-  const columns = !prefs.oneColumn && boxCols.length;
-  const boxes = new Map();
-  if (!columns) {
-    // 원문 상자 뒤에 주석 상자(앱과 같은 차례)
-    for (const c of boxCols) for (const [v, bs] of c.boxes) boxes.set(v, [...(boxes.get(v) || []), ...bs]);
-  }
   const withBoxes = (li) => {
     const bs = boxes.get(Number(li.id.slice(1)));
     if (bs) li.append(...bs);
@@ -1117,7 +1124,6 @@ async function render() {
   };
 
   // 여러 단 대조 보기는 본문 폭 제한을 풀고 역본 수만큼 넓힌다(CSS main.wide, --nver)
-  const colOrder = columns ? boxColumnOrder(vers, boxCols) : null;
   const nCols = colOrder ? colOrder.length : vers.length;
   const wide = nCols > 1 && !prefs.oneColumn;
   $main.classList.toggle('wide', wide);
@@ -2319,7 +2325,7 @@ let swipePending = null;
 /**
  * 옆 장 미리 보기(2026-12-20 JC: 미는 동안 옆이 비고 놓을 때 깜빡였다). 앱처럼 옆 장을 그려 지금 장 옆에 붙여 함께 끈다.
  * 진짜 그리기(render)는 최근목록·읽던 곳 저장·TTS까지 건드려서, 끌다가 되돌릴 수 있는 동안에는 쓸 수 없다.
- * 그래서 같은 줄 만들기(verseItem·compareItem)로 글만 그린다: 형광펜·메모 표시·원문분해·주석 상자는 넘긴 뒤에 붙는다.
+ * 그래서 같은 줄 만들기(verseItem·compareItem)와 상자(chapterBoxes)로 그린다: 형광펜·메모 표시만 넘긴 뒤에 붙는다.
  * #verses의 CSS를 그대로 받으려고 같은 id를 잠깐 단다(JS는 처음 잡은 $verses만 쓰고, 미리 보기는 누를 수 없다)
  * @type {{dir: string, el: HTMLOListElement, ready: boolean, off: number}|null}
  */
@@ -2344,35 +2350,59 @@ async function buildPeek(dir) {
   const parOff = !!prefs.parallelOff;
   const vers = prefs.versions.filter((v, i) => i === 0 || (!parOff && !isCmtVersion(v)));
   if (!vers.length) return;
+  const cmtCodes = parOff ? [] : prefs.versions.slice(1).filter(isCmtVersion).map((v) => v.code);
   const chapters = (await Promise.allSettled(vers.map((v) => chapterRows(v, to)))).map((x) => (x.status === 'fulfilled' ? x.value : null));
   if (peek !== p || !chapters[0]) return;
+  // 글을 먼저 보이고, 원문분해·주석 상자는 준비되면 넣어 다시 그린다(처음 여는 원문은 읽는 데 시간이 걸려 끌기에 늦지 않게)
+  $verses.after(el);
+  fillPeek(el, to, vers, chapters, cmtCodes, null);
+  p.ready = true;
+  el.style.transform = `translateX(${peekX()}px)`;
+  el.style.visibility = '';
+  if (!cmtCodes.length && !(to.book < 66 && !parOff && readLla().length)) return;
+  const bx = await chapterBoxes(to, vers, chapters[0], parOff, cmtCodes);
+  if (peek !== p) return;
+  fillPeek(el, to, vers, chapters, cmtCodes, bx);
+}
+/**
+ * 미리 보기에 장을 그린다: 진짜 그리기(render)와 같은 줄 만들기·색·번호 칸·이름 표. bx: chapterBoxes 결과(없으면 글만).
+ * el은 문서에 붙어 있어야 한다(이름 표 '화면마다 한 번'이 줄 높이를 잰다)
+ */
+function fillPeek(el, to, vers, chapters, cmtCodes, bx) {
+  const boxes = bx?.boxes, colOrder = bx?.colOrder || null;
+  const withBoxes = (li) => {
+    const bs = boxes?.get(Number(li.id.slice(1)));
+    if (bs) li.append(...bs);
+    return li;
+  };
+  let items;
   const saved = pos;
   pos = to; // verseNum은 지금 장(pos)으로 절 번호를 단다. 아래는 기다림 없이 한 번에 끝나므로 다른 코드가 끼지 않는다
   try {
-    if (vers.length === 1) {
+    if (vers.length === 1 && !colOrder) {
       el.className = rtlRows(chapters[0]) ? 'rtl' : '';
       if (vers[0].lang) el.lang = vers[0].lang;
-      el.append(...chapters[0].map(verseItem));
+      items = chapters[0].map((r) => withBoxes(verseItem(r)));
     } else {
       el.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two') + ($verses.classList.contains('cols2') ? ' cols2' : '');
+      el.removeAttribute('lang');
       const rows = alignChapters(chapters, S.missingVerse);
       const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
       const tags = nameTags(vers, rows, !prefs.oneColumn);
-      el.append(...rows.map((row) => compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), null, tags)));
+      items = rows.map((row) => withBoxes(compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), colOrder, tags)));
     }
   } finally {
     pos = saved;
   }
-  for (const li of el.querySelectorAll('[id]')) li.removeAttribute('id'); // 절 id(v1…)가 진짜 본문과 겹치지 않게
+  el.replaceChildren(...items);
+  for (const x of el.querySelectorAll('[id]')) x.removeAttribute('id'); // 절 id(v1…)가 진짜 본문과 겹치지 않게
   colorVerses(el, vers.map((v) => v.code));
   fitNumColumn(el);
-  $verses.after(el);
   // 이름 표 '화면마다 한 번'도 진짜 그리기처럼(안 하면 절마다 이름이 붙어 맞바꿀 때 줄이 움직인다). 자리는 맨 위일 때라 넘긴 뒤와 같다
-  el.classList.toggle('names-screen', !!el.querySelector('.il-namebox') && namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when === WHEN_SCREEN);
+  const when = namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when;
+  el.classList.toggle('names-screen', !!el.querySelector('.il-namebox') && when === WHEN_SCREEN);
   markNameRows(el);
-  p.ready = true;
-  el.style.transform = `translateX(${peekX()}px)`;
-  el.style.visibility = '';
+  if (cmtCodes.length && !colOrder && when === WHEN_SCREEN) markCmtNames(el);
 }
 /** 미리 보기 자리: 지금 본문이 끌린 만큼 + 화면 한 폭 옆 */
 function peekX(x) {
@@ -5517,8 +5547,8 @@ const ctxLook = (key) => ({
  * '화면마다 한 번'(앱 firstCommentSinceMark): 화면 높이로 이름 둘 절을 정하고(parallelNames.screenMarks),
  * 그 절부터 다음 그런 절 앞까지에서 주석마다 처음 나오는 상자에 이름(.show-name). 장 첫 상자는 늘 이름
  */
-function markCmtNames() {
-  const lis = [...$verses.children];
+function markCmtNames(root = $verses) {
+  const lis = [...root.children];
   if (!lis.length) return;
   const area = viewArea();
   const marks = new Set(screenMarks(lis.length, (i) => {
