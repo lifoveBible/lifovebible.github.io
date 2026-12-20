@@ -291,6 +291,8 @@ const STRINGS = {
     navForward: '최근목록 앞으로',
     downAgain: '아래 버튼을 한 번 더 누르시면, 다음장으로 이동합니다.', // text_vol_down_next_chapter
     pickOneHint: '받은 역본과 직접 넣은 역본 중 하나를 골라 봅니다.',
+    mainBibleOnly: '이 성경만 보기', // text_main_bible_only
+    readTogether: '함께 읽기', // text_parallel_read_together
     pickVersionsHint: '받은 역본과 직접 넣은 역본입니다. 여러 역본을 고르면 고른 순서대로 나란히 봅니다.',
     oneColumn: '역본대조를 1단으로 보기', // text_pref_multilayout_preference
     ok: '확인', // alert_dialog_ok
@@ -850,6 +852,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     navForward: 'History forward',
     downAgain: 'Press Down again to move to the next chapter.', // text_vol_down_next_chapter
     pickOneHint: 'Choose one of the downloaded or added versions to read.',
+    mainBibleOnly: 'This Bible only', // text_main_bible_only
+    readTogether: 'With parallels', // text_parallel_read_together
     pickVersionsHint: 'Downloaded and added versions. Choose several to read them side by side, in the order you choose them.',
     oneColumn: 'Compare translations in one column',
     ok: 'OK',
@@ -1408,6 +1412,8 @@ ${names}`,
     navForward: '履歴を進む',
     downAgain: '下キーを押すと次の章に移動します。', // text_vol_down_next_chapter
     pickOneHint: 'ダウンロードした訳と自分で追加した訳から一つ選んで読みます。',
+    mainBibleOnly: 'この聖書だけ表示', // text_main_bible_only
+    readTogether: '併記して表示', // text_parallel_read_together
     pickVersionsHint: 'ダウンロードした訳と自分で追加した訳です。複数選ぶと、選んだ順に並べて表示します。',
     oneColumn: '1列で訳を比較', // text_pref_multilayout_preference
     ok: 'OK', // alert_dialog_ok
@@ -1968,6 +1974,8 @@ ${names}`,
     navForward: '歷史下一筆',
     downAgain: '請按下鍵，然後你便可以前往下一章。', // text_vol_down_next_chapter
     pickOneHint: '從已下載的譯本和自行加入的譯本中選一個來閱讀。',
+    mainBibleOnly: '只看這本聖經', // text_main_bible_only
+    readTogether: '並列顯示', // text_parallel_read_together
     pickVersionsHint: '已下載的譯本和自行加入的譯本。選擇多個時，會依選擇的順序並排顯示。',
     oneColumn: '單欄並列檢視', // text_pref_multilayout_preference
     ok: '完成', // alert_dialog_ok
@@ -2528,6 +2536,8 @@ ${names}`,
     navForward: '历史下一笔',
     downAgain: '请按下键，然后你便可以前往下一章。', // text_vol_down_next_chapter
     pickOneHint: '从已下载的译本和自行加入的译本中选一个来阅读。',
+    mainBibleOnly: '只看这本圣经', // text_main_bible_only
+    readTogether: '并列显示', // text_parallel_read_together
     pickVersionsHint: '已下载的译本和自行加入的译本。选择多个时，会依选择的顺序并排显示。',
     oneColumn: '单栏并列检视', // text_pref_multilayout_preference
     ok: '完成', // alert_dialog_ok
@@ -3087,6 +3097,8 @@ ${names}`,
     navForward: 'Adelante en el historial',
     downAgain: 'Pulsa la tecla de bajar para ir al siguiente capítulo.', // text_vol_down_next_chapter
     pickOneHint: 'Elige una de las versiones descargadas o añadidas para leer.',
+    mainBibleOnly: 'Solo esta Biblia', // text_main_bible_only
+    readTogether: 'Con paralelas', // text_parallel_read_together
     pickVersionsHint: 'Versiones descargadas y añadidas. Elige varias para leerlas lado a lado, en el orden en que las elijas.',
     oneColumn: 'Comparar en una columna', // text_pref_multilayout_preference
     ok: 'Aceptar', // alert_dialog_ok
@@ -3646,6 +3658,8 @@ ${names}`,
     navForward: 'Avançar no histórico',
     downAgain: 'Pressione a tecla para baixo para ir ao próximo capítulo.', // text_vol_down_next_chapter
     pickOneHint: 'Escolha uma das traduções baixadas ou adicionadas para ler.',
+    mainBibleOnly: 'Só esta Bíblia', // text_main_bible_only
+    readTogether: 'Com paralelas', // text_parallel_read_together
     pickVersionsHint: 'Traduções baixadas e adicionadas. Escolha várias para lê-las lado a lado, na ordem em que você as escolher.',
     oneColumn: 'Comparar em uma coluna', // text_pref_multilayout_preference
     ok: 'OK', // alert_dialog_ok
@@ -4206,6 +4220,8 @@ ${names}`,
     navForward: 'Historique suivant',
     downAgain: 'Appuyez encore sur Bas pour passer au chapitre suivant.',
     pickOneHint: 'Choisissez une des versions téléchargées ou ajoutées pour la lire.',
+    mainBibleOnly: 'Cette Bible seulement', // text_main_bible_only
+    readTogether: 'Avec parallèles', // text_parallel_read_together
     pickVersionsHint: "Versions téléchargées et ajoutées. Choisissez-en plusieurs pour les lire côte à côte, dans l'ordre où vous les choisissez.",
     oneColumn: 'Comparer les versions sur une colonne',
     ok: 'OK',

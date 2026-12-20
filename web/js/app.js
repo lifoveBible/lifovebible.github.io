@@ -340,6 +340,7 @@ $('importFolderBtn').textContent = S.importFolder;
 $('importHint').textContent = S.importHint;
 $('dropText').textContent = S.dropHere;
 $('verCancel').textContent = S.cancel;
+$('verTogether').textContent = S.readTogether;
 label($('searchClose'), S.close);
 $('searchTitle').textContent = S.search;
 $('searchGo').textContent = S.search;
@@ -5416,6 +5417,9 @@ async function openVerPicker(mode) {
   $('verHint').hidden = !one;
   pp = null;
   $oneColumn.closest('label').hidden = one; // 1단/2단은 대조 보기에만
+  // 읽을 성경 선택은 앱처럼 '이 성경만 보기'(확인 자리)와 '함께 읽기' 두 단추(2026-12-21 JC). 함께 읽을 성경 창은 확인 하나
+  $verOk.textContent = one ? S.mainBibleOnly : S.ok;
+  $('verTogether').hidden = !one;
   $('verNames').hidden = true; // 이름 표시는 함께 읽을 성경 창에만(drawPickList가 켠다)
   draft = one ? prefs.versions.slice(0, 1).map((v) => v.code) : prefs.versions.map((v) => v.code);
   $oneColumn.checked = !!prefs.oneColumn;
@@ -5614,20 +5618,39 @@ function updateDraft() {
     li.querySelector('.order').textContent = draft.length > 1 && i >= 0 ? i + 1 : '';
   }
   $verOk.disabled = !draft.length; // 앱처럼 하나는 꼭 골라야 한다
+  // 함께 읽기: 고른 성경 말고 함께 읽을 것(성경·주석·원문분해)이 하나도 없으면 흐리게(눌러도 한 성경만 보임). 고를 때마다 다시
+  // (앱 2026-12-21 JC: 창을 연 본문 기준으로만 정해 다른 성경을 골라도 흐린 채였다)
+  if (verMode === 'one') $('verTogether').disabled = !draft.length || !parallelsBesides(draft[0]).length && !readLla().length;
 }
+
+/** 함께 읽을 것으로 골라 둔 역본(읽을 성경 code는 뺀다) */
+const parallelsBesides = (code) => prefs.versions.slice(1).filter((v) => v.code !== code);
 
 function applyVersions() {
   if (verMode === 'multi') {
     closePickList(true);
     return;
   }
-  const chosen = draft.map((c) => versionList.find((v) => v.code === c)).filter(Boolean);
-  if (!chosen.length) return;
-  prefs.oneColumn = $oneColumn.checked;
-  useVersions(chosen);
+  applyMainBible(false);
+}
+
+/**
+ * 읽을 성경 선택의 두 단추(앱 pickText, 2026-12-21 JC). 고른 성경을 읽을 성경(첫째)으로 두고 함께 읽을 것은 그대로 둔 채,
+ * together면 보이고 아니면 숨긴다(퀵 메뉴 '함께 읽기 보이기'와 같은 prefs.parallelOff). 예전에는 확인 하나뿐이라 고른 성경
+ * 하나만 남고 함께 읽던 성경은 빠졌다. 고른 성경이 함께 읽을 것이었으면 그 자리에서는 뺀다(같은 글이 두 번 나오지 않게)
+ */
+function applyMainBible(together) {
+  const main = versionList.find((v) => v.code === draft[0]);
   $verPicker.close();
+  if (!main) return;
+  const changed = main.code !== prefs.versions[0]?.code;
+  if (!changed && together === !prefs.parallelOff) return;
+  useVersions([main, ...parallelsBesides(main.code)]);
+  prefs.parallelOff = !together;
+  savePrefs();
   render();
 }
+$('verTogether').addEventListener('click', () => applyMainBible(true));
 
 /** 고른 역본을 바꾼다(그리기는 부르는 쪽이). 역본대조보기·다른성경보기·나의형광펜목록에서 */
 function useVersions(chosen) {
@@ -5648,13 +5671,18 @@ $('verClose').addEventListener('click', () => (verMode === 'multi' ? closePickLi
 $verPicker.addEventListener('click', (e) => {
   if (e.target !== $verPicker) return;
   if (verMode === 'multi') closePickList(true);
-  else $verPicker.close();
+  else outsideMainBible();
 });
+/** 읽을 성경 선택을 창 밖·Esc로 닫으면: 다른 성경을 골랐으면 지금 보는 방식(함께 읽기 켬/끔) 그대로 적용(앱과 같음) */
+function outsideMainBible() {
+  if (draft[0] && draft[0] !== prefs.versions[0]?.code) applyMainBible(!prefs.parallelOff);
+  else $verPicker.close();
+}
 // Esc·뒤로 가기: 함께 읽을 성경 창은 고른 것을 적용한다(앱 2026-12-15: 확인을 안 누르고 나가면 다시 골라야 했다)
 $verPicker.addEventListener('cancel', (e) => {
-  if (verMode !== 'multi') return;
   e.preventDefault();
-  closePickList(true);
+  if (verMode === 'multi') closePickList(true);
+  else outsideMainBible();
 });
 $('verNames').addEventListener('click', async () => {
   const p = await openNamesDialog(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
