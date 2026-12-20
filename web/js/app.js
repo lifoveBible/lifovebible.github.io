@@ -15,6 +15,7 @@ import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cac
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createPickList } from './pickList.js';
+import { longPressDrag, GRIP_SVG } from './longPress.js';
 import { subsetOrder, isLla } from './verOrder.js';
 import { styleOf as verStyleOf, withStyle as withVerStyle, shownName, hexToAndroid } from './verStyle.js';
 import {
@@ -29,14 +30,16 @@ import {
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
-import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, flipThemeKey } from './viewColors.js';
-import { QUICK_ITEMS, QUICK_TOGGLES, quickItems, quickOrder, moveItem, usableQuick, quickBarMode, nextValue } from './quickMenu.js';
+import { THEMES as READER_THEMES, validColor, themeOf, themePrefs, uiScheme, nightPrefs } from './viewColors.js';
+import { QUICK_ITEMS, QUICK_TOGGLES, QUICK_CYCLES, quickItems, quickOrder, moveItem, usableQuick, quickBarMode, nextValue, nextThemeKey, spacingBars,
+  QUICK_BOLT, QUICK_GROUPS, activeOf, groupShown, gatherChecked, removeUnchecked, orderFrom } from './quickMenu.js';
 import {
   NAV_OPTIONS, NAV_DEFAULT, navButtons, NAV_UNITS, NAV_UNIT_DEFAULT, NAV_POSITIONS, navPosition,
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
 } from './navBar.js';
-import { swipeDirection } from './swipe.js';
+import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
 import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, isRtlText } from './verseLayout.js';
+import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
@@ -71,7 +74,7 @@ import { notesHtml, welcomeHtml, noticeTabHtml, isNewUser, releaseNoteState } fr
 import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
-import { menuIconUrl, gridColumns, reversedCell } from './menuIcons.js';
+import { menuIconUrl, menuIconSvg, gridColumns, reversedCell } from './menuIcons.js';
 import {
   SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
@@ -158,7 +161,8 @@ const prefs = loadPrefs();
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
-//          swipeChapter(옆으로 밀어 장 넘기기. 없으면 켬), memoShown, memoBook(지금 메모책 uid. 없으면 기본),
+//          lineSpacing·verseSpacing(앱 값 -5~20·-8~20, spacing.js), verseDivider(절 구분선, 처음 꺼짐),
+//          swipeChapter(옆으로 밀어 장 넘기기. 없으면 켬), swipeAnim(장 넘김 애니메이션, 없으면 켬), memoShown, memoBook(지금 메모책 uid. 없으면 기본),
 //          hlStyle(형광펜 모양 배열, highlightStyle.STYLES), hlColor(형광펜 색), hlTextColor(밑줄·글자 색),
 //          posAt(읽던 장을 옮긴 시각, 동기화 device 파일), syncPosSeen·syncVersSeen·syncFilesSeen(이미 물어본 동기화 제안. syncFilesSeen은 역본 파일의 "코드@넣은 시각"),
 //          verStyle(역본별 글자 모양·짧은 이름 { 소문자 키: {bold, italic, size, box, shortName} }, verStyle.js. 이 기기에만, 앱 VerStyle),
@@ -363,17 +367,26 @@ function applyFont() {
 // 고른 것(원문분해 모드면 그 모드에 있는 것만)이 하나면 바에 그 기능 단추, 둘 이상이면 ⚡ 단추(all)가 누를 때
 // 고른 것을 단추 위(바가 위면 아래)에 가로 한 줄로 펼친다(#quickPop), 없으면 숨김(규칙은 quickMenu.js).
 // 부채꼴은 본문을 가리고 손가락 닿는 자리가 들쭉날쭉해 가로 줄로 했다. 처음에는 한 가지만 고르는 라디오(모두 펼치기·숨기기 포함)였다
-const quickNow = () => usableQuick(quickItems(prefs), root.classList.contains('il-mode'));
+// 브라우저가 못 하는 것(전체 화면·화면 켜 두기)과 이 화면에 고를 것이 없는 것(분해 항목)은 뺀다(앱 Host.available)
+const quickAvailable = (k) => k === 'fullscreen' ? !!document.documentElement.requestFullscreen
+  : k === 'keep_on' ? 'wakeLock' in navigator
+  : k === 'layers' ? !!(il.on && il.menuState().layers) : true;
+const quickNow = () => usableQuick(quickItems(prefs), root.classList.contains('il-mode')).filter(quickAvailable);
 const quickMode = () => quickBarMode(quickNow());
 const quickName = (m) => ({
-  search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, original: S.ilMenu,
-  font: S.textSize, memo: S.quickMemo, theme: S.quickTheme,
+  search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, parallel_on: S.parallelToggle, original: S.ilMenu,
+  font: S.textSize, memo: S.quickMemo,
   bookmark: S.addBookmark, settings: S.settingsMenu, quick: S.quickSettings, all: S.quickMenu,
   bar_bottom: S.barBottom, verse_after_book: S.verseAfterBook, one_column: S.oneColumn, ver_name: S.showVerName,
   par_names: S.parNames, par_names_pos: S.parNamesPos,
+  layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
+  theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
+  fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
+  audio_read: S.ttsReadCheck, divider: S.verseDivider,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 모양은 Material 아이콘. all은 '빠른'의 번개
+let slashSeq = 0;
 const QUICK_ICON = {
   search: svgIcon('M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'),
   font: svgIcon('M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z'),
@@ -391,13 +404,66 @@ const QUICK_ICON = {
   bar_top: svgIcon('M8 11h3v10h2V11h3l-4-4-4 4zM4 3v2h16V3H4z'),
   verse_after_book: svgIcon('M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z'),
   one_column: svgIcon('M4 18h17v-6H4v6zM4 5v6h17V5H4z'),
+  // 1단이 켜졌을 때(누르면 2단): 두 줄을 반씩 나눈 네 칸(앱 ic_quick_two_columns, JC 2026-12-20: 빗금 대신 뜻이 보이게)
+  two_columns: svgIcon('M4 5h8v6H4zM13 5h8v6h-8zM4 12h8v6H4zM13 12h8v6h-8z'),
   ver_name: svgIcon('M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'),
   par_names: svgIcon('M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z'),
   par_names_pos: svgIcon('M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3 3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z'),
+  // 앱 8.0.9의 단추들(ic_quick_*). 목록 열기·분해 항목은 ☰ 메뉴 아이콘(menuIcons.js), 간격·테마 차례는 그릴 때 정한다(quickDynIcon)
+  night: svgIcon('M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-0.46-0.04-0.92-0.1-1.36-0.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81 0.89-3.42 2.26-4.4-0.44-0.06-0.9-0.1-1.36-0.1z'),
+  keep_on: svgIcon('M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-0.9 2-2V5c0-1.11-0.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z'), // 커피잔
+  fullscreen: svgIcon('M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z'),
+  nav: svgIcon('M9 3L5 6.99h3V14h2V6.99h3L9 3zm7 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z'),
+  swipe: svgIcon('M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'),
+  swipe_anim: svgIcon('M10 4h10v16h-10zM12 6v12h6v-12zM14 9h2v2h-2zM14 13h2v2h-2zM3 7h5v2h-5zM1 11h7v2h-7zM3 15h5v2h-5z'),
+  divider: svgIcon('M3 3h18v2H3zM3 7h12v2H3zM3 15h18v2H3zM3 19h12v2H3zM1 11h22v2H1z'),
+  memo_mark: svgIcon('M2 10h10v2H2zM2 14h14v2H2zM2 18h14v2H2zM13.5 9.13V11h1.88l5.53-5.53-1.88-1.88zM22.35 4.02a0.5 0.5 0 0 0 0-0.71l-1.17-1.17a0.5 0.5 0 0 0-0.71 0l-0.91 0.91 1.88 1.88z'),
+  audio_read: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" transform="scale(0.78)" d="M22 5.18L10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10L22 5.18zm-2.21 5.04c0.13 0.57 0.21 1.17 0.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04 0.46 4.28 1.25l1.44-1.44C16.1 2.67 14.13 2 12 2 6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-0.22-2.33-0.6-3.39l-1.61 1.61z"/><path fill="currentColor" transform="translate(14 12.5) scale(0.5)" d="M12 3v10.55c-0.59-0.34-1.27-0.55-2-0.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>',
+  bookmark_on: svgIcon('M17 3H7c-1.1 0-1.99 0.9-1.99 2L5 21l7-3 7 3V5c0-1.1-0.9-2-2-2z'), // 이 절에 책갈피가 있을 때(누르면 지움)
 };
+/** 목록 열기·분해 항목 단추 → ☰ 메뉴 키(앱 QuickMenu.MENU_KEY). 아이콘도 메뉴 아이콘이라 메뉴를 아이콘으로 볼 때와 같다 */
+const QUICK_MENU_KEY = { bookmarks: 'bookmark', highlights: 'underline_list', memos: 'memo_list', read_table: 'read_check', layers: 'il_layers' };
+/** ☰ 메뉴 아이콘을 퀵 단추 크기·글자색으로. 표 자리 mask id는 아이콘마다 따로(slashIcon과 같은 까닭) */
+function menuQuickIcon(key) {
+  const id = `qm${++slashSeq}`;
+  return menuIconSvg(key).replace('<svg ', '<svg width="22" height="22" fill="currentColor" aria-hidden="true" ')
+    .replaceAll('id="bm"', `id="${id}"`).replaceAll('url(#bm)', `url(#${id})`);
+}
+/**
+ * 그릴 때마다 정하는 아이콘: 줄 간격·절 사이 간격은 누르면 될 다음 간격의 줄들(앱 spacingIcon), 테마 차례는 다음 테마의 바탕색 쪽에
+ * 그 글자색 줄 셋(앱 themeIcon, 테두리는 지금 글자색을 옅게)
+ */
+function quickDynIcon(m) {
+  if (m === 'line_gap' || m === 'verse_gap') {
+    const verse = m === 'verse_gap';
+    const list = verse ? VERSE_SPACINGS : LINE_SPACINGS;
+    const level = list.indexOf(nextValue(list, verse ? verseSpacing(prefs.verseSpacing) : lineSpacing(prefs.lineSpacing)));
+    const bars = spacingBars(verse, level).map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="2"/>`).join('');
+    return `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${bars}</svg>`;
+  }
+  const t = READER_THEMES.find((x) => x.key === nextThemeKey(READER_THEMES.map((x) => x.key), themeOf(prefs.fontColor, prefs.bgColor)));
+  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="${t.bg}"`
+    + ` stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/><g fill="${t.fg}"><rect x="6" y="7" width="12" height="2" rx="1"/>`
+    + `<rect x="6" y="11.5" width="12" height="2" rx="1"/><rect x="6" y="16" width="8" height="2" rx="1"/></g></svg>`;
+}
 /** 아이콘: 바 위/아래만 지금 바 자리에 따라(설정 화면 줄도 이것) */
-const quickIcon = (m) => QUICK_ICON[m === 'bar_bottom' && !prefs.barTop ? 'bar_top' : m];
-let slashSeq = 0;
+const quickIcon = (m) => m === 'parallel_on' ? parallelBadge(false)
+  : QUICK_MENU_KEY[m] ? menuQuickIcon(QUICK_MENU_KEY[m])
+  : m === 'line_gap' || m === 'verse_gap' || m === 'theme_next' ? quickDynIcon(m) : QUICK_ITEMS_ICON(m);
+const QUICK_ITEMS_ICON = (m) => QUICK_ICON[m === 'bar_bottom' && !prefs.barTop ? 'bar_top' : m];
+const EYE = 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z';
+const EYE_OFF = 'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z';
+/**
+ * 함께 읽을 성경 보이기/숨기기 아이콘(앱 ic_quick_parallel_on/off와 같은 모양, 2026-12-20 JC): 3단 아이콘 오른쪽 아래에 눈 배지.
+ * 3단은 눈보다 조금 큰 눈 모양 자리를 뚫어(네모와 눈을 반대 방향으로 그린 clipPath) 눈 둘레가 비어 보인다.
+ * hide면 빗금 눈(지금 보이는 중, 누르면 숨김). id는 아이콘마다 따로(slashIcon과 같은 까닭)
+ */
+function parallelBadge(hide) {
+  const id = `qp${++slashSeq}`;
+  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><clipPath id="${id}"><path d="M-1 -1H25V25H-1ZM17 11.875C13.25 11.875 10.0475 14.2075 8.75 17.5C10.0475 20.7925 13.25 23.125 17 23.125C20.75 23.125 23.9525 20.7925 25.25 17.5C23.9525 14.2075 20.75 11.875 17 11.875Z"/></clipPath>`
+    + `<g clip-path="url(#${id})"><path fill="currentColor" d="M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z"/></g>`
+    + `<g transform="translate(9.8 10.3) scale(0.6)"><path fill="currentColor" d="${hide ? EYE_OFF : EYE}"/></g></svg>`;
+}
 /**
  * 켜진 단추는 빗금 아이콘(누르면 끈다는 뜻). JC 2026-12-20: 퀵 메뉴는 상태 바가 아니라 토글 스위치라 모든 단추가 누르면 할 일을
  * 보인다(앱 QuickMenu와 같음, 처음에는 켜지면 파란 글자). 빗금 둘레는 clipPath로 비운다(Material 모양). id는 아이콘마다 따로:
@@ -411,12 +477,39 @@ function slashIcon(m) {
 }
 const quickPressable = (k) => k === 'memo' || QUICK_TOGGLES.has(k);
 /** 퀵 메뉴 단추에 보일 아이콘: 켜진 켜고 끄기 단추는 빗금 */
-const quickNowIcon = (m) => quickPressable(m) && quickOn(m) ? slashIcon(m) : quickIcon(m);
+const quickNowIcon = (m) => m === 'parallel_on' ? parallelBadge(quickOn(m))
+  : m === 'one_column' && quickOn(m) ? QUICK_ICON.two_columns
+  : m === 'bookmark' && bookmarkHere ? QUICK_ICON.bookmark_on
+  : quickPressable(m) && quickOn(m) ? slashIcon(m) : quickIcon(m);
 /** 켜고 끄는 단추가 켜져 있는가 */
 const quickOn = (m) => m === 'memo' ? memoMode
+  : m === 'parallel_on' ? !(il.on ? prefs.il?.parallelOff : prefs.parallelOff)
   : m === 'verse_after_book' ? !!prefs.verseAfterBook
   : m === 'one_column' ? !!prefs.oneColumn
-  : m === 'ver_name' ? !!prefs.showVerName : false;
+  : m === 'ver_name' ? !!prefs.showVerName
+  : m === 'memo_mark' ? prefs.memoMarkHidden !== false
+  : m === 'night' ? !!prefs.night
+  : m === 'fullscreen' ? !!document.fullscreenElement
+  : m === 'keep_on' ? !!prefs.keepOn
+  : m === 'swipe' ? prefs.swipeChapter !== false
+  : m === 'swipe_anim' ? prefs.swipeChapter !== false && prefs.swipeAnim !== false // 밀기를 끄면 꺼진 것으로(앱 prefOn)
+  : m === 'audio_read' ? !!prefs.ttsReadCheck
+  : m === 'divider' ? !!prefs.verseDivider : false;
+/** 지금 절(맨 위 절)에 책갈피가 있는가. 펼친 줄을 열 때·책갈피를 바꿀 때 다시 본다(앱 Host.isOn('bookmark')) */
+let bookmarkHere = false;
+async function checkBookmarkHere() {
+  let on = false;
+  if (!il.on) {
+    try {
+      const at = here();
+      on = bookmarkList(await allBookmarks()).some((b) => b.book === at.book && b.chapter === at.chapter && b.verse === at.verse);
+    } catch { /* 못 읽으면 칠하지 않는다 */ }
+  }
+  if (on !== bookmarkHere) {
+    bookmarkHere = on;
+    applyQuick();
+  }
+}
 /**
  * 작은 창(글자 크기 띠, 모두 펼치기 줄)을 퀵 메뉴 단추 바로 위(바가 위면 아래)에 놓는다. 띠는 단추 가운데에,
  * 줄(alignRight)은 오른쪽 끝을 바의 오른쪽 끝(☰ 단추 오른쪽)에 맞춰 왼쪽으로 펴진다(JC: 오른쪽 끝까지 붙게).
@@ -449,21 +542,86 @@ addEventListener('resize', () => {
   if ($('fontPop').open) placeAtQuick($('fontPop'), false);
 });
 const openFontPop = () => openAtQuick($('fontPop'));
-/** 밝게/어둡게: 지금과 반대쪽의, 마지막에 고른 테마로(viewColors flipThemeKey) */
-function flipTheme() {
-  const key = flipThemeKey(prefs.bgColor, matchMedia('(prefers-color-scheme: dark)').matches,
-    prefs.lastLightTheme, prefs.lastDarkTheme);
-  Object.assign(prefs, themePrefs(key, prefs.themeExtra !== false));
+/**
+ * 야간 모드(앱 NightMode, 8.0.9): 켜면 밤 색, 끄면 켜기 전 색. 퀵 메뉴의 밝게/어둡게를 이것으로 합쳤다(둘 다 밤에 어둡게 읽기라 겹침.
+ * 야간 모드는 끄면 원래 색이라 테마를 망가뜨리지 않는다. 어두운 테마를 고르는 건 테마 차례로)
+ */
+function setNight(on) {
+  for (const [k, v] of Object.entries(nightPrefs(prefs, on))) {
+    if (v === undefined || v === null) delete prefs[k];
+    else prefs[k] = v;
+  }
   savePrefs();
   applyView();
-  showToast(S.readerThemes[key]);
+  showToast(S.quickOnOff(S.nightMode, on));
+}
+/** 야간 모드 중에 테마나 색을 직접 고르면 그 선택이 남게 야간 모드를 끄고 기억한 색은 버린다(앱 NightMode.forget) */
+function forgetNight() {
+  delete prefs.night;
+  delete prefs.nightSaved;
+}
+/** 테마 차례(앱 theme_next): 테마 목록의 다음 테마. 사용자 지정 색이면 첫 테마 */
+function nextTheme() {
+  const key = nextThemeKey(READER_THEMES.map((t) => t.key), themeOf(prefs.fontColor, prefs.bgColor));
+  pickTheme(key);
+  showToast(`${S.themeNext}: ${S.readerThemes[key]}`);
+}
+
+// 화면 켜 두기(앱 keep_on, 웹은 Screen Wake Lock). 탭을 떠나면 브라우저가 풀므로 돌아올 때 다시 잡는다
+let keepLock = null; // 음성 읽기의 wakeLock과 따로(읽기가 끝나 풀어도 이것은 남게)
+async function applyKeepOn() {
+  if (!('wakeLock' in navigator)) return;
+  if (prefs.keepOn && !document.hidden && !keepLock) {
+    try {
+      keepLock = await navigator.wakeLock.request('screen');
+      keepLock.addEventListener('release', () => { keepLock = null; });
+    } catch (e) {
+      console.warn(e);
+      showToast(S.keepOnFailed);
+    }
+  } else if (!prefs.keepOn && keepLock) {
+    keepLock.release().catch(() => {});
+    keepLock = null;
+  }
+}
+document.addEventListener('visibilitychange', applyKeepOn);
+// 전체 화면은 브라우저가 사용자 동작으로만 켜 주므로 저장하지 않는다. Esc·뒤로 가기로 나가면 단추 모양을 다시
+document.addEventListener('fullscreenchange', () => applyQuick());
+
+/** 책갈피 단추: 지금 절에 책갈피가 있으면 지우고, 없으면 더한다(앱 8.0.9: 칠해진 단추를 누르면 해제) */
+async function toggleBookmark() {
+  const at = here();
+  try {
+    if (bookmarkList(await allBookmarks()).some((b) => b.book === at.book && b.chapter === at.chapter && b.verse === at.verse)) {
+      await deleteBookmark(at.book, at.chapter, at.verse);
+      showToast(S.bookmarkRemoved(bmRef(at)));
+    } else {
+      await saveBookmark();
+    }
+  } catch (e) {
+    console.warn(e);
+    showToast(S.bookmarkFailed);
+  }
+  checkBookmarkHere();
 }
 /**
  * 설정을 바로 바꾸는 단추(2026-12-20 JC). 설정 화면의 같은 항목과 같은 값을 바꾸고 같은 일을 한다.
  * 화면에 바로 안 보이는 것은 "이름: 값" 안내
  */
 function quickToggle(m) {
-  if (m === 'bar_bottom') {
+  if (m === 'parallel_on') {
+    // 원문분해 모드는 따로 기억한다(앱 PREF_PARALLEL_ON_ORIG). 고른 것은 그대로 두고 그리지만 않는다
+    if (il.on) {
+      prefs.il ||= {};
+      prefs.il.parallelOff = !prefs.il.parallelOff;
+      savePrefs();
+      il.render();
+    } else {
+      prefs.parallelOff = !prefs.parallelOff;
+      savePrefs();
+      render();
+    }
+  } else if (m === 'bar_bottom') {
     prefs.barTop = !prefs.barTop;
     savePrefs();
     applyView();
@@ -481,6 +639,54 @@ function quickToggle(m) {
     savePrefs();
     applyView();
     showToast(S.quickOnOff(S.showVerName, prefs.showVerName));
+  } else if (m === 'memo_mark') {
+    prefs.memoMarkHidden = !quickOn(m);
+    savePrefs();
+    paintMemos();
+    showToast(S.quickOnOff(S.memoMarkHidden, prefs.memoMarkHidden));
+  } else if (m === 'night') {
+    setNight(!prefs.night);
+  } else if (m === 'fullscreen') {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch((e) => console.warn(e));
+  } else if (m === 'keep_on') {
+    prefs.keepOn = !prefs.keepOn;
+    savePrefs();
+    applyKeepOn();
+    showToast(S.quickOnOff(S.keepOn, prefs.keepOn));
+  } else if (m === 'swipe') {
+    prefs.swipeChapter = !quickOn(m);
+    savePrefs();
+    showToast(S.quickOnOff(S.swipeChapter, prefs.swipeChapter));
+  } else if (m === 'swipe_anim') {
+    // 켜면 옆으로 밀기도 함께 켠다(앱 95517030: 밀기가 꺼져 있으면 애니메이션은 쓸 데가 없다)
+    const on = !quickOn(m);
+    prefs.swipeAnim = on;
+    if (on) prefs.swipeChapter = true;
+    savePrefs();
+    showToast(S.quickOnOff(S.swipeAnim, on));
+  } else if (m === 'audio_read') {
+    prefs.ttsReadCheck = !prefs.ttsReadCheck;
+    savePrefs();
+    showToast(S.quickOnOff(S.ttsReadCheck, prefs.ttsReadCheck));
+  } else if (m === 'divider') {
+    prefs.verseDivider = !prefs.verseDivider;
+    savePrefs();
+    applyView();
+    showToast(S.quickOnOff(S.verseDivider, prefs.verseDivider));
+  } else if (m === 'line_gap' || m === 'verse_gap') {
+    const verse = m === 'verse_gap';
+    const list = verse ? VERSE_SPACINGS : LINE_SPACINGS;
+    const v = nextValue(list, verse ? verseSpacing(prefs.verseSpacing) : lineSpacing(prefs.lineSpacing));
+    prefs[verse ? 'verseSpacing' : 'lineSpacing'] = v;
+    savePrefs();
+    applyView();
+    showToast(`${verse ? S.verseSpacing : S.lineSpacing}: ${(verse ? S.verseSpacings : S.lineSpacings)[list.indexOf(v)]}`);
+  } else if (m === 'nav') {
+    prefs.navBar = nextValue(NAV_OPTIONS, NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
+    savePrefs();
+    updateSideNav();
+    showToast(`${S.navBar}: ${S.navBarOptions[prefs.navBar]}`);
   } else if (m === 'par_names' || m === 'par_names_pos') {
     const p = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
     if (m === 'par_names') prefs.parNamesWhen = nextValue(NAME_WHENS, p.when);
@@ -493,16 +699,22 @@ function quickToggle(m) {
   }
   applyQuick(); // 눌린 모양·바 위치 화살표
 }
-const QUICK_SETS = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'ver_name', 'par_names', 'par_names_pos']);
+const QUICK_SETS = new Set([...QUICK_TOGGLES, ...QUICK_CYCLES, 'bar_bottom']);
+QUICK_SETS.delete('theme_next');
 function runQuick(m) {
   if (QUICK_SETS.has(m)) quickToggle(m);
   else if (m === 'font') openFontPop();
   else if (m === 'memo') toggleMemoMode();
-  else if (m === 'theme') flipTheme();
-  else if (m === 'bookmark') saveBookmark();
+  else if (m === 'theme_next') nextTheme();
+  else if (m === 'bookmark') toggleBookmark();
+  else if (m === 'bookmarks') openBookmarks();
+  else if (m === 'highlights') openHighlights();
+  else if (m === 'memos') openMemoList();
+  else if (m === 'read_table') openStats();
+  else if (m === 'layers') il.pickLayers();
   else if (m === 'settings') openSettings();
   else if (m === 'quick') openSettings('quick'); // 퀵 메뉴 설정 바로(펼친 줄 맨 끝 번개)
-  else if (m === 'all') openAtQuick($('quickPop'), true);
+  else if (m === 'all') { openAtQuick($('quickPop'), true); checkBookmarkHere(); }
   // 읽을 성경·여러 역본: 본문이면 다른성경보기·역본대조보기, 원문분해 모드면 그 모드의 다른 역본·병행 역본 고르기(메뉴와 같은 대응)
   else if (m === 'text') openVerPicker('one'); // 원문분해 모드에는 없다(QUICK_RD)
   else if (m === 'parallel') { if (il.on) il.pickParallel(); else openVerPicker('multi'); }
@@ -518,22 +730,37 @@ $('quickPop').replaceChildren(...QUICK_ITEMS.map((m) => {
   b.innerHTML = quickIcon(m);
   label(b, quickName(m));
   b.addEventListener('click', () => {
-    $('quickPop').close();
+    // 열어 두기(앱 quick_menu_keep_open)면 그 자리에서 바뀌는 단추는 줄을 닫지 않는다. 다른 창을 여는 단추는 늘 닫는다
+    if (!(prefs.quickKeepOpen && quickStays(m))) $('quickPop').close();
     runQuick(m);
+  });
+  // 꾹 누르면(PC는 오른쪽 클릭) 단추 이름(앱 2210d0c2: 아이콘만으로는 무엇인지 모를 때)
+  b.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    showToast(quickName(m));
   });
   return b;
 }));
+/** 그 자리에서 바뀌고 다른 창을 열지 않는 단추(앱 QuickMenu.staysOpen). 전체 화면은 화면이 바뀌므로 닫는다 */
+const quickStays = (m) => (QUICK_SETS.has(m) && m !== 'fullscreen') || m === 'memo' || m === 'theme_next';
 $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop')) $('quickPop').close(); });
+const DYN_QUICK = new Set(['line_gap', 'verse_gap', 'theme_next']);
 /** 바의 단추 모양·이름과, 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 function applyQuick() {
   const now = quickNow(), m = quickBarMode(now), btn = $('searchBtn');
   btn.classList.toggle('quick-none', !m);
   // 바 위/아래는 화살표, 켜고 끄기 단추는 빗금이 바뀐다
-  const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : quickPressable(m) ? `${m}:${quickOn(m)}` : m ?? '';
+  const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : quickPressable(m) ? `${m}:${quickOn(m)}`
+    : m === 'bookmark' ? `bookmark:${bookmarkHere}` : DYN_QUICK.has(m) ? `${m}:${quickDynIcon(m)}`
+    : m === 'all' || m === 'quick' ? `${m}:${!!prefs.night}` : m ?? '';
   if (btn.dataset.mode !== look) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
     btn.dataset.mode = look;
     if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
+    // 야간 모드면 바의 번개 대신 달(앱 8.0.9: 밤에 어울리고 번개 노랑은 눈부심). 누르면 똑같이 펼친다
+    else if ((m === 'all' || m === 'quick') && prefs.night) btn.innerHTML = QUICK_ICON.night;
     else btn.innerHTML = m ? quickNowIcon(m) : '';
+    btn.classList.toggle('bolt', m === 'all' || m === 'quick');
+    btn.classList.toggle('moon', (m === 'all' || m === 'quick') && !!prefs.night);
     label(btn, m ? quickName(m) : S.quickMenu);
   }
   // 정한 순서대로 다시 놓는다(append는 옮기기). 퀵 메뉴 설정 앞 세로선은 없앴다(JC 2026-12-20)
@@ -541,6 +768,13 @@ function applyQuick() {
   pop.append(...quickOrder(prefs).map((k) => pop.querySelector(`[data-quick=${k}]`)));
   for (const b of pop.querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
   pop.querySelector('[data-quick=bar_bottom]').innerHTML = quickIcon('bar_bottom');
+  for (const k of DYN_QUICK) pop.querySelector(`[data-quick=${k}]`).innerHTML = quickIcon(k); // 다음 값을 그린 아이콘
+  const bm = pop.querySelector('[data-quick=bookmark]');
+  if (bm.dataset.marked !== String(bookmarkHere)) {
+    bm.dataset.marked = String(bookmarkHere);
+    bm.innerHTML = quickNowIcon('bookmark');
+  }
+  bm.classList.toggle('marked', bookmarkHere);
   if (!m && $('quickPop').open) $('quickPop').close();
   // 켜고 끄기 단추는 켜졌으면 빗금 아이콘(보이는 모양은 아이콘만, 화면 읽기 프로그램에는 aria-pressed로 켜짐을 알린다)
   if (quickPressable(m)) btn.setAttribute('aria-pressed', String(quickOn(m)));
@@ -819,9 +1053,11 @@ async function render() {
   updateReadCheck();
 
   // 함께 읽을 성경으로 고른 주석은 단(칸)이 아니라 절 아래 상자로(앱 통합 보기, 2026-12-19 JC). 읽을 성경(첫째)은 그대로
-  const cmtCodes = prefs.versions.slice(1).filter(isCmtVersion).map((v) => v.code);
+  // 퀵 메뉴로 함께 읽을 것을 숨겼으면 읽을 성경만(고른 것은 그대로, 앱 PREF_PARALLEL_ON, 2026-12-20 JC)
+  const parOff = !!prefs.parallelOff;
+  const cmtCodes = parOff ? [] : prefs.versions.slice(1).filter(isCmtVersion).map((v) => v.code);
   shownCmtKey = cmtKey();
-  const vers = prefs.versions.filter((v, i) => i === 0 || !isCmtVersion(v));
+  const vers = prefs.versions.filter((v, i) => i === 0 || (!parOff && !isCmtVersion(v)));
   // 받은 역본을 다 지웠으면 성경다운로드로 안내. 목록을 못 받았으면 오류는 이미 보였다
   $('emptyBox').hidden = vers.length > 0 || !versionList.length;
   if (!vers.length) {
@@ -855,7 +1091,7 @@ async function render() {
   const mainRows = chapters[0] || [];
   const verseNos = mainRows.filter((r) => !r.missing).map((r) => r.verse);
   // 상자는 본문마다 따로 만든다: 1단이면 절 아래에 모아 붙이고, 여러 단이면 본문마다 칸 하나(앱 통합 보기 parallelCols, JC 2026-12-19)
-  const llaKeys = pos.book < 66 ? readLla() : [];
+  const llaKeys = pos.book < 66 && !parOff ? readLla() : [];
   const names = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
   const boxSets = await Promise.all([
     ...llaKeys.map((k) => il.readingBoxes(pos.book, pos.chapter, verseNos, mainRows.length, [k])
@@ -2046,33 +2282,100 @@ function goChapter(dir) {
 
 /** 그린 뒤 본문을 옆에서 들어오게 한다(앱 slide_left_in/slide_right_in). 움직임 줄이기 설정이면 CSS에서 끈다 */
 function playSlide(dir) {
-  $verses.classList.remove('slide-next', 'slide-prev');
-  if (!dir) return;
+  $verses.classList.remove('slide-next', 'slide-prev', 'slide-far');
+  const far = slideFar;
+  slideFar = false;
+  if (!dir || !swipeAnimOn()) return;
   void $verses.offsetWidth; // 같은 쪽으로 연달아 넘겨도 다시 움직이게
   $verses.classList.add('slide-' + dir);
+  if (far) $verses.classList.add('slide-far'); // 손가락으로 끌어 넘겼으면 옆에서 멀리부터 들어온다
+}
+
+/** 장 넘김 애니메이션(앱 swipe_animation_preference, 8.0.9, 처음 켬). 옆으로 밀기를 끄면 같이 꺼진 것으로(앱 QuickMenu.prefOn) */
+let slideFar = false;
+function swipeAnimOn() {
+  return prefs.swipeChapter !== false && prefs.swipeAnim !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 // ---- 옆으로 밀어 장 넘기기 ----
-// 손가락을 뗄 때 한 번만 판정한다(앱과 같게). passive로 받아 세로 스크롤은 건드리지 않는다.
-// 손가락을 따라 화면이 끌려오게 하는 방식은 코드가 커지고 세로 스크롤과 부딪혀서 쓰지 않았다.
+// 넘길지는 손가락을 뗄 때 한 번만 판정한다(앱과 같게). passive로 받아 세로 스크롤은 건드리지 않는다.
+// 장 넘김 애니메이션이 켜져 있으면 옆으로 미는 동안 본문이 손가락을 따라 움직인다(앱 8.0.9, 2026-12-20 웹도).
+// 예전에는 세로 스크롤과 부딪힐까 봐 쓰지 않았다: 처음 10px에서 기울기(SWIPE_MAX_SLOPE)로 옆 밀기로 정한 뒤에만 끌고,
+// 세로로 정해진 터치는 끝까지 끌지 않는다. 앱은 옆 장을 미리 그려 함께 끌지만 웹은 지금 장만 끌고 놓은 뒤 옆 장이 들어온다.
 // 터치만 본다. 마우스 끌기는 글자 선택이고 PC에는 ←/→ 키와 ‹ › 버튼이 있다
 let touchStart = null;
+/** 끌고 있으면 true. 끌기를 접을 때 본문을 제자리로 */
+let dragging = false;
+function dragTo(x, ms) {
+  $verses.style.transition = ms ? `transform ${ms}ms ease-out, opacity ${ms}ms ease-out` : 'none';
+  $verses.style.transform = x ? `translateX(${x}px)` : '';
+}
+function endDrag() {
+  dragging = false;
+  $verses.style.transition = '';
+  $verses.style.transform = '';
+  $verses.style.opacity = '';
+}
+$main.addEventListener('touchmove', (e) => {
+  const s = touchStart;
+  if (!s || s.vertical || e.touches.length !== 1 || !swipeAnimOn()) return;
+  if (!window.getSelection()?.isCollapsed || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  const t = e.touches[0];
+  const dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if (!dragging) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    const w = window.innerWidth;
+    if (s.x < SWIPE_EDGE || s.x > w - SWIPE_EDGE || Math.abs(dy) / Math.max(1, Math.abs(dx)) >= SWIPE_MAX_SLOPE) {
+      s.vertical = true; // 세로 스크롤(또는 가장자리 제스처)로 시작한 터치는 끌지 않는다
+      return;
+    }
+    dragging = true;
+  }
+  // 갈 장이 없는 쪽(창세기 1장의 이전 등)은 조금만 끌려 넘어가지 않음을 보인다
+  const can = dx < 0 ? (il.on ? il.hasNext() : nextChapter(pos)) : (il.on ? il.hasPrev() : prevChapter(pos));
+  dragTo(can ? dx : dx * 0.2, 0);
+}, { passive: true });
+$main.addEventListener('touchcancel', () => {
+  touchStart = null;
+  if (dragging) { dragTo(0, 150); setTimeout(endDrag, 160); }
+}, { passive: true });
 $main.addEventListener('touchstart', (e) => {
   // 두 손가락(확대)이면 이번 터치는 장을 넘기지 않는다
   // 시각은 튕기기(빠르게 짧게 밀기) 판정에 쓴다
   touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp } : null;
 }, { passive: true });
-$main.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 $main.addEventListener('touchend', (e) => {
   const start = touchStart;
   touchStart = null;
-  if (!start || e.touches.length || prefs.swipeChapter === false) return;
+  const wasDragging = dragging;
+  if (!start || e.touches.length || prefs.swipeChapter === false) {
+    if (wasDragging && !e.touches.length) { dragTo(0, 150); setTimeout(endDrag, 160); }
+    return;
+  }
   // 길게 눌러 글자를 고르는 중이거나, 화면을 확대해서 옆으로 움직여 보는 중이면 넘기지 않는다
-  if (!window.getSelection()?.isCollapsed) return;
-  if ((window.visualViewport?.scale ?? 1) > 1.01) return;
   const t = e.changedTouches[0];
-  const dir = swipeDirection(start, { x: t.clientX, y: t.clientY, t: e.timeStamp }, window.innerWidth);
-  if (dir) goChapter(dir);
+  let dir = null;
+  if (window.getSelection()?.isCollapsed && (window.visualViewport?.scale ?? 1) <= 1.01) {
+    dir = swipeDirection(start, { x: t.clientX, y: t.clientY, t: e.timeStamp }, window.innerWidth);
+  }
+  const can = dir && (dir === 'next' ? (il.on ? il.hasNext() : nextChapter(pos)) : (il.on ? il.hasPrev() : prevChapter(pos)));
+  if (!wasDragging) {
+    if (dir) goChapter(dir);
+    return;
+  }
+  if (!can) { // 넘기지 않으면 제자리로
+    dragTo(0, 150);
+    setTimeout(endDrag, 160);
+    return;
+  }
+  // 끌던 쪽으로 마저 밀어낸 뒤 장을 넘긴다. 새 장은 반대쪽 멀리서 들어온다(playSlide의 slide-far)
+  dragTo(dir === 'next' ? -window.innerWidth : window.innerWidth, 140);
+  $verses.style.opacity = '0.3';
+  setTimeout(() => {
+    endDrag();
+    slideFar = true;
+    goChapter(dir);
+  }, 150);
 }, { passive: true });
 
 window.addEventListener('hashchange', () => {
@@ -3493,6 +3796,13 @@ function applyView() {
   root.classList.toggle('num-right', side === 'right');
   const align = verseAlign(prefs.verseAlign);
   for (const a of VERSE_ALIGNS) root.classList.toggle('align-' + a, a === align);
+  // 본문 줄 간격·절 사이 간격(spacing.js)과 절 구분선(앱 8.0.9 따라가기). css "줄 간격·절 사이 간격"
+  const gap = spacingEm(prefs.verseSpacing, prefs.lineSpacing);
+  root.style.setProperty('--line-h', String(lineHeight(prefs.lineSpacing)));
+  root.style.setProperty('--verse-gap', gap.verse + 'em');
+  root.style.setProperty('--version-gap', gap.version + 'em');
+  root.style.setProperty('--stacked-gap', gap.stacked + 'em');
+  root.classList.toggle('verse-divider', !!prefs.verseDivider);
   const ui = uiScheme(prefs.bgColor);
   root.classList.toggle('ui-dark', ui === 'dark');
   root.classList.toggle('ui-light', ui === 'light');
@@ -3593,6 +3903,7 @@ const showSetPage = pagedBox({
   parent: (page) => SET_SUB[page]?.[0],
   onShow: (page) => {
     if (page === 'menuMain') drawMenuPrefs();
+    if (page === 'quick') quickActive = activeOf(prefs); // 창을 열 때마다 체크한 것을 사용 중으로
     if (page === 'menu' || page === 'quick') drawQuickPrefs();
   },
 });
@@ -3602,9 +3913,18 @@ for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEvent
 $('setMenuMainRow').textContent = S.menuMain;
 $('setQuickRow').textContent = S.quickMenu;
 $('quickHint').textContent = S.quickMenuHint;
+$('setQuickKeepLabel').textContent = S.quickKeepOpen;
+$('setQuickKeep').addEventListener('change', (e) => {
+  prefs.quickKeepOpen = e.target.checked;
+  savePrefs();
+});
 $('quickAboutOk').textContent = S.ok;
 $('quickAboutOk').addEventListener('click', () => $('quickAbout').close());
 // 기능마다 체크. 줄마다 바에 보일 모양을 앞에, 오른쪽 끝에 순서 손잡이 ≡(JC 2026-12-19, 앱과 같음)
+// 앱 8.0.9처럼 '사용 중'(쓰는 기능, 손잡이로 순서)과 여섯 묶음(쓰지 않는 기능, 고정 차례, 처음엔 접힘)으로 나눈다.
+// 웹은 체크하는 즉시 저장하지만(앱은 확인), 줄은 '체크한 것 모으기'·'해제한 것 빼기'를 누르거나 창을 다시 열 때만 옮긴다:
+// 누르자마자 줄이 다른 곳으로 가면 실수로 누른 것을 되돌리기 어렵다(앱과 같은 까닭)
+let quickActive = []; // 창에 보이는 사용 중 차례(창을 열 때 activeOf로)
 const quickRows = new Map(QUICK_ITEMS.map((m) => {
   const row = document.createElement('div');
   row.className = 'quick-row';
@@ -3616,7 +3936,8 @@ const quickRows = new Map(QUICK_ITEMS.map((m) => {
   r.name = 'quickItem';
   r.value = m;
   r.addEventListener('change', () => {
-    prefs.quickItems = [...document.querySelectorAll('input[name=quickItem]:checked')].map((x) => x.value);
+    prefs.quickItems = quickChecked();
+    prefs.quickOrder = orderFrom(quickActive, prefs.quickItems); // 모으지 않은 체크도 바에는 바로(사용 중 뒤에)
     savePrefs();
     applyQuick();
     drawQuickPrefs();
@@ -3647,30 +3968,86 @@ const quickRows = new Map(QUICK_ITEMS.map((m) => {
   row.append(l, help, grip);
   return [m, row];
 }));
-/** 지금 목록 차례를 순서로 저장하고 바·펼친 줄에 바로 반영 */
+// 체크 상자는 줄 지도에서 찾는다: 줄이 문서에 붙기 전(창을 처음 열 때)에는 document에서 찾을 수 없다
+const quickBoxes = () => [...quickRows.values()].map((r) => r.querySelector('input'));
+const quickChecked = () => quickBoxes().filter((x) => x.checked).map((x) => x.value);
+// 목록의 뼈대: 홀로 있는 번개 자리, 사용 중 머리·줄들, 묶음마다 접는 머리·줄들. 한 번만 만들고 줄만 옮긴다
+// (체크할 때마다 다시 만들면 누른 체크 상자가 문서에서 빠져 포커스를 잃는다)
+const quickSolo = document.createElement('div');
+const quickInUseHead = document.createElement('h4');
+quickInUseHead.className = 'quick-head';
+const quickActiveBox = document.createElement('div');
+quickActiveBox.className = 'quick-active';
+const quickGroupBoxes = QUICK_GROUPS.map((_, g) => {
+  const head = document.createElement('button');
+  head.type = 'button';
+  head.className = 'quick-head quick-fold';
+  const box = document.createElement('div');
+  box.className = 'quick-group';
+  head.addEventListener('click', () => {
+    const open = new Set(prefs.quickOpenGroups || []);
+    if (open.has(g)) open.delete(g); else open.add(g);
+    prefs.quickOpenGroups = [...open].sort();
+    savePrefs();
+    drawQuickPrefs();
+  });
+  return { head, box };
+});
+$('quickList').replaceChildren(quickSolo, quickInUseHead, quickActiveBox, ...quickGroupBoxes.flatMap((x) => [x.head, x.box]));
+// 목록 위의 도구 단추: 모두 해제(번개만 남김, 앱과 같음) · 해제한 것 빼기 · 체크한 것 모으기
+for (const [id, text, act] of [
+  ['quickClearAll', S.parallelClearAll, () => {
+    for (const r of quickBoxes()) r.checked = r.value === QUICK_BOLT;
+    prefs.quickItems = quickChecked();
+  }],
+  ['quickRemoveUnchecked', S.quickRemoveUnchecked, () => { quickActive = removeUnchecked(quickActive, quickChecked()); }],
+  ['quickGather', S.quickGather, () => { quickActive = gatherChecked(quickActive, quickChecked()); }],
+]) {
+  $(id).textContent = text;
+  $(id).addEventListener('click', () => {
+    act();
+    prefs.quickOrder = orderFrom(quickActive, quickChecked());
+    savePrefs();
+    applyQuick();
+    drawQuickPrefs();
+  });
+}
+/** 사용 중 줄의 지금 차례를 순서로 저장하고 바·펼친 줄에 바로 반영 */
 function saveQuickOrder() {
-  prefs.quickOrder = [...$('quickList').children].map((r) => r.dataset.quick);
+  quickActive = [...quickActiveBox.children].map((r) => r.dataset.quick);
+  prefs.quickOrder = orderFrom(quickActive, quickChecked());
   savePrefs();
   applyQuick();
   drawQuickPrefs();
 }
+/** 끌 수 있는 줄: 사용 중 안의, 번개가 아닌 줄(번개는 늘 맨 앞에 고정) */
+const quickMovable = (row) => row?.parentElement === quickActiveBox && row.dataset.quick !== QUICK_BOLT;
 /**
  * 손잡이를 잡고 끌기(마우스·터치 모두 pointer 이벤트): 손가락이 이웃 줄의 가운데를 넘으면 그 줄과 자리를 바꾼다.
- * 놓으면 저장. 키보드는 손잡이에서 ↑↓로 한 칸씩
+ * 놓으면 저장. 키보드는 손잡이에서 ↑↓로 한 칸씩. 사용 중 안에서만
  */
 function dragQuickRow(row, grip) {
-  let dragging = false;
+  let dragging = false, done = null;
   grip.addEventListener('pointerdown', (e) => {
+    if (!quickMovable(row)) return;
     dragging = true;
     grip.setPointerCapture(e.pointerId);
     row.classList.add('dragging');
     e.preventDefault();
   });
-  grip.addEventListener('pointermove', (e) => {
+  // 줄을 꾹 눌러도 끈다(앱 2026-12-20). 그때는 줄이 움직임을 받는다. 묶음의 줄은 끌지 않는다
+  longPressDrag(row, (e, end) => {
+    if (!quickMovable(row)) { end(); return; }
+    dragging = true;
+    done = end;
+    row.setPointerCapture(e.pointerId);
+    row.classList.add('dragging');
+  }, '.grip, .quick-grip, .quick-help');
+  const onMove = (e) => {
     if (!dragging) return;
     const prev = row.previousElementSibling, next = row.nextElementSibling;
     // 잡은 줄을 옮기면 손잡이가 문서에서 잠깐 빠져 pointer capture가 풀리므로 이웃 줄을 반대편으로 옮긴다
-    if (prev) { const b = prev.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { row.after(prev); return; } }
+    if (quickMovable(prev)) { const b = prev.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { row.after(prev); return; } }
     if (next) { const b = next.getBoundingClientRect(); if (e.clientY > b.top + b.height / 2) row.before(next); }
     // 창 끝 가까이면 그쪽으로 스크롤
     let sc = $('quickList').parentElement;
@@ -3679,31 +4056,56 @@ function dragQuickRow(row, grip) {
     const r = sc.getBoundingClientRect();
     if (e.clientY < r.top + 40) sc.scrollTop -= 8;
     else if (e.clientY > r.bottom - 40) sc.scrollTop += 8;
-  });
+  };
   const end = () => {
     if (!dragging) return;
     dragging = false;
     row.classList.remove('dragging');
+    done?.();
+    done = null;
     saveQuickOrder();
   };
-  grip.addEventListener('pointerup', end);
-  grip.addEventListener('pointercancel', end);
+  for (const t of [grip, row]) {
+    t.addEventListener('pointermove', onMove);
+    t.addEventListener('pointerup', end);
+    t.addEventListener('pointercancel', end);
+  }
   grip.addEventListener('keydown', (e) => {
-    const list = [...$('quickList').children], i = list.indexOf(row);
+    if (!quickMovable(row)) return;
+    const list = [...quickActiveBox.children], i = list.indexOf(row);
     const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : -1;
-    if (to < 0 || to >= list.length) return;
+    if (to < 0 || to >= list.length || !quickMovable(list[to])) return;
     e.preventDefault();
-    $('quickList').replaceChildren(...moveItem(list, i, to));
+    quickActiveBox.replaceChildren(...moveItem(list, i, to));
     grip.focus();
     saveQuickOrder();
   });
 }
+/** box의 줄을 keys 차례로(같으면 건드리지 않아 포커스를 지킨다) */
+function placeQuickRows(box, keys) {
+  if ([...box.children].map((r) => r.dataset.quick).join() !== keys.join()) box.replaceChildren(...keys.map((m) => quickRows.get(m)));
+}
 function drawQuickPrefs() {
   const items = quickItems(prefs);
-  const list = $('quickList'), order = quickOrder(prefs);
-  if ([...list.children].map((r) => r.dataset.quick).join() !== order.join()) list.replaceChildren(...order.map((m) => quickRows.get(m)));
-  for (const r of document.querySelectorAll('input[name=quickItem]')) r.checked = items.includes(r.value);
+  for (const r of quickBoxes()) r.checked = items.includes(r.value);
+  const bolt = quickActive.includes(QUICK_BOLT);
+  placeQuickRows(quickSolo, bolt ? [] : [QUICK_BOLT]);
+  placeQuickRows(quickActiveBox, quickActive);
+  quickInUseHead.textContent = `${S.quickInUse} (${quickActive.length})`;
+  const open = new Set(prefs.quickOpenGroups || []);
+  quickGroupBoxes.forEach(({ head, box }, g) => {
+    const shown = groupShown(g, quickActive), on = shown.filter((m) => items.includes(m)).length;
+    // 접힌 묶음에도 체크한 것이 있으면 보이게: ✓개수와 강조색(앱과 같음)
+    head.textContent = `${open.has(g) ? '▾' : '▸'} ${S.quickGroups[g]}${on ? ` ✓${on}` : ''} (${shown.length})`;
+    head.classList.toggle('has-on', on > 0);
+    head.setAttribute('aria-expanded', open.has(g));
+    head.hidden = !shown.length;
+    box.hidden = !open.has(g) || !shown.length;
+    placeQuickRows(box, shown);
+  });
   quickRows.get('bar_bottom').querySelector('.quick-icon').innerHTML = quickIcon('bar_bottom'); // 지금 바 자리에 따른 화살표
+  for (const k of DYN_QUICK) quickRows.get(k).querySelector('.quick-icon').innerHTML = quickIcon(k); // 다음 값을 그린 아이콘
+  $('setQuickKeep').checked = !!prefs.quickKeepOpen;
   $('setQuickNow').textContent = items.length ? items.map(quickName).join(', ') : S.quickNone;
 }
 $('setBarBottomLabel').textContent = S.barBottom;
@@ -3768,8 +4170,9 @@ function drawThemes() {
 
 /** 테마 고르기(앱 applyTheme): 배경·글자색, 함께 바꾸기면 메모·형광펜 색도. 형광펜 모양·읽음 색은 그대로 */
 function pickTheme(key) {
+  forgetNight();
   Object.assign(prefs, themePrefs(key, prefs.themeExtra !== false));
-  // 퀵 메뉴 밝게/어둡게가 돌아갈 테마(viewColors flipThemeKey)
+  // 마지막에 고른 밝은·어두운 테마(예전 퀵 메뉴 밝게/어둡게가 쓰던 값, 지금은 남겨만 둔다)
   const t = READER_THEMES.find((x) => x.key === key);
   prefs[uiScheme(t.bg) === 'dark' ? 'lastDarkTheme' : 'lastLightTheme'] = key;
   savePrefs();
@@ -3788,11 +4191,13 @@ function showMemoColorInput() {
     || cssColorToHex(getComputedStyle($('memoSample')).color) || '#888888';
 }
 $('memoColorInput').addEventListener('input', (e) => {
+  forgetNight();
   prefs.memoColor = e.target.value;
   savePrefs();
   applyView();
 });
 $('memoColorReset').addEventListener('click', () => {
+  forgetNight();
   delete prefs.memoColor;
   savePrefs();
   applyView();
@@ -3843,16 +4248,19 @@ function showHighlightInputs() {
 }
 
 $('hlColor').addEventListener('input', (e) => {
+  forgetNight();
   prefs.hlColor = e.target.value;
   savePrefs();
   applyView();
 });
 $('hlTextColor').addEventListener('input', (e) => {
+  forgetNight();
   prefs.hlTextColor = e.target.value;
   savePrefs();
   applyView();
 });
 $('hlReset').addEventListener('click', () => {
+  forgetNight();
   delete prefs.hlColor;
   delete prefs.hlTextColor;
   savePrefs();
@@ -3876,6 +4284,9 @@ function openSettings(page = '') {
   $('setNavPos').value = navPosition(prefs.navPos);
   $('setNumSide').value = numSide(prefs.numSide);
   $('setVerseAlign').value = verseAlign(prefs.verseAlign);
+  $('setLineSpacing').value = String(lineSpacing(prefs.lineSpacing));
+  $('setVerseSpacing').value = String(verseSpacing(prefs.verseSpacing));
+  $('setDivider').checked = !!prefs.verseDivider;
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
   $('setDictPos').value = pp.dict;
@@ -3884,6 +4295,8 @@ function openSettings(page = '') {
   $('setPopupCross').checked = pp.cross;
   $('setPopupPlace').checked = pp.place;
   $('setSwipe').checked = prefs.swipeChapter !== false;
+  $('setSwipeAnim').checked = prefs.swipeAnim !== false;
+  $('setSwipeAnim').disabled = prefs.swipeChapter === false;
   $('setTtsBtn').checked = prefs.ttsButton !== false;
   $('setTtsRead').checked = !!prefs.ttsReadCheck;
   if (synth) $('setTtsVoiceHint').textContent = voiceSummary(ttsLangNow());
@@ -3913,6 +4326,7 @@ function toHex(v) {
 }
 
 function setColors(fg, bg) {
+  forgetNight();
   prefs.fontColor = fg;
   prefs.bgColor = bg;
   savePrefs();
@@ -3966,6 +4380,7 @@ $('setVerName').addEventListener('change', (e) => {
 $('fontColor').addEventListener('input', (e) => setColors(e.target.value, $('bgColor').value));
 $('bgColor').addEventListener('input', (e) => setColors($('fontColor').value, e.target.value));
 $('colorReset').addEventListener('click', () => {
+  forgetNight();
   delete prefs.fontColor;
   delete prefs.bgColor;
   savePrefs();
@@ -4579,7 +4994,7 @@ function drawMenuPrefs(focusKey) {
     const grip = document.createElement('button');
     grip.type = 'button';
     grip.className = 'grip';
-    grip.textContent = '≡';
+    grip.innerHTML = GRIP_SVG; // 두 줄 손잡이(앱과 같음, 예전에는 글자 ≡)
     label(grip, S.menuDragItem(MENU_LABELS[k]));
     // 끌기는 손잡이에서만(touch-action: none): 줄의 다른 곳은 목록 스크롤 그대로
     grip.addEventListener('pointerdown', (e) => dragMenuItem(e, li, hidden));
@@ -4594,6 +5009,7 @@ function drawMenuPrefs(focusKey) {
     });
     li.dataset.key = k;
     li.append(row, grip);
+    longPressDrag(li, (ev, done) => dragMenuItem(ev, li, hidden, done)); // 줄을 꾹 눌러도 끈다
     return li;
   }));
   if (focusKey) $('menuPrefsList').querySelector(`li[data-key="${focusKey}"] .grip`)?.focus();
@@ -4603,7 +5019,7 @@ function drawMenuPrefs(focusKey) {
  * 손잡이를 끄는 동안 그 줄을 DOM에서 직접 옮긴다(손가락이 이웃 줄의 가운데를 넘으면 자리를 바꿈). 놓으면 저장.
  * 목록 창 위·아래 끝 가까이에서는 저절로 스크롤한다(18줄이라 폰에서는 한 화면에 다 안 들어간다)
  */
-function dragMenuItem(e, li, hidden) {
+function dragMenuItem(e, li, hidden, done) {
   if (e.button !== 0) return;
   e.preventDefault();
   const list = $('menuPrefsList'), scroller = $('settingsBody'), grip = e.currentTarget;
@@ -4633,6 +5049,7 @@ function dragMenuItem(e, li, hidden) {
     grip.removeEventListener('pointerup', end);
     grip.removeEventListener('pointercancel', end);
     li.classList.remove('dragging');
+    done?.();
     const order = [...list.children].map((x) => x.dataset.key);
     saveMenuLayout(prefs, order, hidden);
     savePrefs();
@@ -5138,6 +5555,7 @@ function applyVersions() {
 
 /** 고른 역본을 바꾼다(그리기는 부르는 쪽이). 역본대조보기·다른성경보기·나의형광펜목록에서 */
 function useVersions(chosen) {
+  if (chosen.length > 1) prefs.parallelOff = false; // 숨겨 둔 채로 함께 읽을 것을 골랐으면 보인다(앱과 같음)
   prefs.versions = chosen;
   savePrefs();
   // 고르지 않은 역본은 메모리에서 내린다(파일 하나가 2~15MB)
@@ -6109,8 +6527,14 @@ function updateSideNav() {
   for (const b of $sideNav.children) b.classList.toggle('off', !show[b.dataset.group]);
   $('navPrevCh').classList.toggle('none', il.on ? !il.hasPrev() : !prevChapter(pos));
   $('navNextCh').classList.toggle('none', il.on ? !il.hasNext() : !nextChapter(pos));
-  $('navBack').classList.toggle('none', il.on || !canBack(hist)); // 최근목록은 본문 화면 것
-  $('navForward').classList.toggle('none', il.on || !canForward(hist));
+  // 최근목록은 본문 화면 것. 갈 기록이 없는 쪽은 숨기지 않고 흐리게·못 누르게(앱 8.0.9와 같음, JC 2026-12-20:
+  // 숨기면 장을 넘긴 뒤 버튼이 사라진 것처럼 보였다)
+  for (const [id, can] of [['navBack', canBack(hist)], ['navForward', canForward(hist)]]) {
+    const b = $(id);
+    b.classList.toggle('none', il.on);
+    b.classList.toggle('dim', !il.on && !can);
+    b.disabled = !il.on && !can;
+  }
 }
 
 label($('navPrevCh'), S.prev);
@@ -6184,6 +6608,13 @@ $('setSwipeHint').textContent = S.swipeChapterHint;
 $('setSwipe').addEventListener('change', (e) => {
   prefs.swipeChapter = e.target.checked;
   savePrefs();
+  $('setSwipeAnim').disabled = !e.target.checked;
+});
+$('setSwipeAnimLabel').textContent = S.swipeAnim;
+$('setSwipeAnimHint').textContent = S.swipeAnimHint;
+$('setSwipeAnim').addEventListener('change', (e) => {
+  prefs.swipeAnim = e.target.checked;
+  savePrefs();
 });
 // 음성(TTS) 설정. 앱 audio_button_preference(기본 켬), autoaudioreadcheck_preference(기본 끔).
 // 브라우저에 음성 읽기가 없으면 묶음째 숨긴다
@@ -6231,6 +6662,28 @@ $('setNumSide').addEventListener('change', (e) => {
 });
 $('setVerseAlign').addEventListener('change', (e) => {
   prefs.verseAlign = e.target.value;
+  savePrefs();
+  applyView();
+});
+// 설정 > 테마와 글자의 본문 줄 간격·절 사이 간격, 설정 > 테마와 글자의 절 구분선(앱 8.0.9 따라가기). css 변수만 바뀐다
+$('lineSpacingLabel').textContent = S.lineSpacing;
+$('verseSpacingLabel').textContent = S.verseSpacing;
+$('setDividerLabel').textContent = S.verseDivider;
+$('setDividerHint').textContent = S.verseDividerHint;
+$('setLineSpacing').append(...LINE_SPACINGS.map((v, i) => option(String(v), S.lineSpacings[i])));
+$('setVerseSpacing').append(...VERSE_SPACINGS.map((v, i) => option(String(v), S.verseSpacings[i])));
+$('setLineSpacing').addEventListener('change', (e) => {
+  prefs.lineSpacing = Number(e.target.value);
+  savePrefs();
+  applyView();
+});
+$('setVerseSpacing').addEventListener('change', (e) => {
+  prefs.verseSpacing = Number(e.target.value);
+  savePrefs();
+  applyView();
+});
+$('setDivider').addEventListener('change', (e) => {
+  prefs.verseDivider = e.target.checked;
   savePrefs();
   applyView();
 });
@@ -6302,6 +6755,7 @@ async function start() {
   navigator.storage?.persist?.().catch(() => {});
   applyFont();
   applyQuick();
+  applyKeepOn(); // 화면 켜 두기(퀵 메뉴)를 켜 두었으면
   setStatus('');
   await loadVerOrder();
   await loadVersionList();

@@ -136,12 +136,12 @@ const STRINGS = {
     menuMain: '메인 메뉴', // text_pref_menu_main
     menuAlwaysShown: '(항상 보임)', // text_menu_always_shown
     menuReset: '기본값으로', // text_menu_reset
-    menuMainHint: '☰ 메뉴에서 보일 항목을 고르고, 오른쪽 ≡를 끌어 차례를 정합니다. (항상 보임) 항목은 숨길 수 없습니다.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: '☰ 메뉴에서 보일 항목을 고르고, 오른쪽 =를 끌어 차례를 정합니다. (항상 보임) 항목은 숨길 수 없습니다.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '바가 아래일 때 메인 메뉴 뒤집기', // 앱 text_pref_menu_reverse
     menuReverseHint: '책·장·절 바를 아래에 두었을 때 ☰ 메뉴를 거꾸로 보여 맨 앞 항목이 바 바로 위에 옵니다.', // 앱 text_pref_menu_reverse_summary
     menuIcons: '아이콘으로 보기', // 앱 text_pref_menu_icons
     quickMenu: '퀵 메뉴', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '책·장·절 바에 둘 기능을 고릅니다. 하나만 고르면 그 단추가 바에 바로 나오고, 둘 이상이면 ⚡\uFE0E 단추를 눌렀을 때 고른 것이 한 줄로 펼쳐집니다. 오른쪽 ≡를 잡고 끌면 순서가 바뀝니다. 하나도 고르지 않으면 단추를 숨깁니다.',
+    quickMenuHint: '책·장·절 바에 둘 기능을 고릅니다. 하나만 고르면 그 단추가 바에 바로 나오고, 둘 이상이면 ⚡\uFE0E 단추를 눌렀을 때 고른 것이 한 줄로 펼쳐집니다. 사용 중 목록에서 오른쪽 손잡이(=)를 끌면 순서가 바뀝니다. 아래 묶음에서 체크한 것은 ‘체크한 것 모으기’를 누르면 사용 중 끝으로 올라갑니다. 하나도 고르지 않으면 단추를 숨깁니다.',
     quickSettings: '퀵 메뉴 설정',
     quickDrag: '순서 바꾸기',
     quickHelp: "퀵 메뉴 설명",
@@ -150,14 +150,31 @@ const STRINGS = {
       search: "성경 검색을 엽니다.",
       text: "본문으로 읽을 성경을 고르는 창을 엽니다.",
       parallel: "함께 읽을 성경·주석을 고르는 창을 엽니다.",
+      parallel_on: "고른 함께 읽을 성경·주석·원문분해를 고른 채로 숨기거나 다시 보입니다. 눈 아이콘이면 숨겨져 있고, 빗금 눈이면 보이는 중입니다.",
       original: "지금 장을 원문분해보기로 엽니다.",
       font: "글자 크기 밀대를 엽니다. 끌거나 +/−를 눌러 바꿉니다.",
       memo: "메모 모드를 켜고 끕니다. 켜져 있는 동안 절을 누르면 바로 메모를 씁니다. 빗금 아이콘이면 켜져 있는 것입니다.",
-      theme: "밝은 화면과 어두운 화면을 오갑니다.",
-      bookmark: "지금 장을 책갈피에 더합니다.",
+      bookmark: "지금 절을 책갈피에 더합니다. 이 절에 책갈피가 있으면 색칠된 아이콘이고, 누르면 책갈피를 지웁니다.",
+      layers: "원문분해 본문에 보일 분해 항목을 고르는 창을 엽니다. 원문분해 데이터가 있을 때만 보입니다.",
+      line_gap: "본문 줄 간격을 좁게 → 보통 → 조금넓게 → 넓게 → 아주넓게 차례로 바꿉니다.",
+      verse_gap: "절 사이 간격을 없음부터 아주넓게까지 차례로 바꿉니다.",
+      memo_mark: "메모를 숨겼을 때 메모가 있는 절의 번호 옆에 연필을 보입니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      night: "밤 색(짙은 바탕, 흐린 글자, 낮춘 메모·형광펜 색)으로 바꾸고 단추도 그 색을 따릅니다. 끄면 켜기 전 색으로 돌아갑니다. 켜져 있는 동안 바의 퀵 메뉴 단추는 달 모양입니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      theme_next: "테마를 차례로 바꿉니다. 아이콘은 다음 테마의 바탕색과 글자색입니다.",
+      bookmarks: "책갈피 목록을 엽니다.",
+      highlights: "형광펜을 칠한 절 목록을 엽니다.",
+      memos: "메모 목록을 엽니다.",
+      read_table: "성경 읽기 통계를 엽니다.",
+      fullscreen: "브라우저를 전체 화면으로 바꿔 주소창과 시스템 바를 숨깁니다. 다시 누르거나 뒤로 가기로 나옵니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      keep_on: "읽는 동안 화면이 꺼지지 않게 합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      nav: "이동 버튼(한 화면·장·최근목록 이동)을 어떻게 보일지 차례로 바꿉니다.",
+      swipe: "본문을 옆으로 밀어 이전 장·다음 장으로 넘깁니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      swipe_anim: "옆으로 밀어 장을 넘길 때 장이 손가락을 따라 움직이는 애니메이션을 켜고 끕니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      audio_read: "오디오 성경이나 음성 읽기가 장 끝까지 읽으면 읽음 체크를 저절로 합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      divider: "절과 절 사이에 가는 선을 긋습니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       bar_bottom: "책·장·절 바를 화면 아래나 위로 옮깁니다. 화살표는 옮겨 갈 쪽입니다.",
       verse_after_book: "책 버튼으로 책과 장을 고른 뒤 절 선택 창도 이어서 열지 정합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
-      one_column: "여러 역본을 볼 때 1단(아래로)과 여러 단(나란히) 사이에서 바꿉니다. 빗금 아이콘이면 1단입니다.",
+      one_column: "여러 역본을 볼 때 1단(아래로)과 여러 단(나란히) 사이에서 바꿉니다. 2단 아이콘이면 지금 1단이고, 누르면 여러 단이 됩니다.",
       ver_name: "여러 역본을 볼 때 칸마다 역본 이름을 보이거나 숨깁니다. 빗금 아이콘이면 보이는 중입니다.",
       par_names: "함께 읽을 성경 이름을 언제 보일지(표시 안 함, 장 첫 절에만, 화면마다 한 번, 모든 절에) 다음 값으로 바꾸고, 바뀐 값을 알려 줍니다.",
       par_names_pos: "함께 읽을 성경 이름을 글 앞에 둘지 절 위 한 줄로 둘지 바꾸고, 바뀐 값을 알려 줍니다.",
@@ -166,9 +183,20 @@ const STRINGS = {
     },
     quickMemo: '메모 모드 켜고 끄기', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}: ${on ? '켬' : '끔'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: '밝게/어둡게 바꾸기',
+    nightMode: "야간모드", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "테마 차례로 바꾸기",
+    keepOn: "화면 꺼지지 않게",
+    quickKeepOpen: '버튼을 누른 뒤에도 퀵 메뉴 열어 두기', // text_quick_keep_open
+    quickInUse: '사용 중', // text_quick_in_use
+    quickGroups: ['성경·원문', '글자·화면 색', '메모', '읽기 도우미', '화면·조작', '목록·화면 열기'], // text_quick_group_*
+    quickRemoveUnchecked: '해제한 것 빼기', // text_quick_remove_unchecked
+    quickGather: '체크한 것 모으기', // text_quick_checked_first
+    quickFullscreen: "전체화면보기",
+    bookmarkRemoved: (ref) => `${ref} 책갈피를 지웠습니다.`, // text_bookmark_removed
+    keepOnFailed: "이 브라우저에서는 화면을 켜 둘 수 없습니다.", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: '함께 읽을 성경 보기/숨기기', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: '없음(단추 숨김)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
-    menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 ≡의 이름(화면 읽기용)
+    menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 =의 이름(화면 읽기용)
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
     showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
     showVerNameHint: '여러 역본을 볼 때 칸마다 역본 이름을 보입니다.',
@@ -200,6 +228,12 @@ const STRINGS = {
       'left-middle': '왼쪽 가운데',
       'left-bottom': '왼쪽 아래',
     },
+    lineSpacing: '본문 줄 간격', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['좁게', '보통', '조금넓게', '넓게', '아주넓게'],
+    verseSpacing: '절 사이 간격', // text_pref_versespacing_preferences
+    verseSpacings: ['없음(줄 간격과 같게)', '좁게', '보통', '조금넓게', '넓게', '아주넓게'],
+    verseDivider: '절 구분선 사용', // text_pref_versedivider
+    verseDividerHint: '본문화면에 절 구분선을 출력합니다.',
     numSide: '절 번호 위치', // 웹에만 있는 설정(테마와 글자)
     numSides: { auto: '자동(오른쪽부터 읽는 역본은 오른쪽)', left: '왼쪽', right: '오른쪽' },
     verseAlign: '절 정렬',
@@ -221,6 +255,8 @@ const STRINGS = {
     navUnits: { verse: '한 절 이동', page: '한 화면(여러절) 이동', chapter: '한 장 이동' }, // entries_volumekey
     swipeChapter: '옆으로 밀어 장 넘기기', // text_pref_swipe_chapter
     swipeChapterHint: '본문을 왼쪽이나 오른쪽으로 밀면 다음 장이나 이전 장으로 넘어갑니다. 스크롤하다가 장이 넘어가는 일이 잦으면 끄세요.',
+    swipeAnim: '장 넘김 애니메이션', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: '옆으로 밀어 장을 넘길 때 지금 장이 손가락을 따라 밀려나고, 손을 떼면 옆 장이 들어옵니다. 빠르게 튕기면 조금만 밀어도 넘어갑니다. 느린 기기에서 끊기면 끄세요.',
     verseAfterBook: '책을 고른 뒤 절까지 선택', // text_pref_verse_after_book
     verseAfterBookHint: '책 버튼으로 책과 장을 고른 뒤 절 선택창도 이어서 엽니다', // text_pref_verse_after_book_summary
     newsUpdateTitle: '데이터 업데이트', // text_news_update_title
@@ -662,12 +698,12 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     menuMain: 'Main menu', // text_pref_menu_main
     menuAlwaysShown: '(always shown)', // text_menu_always_shown
     menuReset: 'Default', // text_menu_reset
-    menuMainHint: 'Choose which items appear in the ☰ menu and drag ≡ on the right to set their order. Items marked (always shown) cannot be hidden.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: 'Choose which items appear in the ☰ menu and drag = on the right to set their order. Items marked (always shown) cannot be hidden.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Reverse main menu when the bar is at the bottom', // 앱 text_pref_menu_reverse
     menuReverseHint: 'With the book/chapter bar at the bottom, show the ☰ menu in reverse order so its first item sits right above the bar.', // 앱 text_pref_menu_reverse_summary
     menuIcons: 'Show as icons', // 앱 text_pref_menu_icons
     quickMenu: 'Quick menu', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choose what to put on the book/chapter bar. Pick one and its button sits right on the bar; pick two or more and the ⚡\uFE0E button spreads them out in a row. Drag ≡ on the right to change the order. Pick none to hide the button.',
+    quickMenuHint: 'Choose what to put on the book/chapter bar. Pick one and its button sits right on the bar; pick two or more and the ⚡\uFE0E button spreads them out in a row. Drag the = handle in the In use list to change the order. Items checked in the groups below move to the end of In use when you tap Gather checked. Pick none to hide the button.',
     quickSettings: 'Quick menu settings',
     quickDrag: 'Change order',
     quickHelp: "Quick menu help",
@@ -676,14 +712,31 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       search: "Opens Bible search.",
       text: "Opens the window to pick the Bible you read as the main text.",
       parallel: "Opens the window to pick parallel Bibles and commentaries.",
+      parallel_on: "Hides the chosen parallel Bibles, commentaries and interlinear texts without unchoosing them, or shows them again. An eye means they are hidden; a slashed eye means they are shown.",
       original: "Opens this chapter in Interlinear.",
       font: "Opens a text size slider. Drag it or tap + / − to change the size.",
       memo: "Turns memo mode on or off. While it is on, tap a verse to write a memo right away. A slashed icon means it is on.",
-      theme: "Switches between a light and a dark screen.",
-      bookmark: "Adds the current chapter to your bookmarks.",
+      bookmark: "Adds the current verse to bookmarks. If it already has a bookmark, the icon is colored and a tap removes the bookmark.",
+      layers: "Opens the window to choose the breakdown items of the interlinear text. Shown only when you have interlinear data.",
+      line_gap: "Steps the line spacing through narrow → normal → slightly wide → wide → very wide.",
+      verse_gap: "Steps the space between verses from none up to very wide.",
+      memo_mark: "When memos are hidden, shows a pencil next to the number of verses that have a memo. A slashed icon means it is on.",
+      night: "Switches to night colors (dark background, softer text, dimmer memo and highlight colors) and makes the buttons follow them; turning it off brings back your colors. While it is on, the bar button shows a moon. A slashed icon means it is on.",
+      theme_next: "Changes to the next theme in turn. The icon shows the next theme's background and text colors.",
+      bookmarks: "Opens the bookmark list.",
+      highlights: "Opens the list of your highlights.",
+      memos: "Opens the list of your memos.",
+      read_table: "Opens the Bible reading statistics.",
+      fullscreen: "Switches the browser to full screen, hiding the address bar and system bars. Tap again or go back to leave. A slashed icon means it is on.",
+      keep_on: "Keeps the screen from turning off while you read. A slashed icon means it is on.",
+      nav: "Steps through which move buttons (screen, chapter, history) are shown.",
+      swipe: "Swipe the text sideways to go to the previous or next chapter. A slashed icon means it is on.",
+      swipe_anim: "Turns the sliding animation for swipe chapter changes on or off. A slashed icon means it is on.",
+      audio_read: "When the audio Bible or text-to-speech finishes a chapter, it is checked as read. A slashed icon means it is on.",
+      divider: "Draws a thin line between verses. A slashed icon means it is on.",
       bar_bottom: "Moves the book/chapter bar to the bottom or top of the screen. The arrow shows where it will go.",
       verse_after_book: "Sets whether the verse picker opens right after you pick a book and chapter with the book button. A slashed icon means it is on.",
-      one_column: "With several versions, switches between one column (stacked) and several columns (side by side). A slashed icon means one column.",
+      one_column: "With several versions, switches between one column (stacked) and several columns (side by side). A two-column icon means one column now; tap it for several columns.",
       ver_name: "With several versions, shows or hides the version name in each column. A slashed icon means the names are shown.",
       par_names: "Moves to the next choice of when parallel Bible names are shown (never, first verse of the chapter, once per screen, every verse) and tells you which.",
       par_names_pos: "Switches parallel Bible names between before the text and a line above the verse, and tells you which.",
@@ -692,7 +745,18 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     },
     quickMemo: 'Memo mode on/off', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}: ${on ? 'on' : 'off'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: 'Light/dark',
+    nightMode: "Night Mode", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "Next theme",
+    keepOn: "Keep the screen on",
+    quickKeepOpen: 'Keep the Quick menu open after tapping a button', // text_quick_keep_open
+    quickInUse: 'In use', // text_quick_in_use
+    quickGroups: ['Bibles & originals', 'Text & colors', 'Memos', 'Reading aids', 'Screen & controls', 'Lists & screens'], // text_quick_group_*
+    quickRemoveUnchecked: 'Remove unchecked', // text_quick_remove_unchecked
+    quickGather: 'Gather checked', // text_quick_checked_first
+    quickFullscreen: "Full screen reading",
+    bookmarkRemoved: (ref) => `Bookmark removed: ${ref}`, // text_bookmark_removed
+    keepOnFailed: "This browser cannot keep the screen on.", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: 'Show/hide parallel Bibles', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: 'None (button hidden)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
@@ -726,6 +790,12 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       'left-middle': 'Middle left',
       'left-bottom': 'Bottom left',
     },
+    lineSpacing: 'Line Spacing', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['Narrow', 'Normal', 'Slightly Wide', 'Wider', 'Double Space'],
+    verseSpacing: 'Verse Spacing', // text_pref_versespacing_preferences
+    verseSpacings: ['None (same as line spacing)', 'Narrow', 'Normal', 'Slightly Wide', 'Wider', 'Widest'],
+    verseDivider: 'Use Verse Divider', // text_pref_versedivider
+    verseDividerHint: 'You can display the verse divider.',
     numSide: 'Verse number position',
     numSides: { auto: 'Auto (right for right-to-left Bibles)', left: 'Left', right: 'Right' },
     verseAlign: 'Verse alignment',
@@ -747,6 +817,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     navUnits: { verse: 'Move One Verse', page: 'Move One Screen(verses)', chapter: 'Move One Chapter' }, // entries_volumekey
     swipeChapter: 'Swipe to change chapters', // text_pref_swipe_chapter
     swipeChapterHint: 'Swipe the text left or right to go to the next or previous chapter. Turn off if chapters change when you only meant to scroll.',
+    swipeAnim: 'Chapter turn animation', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: 'When you swipe to change chapters, the chapter slides with your finger and the next one comes in when you let go. A quick flick turns the chapter even with a short swipe. Turn off if it stutters on a slow device.',
     verseAfterBook: 'Choose verse after book', // text_pref_verse_after_book
     verseAfterBookHint: 'After picking a book and chapter with the book button, also open the verse picker', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Data updates', // text_news_update_title
@@ -1187,12 +1259,12 @@ ${names}`,
     menuMain: 'メインメニュー', // text_pref_menu_main
     menuAlwaysShown: '（常に表示）', // text_menu_always_shown
     menuReset: '既定に戻す', // text_menu_reset
-    menuMainHint: '☰ メニューに表示する項目を選び、右の ≡ をドラッグして順番を決めます。（常に表示）の項目は隠せません。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: '☰ メニューに表示する項目を選び、右の = をドラッグして順番を決めます。（常に表示）の項目は隠せません。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'バーが下のときメインメニューを逆順に', // 앱 text_pref_menu_reverse
     menuReverseHint: '書・章バーを下に表示しているとき、☰ メニューを逆順に表示し、先頭の項目がバーのすぐ上に来ます。', // 앱 text_pref_menu_reverse_summary
     menuIcons: 'アイコンで表示', // 앱 text_pref_menu_icons
     quickMenu: 'クイックメニュー', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '書・章バーに置く機能を選びます。一つだけ選ぶとそのボタンがバーに直接出て、二つ以上なら⚡\uFE0Eボタンを押すと選んだものが一列に並びます。右の ≡ をドラッグすると順番を変えられます。何も選ばないとボタンを隠します。',
+    quickMenuHint: '書・章バーに置く機能を選びます。一つだけ選ぶとそのボタンがバーに直接出て、二つ以上なら⚡\uFE0Eボタンを押すと選んだものが一列に並びます。使用中の一覧で右の = をドラッグすると順番を変えられます。下のグループでチェックした項目は「チェックを集める」で使用中の最後に移ります。何も選ばないとボタンを隠します。',
     quickSettings: 'クイックメニューの設定',
     quickDrag: '順番を変える',
     quickHelp: "クイックメニューの説明",
@@ -1201,14 +1273,31 @@ ${names}`,
       search: "聖書の検索を開きます。",
       text: "本文として読む聖書を選ぶ画面を開きます。",
       parallel: "併記する聖書・注解を選ぶ画面を開きます。",
+      parallel_on: "選んだ併記する聖書・注解・原文分解を、選んだまま隠したり、また表示したりします。目のアイコンは非表示中、斜線の目は表示中です。",
       original: "この章を原語分解表示で開きます。",
       font: "文字サイズのスライダーを開きます。ドラッグするか+/−をタップして変えます。",
       memo: "メモモードをオン/オフします。オンの間は節をタップするとすぐにメモを書けます。斜線のアイコンはオンを表します。",
-      theme: "明るい画面と暗い画面を切り替えます。",
-      bookmark: "今の章をしおりに追加します。",
+      bookmark: "今の節をしおりに追加します。この節にしおりがあれば色付きのアイコンになり、タップするとしおりを削除します。",
+      layers: "原文分解の本文に表示する分解項目を選ぶ画面を開きます。原文分解データがあるときだけ表示されます。",
+      line_gap: "本文の行間を狭く → 普通 → 少し広く → 広く → とても広くの順に切り替えます。",
+      verse_gap: "節の間隔をなしからとても広くまで順に切り替えます。",
+      memo_mark: "メモを非表示にしたとき、メモのある節の番号の横に鉛筆を表示します。斜線のアイコンはオンを表します。",
+      night: "夜の色（濃い背景、やわらかい文字、抑えたメモ・蛍光ペンの色）にし、ボタンもその色に合わせます。オフにすると元の色に戻ります。オンの間、バーのボタンは月の形です。斜線のアイコンはオンを表します。",
+      theme_next: "テーマを順に切り替えます。アイコンは次のテーマの背景色と文字色です。",
+      bookmarks: "しおりの一覧を開きます。",
+      highlights: "ラインを引いた節の一覧を開きます。",
+      memos: "メモの一覧を開きます。",
+      read_table: "通読の統計を開きます。",
+      fullscreen: "ブラウザを全画面表示にし、アドレスバーとシステムバーを隠します。もう一度タップするか戻ると元に戻ります。斜線のアイコンはオンを表します。",
+      keep_on: "読んでいる間、画面が消えないようにします。斜線のアイコンはオンを表します。",
+      nav: "移動ボタン（1画面・章・履歴の移動）の表示を順に切り替えます。",
+      swipe: "本文を横にスワイプして前の章・次の章に移ります。斜線のアイコンはオンを表します。",
+      swipe_anim: "スワイプで章を移動するときのアニメーションをオン・オフします。斜線のアイコンはオンを表します。",
+      audio_read: "オーディオ聖書や音声読み上げが章の終わりまで読むと、自動で既読チェックをします。斜線のアイコンはオンを表します。",
+      divider: "節と節の間に細い線を引きます。斜線のアイコンはオンを表します。",
       bar_bottom: "書・章・節のバーを画面の下か上に移します。矢印は移る方向です。",
       verse_after_book: "書ボタンで書と章を選んだあと、節の選択画面も続けて開くかを決めます。斜線のアイコンはオンを表します。",
-      one_column: "複数の訳を見るとき、1段（縦に並べる）と複数段（横に並べる）を切り替えます。斜線のアイコンは1段を表します。",
+      one_column: "複数の訳を見るとき、1段（縦に並べる）と複数段（横に並べる）を切り替えます。2段のアイコンは今1段で、押すと複数段になります。",
       ver_name: "複数の訳を見るとき、欄ごとの訳名を表示・非表示にします。斜線のアイコンは表示中を表します。",
       par_names: "併記する聖書の名前をいつ表示するか（表示しない、章の最初の節だけ、画面ごとに一度、すべての節）を次に変え、変わった値をお知らせします。",
       par_names_pos: "併記する聖書の名前を本文の前に置くか節の上の一行にするかを切り替え、変わった値をお知らせします。",
@@ -1217,7 +1306,18 @@ ${names}`,
     },
     quickMemo: 'メモモードのオン/オフ', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}:${on ? 'オン' : 'オフ'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: '明るく/暗く',
+    nightMode: "夜間モード", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "テーマを順に切り替え",
+    keepOn: "画面をつけたままにする",
+    quickKeepOpen: 'ボタンを押した後もクイックメニューを開いたままにする', // text_quick_keep_open
+    quickInUse: '使用中', // text_quick_in_use
+    quickGroups: ['聖書・原文', '文字・画面の色', 'メモ', '読書補助', '画面・操作', '一覧・画面を開く'], // text_quick_group_*
+    quickRemoveUnchecked: '解除した項目を外す', // text_quick_remove_unchecked
+    quickGather: 'チェックを集める', // text_quick_checked_first
+    quickFullscreen: "全画面表示",
+    bookmarkRemoved: (ref) => `${ref} のしおりを削除しました。`, // text_bookmark_removed
+    keepOnFailed: "このブラウザでは画面をつけたままにできません。", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: '併記する聖書の表示/非表示', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: 'なし(ボタンを隠す)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
@@ -1251,6 +1351,12 @@ ${names}`,
       'left-middle': '左の中央',
       'left-bottom': '左下',
     },
+    lineSpacing: '行間', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['狭い', '標準', 'やや広い', '広い', '2倍'],
+    verseSpacing: '節の間隔', // text_pref_versespacing_preferences
+    verseSpacings: ['なし（行間と同じ）', '狭い', '標準', 'やや広い', '広い', 'とても広い'],
+    verseDivider: '節の区切り線を使う', // text_pref_versedivider
+    verseDividerHint: '節と節の間に線を表示します。',
     numSide: '節番号の位置',
     numSides: { auto: '自動(右から読む聖書は右)', left: '左', right: '右' },
     verseAlign: '節の揃え',
@@ -1272,6 +1378,8 @@ ${names}`,
     navUnits: { verse: '1節ずつ移動', page: '1画面ずつ移動', chapter: '1章ずつ移動' }, // entries_volumekey
     swipeChapter: 'スワイプで章を移動', // text_pref_swipe_chapter
     swipeChapterHint: '本文を左右にスワイプすると、次の章や前の章に移動します。スクロール中に章が変わってしまうことが多ければ、オフにしてください。',
+    swipeAnim: '章送りのアニメーション', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: 'スワイプで章を移動するとき、今の章が指に合わせて動き、指を離すと隣の章が入ってきます。素早くはじくと短いスワイプでも移動します。動作の遅い端末で引っかかる場合はオフにしてください。',
     verseAfterBook: '書名のあとに節も選ぶ', // text_pref_verse_after_book
     verseAfterBookHint: '書名ボタンで書と章を選んだあと、節の選択画面も続けて開きます', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'データの更新', // text_news_update_title
@@ -1714,12 +1822,12 @@ ${names}`,
     menuMain: '主選單', // text_pref_menu_main
     menuAlwaysShown: '（一律顯示）', // text_menu_always_shown
     menuReset: '還原預設', // text_menu_reset
-    menuMainHint: '選擇 ☰ 選單中要顯示的項目，並拖曳右側的 ≡ 調整順序。標示（一律顯示）的項目無法隱藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: '選擇 ☰ 選單中要顯示的項目，並拖曳右側的 = 調整順序。標示（一律顯示）的項目無法隱藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '列在下方時反轉主選單', // 앱 text_pref_menu_reverse
     menuReverseHint: '書卷/章列置於下方時，☰ 選單以相反順序顯示，第一個項目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     menuIcons: '以圖示顯示', // 앱 text_pref_menu_icons
     quickMenu: '快速選單', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '選擇要放在書卷/章列上的功能。只選一個時，該按鈕會直接出現在列上；選兩個以上時，按⚡\uFE0E按鈕會把選好的排成一列展開。拖曳右側的 ≡ 可調整順序。都不選則隱藏按鈕。',
+    quickMenuHint: '選擇要放在書卷/章列上的功能。只選一個時，該按鈕會直接出現在列上；選兩個以上時，按⚡\uFE0E按鈕會把選好的排成一列展開。在「使用中」列表拖曳右側的 = 可調整順序。在下方分組勾選的項目，按「集中勾選項目」後會移到使用中的最後。都不選則隱藏按鈕。',
     quickSettings: '快速選單設定',
     quickDrag: '調整順序',
     quickHelp: "快速選單說明",
@@ -1728,14 +1836,31 @@ ${names}`,
       search: "開啟聖經搜尋。",
       text: "開啟選擇作為本文閱讀之聖經的視窗。",
       parallel: "開啟選擇並列聖經與註釋的視窗。",
+      parallel_on: "在保留選擇的情況下隱藏或重新顯示所選的並列聖經、註釋與原文分解。眼睛圖示表示已隱藏，斜線眼睛表示正在顯示。",
       original: "以原文分解檢視開啟本章。",
       font: "開啟文字大小滑桿。拖動或點 +/− 來調整。",
       memo: "開啟或關閉備忘模式。開啟時點經節即可直接寫備忘。斜線圖示表示已開啟。",
-      theme: "在明亮與暗色畫面之間切換。",
-      bookmark: "將目前的章加入書籤。",
+      bookmark: "將目前經節加入書籤。此節已有書籤時圖示會上色，點一下即刪除書籤。",
+      layers: "開啟選擇原文分解經文要顯示之分解項目的視窗。只有在有原文分解資料時才會顯示。",
+      line_gap: "依序切換經文行距：窄 → 一般 → 稍寬 → 寬 → 很寬。",
+      verse_gap: "依序切換節距，從無到很寬。",
+      memo_mark: "隱藏備忘時，在有備忘的經節號碼旁顯示鉛筆。斜線圖示表示已開啟。",
+      night: "換成夜間顏色（深色背景、柔和文字、調暗的筆記與螢光筆顏色），按鍵也跟隨；關閉後回到原本的顏色。開啟期間，列上的按鈕顯示為月亮。圖示有斜線表示已開啟。",
+      theme_next: "依序切換主題。圖示為下一個主題的背景色與文字色。",
+      bookmarks: "開啟書籤清單。",
+      highlights: "開啟精選經節清單。",
+      memos: "開啟備忘清單。",
+      read_table: "開啟聖經閱讀統計。",
+      fullscreen: "將瀏覽器切換為全螢幕，隱藏網址列與系統列。再點一下或返回即可離開。斜線圖示表示已開啟。",
+      keep_on: "閱讀時讓螢幕不會關閉。斜線圖示表示已開啟。",
+      nav: "依序切換要顯示哪些移動按鈕（一頁、章、紀錄）。",
+      swipe: "將經文左右滑動，移到上一章或下一章。斜線圖示表示已開啟。",
+      swipe_anim: "開啟或關閉左右滑動換章時的動畫。斜線圖示表示已開啟。",
+      audio_read: "有聲聖經或語音朗讀讀完一章時，自動打勾為已讀。斜線圖示表示已開啟。",
+      divider: "在經節之間畫一條細線。斜線圖示表示已開啟。",
       bar_bottom: "將書卷·章·節列移到畫面下方或上方。箭頭表示要移去的方向。",
       verse_after_book: "設定用書卷按鈕選好書卷與章後，是否接著開啟經節選擇視窗。斜線圖示表示已開啟。",
-      one_column: "檢視多個譯本時，在一欄（上下排列）與多欄（左右並排）之間切換。斜線圖示表示一欄。",
+      one_column: "檢視多個譯本時，在一欄（上下排列）與多欄（左右並排）之間切換。兩欄圖示表示目前為一欄，點按即變為多欄。",
       ver_name: "檢視多個譯本時，顯示或隱藏每欄的譯本名稱。斜線圖示表示正在顯示。",
       par_names: "把並列聖經名稱的顯示時機（不顯示、只在章的第一節、每個畫面一次、每一節）換成下一個，並告訴您改成了什麼。",
       par_names_pos: "把並列聖經名稱在經文前與經節上方一行之間切換，並告訴您改成了什麼。",
@@ -1744,7 +1869,18 @@ ${names}`,
     },
     quickMemo: '開啟/關閉備忘模式', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}:${on ? '開啟' : '關閉'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: '亮色/暗色切換',
+    nightMode: "夜間模式", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "依序切換主題",
+    keepOn: "保持螢幕開啟",
+    quickKeepOpen: '按下按鈕後仍保持快速選單開啟', // text_quick_keep_open
+    quickInUse: '使用中', // text_quick_in_use
+    quickGroups: ['聖經·原文', '文字·畫面顏色', '備忘', '閱讀輔助', '畫面·操作', '列表·開啟畫面'], // text_quick_group_*
+    quickRemoveUnchecked: '移除未勾選', // text_quick_remove_unchecked
+    quickGather: '集中勾選項目', // text_quick_checked_first
+    quickFullscreen: "全螢幕閱讀",
+    bookmarkRemoved: (ref) => `已刪除 ${ref} 的書籤。`, // text_bookmark_removed
+    keepOnFailed: "此瀏覽器無法保持螢幕開啟。", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: '顯示/隱藏並列聖經', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: '無(隱藏按鈕)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
@@ -1778,6 +1914,12 @@ ${names}`,
       'left-middle': '左側中間',
       'left-bottom': '左下',
     },
+    lineSpacing: '行距', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['狹窄', '正常', '稍闊', '更闊', '雙行'],
+    verseSpacing: '節距', // text_pref_versespacing_preferences
+    verseSpacings: ['無（與行距相同）', '狹窄', '正常', '稍闊', '更闊', '最闊'],
+    verseDivider: '使用經節分隔線', // text_pref_versedivider
+    verseDividerHint: '你可以顯示經節分隔線。',
     numSide: '節號位置',
     numSides: { auto: '自動(由右至左的聖經在右側)', left: '左側', right: '右側' },
     verseAlign: '經節對齊',
@@ -1799,6 +1941,8 @@ ${names}`,
     navUnits: { verse: '移動1節', page: '移動1畫面', chapter: '移動1章' }, // entries_volumekey
     swipeChapter: '左右滑動換章', // text_pref_swipe_chapter
     swipeChapterHint: '將經文向左或向右滑動，即可前往下一章或上一章。若捲動時常常不小心換章，請關閉此功能。',
+    swipeAnim: '換章動畫', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: '左右滑動換章時，目前的章會跟著手指移動，放開後旁邊的章隨之進來。快速一撥，即使只滑一點也會換章。如果在較慢的裝置上卡頓，請關閉。',
     verseAfterBook: '選書後接著選節', // text_pref_verse_after_book
     verseAfterBookHint: '以書卷按鈕選好書卷與章後，接著開啟節選擇視窗', // text_pref_verse_after_book_summary
     newsUpdateTitle: '資料更新', // text_news_update_title
@@ -2241,12 +2385,12 @@ ${names}`,
     menuMain: '主选单', // text_pref_menu_main
     menuAlwaysShown: '（一律显示）', // text_menu_always_shown
     menuReset: '还原预设', // text_menu_reset
-    menuMainHint: '选择 ☰ 选单中要显示的项目，并拖曳右侧的 ≡ 调整顺序。标示（一律显示）的项目无法隐藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: '选择 ☰ 选单中要显示的项目，并拖曳右侧的 = 调整顺序。标示（一律显示）的项目无法隐藏。', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: '列在下方时反转主选单', // 앱 text_pref_menu_reverse
     menuReverseHint: '书卷/章列置于下方时，☰ 选单以相反顺序显示，第一个项目就在列的正上方。', // 앱 text_pref_menu_reverse_summary
     menuIcons: '以图示显示', // 앱 text_pref_menu_icons
     quickMenu: '快速选单', // 웹에만(2026-12-19 JC)
-    quickMenuHint: '选择要放在书卷/章列上的功能。只选一个时，该按钮会直接出现在列上；选两个以上时，按⚡\uFE0E按钮会把选好的排成一列展开。拖曳右侧的 ≡ 可调整顺序。都不选则隐藏按钮。',
+    quickMenuHint: '选择要放在书卷/章列上的功能。只选一个时，该按钮会直接出现在列上；选两个以上时，按⚡\uFE0E按钮会把选好的排成一列展开。在“使用中”列表拖曳右侧的 = 可调整顺序。在下方分组勾选的项目，按“集中勾选项目”后会移到使用中的最后。都不选则隐藏按钮。',
     quickSettings: '快速选单设定',
     quickDrag: '调整顺序',
     quickHelp: "快速选单说明",
@@ -2255,14 +2399,31 @@ ${names}`,
       search: "开启圣经搜寻。",
       text: "开启选择作为本文阅读之圣经的视窗。",
       parallel: "开启选择并列圣经与注释的视窗。",
+      parallel_on: "在保留选择的情况下隐藏或重新显示所选的并列圣经、注释与原文分解。眼睛图示表示已隐藏，斜线眼睛表示正在显示。",
       original: "以原文分解检视开启本章。",
       font: "开启文字大小滑杆。拖动或点 +/− 来调整。",
       memo: "开启或关闭备忘模式。开启时点经节即可直接写备忘。斜线图示表示已开启。",
-      theme: "在明亮与暗色画面之间切换。",
-      bookmark: "将目前的章加入书签。",
+      bookmark: "将目前经节加入书签。此节已有书签时图示会上色，点一下即删除书签。",
+      layers: "开启选择原文分解经文要显示之分解项目的视窗。只有在有原文分解资料时才会显示。",
+      line_gap: "依序切换经文行距：窄 → 一般 → 稍宽 → 宽 → 很宽。",
+      verse_gap: "依序切换节距，从无到很宽。",
+      memo_mark: "隐藏备忘时，在有备忘的经节号码旁显示铅笔。斜线图示表示已开启。",
+      night: "换成夜间颜色（深色背景、柔和文字、调暗的笔记与萤光笔颜色），按键也跟随；关闭后回到原本的颜色。开启期间，列上的按钮显示为月亮。图示有斜线表示已开启。",
+      theme_next: "依序切换主题。图示为下一个主题的背景色与文字色。",
+      bookmarks: "开启书签清单。",
+      highlights: "开启精选经节清单。",
+      memos: "开启备忘清单。",
+      read_table: "开启圣经阅读统计。",
+      fullscreen: "将浏览器切换为全萤幕，隐藏网址列与系统列。再点一下或返回即可离开。斜线图示表示已开启。",
+      keep_on: "阅读时让萤幕不会关闭。斜线图示表示已开启。",
+      nav: "依序切换要显示哪些移动按钮（一页、章、纪录）。",
+      swipe: "将经文左右滑动，移到上一章或下一章。斜线图示表示已开启。",
+      swipe_anim: "开启或关闭左右滑动换章时的动画。斜线图示表示已开启。",
+      audio_read: "有声圣经或语音朗读读完一章时，自动打勾为已读。斜线图示表示已开启。",
+      divider: "在经节之间画一条细线。斜线图示表示已开启。",
       bar_bottom: "将书卷·章·节列移到画面下方或上方。箭头表示要移去的方向。",
       verse_after_book: "设定用书卷按钮选好书卷与章后，是否接著开启经节选择视窗。斜线图示表示已开启。",
-      one_column: "检视多个译本时，在一栏（上下排列）与多栏（左右并排）之间切换。斜线图示表示一栏。",
+      one_column: "检视多个译本时，在一栏（上下排列）与多栏（左右并排）之间切换。两栏图示表示目前为一栏，点按即变为多栏。",
       ver_name: "检视多个译本时，显示或隐藏每栏的译本名称。斜线图示表示正在显示。",
       par_names: "把并列圣经名称的显示时机（不显示、只在章的第一节、每个画面一次、每一节）换成下一个，并告诉您改成了什么。",
       par_names_pos: "把并列圣经名称在经文前与经节上方一行之间切换，并告诉您改成了什么。",
@@ -2271,7 +2432,18 @@ ${names}`,
     },
     quickMemo: '开启/关闭备忘模式', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}:${on ? '开启' : '关闭'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: '亮色/暗色切换',
+    nightMode: "夜间模式", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "依序切换主题",
+    keepOn: "保持萤幕开启",
+    quickKeepOpen: '按下按钮后仍保持快速选单开启', // text_quick_keep_open
+    quickInUse: '使用中', // text_quick_in_use
+    quickGroups: ['圣经·原文', '文字·画面颜色', '备忘', '阅读辅助', '画面·操作', '列表·开启画面'], // text_quick_group_*
+    quickRemoveUnchecked: '移除未勾选', // text_quick_remove_unchecked
+    quickGather: '集中勾选项目', // text_quick_checked_first
+    quickFullscreen: "全萤幕阅读",
+    bookmarkRemoved: (ref) => `已删除 ${ref} 的书签。`, // text_bookmark_removed
+    keepOnFailed: "此浏览器无法保持萤幕开启。", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: '显示/隐藏并列圣经', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: '无(隐藏按钮)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
@@ -2305,6 +2477,12 @@ ${names}`,
       'left-middle': '左侧中间',
       'left-bottom': '左下',
     },
+    lineSpacing: '行距', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['狭窄', '正常', '稍阔', '更阔', '双行'],
+    verseSpacing: '节距', // text_pref_versespacing_preferences
+    verseSpacings: ['无（与行距相同）', '狭窄', '正常', '稍阔', '更阔', '最阔'],
+    verseDivider: '使用经节分隔线', // text_pref_versedivider
+    verseDividerHint: '你可以显示经节分隔线。',
     numSide: '节号位置',
     numSides: { auto: '自动(由右至左的圣经在右侧)', left: '左侧', right: '右侧' },
     verseAlign: '经节对齐',
@@ -2326,6 +2504,8 @@ ${names}`,
     navUnits: { verse: '移动1节', page: '移动1画面', chapter: '移动1章' }, // entries_volumekey
     swipeChapter: '左右滑动换章', // text_pref_swipe_chapter
     swipeChapterHint: '将经文向左或向右滑动，即可前往下一章或上一章。若卷动时常常不小心换章，请关闭此功能。',
+    swipeAnim: '换章动画', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: '左右滑动换章时，目前的章会跟着手指移动，放开后旁边的章随之进来。快速一拨，即使只滑一点也会换章。如果在较慢的装置上卡顿，请关闭。',
     verseAfterBook: '选书后接着选节', // text_pref_verse_after_book
     verseAfterBookHint: '用书卷按钮选好书卷与章后，接着打开节选择窗口', // text_pref_verse_after_book_summary
     newsUpdateTitle: '资料更新', // text_news_update_title
@@ -2767,12 +2947,12 @@ ${names}`,
     menuMain: 'Menú principal', // text_pref_menu_main
     menuAlwaysShown: '(siempre visible)', // text_menu_always_shown
     menuReset: 'Predeterminado', // text_menu_reset
-    menuMainHint: 'Elige qué elementos aparecen en el menú ☰ y arrastra ≡ a la derecha para ordenarlos. Los elementos (siempre visible) no se pueden ocultar.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: 'Elige qué elementos aparecen en el menú ☰ y arrastra = a la derecha para ordenarlos. Los elementos (siempre visible) no se pueden ocultar.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Invertir el menú principal con la barra abajo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Con la barra de libro/capítulo abajo, muestra el menú ☰ en orden inverso, con el primer elemento justo encima de la barra.', // 앱 text_pref_menu_reverse_summary
     menuIcons: 'Mostrar como iconos', // 앱 text_pref_menu_icons
     quickMenu: 'Menú rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Elija qué poner en la barra de libro/capítulo. Con una opción, su botón queda directamente en la barra; con dos o más, el botón ⚡\uFE0E las despliega en una fila. Arrastre ≡ a la derecha para cambiar el orden. Sin ninguna, el botón se oculta.',
+    quickMenuHint: 'Elija qué poner en la barra de libro/capítulo. Con una opción, su botón queda directamente en la barra; con dos o más, el botón ⚡\uFE0E las despliega en una fila. Arrastre = a la derecha en la lista En uso para cambiar el orden. Lo marcado en los grupos de abajo pasa al final de En uso al pulsar Reunir marcados. Sin ninguna, el botón se oculta.',
     quickSettings: 'Ajustes del menú rápido',
     quickDrag: 'Cambiar el orden',
     quickHelp: "Ayuda del menú rápido",
@@ -2781,14 +2961,31 @@ ${names}`,
       search: "Abre la búsqueda en la Biblia.",
       text: "Abre la ventana para elegir la Biblia que lee como texto principal.",
       parallel: "Abre la ventana para elegir Biblias paralelas y comentarios.",
+      parallel_on: "Oculta las Biblias paralelas, comentarios y textos interlineales elegidos sin quitarlos, o los vuelve a mostrar. Un ojo indica que están ocultos; un ojo tachado, que se ven.",
       original: "Abre este capítulo en Interlineal.",
       font: "Abre un control deslizante del tamaño del texto. Arrástrelo o toque + / − para cambiarlo.",
       memo: "Activa o desactiva el modo nota. Mientras está activado, toque un versículo para escribir una nota al instante. Un icono tachado indica que está activado.",
-      theme: "Cambia entre una pantalla clara y una oscura.",
-      bookmark: "Añade el capítulo actual a los marcadores.",
+      bookmark: "Añade el versículo actual a los marcadores. Si ya tiene marcador, el icono aparece coloreado y un toque quita el marcador.",
+      layers: "Abre la ventana para elegir los elementos de análisis del texto interlineal. Solo aparece cuando hay datos interlineales.",
+      line_gap: "Cambia el interlineado por orden: estrecho → normal → algo ancho → ancho → muy ancho.",
+      verse_gap: "Cambia el espacio entre versículos por orden, de ninguno a muy ancho.",
+      memo_mark: "Con las notas ocultas, muestra un lápiz junto al número de los versículos que tienen nota. Un icono tachado indica que está activado.",
+      night: "Cambia a colores de noche (fondo oscuro, texto más suave, colores de notas y resaltado más tenues) y los botones los siguen; al desactivarlo vuelven sus colores. Mientras está activado, el botón de la barra muestra una luna. Un icono tachado significa que está activado.",
+      theme_next: "Cambia al siguiente tema, por orden. El icono muestra los colores de fondo y de texto del siguiente tema.",
+      bookmarks: "Abre la lista de marcadores.",
+      highlights: "Abre la lista de sus resaltados.",
+      memos: "Abre la lista de sus notas.",
+      read_table: "Abre las estadísticas de lectura de la Biblia.",
+      fullscreen: "Pone el navegador en pantalla completa y oculta la barra de direcciones y las barras del sistema. Toque de nuevo o vuelva atrás para salir. Un icono tachado indica que está activado.",
+      keep_on: "Evita que la pantalla se apague mientras lee. Un icono tachado indica que está activado.",
+      nav: "Cambia por orden qué botones de desplazamiento (pantalla, capítulo, historial) se muestran.",
+      swipe: "Deslice el texto hacia un lado para ir al capítulo anterior o siguiente. Un icono tachado indica que está activado.",
+      swipe_anim: "Activa o desactiva la animación al deslizar para cambiar de capítulo. Un icono tachado indica que está activado.",
+      audio_read: "Cuando la Biblia en audio o la lectura en voz termina un capítulo, se marca como leído. Un icono tachado indica que está activado.",
+      divider: "Traza una línea fina entre los versículos. Un icono tachado indica que está activado.",
       bar_bottom: "Mueve la barra de libro/capítulo abajo o arriba de la pantalla. La flecha muestra adónde irá.",
       verse_after_book: "Decide si la ventana de versículos se abre justo después de elegir libro y capítulo con el botón del libro. Un icono tachado indica que está activado.",
-      one_column: "Con varias versiones, cambia entre una columna (una debajo de otra) y varias columnas (lado a lado). Un icono tachado indica una columna.",
+      one_column: "Con varias versiones, cambia entre una columna (una debajo de otra) y varias columnas (lado a lado). Un icono de dos columnas indica que ahora hay una columna; tóquelo para varias.",
       ver_name: "Con varias versiones, muestra u oculta el nombre de la versión en cada columna. Un icono tachado indica que se muestran.",
       par_names: "Pasa a la siguiente opción de cuándo se muestran los nombres de las Biblias paralelas (nunca, primer versículo del capítulo, una vez por pantalla, cada versículo) y le dice cuál.",
       par_names_pos: "Cambia los nombres de las Biblias paralelas entre antes del texto y una línea encima del versículo, y le dice cuál.",
@@ -2797,7 +2994,18 @@ ${names}`,
     },
     quickMemo: 'Modo de notas sí/no', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}: ${on ? 'activado' : 'desactivado'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: 'Claro/oscuro',
+    nightMode: "Modo nocturno", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "Siguiente tema",
+    keepOn: "Mantener la pantalla encendida",
+    quickKeepOpen: 'Mantener abierto el menú rápido tras pulsar un botón', // text_quick_keep_open
+    quickInUse: 'En uso', // text_quick_in_use
+    quickGroups: ['Biblias y originales', 'Texto y colores', 'Notas', 'Ayudas de lectura', 'Pantalla y controles', 'Listas y pantallas'], // text_quick_group_*
+    quickRemoveUnchecked: 'Quitar desmarcados', // text_quick_remove_unchecked
+    quickGather: 'Reunir marcados', // text_quick_checked_first
+    quickFullscreen: "Lectura en pantalla completa",
+    bookmarkRemoved: (ref) => `Marcador quitado: ${ref}`, // text_bookmark_removed
+    keepOnFailed: "Este navegador no puede mantener la pantalla encendida.", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: 'Mostrar/ocultar Biblias paralelas', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: 'Ninguna (botón oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
@@ -2831,6 +3039,12 @@ ${names}`,
       'left-middle': 'Izquierda, centro',
       'left-bottom': 'Izquierda, abajo',
     },
+    lineSpacing: 'Interlineado', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['Estrecho', 'Normal', 'Algo amplio', 'Amplio', 'Doble espacio'],
+    verseSpacing: 'Espacio entre versículos', // text_pref_versespacing_preferences
+    verseSpacings: ['Ninguno (igual al interlineado)', 'Estrecho', 'Normal', 'Algo amplio', 'Amplio', 'Muy amplio'],
+    verseDivider: 'Usar separador de versículos', // text_pref_versedivider
+    verseDividerHint: 'Muestra una línea entre los versículos.',
     numSide: 'Posición del número de versículo',
     numSides: { auto: 'Automática (a la derecha en Biblias de derecha a izquierda)', left: 'Izquierda', right: 'Derecha' },
     verseAlign: 'Alineación de los versículos',
@@ -2852,6 +3066,8 @@ ${names}`,
     navUnits: { verse: 'Mover un versículo', page: 'Mover una pantalla', chapter: 'Mover un capítulo' }, // entries_volumekey
     swipeChapter: 'Deslizar para cambiar de capítulo', // text_pref_swipe_chapter
     swipeChapterHint: 'Desliza el texto a la izquierda o a la derecha para ir al capítulo siguiente o anterior. Desactívalo si el capítulo cambia cuando solo querías desplazarte.',
+    swipeAnim: 'Animación al cambiar de capítulo', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: 'Al deslizar para cambiar de capítulo, el capítulo sigue tu dedo y el siguiente entra al soltar. Un gesto rápido cambia de capítulo aunque deslices poco. Desactívalo si se traba en un dispositivo lento.',
     verseAfterBook: 'Elegir versículo tras el libro', // text_pref_verse_after_book
     verseAfterBookHint: 'Tras elegir libro y capítulo con el botón del libro, abre también el selector de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Actualizaciones de datos', // text_news_update_title
@@ -3293,12 +3509,12 @@ ${names}`,
     menuMain: 'Menu principal', // text_pref_menu_main
     menuAlwaysShown: '(sempre visível)', // text_menu_always_shown
     menuReset: 'Padrão', // text_menu_reset
-    menuMainHint: 'Escolha quais itens aparecem no menu ☰ e arraste ≡ à direita para definir a ordem. Os itens (sempre visível) não podem ser ocultados.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
+    menuMainHint: 'Escolha quais itens aparecem no menu ☰ e arraste = à direita para definir a ordem. Os itens (sempre visível) não podem ser ocultados.', // text_pref_menu_main_summary를 웹에 맞춤(통합 보기·숨길 수 없는 항목 이름 대신)
     menuReverse: 'Inverter o menu principal com a barra embaixo', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Com a barra de livro/capítulo embaixo, mostra o menu ☰ em ordem inversa, com o primeiro item logo acima da barra.', // 앱 text_pref_menu_reverse_summary
     menuIcons: 'Mostrar como ícones', // 앱 text_pref_menu_icons
     quickMenu: 'Menu rápido', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Escolha o que colocar na barra de livro/capítulo. Com uma opção, o botão dela fica direto na barra; com duas ou mais, o botão ⚡\uFE0E as abre em uma linha. Arraste ≡ à direita para mudar a ordem. Sem nenhuma, o botão fica oculto.',
+    quickMenuHint: 'Escolha o que colocar na barra de livro/capítulo. Com uma opção, o botão dela fica direto na barra; com duas ou mais, o botão ⚡\uFE0E as abre em uma linha. Arraste = à direita na lista Em uso para mudar a ordem. O que for marcado nos grupos abaixo vai para o fim de Em uso ao tocar em Reunir marcados. Sem nenhuma, o botão fica oculto.',
     quickSettings: 'Configurações do menu rápido',
     quickDrag: 'Mudar a ordem',
     quickHelp: "Ajuda do menu rápido",
@@ -3307,14 +3523,31 @@ ${names}`,
       search: "Abre a busca na Bíblia.",
       text: "Abre a janela para escolher a Bíblia que você lê como texto principal.",
       parallel: "Abre a janela para escolher Bíblias paralelas e comentários.",
+      parallel_on: "Oculta as Bíblias paralelas, comentários e textos interlineares escolhidos sem desmarcá-los, ou os mostra de novo. Um olho indica que estão ocultos; um olho riscado, que estão visíveis.",
       original: "Abre este capítulo no Interlinear.",
       font: "Abre um controle deslizante do tamanho do texto. Arraste ou toque em + / − para mudar.",
       memo: "Liga ou desliga o modo memo. Enquanto ligado, toque em um versículo para escrever um memo na hora. Um ícone riscado indica que está ligado.",
-      theme: "Alterna entre uma tela clara e uma escura.",
-      bookmark: "Adiciona o capítulo atual aos favoritos.",
+      bookmark: "Adiciona o versículo atual aos marcadores. Se já tiver marcador, o ícone fica colorido e um toque remove o marcador.",
+      layers: "Abre a janela para escolher os itens de análise do texto interlinear. Aparece só quando há dados interlineares.",
+      line_gap: "Muda o espaçamento entre linhas em sequência: estreito → normal → um pouco largo → largo → muito largo.",
+      verse_gap: "Muda o espaço entre versículos em sequência, de nenhum até muito largo.",
+      memo_mark: "Com as notas ocultas, mostra um lápis ao lado do número dos versículos que têm nota. Um ícone riscado indica que está ligado.",
+      night: "Muda para cores noturnas (fundo escuro, texto mais suave, cores de notas e destaques mais fracas) e os botões as seguem; ao desativar, voltam suas cores. Enquanto está ativado, o botão da barra mostra uma lua. Um ícone riscado significa que está ativado.",
+      theme_next: "Muda para o próximo tema, em sequência. O ícone mostra as cores de fundo e de texto do próximo tema.",
+      bookmarks: "Abre a lista de marcadores.",
+      highlights: "Abre a lista dos seus destaques.",
+      memos: "Abre a lista das suas notas.",
+      read_table: "Abre as estatísticas de leitura da Bíblia.",
+      fullscreen: "Coloca o navegador em tela cheia, ocultando a barra de endereço e as barras do sistema. Toque de novo ou volte para sair. Um ícone riscado indica que está ligado.",
+      keep_on: "Impede que a tela se apague durante a leitura. Um ícone riscado indica que está ligado.",
+      nav: "Muda em sequência quais botões de navegação (tela, capítulo, histórico) aparecem.",
+      swipe: "Deslize o texto para o lado para ir ao capítulo anterior ou seguinte. Um ícone riscado indica que está ligado.",
+      swipe_anim: "Liga ou desliga a animação ao deslizar para mudar de capítulo. Um ícone riscado indica que está ligado.",
+      audio_read: "Quando a Bíblia em áudio ou a leitura em voz termina um capítulo, ele é marcado como lido. Um ícone riscado indica que está ligado.",
+      divider: "Traça uma linha fina entre os versículos. Um ícone riscado indica que está ligado.",
       bar_bottom: "Move a barra de livro/capítulo para baixo ou para cima da tela. A seta mostra para onde vai.",
       verse_after_book: "Define se a janela de versículos abre logo depois de escolher livro e capítulo com o botão do livro. Um ícone riscado indica que está ligado.",
-      one_column: "Com várias versões, alterna entre uma coluna (uma abaixo da outra) e várias colunas (lado a lado). Um ícone riscado indica uma coluna.",
+      one_column: "Com várias versões, alterna entre uma coluna (uma abaixo da outra) e várias colunas (lado a lado). Um ícone de duas colunas indica uma coluna agora; toque para várias.",
       ver_name: "Com várias versões, mostra ou oculta o nome da versão em cada coluna. Um ícone riscado indica que os nomes aparecem.",
       par_names: "Passa para a próxima opção de quando os nomes das Bíblias paralelas aparecem (nunca, primeiro versículo do capítulo, uma vez por tela, todo versículo) e avisa qual.",
       par_names_pos: "Alterna os nomes das Bíblias paralelas entre antes do texto e uma linha acima do versículo, e avisa qual.",
@@ -3323,7 +3556,18 @@ ${names}`,
     },
     quickMemo: 'Modo de notas liga/desliga', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n}: ${on ? 'ligado' : 'desligado'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: 'Claro/escuro',
+    nightMode: "Modo noturno", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "Próximo tema",
+    keepOn: "Manter a tela ligada",
+    quickKeepOpen: 'Manter o menu rápido aberto após tocar em um botão', // text_quick_keep_open
+    quickInUse: 'Em uso', // text_quick_in_use
+    quickGroups: ['Bíblias e originais', 'Texto e cores', 'Notas', 'Ajudas de leitura', 'Tela e controles', 'Listas e telas'], // text_quick_group_*
+    quickRemoveUnchecked: 'Remover desmarcados', // text_quick_remove_unchecked
+    quickGather: 'Reunir marcados', // text_quick_checked_first
+    quickFullscreen: "Leitura em tela cheia",
+    bookmarkRemoved: (ref) => `Marcador removido: ${ref}`, // text_bookmark_removed
+    keepOnFailed: "Este navegador não consegue manter a tela ligada.", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: 'Mostrar/ocultar Bíblias paralelas', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: 'Nenhuma (botão oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
@@ -3357,6 +3601,12 @@ ${names}`,
       'left-middle': 'Esquerda, no meio',
       'left-bottom': 'Esquerda, embaixo',
     },
+    lineSpacing: 'Espaço entre linhas', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['Estreito', 'Normal', 'Um pouco largo', 'Largo', 'Espaço duplo'],
+    verseSpacing: 'Espaço entre versículos', // text_pref_versespacing_preferences
+    verseSpacings: ['Nenhum (igual às linhas)', 'Estreito', 'Normal', 'Um pouco largo', 'Largo', 'Muito largo'],
+    verseDivider: 'Usar divisor de versículos', // text_pref_versedivider
+    verseDividerHint: 'Mostra uma linha entre os versículos.',
     numSide: 'Posição do número do versículo',
     numSides: { auto: 'Automática (à direita em Bíblias da direita para a esquerda)', left: 'Esquerda', right: 'Direita' },
     verseAlign: 'Alinhamento dos versículos',
@@ -3378,6 +3628,8 @@ ${names}`,
     navUnits: { verse: 'Mover um versículo', page: 'Mover uma tela', chapter: 'Mover um capítulo' }, // entries_volumekey
     swipeChapter: 'Deslizar para mudar de capítulo', // text_pref_swipe_chapter
     swipeChapterHint: 'Deslize o texto para a esquerda ou para a direita para ir ao próximo capítulo ou ao anterior. Desative se o capítulo mudar quando você só queria rolar.',
+    swipeAnim: 'Animação ao mudar de capítulo', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: 'Ao deslizar para mudar de capítulo, o capítulo acompanha o seu dedo e o próximo entra quando você solta. Um gesto rápido muda de capítulo mesmo com um deslize curto. Desative se travar em um aparelho lento.',
     verseAfterBook: 'Escolher versículo após o livro', // text_pref_verse_after_book
     verseAfterBookHint: 'Depois de escolher livro e capítulo pelo botão do livro, abre também a seleção de versículo', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Atualizações de dados', // text_news_update_title
@@ -3820,12 +4072,12 @@ ${names}`,
     menuMain: 'Menu principal',
     menuAlwaysShown: '(toujours affiché)',
     menuReset: 'Par défaut',
-    menuMainHint: 'Choisissez les éléments affichés dans le menu ☰ et faites glisser ≡ à droite pour les ordonner. Les éléments (toujours affiché) ne peuvent pas être masqués.',
+    menuMainHint: 'Choisissez les éléments affichés dans le menu ☰ et faites glisser = à droite pour les ordonner. Les éléments (toujours affiché) ne peuvent pas être masqués.',
     menuReverse: 'Inverser le menu principal si la barre est en bas', // 앱 text_pref_menu_reverse
     menuReverseHint: 'Quand la barre livre/chapitre est en bas, le menu ☰ s’affiche dans l’ordre inverse, son premier élément juste au-dessus de la barre.', // 앱 text_pref_menu_reverse_summary
     menuIcons: 'Afficher en icônes', // 앱 text_pref_menu_icons
     quickMenu: 'Menu rapide', // 웹에만(2026-12-19 JC)
-    quickMenuHint: 'Choisissez ce qui va dans la barre livre/chapitre. Avec une seule fonction, son bouton est directement dans la barre ; avec deux ou plus, le bouton ⚡\uFE0E les affiche sur une ligne. Faites glisser ≡ à droite pour changer l’ordre. Sans aucune, le bouton est masqué.',
+    quickMenuHint: 'Choisissez ce qui va dans la barre livre/chapitre. Avec une seule fonction, son bouton est directement dans la barre ; avec deux ou plus, le bouton ⚡\uFE0E les affiche sur une ligne. Faites glisser = à droite dans la liste Utilisés pour changer l’ordre. Ce que vous cochez dans les groupes ci-dessous passe à la fin de Utilisés quand vous touchez Regrouper les cochés. Sans aucune, le bouton est masqué.',
     quickSettings: 'Réglages du menu rapide',
     quickDrag: 'Changer l’ordre',
     quickHelp: "Aide du menu rapide",
@@ -3834,14 +4086,31 @@ ${names}`,
       search: "Ouvre la recherche dans la Bible.",
       text: "Ouvre la fenêtre pour choisir la Bible que vous lisez comme texte principal.",
       parallel: "Ouvre la fenêtre pour choisir les Bibles parallèles et les commentaires.",
+      parallel_on: "Masque les Bibles parallèles, commentaires et textes interlinéaires choisis sans les désélectionner, ou les affiche de nouveau. Un œil indique qu’ils sont masqués ; un œil barré, qu’ils sont affichés.",
       original: "Ouvre ce chapitre en interlinéaire.",
       font: "Ouvre un curseur de taille du texte. Faites-le glisser ou touchez + / − pour la changer.",
       memo: "Active ou désactive le mode mémo. Tant qu’il est actif, touchez un verset pour écrire un mémo tout de suite. Une icône barrée indique qu’il est actif.",
-      theme: "Passe d’un écran clair à un écran sombre.",
-      bookmark: "Ajoute le chapitre actuel aux signets.",
+      bookmark: "Ajoute le verset actuel aux signets. S'il a déjà un signet, l'icône est colorée et un toucher retire le signet.",
+      layers: "Ouvre la fenêtre pour choisir les éléments d’analyse du texte interlinéaire. N’apparaît que si vous avez des données interlinéaires.",
+      line_gap: "Change l'interligne dans l'ordre : serré → normal → un peu large → large → très large.",
+      verse_gap: "Change l'espace entre les versets dans l'ordre, d'aucun à très large.",
+      memo_mark: "Quand les notes sont masquées, affiche un crayon à côté du numéro des versets qui ont une note. Une icône barrée indique que c'est actif.",
+      night: "Passe aux couleurs de nuit (fond sombre, texte plus doux, couleurs des notes et du surlignage atténuées) et les boutons les suivent ; en le désactivant, vous retrouvez vos couleurs. Tant qu’il est activé, le bouton de la barre affiche une lune. Une icône barrée signifie qu’il est activé.",
+      theme_next: "Passe au thème suivant, dans l'ordre. L'icône montre les couleurs de fond et de texte du thème suivant.",
+      bookmarks: "Ouvre la liste des signets.",
+      highlights: "Ouvre la liste de vos surlignages.",
+      memos: "Ouvre la liste de vos notes.",
+      read_table: "Ouvre les statistiques de lecture de la Bible.",
+      fullscreen: "Passe le navigateur en plein écran en masquant la barre d’adresse et les barres système. Touchez de nouveau ou revenez en arrière pour quitter. Une icône barrée indique que c’est actif.",
+      keep_on: "Empêche l'écran de s'éteindre pendant la lecture. Une icône barrée indique que c'est actif.",
+      nav: "Change dans l'ordre les boutons de déplacement affichés (écran, chapitre, historique).",
+      swipe: "Faites glisser le texte sur le côté pour aller au chapitre précédent ou suivant. Une icône barrée indique que c'est actif.",
+      swipe_anim: "Active ou désactive l'animation quand vous balayez pour changer de chapitre. Une icône barrée indique que c'est actif.",
+      audio_read: "Quand la Bible audio ou la lecture vocale termine un chapitre, il est marqué comme lu. Une icône barrée indique que c'est actif.",
+      divider: "Trace une fine ligne entre les versets. Une icône barrée indique que c'est actif.",
       bar_bottom: "Place la barre livre/chapitre en bas ou en haut de l’écran. La flèche montre où elle ira.",
       verse_after_book: "Choisit si la fenêtre des versets s’ouvre juste après le choix du livre et du chapitre avec le bouton du livre. Une icône barrée indique que c’est actif.",
-      one_column: "Avec plusieurs versions, passe d’une colonne (l’une sous l’autre) à plusieurs colonnes (côte à côte). Une icône barrée indique une colonne.",
+      one_column: "Avec plusieurs versions, passe d’une colonne (l’une sous l’autre) à plusieurs colonnes (côte à côte). Une icône à deux colonnes indique une colonne maintenant ; touchez-la pour plusieurs.",
       ver_name: "Avec plusieurs versions, affiche ou masque le nom de la version dans chaque colonne. Une icône barrée indique que les noms sont affichés.",
       par_names: "Passe au choix suivant pour l’affichage des noms des Bibles parallèles (jamais, premier verset du chapitre, une fois par écran, chaque verset) et vous l’indique.",
       par_names_pos: "Place les noms des Bibles parallèles avant le texte ou sur une ligne au-dessus du verset, et vous l’indique.",
@@ -3850,7 +4119,18 @@ ${names}`,
     },
     quickMemo: 'Mode notes activé/désactivé', // 웹에만(퀵 메뉴)
     quickOnOff: (n, on) => `${n} : ${on ? 'activé' : 'désactivé'}`, // 앱 text_quick_on/off(퀵 메뉴 설정 단추 안내)
-    quickTheme: 'Clair/sombre',
+    nightMode: "Mode nuit", // 앱 퀵 메뉴 이름(quick_menu_entries)
+    themeNext: "Thème suivant",
+    keepOn: "Garder l'écran allumé",
+    quickKeepOpen: 'Garder le menu rapide ouvert après avoir touché un bouton', // text_quick_keep_open
+    quickInUse: 'Utilisés', // text_quick_in_use
+    quickGroups: ['Bibles et originaux', 'Texte et couleurs', 'Notes', 'Aides à la lecture', 'Écran et commandes', 'Listes et écrans'], // text_quick_group_*
+    quickRemoveUnchecked: 'Retirer les décochés', // text_quick_remove_unchecked
+    quickGather: 'Regrouper les cochés', // text_quick_checked_first
+    quickFullscreen: "Lecture plein écran",
+    bookmarkRemoved: (ref) => `Signet retiré : ${ref}`, // text_bookmark_removed
+    keepOnFailed: "Ce navigateur ne peut pas garder l’écran allumé.", // 웹에만(Screen Wake Lock이 안 될 때)
+    parallelToggle: 'Afficher/masquer les Bibles parallèles', // 앱 menu_parallel_toggle(퀵 메뉴)
     quickNone: 'Aucune (bouton masqué)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
@@ -3884,6 +4164,12 @@ ${names}`,
       'left-middle': 'Milieu à gauche',
       'left-bottom': 'En bas à gauche',
     },
+    lineSpacing: 'Interligne', // text_pref_linespacing_preferences(앱 entries_line_spacing)
+    lineSpacings: ['Serré', 'Normal', 'Un peu large', 'Large', 'Double'],
+    verseSpacing: 'Espace entre les versets', // text_pref_versespacing_preferences
+    verseSpacings: ['Aucun (comme l’interligne)', 'Serré', 'Normal', 'Un peu large', 'Large', 'Très large'],
+    verseDivider: 'Séparateur de versets', // text_pref_versedivider
+    verseDividerHint: 'Affiche une ligne entre les versets.',
     numSide: 'Position du numéro de verset',
     numSides: { auto: 'Automatique (à droite pour les Bibles de droite à gauche)', left: 'Gauche', right: 'Droite' },
     verseAlign: 'Alignement des versets',
@@ -3905,6 +4191,8 @@ ${names}`,
     navUnits: { verse: "D'un verset", page: "D'un écran (versets)", chapter: "D'un chapitre" },
     swipeChapter: 'Balayer pour changer de chapitre',
     swipeChapterHint: "Balayez le texte vers la gauche ou la droite pour aller au chapitre suivant ou précédent. Désactivez si le chapitre change alors que vous vouliez seulement faire défiler.",
+    swipeAnim: 'Animation du changement de chapitre', // text_pref_swipe_anim(앱 8.0.9). 웹은 옆 장을 미리 그리지 않아 '손을 떼면 들어옵니다'
+    swipeAnimHint: 'Quand vous balayez pour changer de chapitre, le chapitre suit votre doigt et le suivant arrive quand vous relâchez. Un geste rapide change de chapitre même avec un court balayage. Désactivez si l’animation saccade sur un appareil lent.',
     verseAfterBook: 'Choisir le verset après le livre', // text_pref_verse_after_book
     verseAfterBookHint: 'Après avoir choisi un livre et un chapitre avec le bouton du livre, ouvre aussi la sélection du verset', // text_pref_verse_after_book_summary
     newsUpdateTitle: 'Mises à jour des données', // text_news_update_title

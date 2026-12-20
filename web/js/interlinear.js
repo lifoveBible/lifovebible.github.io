@@ -73,6 +73,8 @@ export function createInterlinear(ctx) {
   const getOff = () => new Set(P().off || []);
   const getOrder = () => P().order || [];
   const getParallel = () => P().parallel || [];
+  /** 그릴 병행: 퀵 메뉴로 숨겼으면 없음(고른 것은 그대로, 앱 PREF_PARALLEL_ON_ORIG와 같음, 2026-12-20 JC) */
+  const shownParallel = () => (P().parallelOff ? [] : getParallel());
   const put = (k, v) => { P()[k] = v; savePrefs(); };
 
   // ---- 구약·신약 원문 (앱 원문 모드, 2026-12-19 JC) ----
@@ -352,7 +354,7 @@ export function createInterlinear(ctx) {
     await buildLfaParallel(verses, out);
     // 병행으로 고른 다른 원문분해 본문(외경 영어 등, 앱 7.8.9): 같은 책(USFM 코드)의 같은 장·절 번호 문장을 잇는다.
     // 일반 역본(66권)에 없는 책도 병행으로 보이게
-    for (const key of getParallel()) {
+    for (const key of shownParallel()) {
       if (!key.startsWith(PARALLEL_LLA)) continue;
       const m = textMetas(metas).find((x) => PARALLEL_LLA + x.id === key);
       if (!m || m.id === il.text.meta.id) continue;
@@ -375,7 +377,7 @@ export function createInterlinear(ctx) {
 
   /** 고른 일반 역본(66권)의 이 장 본문을 원문 절 번호별로 out에 넣는다 */
   async function buildLfaParallel(verses, out) {
-    const chosen = getParallel();
+    const chosen = shownParallel();
     if (!chosen.length || il.book < 1 || il.book > 66) return; // 일반 역본은 66권뿐이다
     const list = versions.filter((v) => chosen.includes(v.code) && BIBLE + v.code !== il.text.meta.id);
     if (!list.length) return;
@@ -1329,6 +1331,7 @@ export function createInterlinear(ctx) {
     // 목록 차례대로 저장한다. 지금 목록에 없는 선택(다른 원문에서 고른 것, 예: 외경을 보는 동안의 한국어 역본)은
     // 그대로 남긴다(앱 7.8.9: 예전에는 지워서 다른 원문으로 돌아가면 병행이 사라졌다)
     const apply = (on) => {
+      if (on.size) P().parallelOff = false; // 숨겨 둔 채로 골랐으면 보인다(골랐는데 안 보이면 고장으로 보인다, 앱과 같음)
       put('parallel', pickedInOrder(cur, pl.keys(), on));
       il.pendingVerse = Number(ctx.firstVisible()?.id.slice(1)) || 0; // 줄 높이가 바뀌어도 보던 절에 머문다
       render();

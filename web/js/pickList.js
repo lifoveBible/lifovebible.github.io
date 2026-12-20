@@ -3,6 +3,7 @@
 // 맨 위 고정 줄 '읽을 성경: ○○' + 모두 해제, 목록이 스크롤되면 고른 이름 줄, 줄마다 ✓·이름·≡ 손잡이, 주석은 구분선 아래,
 // 원문분해 본문은 이름 앞에 '* '와 목록 아래 각주. 저장(순서·고른 것)은 부르는 쪽이 콜백으로 한다
 import { isLla, LLA_MARK } from './verOrder.js';
+import { longPressDrag, GRIP_SVG } from './longPress.js';
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -57,14 +58,16 @@ export function createPickList(o) {
     const mark = el('span', 'pick-mark');
     mark.setAttribute('aria-hidden', 'true');
     const name = el('span', 'pick-name', isLla(it.key) ? LLA_MARK + it.name : it.name);
-    const grip = el('button', 'grip', '≡');
+    const grip = el('button', 'grip');
     grip.type = 'button';
+    grip.innerHTML = GRIP_SVG; // 두 줄 손잡이(앱과 같음)
     o.label(grip, S.menuDragItem(it.name));
     // 주석 줄을 옮길 수 없으면 손잡이 자리만 남긴다(이름 끝이 줄마다 맞게)
     if (it.comment && !o.onCommentOrder) grip.style.visibility = 'hidden';
     else {
       grip.addEventListener('pointerdown', (e) => drag(e, li));
       grip.addEventListener('keydown', (e) => keyMove(e, li));
+      longPressDrag(li, (e, done) => drag(e, li, done), '.grip, .pick-dot'); // 줄을 꾹 눌러도 끈다
     }
     li.append(mark, name);
     if (o.colorOf) {
@@ -158,7 +161,7 @@ export function createPickList(o) {
    * 손잡이를 끄는 동안 이웃 줄을 앞뒤로 옮긴다(손가락이 이웃 줄 가운데를 넘으면 자리를 바꿈, 메뉴 설정 dragMenuItem과 같은 방법:
    * 끄는 줄을 옮기면 손잡이가 문서에서 잠깐 빠져 pointer capture가 풀린다). 같은 묶음 안에서만(구분선을 넘지 않음). 놓으면 저장
    */
-  function drag(e, li) {
+  function drag(e, li, done) {
     if (e.button !== 0) return;
     e.preventDefault();
     const grip = e.currentTarget, group = li.dataset.group;
@@ -187,6 +190,7 @@ export function createPickList(o) {
       grip.removeEventListener('pointerup', end);
       grip.removeEventListener('pointercancel', end);
       li.classList.remove('dragging');
+      done?.();
       fixDivider();
       saveGroup(group);
       refresh();

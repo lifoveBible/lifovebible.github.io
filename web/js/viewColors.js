@@ -19,6 +19,28 @@ export const THEMES = [
   { key: 'green', bg: '#cce8cf', fg: '#2b2b2b', memo: '#7a3e00', hlText: '#8a3b00', hlBg: '#efe19a' },
 ];
 
+/**
+ * 야간 모드의 색(앱 ReaderTheme.NIGHT, 2026-12-20). THEMES에는 넣지 않는다(테마 차례·목록에 끼지 않게).
+ * 짙은 회색 바탕에 순백보다 흐린 글자로 대비를 조금 낮추고 메모·형광펜 색도 낮춘다
+ */
+export const NIGHT = { key: 'night', bg: '#121212', fg: '#a8a8a8', memo: '#7f9cb8', hlText: '#c4a24a', hlBg: '#3a3414' };
+
+/**
+ * 야간 모드 켜고 끄기(앱 NightMode)가 바꿀 prefs 값. 켜면 지금 색을 saved로 남기고 밤 색으로(이미 남긴 것이 있으면 그대로),
+ * 끄면 남긴 색으로 되돌린다(고르지 않았던 색은 지운다 = 기본 색). 돌려주는 값을 prefs에 덮어쓴 뒤 undefined인 칸은 지운다
+ */
+export const NIGHT_KEYS = ['fontColor', 'bgColor', 'memoColor', 'hlColor', 'hlTextColor'];
+export function nightPrefs(prefs, on) {
+  if (on) {
+    const saved = prefs.nightSaved ?? Object.fromEntries(NIGHT_KEYS.map((k) => [k, prefs[k] ?? null]));
+    return { night: true, nightSaved: saved, fontColor: NIGHT.fg, bgColor: NIGHT.bg, memoColor: NIGHT.memo, hlColor: NIGHT.hlBg, hlTextColor: NIGHT.hlText };
+  }
+  const s = prefs.nightSaved ?? {};
+  const out = { night: undefined, nightSaved: undefined };
+  for (const k of NIGHT_KEYS) out[k] = s[k] ?? undefined;
+  return out;
+}
+
 /** '#rrggbb'만 받는다(소문자로). 저장된 값이 깨졌으면 null(기본 색) */
 export function validColor(c) {
   return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : null;

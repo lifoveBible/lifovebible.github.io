@@ -181,8 +181,9 @@ export function verColor(textColor) {
   return '#' + ((n >>> 0) & 0xffffff).toString(16).padStart(6, '0');
 }
 
-// ---- 읽히는 글자색(sync-format 4a, 앱 ReadableColor와 같게) ----
-// 밝은 배경 기기에서 고른 색이 동기화로 어두운 배경 기기에 오면 안 보이므로, 대비가 3:1 미만이면 기본 글자색으로 보인다.
+// ---- 읽히는 글자색(sync-format 4a, 앱 ReadableColor.adjust와 같게) ----
+// 밝은 배경 기기에서 고른 색이 동기화로 어두운 배경 기기에 오면 안 보이므로, 대비가 3:1 미만이면 색상은 두고 밝기만 바꿔 보인다
+// (2026-12-20 JC: 처음엔 기본 글자색으로 바꿔서 어두운 테마에서 여러 역본이 다 같은 색이 되었다).
 // 고른 색(ver_setting)은 바꾸지 않고 보일 때만 바꾼다
 
 /** '#rrggbb' → WCAG 2 상대 휘도. 모르는 꼴이면 NaN */
@@ -200,12 +201,63 @@ export function contrastRatio(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+/** '#rrggbb' → [H, S, L](0~1, CSS와 같은 계산) */
+function toHsl(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  let h = 0, s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h /= 6;
+  }
+  return [h, s, l];
+}
+
+/** HSL → '#rrggbb'(채널마다 Math.round, 앱 Math.round와 같은 결과) */
+function fromHsl(h, s, l) {
+  const hue = (p, q, t) => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  let r, g, b;
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    r = hue(p, q, h + 1 / 3);
+    g = hue(p, q, h);
+    b = hue(p, q, h - 1 / 3);
+  }
+  return '#' + [r, g, b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+}
+
 /**
- * 역본 글자색을 지금 배경에서 쓸지: 대비 3:1 이상이면 그 색, 미만이면 null(기본 글자색).
- * 배경을 모르면(읽지 못함) 고른 색 그대로
+ * 역본 글자색을 지금 배경에서 읽히게: 대비 3:1 이상이면 그 색. 아니면 색상·채도는 두고 HSL 밝기만, 배경이 어두우면 밝게
+ * 밝으면 진하게, 3.1:1이 되는 가장 가까운 밝기(이분 탐색 30번). 흰색·검은색까지 가도 안 되면 null(기본 글자색).
+ * 지정 안 함이면 null, 배경을 모르면(읽지 못함) 고른 색 그대로
  */
 export function readableColor(color, bg) {
   if (!color) return null;
   const r = contrastRatio(color, bg);
-  return Number.isNaN(r) || r >= 3 ? color : null;
+  if (Number.isNaN(r) || r >= 3) return color;
+  const lighter = contrastRatio('#ffffff', bg) >= contrastRatio('#000000', bg);
+  const [h, s, l] = toHsl(color);
+  let good = lighter ? 1 : 0, bad = l;
+  if (contrastRatio(fromHsl(h, s, good), bg) < 3.1) return null;
+  for (let i = 0; i < 30; i++) {
+    const mid = (good + bad) / 2;
+    if (contrastRatio(fromHsl(h, s, mid), bg) >= 3.1) good = mid;
+    else bad = mid;
+  }
+  return fromHsl(h, s, good);
 }

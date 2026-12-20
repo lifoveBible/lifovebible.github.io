@@ -172,6 +172,8 @@ main.wide { max-width: calc(var(--nver, 2) * var(--verse-size) * 34 + 80px); }
   .nav-left main.wide { padding-right: 16px; padding-left: 48px; } /* 이동 버튼을 왼쪽에 둘 때 */
 }
 main { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; color: var(--page-fg); }
+/* 장 넘김 애니메이션으로 본문을 오른쪽으로 끌 때 가로 스크롤이 생기지 않게(clip은 스크롤 상자를 만들지 않는다) */
+main { overflow-x: clip; }
 /* 폰처럼 좁은 화면은 좌우 여백을 줄여 본문 칸을 넓힌다 */
 @media (max-width: 599px) { main { padding-left: 10px; padding-right: 10px; } }
 /* 아래쪽 동작 바(#selBar)가 마지막 절을 가리지 않게 */
@@ -183,7 +185,8 @@ html:not(.bar-top) main { padding-bottom: calc(24px + var(--sel-h, 0px) + var(--
 #status { word-break: keep-all; }
 
 /* 한글은 낱말 가운데서 줄을 바꾸지 않게. 너무 긴 낱말만 아무 데서나 */
-#verses { list-style: none; padding: 0; margin: 0; font-size: var(--verse-size); word-break: keep-all; overflow-wrap: anywhere; }
+#verses { list-style: none; padding: 0; margin: 0; font-size: var(--verse-size); word-break: keep-all; overflow-wrap: anywhere;
+  line-height: var(--line-h, 1.7); /* 설정 '본문 줄 간격'(app.js applyView, spacing.js) */ }
 /* 절 번호 칸과 본문 칸을 나눈다(앱처럼). 본문이 여러 줄이어도 절 번호 밑으로 들어가지 않는다.
    번호 칸은 세 자리(시 119:176)가 들어가는 고정 폭이라 절마다 본문 시작 위치가 같다 */
 #verses li {
@@ -193,7 +196,7 @@ html:not(.bar-top) main { padding-bottom: calc(24px + var(--sel-h, 0px) + var(--
   grid-template-columns: calc(var(--num-n, 3) * 0.7ch + 0.15em) minmax(0, 1fr); /* minmax: 긴 낱말이 칸을 넓히지 않게 */
   column-gap: 0.4em;
   align-items: baseline;
-  padding: 0.25em 0;
+  padding: calc(var(--verse-gap, 0.5em) / 2) 0; /* 설정 '절 사이 간격'(spacing.js, 보통 0.45em) */
 }
 #verses .num { color: var(--page-muted); font-size: 0.7em; text-align: right; font-variant-numeric: tabular-nums; } /* 숫자 폭을 같게(번호 칸 폭 계산) */
 /* 절을 누르면 고른다(app.js 절 고르기). manipulation: 두 번 눌러 확대를 꺼서 누를 때 늦지 않게(두 손가락 확대는 된다) */
@@ -329,7 +332,9 @@ ul.hl-list { list-style: none; margin: 0; padding: 0 0 8px; word-break: keep-all
 /* ---- 대조 보기 ----
    앱의 2단 보기(VerseList)는 역본을 둘씩 한 줄에 놓는다(1·2, 3·4 …). 1단(VerseListOneColumn)은 위아래로.
    절과 절 사이에 줄을 그어 어느 칸이 같은 절인지 보이게 한다 */
-#verses.compare li { display: block; padding: 0.45em 0; border-bottom: 1px solid var(--line); }
+#verses.compare li { display: block; padding: calc(var(--stacked-gap, 0.9em) / 2) 0; border-bottom: 1px solid var(--line); }
+/* 절 구분선(설정, 앱 versedivider_preference): 단일 보기에도, 대조 보기는 늘 있던 옅은 선을 테마 구분선 색(바탕에 글자색 25%, 앱 ReaderTheme)으로 */
+html.verse-divider #verses > li { border-bottom: 1px solid color-mix(in srgb, var(--page-fg) 25%, var(--page-bg)); }
 #verses.compare .cell {
   display: grid;
   grid-template-columns: calc(var(--num-n, 3) * 0.7ch + 0.15em) minmax(0, 1fr); /* 단일 보기의 절 줄과 같은 번호 칸 */
@@ -337,7 +342,7 @@ ul.hl-list { list-style: none; margin: 0; padding: 0 0 8px; word-break: keep-all
   align-items: baseline;
   min-width: 0;
 }
-#verses.compare .cells { display: grid; gap: 0.3em 0.9em; min-width: 0; }
+#verses.compare .cells { display: grid; gap: var(--version-gap, 0.3em) 0.9em; min-width: 0; } /* 역본 사이도 '절 사이 간격'(앱 8.0.9) */
 /* 여러 단(1단으로 보기를 끈 상태): 화면 폭에 맞춰 자동. 한 칸은 글자 18자쯤(18em) 이상이라 넓으면 여러 역본이
    한 줄에 서고, 좁아지면 남는 역본이 다음 줄로 밀린다. 폰처럼 좁아도 앱의 2단처럼 최소 둘씩(50%).
    auto-fit이라 역본이 적으면 빈 칸 없이 늘어난다. em이라 글자를 키우면 한 줄에 서는 역본이 줄어든다 */
@@ -565,12 +570,25 @@ dialog.quick-pop::backdrop { background: transparent; }
 /* 열 개면 좁은 폰에서 넘치므로 44px에서 32px까지 줄어든다(창 폭은 max-width로 화면 안) */
 .quick-pop .icon { flex: 0 1 auto; width: 44px; min-width: 32px; padding: 0; min-height: 44px; border: 0; background: none; color: inherit; }
 #searchBtn.quick-none { display: none; } /* 퀵 메뉴 숨기기 */
+/* 번개(펼치기·퀵 메뉴 설정)는 가장 자주 누르는 단추라 노랑(앱 8.0.9 boltColor: 어두운 바탕은 밝은 노랑, 밝은 바탕은 짙은 황색).
+   야간 모드에서는 바의 번개 대신 달빛 색 달 */
+#searchBtn.bolt, .quick-pop [data-quick=quick], .quick-row[data-quick=quick] .quick-icon { color: #e0a000; }
+@media (prefers-color-scheme: dark) { :root:not(.ui-light) :is(#searchBtn.bolt, .quick-pop [data-quick=quick]) { color: #ffd54f; } }
+:root.ui-dark :is(#searchBtn.bolt, .quick-pop [data-quick=quick]) { color: #ffd54f; }
+#searchBtn.bolt.moon { color: #d8c78a; }
+.quick-pop [data-quick=bookmark].marked { color: var(--accent); } /* 이 절에 책갈피가 있다(누르면 지움) */
 /* 퀵 메뉴 설정 줄: 체크 줄 + 오른쪽 끝 순서 손잡이 ≡(잡고 끌면 자리를 바꾼다). 끄는 동안 화면이 스크롤되지 않게 touch-action: none */
 .quick-row { display: flex; align-items: center; }
 .quick-row .quick-opt { flex: 1; min-width: 0; }
 .quick-help { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: pointer; }
 .quick-grip { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: grab; touch-action: none; }
-.quick-row.dragging { opacity: 0.6; background: color-mix(in srgb, currentColor 8%, transparent); }
+.quick-row.dragging { opacity: 1; }
+.quick-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.quick-head { display: block; width: 100%; margin: 14px 0 2px; padding: 8px 0; font-size: 0.95em; font-weight: 600; text-align: start; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: none; color: inherit; }
+.quick-fold { min-height: 44px; cursor: pointer; }
+.quick-fold.has-on { color: var(--accent); }
+/* 묶음 줄과 사용 중의 번개는 끌지 않는다: 손잡이 자리는 남겨 ? 단추를 한 세로줄로 */
+.quick-group .quick-grip, #quickList > div:first-child .quick-grip, .quick-active .quick-row[data-quick=quick] .quick-grip { visibility: hidden; }
 .quick-opt .quick-icon { display: inline-flex; vertical-align: middle; width: 22px; justify-content: center; }
 /* 메인 메뉴 뒤집기(설정 > 메뉴 설정, 바가 아래일 때만): 앞 항목이 ☰ 바로 위에. column-reverse라 길어서 스크롤되면
    처음부터 아래 끝(☰ 쪽)이 보인다. [open]에만: 닫힌 dialog의 display: none을 덮지 않게 */
@@ -650,6 +668,7 @@ html.menu-icons .menu-tip:not([hidden]) {
 .side-nav button:active { background: color-mix(in srgb, var(--page-fg) 25%, transparent); }
 .side-nav button.off { display: none; } /* 설정에서 고르지 않은 쌍 */
 .side-nav button.none { visibility: hidden; } /* 갈 곳이 없을 때(창세기 1장의 이전 장 등). 자리는 지킨다 */
+.side-nav button.dim { opacity: 0.3; cursor: default; } /* 갈 최근목록이 없는 쪽(앱 8.0.9) */
 .side-nav svg { display: block; width: 36px; height: 36px; }
 
 #toast {
@@ -724,7 +743,7 @@ html.menu-icons .menu-tip:not([hidden]) {
    style로), 넘치면 안에서 스크롤). 단일 보기는 본문 칸 밑, 대조 보기는 번호 칸만큼 들여 절 아래 */
 #verses .il-wbox {
   grid-column: 2;
-  margin: 0.2em 0 0.25em;
+  margin: calc(var(--version-gap, 0.36em) * 0.55) 0 calc(var(--version-gap, 0.36em) * 0.7); /* '절 사이 간격'을 따름(앱 8.0.9) */
   padding: 0.15em 0.5em;
   border-radius: 6px;
   background: color-mix(in srgb, var(--page-fg) 7%, transparent);
@@ -743,7 +762,7 @@ html:not(.show-vname) #verses .il-wbox > .vname { display: none; }
    (최대 높이는 역본마다 정한 '상자 최대 높이', 넘치면 안에서 스크롤). 이름은 장의 첫 상자와 '함께 읽을 성경 이름' 설정이 정한 상자에만 */
 #verses .cmt-box {
   grid-column: 2;
-  margin: 0.2em 0 0.25em;
+  margin: calc(var(--version-gap, 0.36em) * 0.55) 0 calc(var(--version-gap, 0.36em) * 0.7);
   padding: 0 0.5em;
   border-radius: 6px;
   background: color-mix(in srgb, var(--page-fg) 7%, transparent);
@@ -754,7 +773,7 @@ html:not(.show-vname) #verses .il-wbox > .vname { display: none; }
    앱의 주석 칸처럼 40%(역본마다 정한 상자 높이는 1단 상자에만), 줄의 다른 칸이 길면 상자를 그 높이까지 늘린다 */
 #verses.compare .xcell { display: flex; flex-direction: column; min-width: 0; }
 #verses.compare .xcell > :is(.cmt-box, .il-wbox) { margin: 0; flex: 1; }
-#verses.compare .xcell > :is(.cmt-box, .il-wbox) + :is(.cmt-box, .il-wbox) { margin-top: 0.3em; }
+#verses.compare .xcell > :is(.cmt-box, .il-wbox) + :is(.cmt-box, .il-wbox) { margin-top: var(--version-gap, 0.3em); }
 #verses.compare .xcell > .il-wbox, #verses.compare .xcell .cmt-box-text { max-height: 40vh !important; }
 /* 칸이 좁으면 머리 줄 단추가 '장…'으로 잘려서 줄을 넘긴다 */
 #verses.compare .xcell .cmt-box-head { flex-wrap: wrap; }
@@ -984,8 +1003,14 @@ main { overflow-x: clip; }
 #verses.slide-prev { animation: slide-prev 0.2s ease-out; }
 @keyframes slide-next { from { transform: translateX(48px); opacity: 0.3; } }
 @keyframes slide-prev { from { transform: translateX(-48px); opacity: 0.3; } }
+/* 손가락으로 끌어 넘겼을 때(앱 8.0.9 장 넘김 애니메이션): 밀려난 쪽 반대편 멀리서 들어온다 */
+#verses.slide-next.slide-far { animation: slide-next-far 0.22s ease-out; }
+#verses.slide-prev.slide-far { animation: slide-prev-far 0.22s ease-out; }
+@keyframes slide-next-far { from { transform: translateX(60%); opacity: 0.3; } }
+@keyframes slide-prev-far { from { transform: translateX(-60%); opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) {
   #verses.slide-next, #verses.slide-prev { animation: none; }
+  #verses { transition: none !important; }
 }
 
 /* ---- 새 버전 알림 (js/pwa.js) ---- */
@@ -1350,3 +1375,13 @@ dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
 .release-notes hr { margin: 16px 0 4px; border: 0; border-top: 1px solid var(--line); }
 .release-notes a { color: var(--accent); }
 #quickAbout h3 { margin: 0 0 8px; font-size: 1.1em; }
+
+/* 끄는 줄(퀵 메뉴 설정·메뉴 설정·함께 읽을 성경 선택): 강조색 테두리와 바탕에 살짝 크게(앱 DragLift와 같음, JC 2026-12-20:
+   흐리게 하면 옮기는 줄이 오히려 안 보였다). 다른 줄 위로 지나가도 밑 글자가 비치지 않게 불투명 바탕 */
+.quick-row.dragging, .menu-prefs li.dragging, .pick-row.dragging {
+  background: color-mix(in srgb, var(--accent) 20%, var(--bg)); outline: 2px solid var(--accent); outline-offset: -2px;
+  border-radius: 8px; box-shadow: none; position: relative; z-index: 1;
+}
+/* 꾹 눌러 끌 줄: 길게 누를 때 글자 고르기·복사 메뉴가 뜨지 않게 */
+.quick-row, .menu-prefs li, .pick-row { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.menu-prefs .grip svg, .pick-row .grip svg { display: block; margin: auto; }

@@ -8,7 +8,7 @@
 // 글은 우리가 쓰는 고정 글이라 innerHTML로 넣는다. 끼워 넣는 S 문구만 esc로 감싼다.
 
 /** 이번 판 안내의 번호. 바뀌면 전부터 쓰던 사람에게 한 번 띄운다. 같은 날 두 번 배포하면 '2026-12-19b'처럼 */
-export const RELEASE_ID = '2026-12-19c';
+export const RELEASE_ID = '2026-12-20';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const b = (t) => `<b>${esc(t)}</b>`;
@@ -27,9 +27,11 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
     notes: (S) => `
 <p>웹 앱이 새 버전으로 바뀌었습니다.</p>
 <ul>
-<li>${b(S.quickMenu)}가 생겼습니다. 책·장·절 바의 🔍 단추 자리에 둘 기능을 ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}에서 고를 수 있습니다. ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')} 가운데 하나를 고르거나, ${b('모두 펼치기')}를 고르면 단추를 누를 때 이 기능들이 한 줄로 펼쳐집니다. ${b(S.textSize)}를 누르면 세로 밀대가 나와 글자 크기를 바로 바꿀 수 있습니다.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}에 ${b(S.menuReverse)}가 생겼습니다. 켜면 ☰ 메뉴가 거꾸로 나와 맨 앞 항목이 ☰ 단추 바로 위에 옵니다.</li>
-<li>${b(S.download)}의 원문분해 탭에서 히브리어 구약 원문이 맨 위에 나옵니다.</li>
+<li>${b(S.swipeAnim)}: 스마트폰·태블릿에서 본문을 손가락으로 옆으로 밀면 장이 손가락을 따라 움직이고, 손을 떼면 다음 장이나 이전 장으로 넘어갑니다. 휴대폰에 설치한 웹 앱에서 쓰기 좋습니다. PC에서는 마우스로 밀 수 없으니 키보드의 ← → 키로 장을 넘기세요. ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}에서 끌 수 있습니다.</li>
+<li>대부분의 설정을 ${b(S.quickMenu)}에 담았습니다. ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} 등을 설정 화면에 들어가지 않고 바에서 바로 바꿀 수 있습니다. 책갈피·형광펜·메모 목록과 읽기표도 바로 열 수 있습니다. 단추를 꾹 누르면 이름이 보입니다.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} 화면을 정리했습니다. 쓰는 기능은 위쪽 ${b(S.quickInUse)}에 모이고, 그 안에서 순서를 바꿉니다. 나머지는 여섯 묶음에 접혀 있습니다. 묶음에서 체크한 기능은 ${b(S.quickGather)}를 누르면 사용 중으로 올라갑니다.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}에 ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}이 생겼습니다.</li>
+<li>바의 ↶ ↷ 단추는 이동할 곳이 없으면 사라지지 않고 흐리게 보입니다.</li>
 </ul>`,
     permission: `
 <h3>성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.</h3>
@@ -43,9 +45,11 @@ ${installed ? '' : `<p>You can ${b('install')} this web app on your phone, table
     notes: (S) => `
 <p>The web app has been updated.</p>
 <ul>
-<li>There is a new ${b(S.quickMenu)}. In ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} you can choose what goes in the place of the 🔍 button on the book/chapter bar: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Or choose ${b('All')}, and tapping the button spreads all of them out in a row. With ${b(S.textSize)}, tapping the button shows a vertical slider for changing the text size right away.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} now has ${b(S.menuReverse)}. When it is on, the ☰ menu opens upside down so that its first item sits right above the ☰ button.</li>
-<li>In the Interlinear tab of ${b(S.download)}, the Hebrew Old Testament original now comes first.</li>
+<li>${b(S.swipeAnim)}: on a phone or tablet, when you swipe the text sideways with your finger, the chapter moves with your finger, and when you let go the next or previous chapter comes in. It works best in the web app installed on your phone. On a PC you cannot swipe with the mouse, so use the ← → keys on the keyboard to change chapters. You can turn it off in ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
+<li>Most settings are now in the ${b(S.quickMenu)}. You can change ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} and more right from the bar without opening the settings. The bookmark, highlight and memo lists and the reading table can be opened from it too. Press and hold a button to see its name.</li>
+<li>The ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} screen has been tidied up. The features you use gather in ${b(S.quickInUse)} at the top, where you can change their order. The rest are folded into six groups. Items you check in a group move up to In use when you tap ${b(S.quickGather)}.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} now has ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
+<li>The ↶ ↷ buttons on the bar no longer disappear when there is nowhere to go; they are shown dimmed.</li>
 </ul>`,
     permission: `
 <h3>Permission from the Korean Bible Society</h3>
@@ -59,9 +63,11 @@ ${installed ? '' : `<p>このウェブアプリはスマートフォン・タブ
     notes: (S) => `
 <p>ウェブアプリが新しいバージョンになりました。</p>
 <ul>
-<li>${b(S.quickMenu)}ができました。書・章バーの🔍ボタンの場所に置く機能を${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}で選べます。${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}から一つを選ぶか、${b('すべて')}を選ぶと、ボタンを押したときにこれらの機能が一列に並びます。${b(S.textSize)}を押すと縦のスライダーが出て、文字の大きさをすぐに変えられます。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}に${b(S.menuReverse)}ができました。オンにすると☰メニューが逆さまに出て、先頭の項目が☰ボタンのすぐ上に来ます。</li>
-<li>${b(S.download)}の原文分解タブで、ヘブライ語旧約の原文が一番上に出ます。</li>
+<li>${b(S.swipeAnim)}：スマートフォン・タブレットで本文を指で横にスワイプすると、章が指に合わせて動き、指を離すと次の章や前の章に移ります。スマートフォンにインストールしたウェブアプリでの利用がおすすめです。PCではマウスでスワイプできないので、キーボードの ← → キーで章を移動してください。${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}でオフにできます。</li>
+<li>ほとんどの設定を${b(S.quickMenu)}に入れました。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}などを、設定画面を開かずにバーからすぐ変えられます。しおり・蛍光ペン・メモの一覧と読書表もすぐ開けます。ボタンを長押しすると名前が表示されます。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}の画面を整理しました。使う機能は上の${b(S.quickInUse)}に集まり、その中で順番を変えられます。残りは六つのグループにたたまれています。グループでチェックした機能は${b(S.quickGather)}を押すと使用中に移ります。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}に${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}ができました。</li>
+<li>バーの ↶ ↷ ボタンは、移動先がないときも消えずに薄く表示されます。</li>
 </ul>`,
     permission: `
 <h3>韓国聖書公会の使用許可</h3>
@@ -75,9 +81,11 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
     notes: (S) => `
 <p>網頁應用程式已更新為新版本。</p>
 <ul>
-<li>新增了${b(S.quickMenu)}。可在${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}選擇要放在書卷/章列🔍按鈕位置的功能。可從${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}中選一個，或選${b('全部')}，按下按鈕時這些功能會排成一列展開。選${b(S.textSize)}時，按下按鈕會出現直立滑桿，可立即調整文字大小。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}新增了${b(S.menuReverse)}。開啟後，☰ 選單會倒過來顯示，第一個項目就在 ☰ 按鈕正上方。</li>
-<li>${b(S.download)}的原文分解分頁中，希伯來文舊約原文會排在最上面。</li>
+<li>${b(S.swipeAnim)}：在手機或平板上用手指左右滑動經文時，章會跟著手指移動，放開後就換到下一章或上一章。在手機上安裝的網頁應用程式中使用效果最好。電腦上無法用滑鼠滑動，請用鍵盤的 ← → 鍵換章。可在${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}關閉。</li>
+<li>大部分的設定都放進了${b(S.quickMenu)}。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}等，不必進入設定畫面，就能在列上直接更改。書籤、螢光筆、備忘列表和讀經表也能直接開啟。長按按鈕可看到名稱。</li>
+<li>整理了${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}畫面。使用的功能集中在上方的${b(S.quickInUse)}，可在其中調整順序。其餘的收在六個分組裡。在分組中勾選的功能，按${b(S.quickGather)}後會移到使用中。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}。</li>
+<li>列上的 ↶ ↷ 按鈕在沒有可去之處時不再消失，而是變淡顯示。</li>
 </ul>`,
     permission: `
 <h3>韓國聖經公會的使用許可</h3>
@@ -91,9 +99,11 @@ ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、�
     notes: (S) => `
 <p>网页应用程序已更新为新版本。</p>
 <ul>
-<li>新增了${b(S.quickMenu)}。可在${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}选择要放在书卷/章列🔍按钮位置的功能。可从${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join('、')}中选一个，或选${b('全部')}，按下按钮时这些功能会排成一列展开。选${b(S.textSize)}时，按下按钮会出现直立滑杆，可立即调整文字大小。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)}新增了${b(S.menuReverse)}。开启后，☰ 菜单会倒过来显示，第一个项目就在 ☰ 按钮正上方。</li>
-<li>${b(S.download)}的原文分解分页中，希伯来文旧约原文会排在最上面。</li>
+<li>${b(S.swipeAnim)}：在手机或平板上用手指左右滑动经文时，章会跟着手指移动，放开后就换到下一章或上一章。在手机上安装的网页应用程序中使用效果最好。电脑上无法用鼠标滑动，请用键盘的 ← → 键换章。可在${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}关闭。</li>
+<li>大部分的设定都放进了${b(S.quickMenu)}。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}等，不必进入设定画面，就能在列上直接更改。书签、荧光笔、备忘列表和读经表也能直接开启。长按按钮可看到名称。</li>
+<li>整理了${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}画面。使用的功能集中在上方的${b(S.quickInUse)}，可在其中调整顺序。其余的收在六个分组里。在分组中勾选的功能，按${b(S.quickGather)}后会移到使用中。</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}。</li>
+<li>列上的 ↶ ↷ 按钮在没有可去之处时不再消失，而是变淡显示。</li>
 </ul>`,
     permission: `
 <h3>韩国圣经公会的使用许可</h3>
@@ -107,9 +117,11 @@ ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfo
     notes: (S) => `
 <p>La aplicación web se ha actualizado.</p>
 <ul>
-<li>Hay un nuevo ${b(S.quickMenu)}. En ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} puede elegir qué va en el lugar del botón 🔍 de la barra de libro/capítulo: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. O elija ${b('Todo')} y, al tocar el botón, todas esas opciones se despliegan en una fila. Con ${b(S.textSize)}, el botón muestra un deslizador vertical para cambiar el tamaño del texto al instante.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} tiene ahora ${b(S.menuReverse)}. Si lo activa, el menú ☰ se abre al revés y su primera opción queda justo encima del botón ☰.</li>
-<li>En la pestaña interlineal de ${b(S.download)}, el original hebreo del Antiguo Testamento aparece primero.</li>
+<li>${b(S.swipeAnim)}: en un teléfono o tableta, al deslizar el texto hacia un lado con el dedo, el capítulo se mueve con el dedo y, al soltar, entra el capítulo siguiente o el anterior. Funciona mejor en la aplicación web instalada en el teléfono. En un PC no se puede deslizar con el ratón; use las teclas ← → del teclado para cambiar de capítulo. Puede desactivarlo en ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
+<li>La mayoría de los ajustes están ahora en el ${b(S.quickMenu)}. Puede cambiar ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} y más directamente desde la barra, sin abrir los ajustes. También puede abrir desde ahí las listas de marcadores, resaltados y notas, y la tabla de lectura. Mantenga pulsado un botón para ver su nombre.</li>
+<li>Se ha ordenado la pantalla ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}. Las funciones que usa se reúnen arriba en ${b(S.quickInUse)}, donde puede cambiar su orden. Las demás quedan plegadas en seis grupos. Lo que marque en un grupo sube a En uso al pulsar ${b(S.quickGather)}.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} ahora tiene ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
+<li>Los botones ↶ ↷ de la barra ya no desaparecen cuando no hay adónde ir; se muestran atenuados.</li>
 </ul>`,
     permission: `
 <h3>Permiso de la Sociedad Bíblica de Corea</h3>
@@ -123,9 +135,11 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
     notes: (S) => `
 <p>O aplicativo web foi atualizado.</p>
 <ul>
-<li>Há um novo ${b(S.quickMenu)}. Em ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} você pode escolher o que fica no lugar do botão 🔍 da barra de livro/capítulo: ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Ou escolha ${b('Tudo')} e, ao tocar no botão, todas essas opções se abrem em uma linha. Com ${b(S.textSize)}, o botão mostra um controle deslizante vertical para mudar o tamanho do texto na hora.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} agora tem ${b(S.menuReverse)}. Ativado, o menu ☰ abre de cabeça para baixo e o primeiro item fica logo acima do botão ☰.</li>
-<li>Na aba interlinear de ${b(S.download)}, o original hebraico do Antigo Testamento aparece primeiro.</li>
+<li>${b(S.swipeAnim)}: no celular ou tablet, ao deslizar o texto para o lado com o dedo, o capítulo acompanha o dedo e, ao soltar, entra o capítulo seguinte ou o anterior. Funciona melhor no aplicativo web instalado no celular. No PC não é possível deslizar com o mouse; use as teclas ← → do teclado para mudar de capítulo. Você pode desativá-la em ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
+<li>A maioria das configurações agora está no ${b(S.quickMenu)}. Você pode mudar ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} e mais direto na barra, sem abrir as configurações. As listas de marcadores, destaques e notas e a tabela de leitura também podem ser abertas por ali. Toque e segure um botão para ver o nome dele.</li>
+<li>A tela ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} foi organizada. As funções que você usa ficam reunidas em ${b(S.quickInUse)}, no alto, onde você pode mudar a ordem. As outras ficam recolhidas em seis grupos. O que você marcar em um grupo sobe para Em uso ao tocar em ${b(S.quickGather)}.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} agora tem ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
+<li>Os botões ↶ ↷ da barra não somem mais quando não há para onde ir; eles aparecem esmaecidos.</li>
 </ul>`,
     permission: `
 <h3>Permissão da Sociedade Bíblica da Coreia</h3>
@@ -139,9 +153,11 @@ ${installed ? '' : `<p>Vous pouvez ${b('installer')} cette application web sur v
     notes: (S) => `
 <p>L’application web a été mise à jour.</p>
 <ul>
-<li>Il y a un nouveau ${b(S.quickMenu)}. Dans ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}, vous pouvez choisir ce qui remplace le bouton 🔍 de la barre livre/chapitre : ${[S.search, S.textSize, S.quickMemo, S.quickTheme, S.addBookmark, S.settingsMenu].join(', ')}. Ou choisissez ${b('Tout')}, et en touchant le bouton, toutes ces fonctions s’affichent sur une ligne. Avec ${b(S.textSize)}, le bouton affiche un curseur vertical pour changer tout de suite la taille du texte.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu)} propose maintenant ${b(S.menuReverse)}. Activé, le menu ☰ s’ouvre à l’envers et son premier élément se trouve juste au-dessus du bouton ☰.</li>
-<li>Dans l’onglet interlinéaire de ${b(S.download)}, l’original hébreu de l’Ancien Testament apparaît en premier.</li>
+<li>${b(S.swipeAnim)} : sur un téléphone ou une tablette, quand vous faites glisser le texte sur le côté avec le doigt, le chapitre suit votre doigt et, quand vous relâchez, le chapitre suivant ou précédent arrive. Cela fonctionne le mieux dans l’application web installée sur le téléphone. Sur un PC, on ne peut pas faire glisser avec la souris ; utilisez les touches ← → du clavier pour changer de chapitre. Vous pouvez la désactiver dans ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
+<li>La plupart des réglages sont maintenant dans le ${b(S.quickMenu)}. Vous pouvez changer ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} et d’autres directement depuis la barre, sans ouvrir les réglages. Les listes de signets, de surlignages et de notes ainsi que le tableau de lecture s’ouvrent aussi depuis là. Appuyez longuement sur un bouton pour voir son nom.</li>
+<li>L’écran ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} a été réorganisé. Les fonctions que vous utilisez sont réunies en haut dans ${b(S.quickInUse)}, où vous pouvez changer leur ordre. Les autres sont repliées en six groupes. Ce que vous cochez dans un groupe monte dans Utilisés quand vous touchez ${b(S.quickGather)}.</li>
+<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} propose maintenant ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
+<li>Les boutons ↶ ↷ de la barre ne disparaissent plus quand il n’y a nulle part où aller ; ils sont affichés en grisé.</li>
 </ul>`,
     permission: `
 <h3>Autorisation de la Société biblique de Corée</h3>
