@@ -581,6 +581,27 @@ dialog.menu button {
   text-align: left;
 }
 dialog.menu button:hover, dialog.menu button:focus-visible { background: var(--bar); }
+/* 아이콘 메뉴(설정 > 메뉴 설정 '메뉴를 아이콘으로', 앱 IconMenu): 칸 56×52px 격자, 칸 수는 app.js가 --mcols로.
+   아이콘은 단추의 --mi(SVG)를 mask로 써 글자색으로 칠하고 글자는 크기 0으로 숨긴다(화면 읽기 프로그램은 읽음).
+   html.을 붙인 것은 .menu-rev의 flex(column-reverse)를 이기려고. 뒤집기는 app.js가 order로 첫 줄을 맨 아래에 */
+html.menu-icons dialog.menu { min-width: 0; padding: 4px; }
+html.menu-icons dialog.menu[open] { display: grid; grid-template-columns: repeat(var(--mcols, 4), 56px); }
+/* display는 건드리지 않는다: 숨김 규칙(.user-off·[hidden]·il-only·rd-only의 display: none)보다 세면 숨은 칸이 나왔다.
+   [open]은 .menu-rev의 width: auto를 이기려고 */
+html.menu-icons dialog.menu[open] button {
+  width: 56px; height: 52px; min-height: 0; padding: 0 2px; border-radius: 8px;
+  font-size: 11px; line-height: 1.15; text-align: center; overflow: hidden;
+}
+html.menu-icons dialog.menu[open] button.mi { font-size: 0; padding: 14px 0 0; } /* 52px 칸 가운데에 24px 아이콘 */
+html.menu-icons dialog.menu button.mi::before {
+  content: ''; display: block; margin: 0 auto; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: var(--mi) center / contain no-repeat; mask: var(--mi) center / contain no-repeat;
+}
+.menu-tip { display: none; }
+html.menu-icons .menu-tip:not([hidden]) {
+  display: block; grid-column: 1 / -1; order: -1; padding: 6px 8px; font-size: 14px; text-align: center;
+  border-bottom: 1px solid var(--line);
+}
 
 /* ---- 이동 버튼(기본 오른쪽 아래, 앱은 오른쪽 가운데) ----
    앱처럼 본문 위에 떠 있고 본문 글자색을 흐리게(앱은 알파 100/255) 칠한다. 본문을 가리지 않게 단추 사이만 누를 수 있다 */
@@ -831,6 +852,11 @@ dialog.ask p { margin: 0 0 14px; }
 .menu-prefs .setting { flex: 1; min-width: 0; border-bottom: 0; }
 .menu-prefs .setting small { display: inline; margin-left: 4px; }
 .menu-prefs .setting:has(input:disabled) { cursor: default; }
+/* 메뉴 설정 줄 앞 아이콘(앱 IconMenu.rowIcon): 격자와 같은 --mi를 글자색으로 */
+.menu-prefs .mi-row { flex: none; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: var(--mi) center / contain no-repeat; mask: var(--mi) center / contain no-repeat; }
+.menu-prefs .setting:has(input:disabled) .mi-row { opacity: 0.55; }
+.menu-prefs + .menu-icons-opt { margin: -12px 0 12px; } /* 목록 아래 여백 대신 바로 붙여 줄 하나로 */
 .menu-prefs .grip { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted);
   font-size: 1.4rem; cursor: grab; touch-action: none; user-select: none; }
 .menu-prefs li.dragging { background: var(--bar); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); position: relative; z-index: 1; }

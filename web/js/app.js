@@ -71,6 +71,7 @@ import { notesHtml, welcomeHtml, noticeTabHtml, isNewUser, releaseNoteState } fr
 import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
+import { menuIconUrl, gridColumns, reversedCell } from './menuIcons.js';
 import {
   SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
@@ -153,7 +154,7 @@ const hadDataBefore = (() => {
 // 시작할 때 본 공지 번호(도움말 공지 탭이 공지 창보다 먼저 열려도 새 사용자를 가리게)
 const releaseSeenAtStart = (() => { try { return localStorage.getItem(RELEASE_SEEN_KEY); } catch { return null; } })();
 const prefs = loadPrefs();
-// prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기),
+// prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기), menuIcons(☰ 메뉴를 아이콘으로, 메인 메뉴 설정 창의 체크),
 //          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
@@ -3694,6 +3695,7 @@ function drawQuickPrefs() {
 }
 $('setBarBottomLabel').textContent = S.barBottom;
 $('setMenuReverseLabel').textContent = S.menuReverse;
+$('setMenuIconsLabel').textContent = S.menuIcons;
 $('setMenuReverseHint').textContent = S.menuReverseHint;
 $('setVerseAfterBookLabel').textContent = S.verseAfterBook;
 $('setUpdateNoticeLabel').textContent = S.updateNotice;
@@ -3850,6 +3852,7 @@ function openSettings(page = '') {
   $('hlNeedOne').hidden = true;
   $('setBarBottom').checked = !prefs.barTop;
   $('setMenuReverse').checked = !!prefs.menuReverse;
+  $('setMenuIcons').checked = !!prefs.menuIcons;
   $('setVerseAfterBook').checked = !!prefs.verseAfterBook;
   $('setOneColumn').checked = !!prefs.oneColumn;
   $('setVerName').checked = !!prefs.showVerName;
@@ -3913,6 +3916,10 @@ $('setMenuReverse').addEventListener('change', (e) => {
   prefs.menuReverse = e.target.checked;
   savePrefs();
   applyView();
+});
+$('setMenuIcons').addEventListener('change', (e) => {
+  prefs.menuIcons = e.target.checked;
+  savePrefs();
 });
 $('setUpdateNotice').addEventListener('change', (e) => {
   prefs.updateNotice = e.target.checked;
@@ -4417,9 +4424,73 @@ function openMenu() {
     $('menuIlParallel').hidden = !st.parallel;
   }
   $menu.showModal();
+  dressMenuIcons(); // 연 뒤에: 보이는 칸은 열려 있어야 가린다(offsetParent)
   // 첫 항목을 숨겼을 수 있어 보이는 것 중 첫째에(display: none은 offsetParent가 없다)
   [...$menu.querySelectorAll('button')].find((b) => b.offsetParent)?.focus();
 }
+
+// ---- 아이콘 메뉴(앱 IconMenu, 2026-12-20 JC) ----
+// 설정 '메뉴를 아이콘으로'(prefs.menuIcons)가 켜져 있으면 ☰ 메뉴를 아이콘 격자로(css .menu-icons). 아이콘은 CSS mask(--mi)라
+// 단추 글자는 그대로 둔다(메모 보이기 등은 열 때마다 글자를 바꾸고, 화면 읽기 프로그램도 그 글자를 읽는다).
+// 아이콘을 꾹 누르면 이름: 알림(#toast)은 모달 메뉴 뒤에 가려 메뉴 맨 위 줄(.menu-tip)에 보인다
+const IL_MENU_KEY = { menuIlClose: 'il_close', menuIlLayers: 'il_layers', menuIlParallel: 'il_parallel', menuIlDownload: 'il_download' };
+const menuTip = document.createElement('div');
+menuTip.className = 'menu-tip';
+menuTip.hidden = true;
+$menu.prepend(menuTip);
+let menuTipTimer = 0, menuPressTimer = 0, menuPressed = false;
+
+function dressMenuIcons() {
+  const on = !!prefs.menuIcons;
+  root.classList.toggle('menu-icons', on);
+  menuTip.hidden = true;
+  const btns = [...$menu.querySelectorAll('button')];
+  for (const b of btns) {
+    const url = on ? menuIconUrl(b.dataset.key || IL_MENU_KEY[b.id], { memoShown: memoShown(), memoMode }) : null;
+    b.classList.toggle('mi', !!url); // 아이콘이 없는 칸은 글자(앱과 같음)
+    if (url) b.style.setProperty('--mi', url); else b.style.removeProperty('--mi');
+    if (on) b.title = b.textContent; else b.removeAttribute('title');
+    b.style.gridRow = b.style.gridColumn = '';
+  }
+  menuTip.style.gridRow = '';
+  if (!on) return;
+  const shown = btns.filter((b) => b.offsetParent);
+  const cols = gridColumns(shown.length, window.innerWidth);
+  $menu.style.setProperty('--mcols', cols);
+  // 바가 아래일 때 뒤집기: 차례를 거꾸로 하지 않고 첫 줄을 맨 아래에(☰ 가까이, 앱과 같음)
+  if (root.classList.contains('menu-rev')) {
+    shown.forEach((b, i) => {
+      const { row, col } = reversedCell(i, shown.length, cols);
+      b.style.gridRow = row;
+      b.style.gridColumn = col;
+    });
+    menuTip.style.gridRow = 1; // 이름 줄은 맨 위(빈 줄은 높이 0)
+  }
+}
+
+$menu.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('button');
+  menuPressed = false;
+  clearTimeout(menuPressTimer);
+  if (!b || !root.classList.contains('menu-icons')) return;
+  menuPressTimer = setTimeout(() => {
+    menuPressed = true;
+    menuTip.textContent = b.textContent;
+    menuTip.hidden = false;
+    clearTimeout(menuTipTimer);
+    menuTipTimer = setTimeout(() => { menuTip.hidden = true; }, 2000);
+  }, 500);
+});
+for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $menu.addEventListener(t, () => clearTimeout(menuPressTimer));
+// 꾹 누른 뒤 손을 떼면 그 메뉴를 실행하지 않는다(이름만 본다)
+$menu.addEventListener('click', (e) => {
+  if (!menuPressed) return;
+  menuPressed = false;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+}, true);
+// 폰 브라우저의 꾹 누르기 메뉴(복사·링크 등)를 막는다
+$menu.addEventListener('contextmenu', (e) => { if (root.classList.contains('menu-icons')) e.preventDefault(); });
 
 /**
  * 설정 > 메뉴 설정대로 ☰ 메뉴를 늘어놓는다(앱 MenuPrefs.apply). 키가 있는 항목만 차례대로 끝에 다시 붙이므로
@@ -4477,12 +4548,21 @@ function drawMenuPrefs(focusKey) {
     });
     const t = document.createElement('span');
     t.textContent = MENU_LABELS[k];
+    // 줄 앞 아이콘(앱 메뉴 설정 창과 같음, 2026-12-20 JC): 아이콘 격자의 어느 아이콘이 어느 메뉴인지
+    // 이름이 '메모 보이기'·'메모 모드 켜기'라 지금 상태가 아니라 그 이름의 아이콘(앱 설정 창도 같음)
+    const url = menuIconUrl(k, { memoShown: false, memoMode: false });
+    if (url) {
+      const ic = document.createElement('i');
+      ic.className = 'mi-row';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.style.setProperty('--mi', url);
+      row.append(c, ic, t);
+    } else row.append(c, t);
     if (locked) {
       const sm = document.createElement('small');
       sm.textContent = S.menuAlwaysShown;
       t.append(sm);
     }
-    row.append(c, t);
     const grip = document.createElement('button');
     grip.type = 'button';
     grip.className = 'grip';
