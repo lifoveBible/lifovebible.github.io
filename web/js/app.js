@@ -1245,12 +1245,13 @@ function showPendingVerse() {
  * 역본별 글자색(ver_setting.text_color, 앱 VerseAdapter의 gVerTextColor). 지정한 역본만 절(대조 보기는 그 칸)에 색을 준다.
  * 칸에 주므로 형광펜의 글자색(.text의 클래스)이 그 위에서 이긴다
  */
-function colorVerses() {
+function colorVerses(root = $verses, codes = shown.codes) {
   // 지금 배경과 대비가 3:1 미만인 색은 기본 글자색으로(sync-format 4a). 배경은 body(--page-bg)에서 읽는다
+  // root·codes: 옆 장 미리 보기(장 넘김 애니메이션)도 같은 색으로 칠하려고 받는다
   const bg = cssColorToHex(getComputedStyle(document.body).backgroundColor);
-  const colors = (shown.codes || []).map((c) => readableColor(verOrderOf(verOrder, c)?.color, bg) || '');
+  const colors = (codes || []).map((c) => readableColor(verOrderOf(verOrder, c)?.color, bg) || '');
   // 역본별 글자 모양(굵게·기울임·크기, 함께 읽을 성경 창의 색 점에서 정함, 앱 VerStyle 2026-12-19). 본문 글에만(절 번호는 그대로)
-  const styles = (shown.codes || []).map((c) => verStyleOf(prefs.verStyle, c));
+  const styles = (codes || []).map((c) => verStyleOf(prefs.verStyle, c));
   const put = (node, st) => {
     if (!node) return;
     node.style.fontWeight = st.bold ? 'bold' : '';
@@ -1258,13 +1259,13 @@ function colorVerses() {
     node.style.fontSize = st.size === 100 ? '' : st.size + '%';
   };
   if (colors.length === 1) {
-    for (const li of $verses.children) {
+    for (const li of root.children) {
       li.style.color = colors[0];
       put(li.querySelector(':scope > .text'), styles[0]);
     }
     return;
   }
-  for (const li of $verses.children) {
+  for (const li of root.children) {
     li.querySelectorAll('.cell').forEach((cell, n) => {
       const i = verIndex(cell, n);
       cell.style.color = colors[i] || '';
@@ -1320,10 +1321,10 @@ async function pickVerColor(item) {
  * 예전에는 세 자리(시 119:176)가 들어가는 1.6em 고정이라 한두 자리 장에서 폰 왼쪽 여백이 너무 넓었다.
  * 한 장 안에서는 같은 폭이라 절마다 본문 시작 위치는 그대로 같다
  */
-function fitNumColumn() {
+function fitNumColumn(root = $verses) {
   let n = 1;
-  for (const el of $verses.querySelectorAll('.num')) n = Math.max(n, el.textContent.length);
-  $verses.style.setProperty('--num-n', n);
+  for (const el of root.querySelectorAll('.num')) n = Math.max(n, el.textContent.length);
+  root.style.setProperty('--num-n', n);
 }
 
 function verseNum(verse) {
@@ -1400,9 +1401,9 @@ function nameTagEl(text, own) {
 }
 
 /** '화면마다 한 번': 이름 둘 절을 화면 높이로 정한다(원문분해보기 markScreenNames와 같다). 창·글자 크기가 바뀌면 다시 */
-function markNameRows() {
-  if (il.on || !$verses.classList.contains('names-screen')) return;
-  const lis = [...$verses.children];
+function markNameRows(root = $verses) {
+  if (il.on || !root.classList.contains('names-screen')) return;
+  const lis = [...root.children];
   for (const li of lis) li.classList.remove('named');
   const area = viewArea();
   screenMarks(lis.length, (i, named) => {
@@ -2285,6 +2286,13 @@ function playSlide(dir) {
   $verses.classList.remove('slide-next', 'slide-prev', 'slide-far');
   const far = slideFar;
   slideFar = false;
+  if (swipePending) { // 손가락으로 끌어 넘긴 장이 다 그려졌다: 밖에 밀어 둔 본문을 이제야 제자리로(먼저 돌리면 옛 장이 번쩍 보였다)
+    const swap = swipePending.swap;
+    clearTimeout(swipePending.timer);
+    swipePending = null;
+    endDrag();
+    if (swap) return; // 옆 장 미리 보기가 이미 제자리에 있었으니 맞바꾸기만(다시 움직이면 두 번 들어오는 것처럼 보인다)
+  }
   if (!dir || !swipeAnimOn()) return;
   void $verses.offsetWidth; // 같은 쪽으로 연달아 넘겨도 다시 움직이게
   $verses.classList.add('slide-' + dir);
@@ -2301,24 +2309,98 @@ function swipeAnimOn() {
 // 넘길지는 손가락을 뗄 때 한 번만 판정한다(앱과 같게). passive로 받아 세로 스크롤은 건드리지 않는다.
 // 장 넘김 애니메이션이 켜져 있으면 옆으로 미는 동안 본문이 손가락을 따라 움직인다(앱 8.0.9, 2026-12-20 웹도).
 // 예전에는 세로 스크롤과 부딪힐까 봐 쓰지 않았다: 처음 10px에서 기울기(SWIPE_MAX_SLOPE)로 옆 밀기로 정한 뒤에만 끌고,
-// 세로로 정해진 터치는 끝까지 끌지 않는다. 앱은 옆 장을 미리 그려 함께 끌지만 웹은 지금 장만 끌고 놓은 뒤 옆 장이 들어온다.
+// 세로로 정해진 터치는 끝까지 끌지 않는다. 옆 장은 미리 보기로 그려 함께 끈다(buildPeek, 앱과 같게).
 // 터치만 본다. 마우스 끌기는 글자 선택이고 PC에는 ←/→ 키와 ‹ › 버튼이 있다
 let touchStart = null;
 /** 끌고 있으면 true. 끌기를 접을 때 본문을 제자리로 */
 let dragging = false;
+/** 놓아서 장을 넘기는 중: {swap(옆 장 미리 보기와 맞바꾸나), timer}. playSlide가 새 장을 그린 뒤 정리한다 */
+let swipePending = null;
+/**
+ * 옆 장 미리 보기(2026-12-20 JC: 미는 동안 옆이 비고 놓을 때 깜빡였다). 앱처럼 옆 장을 그려 지금 장 옆에 붙여 함께 끈다.
+ * 진짜 그리기(render)는 최근목록·읽던 곳 저장·TTS까지 건드려서, 끌다가 되돌릴 수 있는 동안에는 쓸 수 없다.
+ * 그래서 같은 줄 만들기(verseItem·compareItem)로 글만 그린다: 형광펜·메모 표시·원문분해·주석 상자는 넘긴 뒤에 붙는다.
+ * #verses의 CSS를 그대로 받으려고 같은 id를 잠깐 단다(JS는 처음 잡은 $verses만 쓰고, 미리 보기는 누를 수 없다)
+ * @type {{dir: string, el: HTMLOListElement, ready: boolean, off: number}|null}
+ */
+let peek = null;
+async function buildPeek(dir) {
+  const to = il.on ? null : dir === 'next' ? nextChapter(pos) : prevChapter(pos);
+  const el = document.createElement('ol');
+  el.id = 'verses';
+  el.setAttribute('aria-hidden', 'true');
+  el.inert = true;
+  const r = $verses.getBoundingClientRect();
+  const x0 = new DOMMatrixReadOnly(getComputedStyle($verses).transform).m41 || 0; // 지금 끌린 만큼은 빼고 제자리를 잰다
+  // 새 장은 맨 위부터 보인다(그린 뒤 맨 위로 스크롤하므로): 문서 맨 위일 때 본문이 오는 높이에 둔다
+  const top = Math.max(0, r.top + window.scrollY);
+  Object.assign(el.style, {
+    position: 'fixed', top: top + 'px', left: (r.left - x0) + 'px', width: r.width + 'px', margin: '0',
+    height: `calc(100vh - ${top}px)`, overflow: 'hidden', pointerEvents: 'none', transition: 'none', visibility: 'hidden',
+  });
+  const p = { dir, el, ready: false, off: dir === 'next' ? window.innerWidth : -window.innerWidth };
+  peek = p;
+  if (!to) return;
+  const parOff = !!prefs.parallelOff;
+  const vers = prefs.versions.filter((v, i) => i === 0 || (!parOff && !isCmtVersion(v)));
+  if (!vers.length) return;
+  const chapters = (await Promise.allSettled(vers.map((v) => chapterRows(v, to)))).map((x) => (x.status === 'fulfilled' ? x.value : null));
+  if (peek !== p || !chapters[0]) return;
+  const saved = pos;
+  pos = to; // verseNum은 지금 장(pos)으로 절 번호를 단다. 아래는 기다림 없이 한 번에 끝나므로 다른 코드가 끼지 않는다
+  try {
+    if (vers.length === 1) {
+      el.className = rtlRows(chapters[0]) ? 'rtl' : '';
+      if (vers[0].lang) el.lang = vers[0].lang;
+      el.append(...chapters[0].map(verseItem));
+    } else {
+      el.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two') + ($verses.classList.contains('cols2') ? ' cols2' : '');
+      const rows = alignChapters(chapters, S.missingVerse);
+      const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
+      const tags = nameTags(vers, rows, !prefs.oneColumn);
+      el.append(...rows.map((row) => compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), null, tags)));
+    }
+  } finally {
+    pos = saved;
+  }
+  for (const li of el.querySelectorAll('[id]')) li.removeAttribute('id'); // 절 id(v1…)가 진짜 본문과 겹치지 않게
+  colorVerses(el, vers.map((v) => v.code));
+  fitNumColumn(el);
+  $verses.after(el);
+  // 이름 표 '화면마다 한 번'도 진짜 그리기처럼(안 하면 절마다 이름이 붙어 맞바꿀 때 줄이 움직인다). 자리는 맨 위일 때라 넘긴 뒤와 같다
+  el.classList.toggle('names-screen', !!el.querySelector('.il-namebox') && namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when === WHEN_SCREEN);
+  markNameRows(el);
+  p.ready = true;
+  el.style.transform = `translateX(${peekX()}px)`;
+  el.style.visibility = '';
+}
+/** 미리 보기 자리: 지금 본문이 끌린 만큼 + 화면 한 폭 옆 */
+function peekX(x) {
+  if (x == null) x = new DOMMatrixReadOnly(getComputedStyle($verses).transform).m41 || 0;
+  return x + peek.off;
+}
+function dropPeek() {
+  peek?.el.remove();
+  peek = null;
+}
 function dragTo(x, ms) {
   $verses.style.transition = ms ? `transform ${ms}ms ease-out, opacity ${ms}ms ease-out` : 'none';
   $verses.style.transform = x ? `translateX(${x}px)` : '';
+  if (peek?.ready) {
+    peek.el.style.transition = ms ? `transform ${ms}ms ease-out` : 'none';
+    peek.el.style.transform = `translateX(${peekX(x)}px)`;
+  }
 }
 function endDrag() {
   dragging = false;
   $verses.style.transition = '';
   $verses.style.transform = '';
   $verses.style.opacity = '';
+  dropPeek();
 }
 $main.addEventListener('touchmove', (e) => {
   const s = touchStart;
-  if (!s || s.vertical || e.touches.length !== 1 || !swipeAnimOn()) return;
+  if (!s || s.vertical || e.touches.length !== 1 || !swipeAnimOn() || swipePending) return;
   if (!window.getSelection()?.isCollapsed || (window.visualViewport?.scale ?? 1) > 1.01) return;
   const t = e.touches[0];
   const dx = t.clientX - s.x, dy = t.clientY - s.y;
@@ -2332,12 +2414,22 @@ $main.addEventListener('touchmove', (e) => {
     dragging = true;
   }
   // 갈 장이 없는 쪽(창세기 1장의 이전 등)은 조금만 끌려 넘어가지 않음을 보인다
-  const can = dx < 0 ? (il.on ? il.hasNext() : nextChapter(pos)) : (il.on ? il.hasPrev() : prevChapter(pos));
+  const dir = dx < 0 ? 'next' : 'prev';
+  const can = dir === 'next' ? (il.on ? il.hasNext() : nextChapter(pos)) : (il.on ? il.hasPrev() : prevChapter(pos));
+  if (can && !il.on && peek?.dir !== dir) { // 끄는 쪽이 바뀌면 그쪽 장을 새로 그린다
+    dropPeek();
+    buildPeek(dir);
+  }
   dragTo(can ? dx : dx * 0.2, 0);
 }, { passive: true });
+/** 넘기지 않고 제자리로 */
+function snapBack() {
+  dragTo(0, 150);
+  setTimeout(endDrag, 160);
+}
 $main.addEventListener('touchcancel', () => {
   touchStart = null;
-  if (dragging) { dragTo(0, 150); setTimeout(endDrag, 160); }
+  if (dragging && !swipePending) snapBack();
 }, { passive: true });
 $main.addEventListener('touchstart', (e) => {
   // 두 손가락(확대)이면 이번 터치는 장을 넘기지 않는다
@@ -2347,9 +2439,10 @@ $main.addEventListener('touchstart', (e) => {
 $main.addEventListener('touchend', (e) => {
   const start = touchStart;
   touchStart = null;
+  if (swipePending) return; // 앞서 넘긴 장을 그리는 중
   const wasDragging = dragging;
   if (!start || e.touches.length || prefs.swipeChapter === false) {
-    if (wasDragging && !e.touches.length) { dragTo(0, 150); setTimeout(endDrag, 160); }
+    if (wasDragging && !e.touches.length) snapBack();
     return;
   }
   // 길게 눌러 글자를 고르는 중이거나, 화면을 확대해서 옆으로 움직여 보는 중이면 넘기지 않는다
@@ -2364,18 +2457,22 @@ $main.addEventListener('touchend', (e) => {
     return;
   }
   if (!can) { // 넘기지 않으면 제자리로
-    dragTo(0, 150);
-    setTimeout(endDrag, 160);
+    snapBack();
     return;
   }
-  // 끌던 쪽으로 마저 밀어낸 뒤 장을 넘긴다. 새 장은 반대쪽 멀리서 들어온다(playSlide의 slide-far)
-  dragTo(dir === 'next' ? -window.innerWidth : window.innerWidth, 140);
-  $verses.style.opacity = '0.3';
+  // 끌던 쪽으로 마저 밀어낸다. 옆 장 미리 보기가 있으면 함께 들어와 제자리에 서고, 진짜 장을 다 그리면 맞바꾼다.
+  // 본문은 새 장을 그릴 때까지 밖에 둔다(전에는 여기서 제자리로 돌려 옛 장이 한 번 번쩍 보였다)
+  const swap = !!(peek?.ready && peek.dir === dir);
+  if (!swap) dropPeek();
+  dragTo(dir === 'next' ? -window.innerWidth : window.innerWidth, 180);
+  if (!swap) $verses.style.opacity = '0.3';
+  dragging = false;
+  // 그리기가 playSlide에 닿지 않는 길(오류 등)이어도 화면이 밖에 남지 않게
+  swipePending = { swap, timer: setTimeout(() => { swipePending = null; endDrag(); }, 3000) };
   setTimeout(() => {
-    endDrag();
-    slideFar = true;
+    if (!swap) slideFar = true; // 미리 보기가 없었으면(원문분해 보기, 아직 못 그림) 새 장이 옆 멀리서 들어온다
     goChapter(dir);
-  }, 150);
+  }, 190);
 }, { passive: true });
 
 window.addEventListener('hashchange', () => {
