@@ -1,5 +1,37 @@
 <!-- Cada pergunta ### é recolhível. O aplicativo e o web app mostram este mesmo FAQ, então não coloque instruções de menus (o aplicativo as guarda em assets/help/pt/usage.md, o web app na própria ajuda). Mantenha iguais a cópia do servidor (help/pt/faq.md) e a do aplicativo (assets/help/pt/faq.md). -->
 
+### O que é o Interlinear? Como posso usá-lo?
+
+O Interlinear permite ler a Bíblia nas línguas em que foi escrita: o Antigo Testamento em hebraico e o Novo Testamento em grego. Embaixo de cada palavra aparecem o significado, a pronúncia e a gramática. Mesmo sem estudar as línguas originais, você pode ver qual palavra original está por trás de uma palavra da sua tradução e com que sentido ela é usada.
+
+**1. O que você pode ver**
+- Textos originais: Antigo Testamento hebraico (WLC), Novo Testamento grego (SBLGNT)
+- Itens de análise mostrados embaixo de cada palavra: significado no contexto (inglês, coreano, chinês), transliteração romanizada, pronúncia em coreano, números de Strong e códigos gramaticais (classe de palavra, tempo, caso etc.). Mostre só os itens de que precisa, na ordem que preferir (**Itens de análise**).
+- Toque numa palavra para abrir o dicionário de Strong com a forma básica, a definição, as traduções da KJV e as raízes.
+
+**2. Baixar**
+- App Android: a aba **Interlinear** de Menu (≡) > **Gerenciar dados** > **Baixar dados de Bíblias e comentários**
+- Web app: a aba **Interlinear** de ☰ > **Configurações** > **Gerenciamento de dados** > **Baixar**
+
+Baixe o texto original junto com os itens de análise que quer ver. Os arquivos são grandes, por isso recomendamos usar Wi-Fi.
+
+**3. Como ler**
+- **Visão interlinear**: escolha **Interlinear** no menu (≡) da Visão unificada ou no menu rápido do app Android, ou no menu ☰ do web app. Ela abre o texto original no ponto em que você estava lendo, e Voltar leva você ao mesmo ponto da sua Bíblia.
+- **Só um versículo**: no app Android, toque e segure um versículo e escolha **Interlinear**; no web app, toque num versículo para selecioná-lo e toque em **Interlinear** na faixa de baixo. O original desse versículo abre numa janela na parte de baixo da tela.
+- **Ao lado de uma tradução**: na visão interlinear, escolha traduções em **Bíblias e comentários paralelos** no menu, e elas aparecem embaixo do original. No sentido contrário, na tela em que você lê uma tradução (a Visão unificada no app Android 8.0.0 ou posterior), abra **Bíblias e comentários paralelos** e escolha um texto original (marcado com * antes do nome): o interlinear aparece numa caixa embaixo da linha da Bíblia em cada versículo. Toque no ponto colorido ao lado de um nome na lista para mudar a cor e o estilo do texto dessa Bíblia e a altura máxima da caixa.
+
+A numeração dos versículos segue a KJV, por isso em alguns lugares é diferente da do original (por exemplo, Malaquias 4 é 3:19-24 no hebraico). Mesmo nesses lugares o Lifove Bible alinha os versículos de mesmo conteúdo.
+
+**4. Ideias de uso**
+- **A mesma palavra traduzida, palavras originais diferentes**: em João 21:15-17 Jesus pergunta três vezes a Pedro: "Você me ama?" No Interlinear se vê que as duas primeiras vezes usam agapaō, e a terceira pergunta e todas as respostas de Pedro usam phileō. Uma diferença que não aparece na tradução fica visível.
+- **Encontrar as raízes de uma palavra**: toque num número de raiz no dicionário para seguir a origem da palavra.
+- **Deixar a gramática falar**: saber se um verbo é uma ordem, um fato único do passado ou uma ação contínua ajuda a perceber as nuances do texto.
+- **Com os comentários**: quando um comentário explica uma palavra original, procure essa palavra no Interlinear. Você pode passar direto da janela do interlinear para a dos comentários e vice-versa.
+- **Ler em voz alta**: ative a transliteração para ler o original em voz alta.
+
+**5. Observação**
+Os significados no contexto e as pronúncias foram feitos com regras e IA e não foram revisados por uma pessoa. Em vez de tirar conclusões do sentido de uma única palavra, use-os como ajuda junto com o contexto, várias traduções e comentários. Se encontrar um erro, avise-nos e nós o corrigiremos.
+
 ### Posso usar o Lifove Bible no iPhone ou no PC?
 
 Sim. Desde dezembro de 2026, o Lifove Bible também está disponível como aplicativo web. Acesse [https://lifovebible.github.io/](https://lifovebible.github.io/) e toque em **Abrir a versão web**.
@@ -61,38 +93,6 @@ Cada autor de comentário tratou um trecho diferente, e o Lifove Bible só distr
 - **Catena Aurea**: os quatro Evangelhos. Tomás de Aquino reuniu, na década de 1260, os comentários dos Pais da Igreja sobre os Evangelhos, verso por verso. A edição coreana é uma tradução por IA e não foi revisada. Livro da tradição católica medieval centrado em Crisóstomo, Agostinho, Jerônimo e outros. Tem muita interpretação espiritual e alegórica, e algumas passagens refletem a doutrina católica romana.
 
 As notas teológicas acima são breves, para ajudar na escolha. Em vez de confiar tudo a um só comentário, recomendamos ler vários juntos. Comentários coreanos traduzidos por IA podem conter erros; confira os pontos importantes com o texto bíblico. Se houver um comentário que você gostaria que acrescentássemos, avise-nos.
-
-### O que é o Interlinear? Como posso usá-lo?
-
-O Interlinear permite ler a Bíblia nas línguas em que foi escrita: o Antigo Testamento em hebraico e o Novo Testamento em grego. Embaixo de cada palavra aparecem o significado, a pronúncia e a gramática. Mesmo sem estudar as línguas originais, você pode ver qual palavra original está por trás de uma palavra da sua tradução e com que sentido ela é usada.
-
-**1. O que você pode ver**
-- Textos originais: Antigo Testamento hebraico (WLC), Novo Testamento grego (SBLGNT)
-- Itens de análise mostrados embaixo de cada palavra: significado no contexto (inglês, coreano, chinês), transliteração romanizada, pronúncia em coreano, números de Strong e códigos gramaticais (classe de palavra, tempo, caso etc.). Mostre só os itens de que precisa, na ordem que preferir (**Itens de análise**).
-- Toque numa palavra para abrir o dicionário de Strong com a forma básica, a definição, as traduções da KJV e as raízes.
-
-**2. Baixar**
-- App Android: a aba **Interlinear** de Menu (≡) > **Gerenciar dados** > **Baixar dados de Bíblias e comentários**
-- Web app: a aba **Interlinear** de ☰ > **Configurações** > **Gerenciamento de dados** > **Baixar**
-
-Baixe o texto original junto com os itens de análise que quer ver. Os arquivos são grandes, por isso recomendamos usar Wi-Fi.
-
-**3. Como ler**
-- **Visão interlinear**: escolha **Interlinear** no menu (≡) da Visão unificada ou no menu rápido do app Android, ou no menu ☰ do web app. Ela abre o texto original no ponto em que você estava lendo, e Voltar leva você ao mesmo ponto da sua Bíblia.
-- **Só um versículo**: no app Android, toque e segure um versículo e escolha **Interlinear**; no web app, toque num versículo para selecioná-lo e toque em **Interlinear** na faixa de baixo. O original desse versículo abre numa janela na parte de baixo da tela.
-- **Ao lado de uma tradução**: na visão interlinear, escolha traduções em **Bíblias e comentários paralelos** no menu, e elas aparecem embaixo do original. No sentido contrário, na tela em que você lê uma tradução (a Visão unificada no app Android 8.0.0 ou posterior), abra **Bíblias e comentários paralelos** e escolha um texto original (marcado com * antes do nome): o interlinear aparece numa caixa embaixo da linha da Bíblia em cada versículo. Toque no ponto colorido ao lado de um nome na lista para mudar a cor e o estilo do texto dessa Bíblia e a altura máxima da caixa.
-
-A numeração dos versículos segue a KJV, por isso em alguns lugares é diferente da do original (por exemplo, Malaquias 4 é 3:19-24 no hebraico). Mesmo nesses lugares o Lifove Bible alinha os versículos de mesmo conteúdo.
-
-**4. Ideias de uso**
-- **A mesma palavra traduzida, palavras originais diferentes**: em João 21:15-17 Jesus pergunta três vezes a Pedro: "Você me ama?" No Interlinear se vê que as duas primeiras vezes usam agapaō, e a terceira pergunta e todas as respostas de Pedro usam phileō. Uma diferença que não aparece na tradução fica visível.
-- **Encontrar as raízes de uma palavra**: toque num número de raiz no dicionário para seguir a origem da palavra.
-- **Deixar a gramática falar**: saber se um verbo é uma ordem, um fato único do passado ou uma ação contínua ajuda a perceber as nuances do texto.
-- **Com os comentários**: quando um comentário explica uma palavra original, procure essa palavra no Interlinear. Você pode passar direto da janela do interlinear para a dos comentários e vice-versa.
-- **Ler em voz alta**: ative a transliteração para ler o original em voz alta.
-
-**5. Observação**
-Os significados no contexto e as pronúncias foram feitos com regras e IA e não foram revisados por uma pessoa. Em vez de tirar conclusões do sentido de uma única palavra, use-os como ajuda junto com o contexto, várias traduções e comentários. Se encontrar um erro, avise-nos e nós o corrigiremos.
 
 ### Quero usar uma nova tradução ou um novo comentário.
 

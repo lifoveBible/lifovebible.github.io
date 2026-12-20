@@ -1,5 +1,37 @@
 <!-- Each ### question folds. The app and the web app show this same FAQ, so leave out how-to steps for menus (the app keeps them in assets/help/en/usage.md, the web app in its own help). Keep the server copy (help/en/faq.md) and the app copy (assets/help/en/faq.md) the same. -->
 
+### What is Interlinear? How can I use it?
+
+Interlinear lets you read the Bible in the languages it was first written in: the Old Testament in Hebrew and the New Testament in Greek. Under each word you see its meaning, pronunciation and grammar. Even without studying the original languages, you can check which original word stands behind a word in your translation and what it means there.
+
+**1. What you can see**
+- Original texts: Hebrew Old Testament (WLC), Greek New Testament (SBLGNT)
+- Breakdown items shown under each word: contextual meaning (English, Korean, Chinese), romanized transliteration, Korean pronunciation, Strong's numbers and grammar codes (part of speech, tense, case and so on). Show only the items you need, in the order you like (**Breakdown items**).
+- Tap a word to open the Strong's dictionary with the lemma, definition, KJV renderings and roots.
+
+**2. Download**
+- Android app: the **Interlinear** tab of Menu (≡) > **Manage data** > **Download Bible & Commentary Data**
+- Web app: the **Interlinear** tab of ☰ > **Settings** > **Data Management** > **Download**
+
+Download the original text together with the breakdown items you want to see. The files are large, so we recommend Wi-Fi.
+
+**3. How to read it**
+- **Interlinear view**: choose **Interlinear** in the Unified view menu (≡) or the quick menu in the Android app, or in the ☰ menu in the web app. It opens the original text at the place you were reading, and Back takes you to the same place in your Bible.
+- **Just one verse**: in the Android app, long-press a verse and choose **Interlinear**; in the web app, tap a verse to select it and tap **Interlinear** in the strip below. The original of that verse opens in a popup at the bottom of the screen.
+- **Side by side with a translation**: in Interlinear view, pick translations in **Parallel Bibles & commentaries** in the menu, and they appear under the original. The other way round, on the screen where you read a translation (the Unified view in Android app 8.0.0 or later), open **Parallel Bibles & commentaries** and pick an original text (marked with * before its name): the interlinear appears in a box under the Bible line on each verse. Tap the color dot next to a name in the list to change that Bible's text color and style and the box's maximum height.
+
+Verse numbers follow the KJV, so in some places they differ from the original (for example, Malachi 4 is 3:19-24 in the Hebrew). Lifove Bible matches verses with the same content even there.
+
+**4. Ways to use it**
+- **Same English word, different Greek words**: in John 21:15-17 Jesus asks Peter three times, "Do you love me?" In Interlinear you can see that the first two times use agapaō, while the third question and all of Peter's answers use phileō. A difference you can't see in translation becomes visible.
+- **Find a word's roots**: tap a root number in the dictionary to follow where the word comes from.
+- **Let the grammar speak**: whether a verb is a command, a single past event or an ongoing action helps you catch the nuance of the text.
+- **With commentaries**: when a commentary explains an original word, look the word up in Interlinear yourself. You can switch directly between the interlinear popup and the commentary popup.
+- **Read it aloud**: turn on the transliteration to read the original aloud.
+
+**5. Please note**
+The contextual meanings and pronunciations were made with rules and AI and have not been reviewed by a person. Rather than drawing a conclusion from the meaning of a single word, use them as a help alongside the context, several translations and commentaries. If you find a mistake, please let us know and we will fix it.
+
 ### Can I use Lifove Bible on an iPhone or PC?
 
 Yes. Since December 2026, Lifove Bible is also available as a web app. Go to [https://lifovebible.github.io/](https://lifovebible.github.io/) and click **Open the web app**.
@@ -61,38 +93,6 @@ Each commentary author covered a different range, and Lifove Bible only distribu
 - **Catena Aurea**: the four Gospels. Thomas Aquinas compiled the Church Fathers' comments on the Gospels verse by verse in the 1260s. The Korean edition is an AI translation and has not been reviewed. A book of the medieval Catholic tradition centered on Chrysostom, Augustine, Jerome and others. It has much spiritual and allegorical interpretation, and some passages reflect Roman Catholic doctrine.
 
 The theological notes above are brief, to help you choose. Rather than relying on one commentary for everything, we recommend reading several together. AI-translated Korean commentaries can contain mistakes, so please check important points against the Bible text. If there is a commentary you would like us to add, let us know.
-
-### What is Interlinear? How can I use it?
-
-Interlinear lets you read the Bible in the languages it was first written in: the Old Testament in Hebrew and the New Testament in Greek. Under each word you see its meaning, pronunciation and grammar. Even without studying the original languages, you can check which original word stands behind a word in your translation and what it means there.
-
-**1. What you can see**
-- Original texts: Hebrew Old Testament (WLC), Greek New Testament (SBLGNT)
-- Breakdown items shown under each word: contextual meaning (English, Korean, Chinese), romanized transliteration, Korean pronunciation, Strong's numbers and grammar codes (part of speech, tense, case and so on). Show only the items you need, in the order you like (**Breakdown items**).
-- Tap a word to open the Strong's dictionary with the lemma, definition, KJV renderings and roots.
-
-**2. Download**
-- Android app: the **Interlinear** tab of Menu (≡) > **Manage data** > **Download Bible & Commentary Data**
-- Web app: the **Interlinear** tab of ☰ > **Settings** > **Data Management** > **Download**
-
-Download the original text together with the breakdown items you want to see. The files are large, so we recommend Wi-Fi.
-
-**3. How to read it**
-- **Interlinear view**: choose **Interlinear** in the Unified view menu (≡) or the quick menu in the Android app, or in the ☰ menu in the web app. It opens the original text at the place you were reading, and Back takes you to the same place in your Bible.
-- **Just one verse**: in the Android app, long-press a verse and choose **Interlinear**; in the web app, tap a verse to select it and tap **Interlinear** in the strip below. The original of that verse opens in a popup at the bottom of the screen.
-- **Side by side with a translation**: in Interlinear view, pick translations in **Parallel Bibles & commentaries** in the menu, and they appear under the original. The other way round, on the screen where you read a translation (the Unified view in Android app 8.0.0 or later), open **Parallel Bibles & commentaries** and pick an original text (marked with * before its name): the interlinear appears in a box under the Bible line on each verse. Tap the color dot next to a name in the list to change that Bible's text color and style and the box's maximum height.
-
-Verse numbers follow the KJV, so in some places they differ from the original (for example, Malachi 4 is 3:19-24 in the Hebrew). Lifove Bible matches verses with the same content even there.
-
-**4. Ways to use it**
-- **Same English word, different Greek words**: in John 21:15-17 Jesus asks Peter three times, "Do you love me?" In Interlinear you can see that the first two times use agapaō, while the third question and all of Peter's answers use phileō. A difference you can't see in translation becomes visible.
-- **Find a word's roots**: tap a root number in the dictionary to follow where the word comes from.
-- **Let the grammar speak**: whether a verb is a command, a single past event or an ongoing action helps you catch the nuance of the text.
-- **With commentaries**: when a commentary explains an original word, look the word up in Interlinear yourself. You can switch directly between the interlinear popup and the commentary popup.
-- **Read it aloud**: turn on the transliteration to read the original aloud.
-
-**5. Please note**
-The contextual meanings and pronunciations were made with rules and AI and have not been reviewed by a person. Rather than drawing a conclusion from the meaning of a single word, use them as a help alongside the context, several translations and commentaries. If you find a mistake, please let us know and we will fix it.
 
 ### I'd like to use a new version or commentary.
 
