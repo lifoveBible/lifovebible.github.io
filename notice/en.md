@@ -10,7 +10,6 @@
 - Turn off 'One column' in the Parallel Bibles & commentaries window to see them side by side in two columns even in portrait on a phone.
 - In lists you can reorder, you can now long-press a row to drag it, not only the handle.
 - Fixed the history buttons (↶ ↷), verse dividers in Unified view, the Hebrew font in Unified view and Interlinear (Ezra SIL) and more.
-- 8.0.8 added the Quick menu (lightning) button, Interlinear from the menu, and verse number position and alignment.
 
 ## 196 Bibles in many languages have been added.
 
