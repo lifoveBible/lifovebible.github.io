@@ -1,15 +1,16 @@
-<!-- 2026-12-19 8.0.8 -->
+<!-- 2026-12-20 8.0.9 -->
 
-## Version 8.0.8 has been released! Please update from the Play Store.
+## Version 8.0.9 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- The Unified view book/chapter bar has a new Quick menu (lightning) button next to ≡. Pick what you use most from Search, Main Bible, Parallel Bibles & commentaries, Interlinear, Text size, Memo mode, Light/dark, Add Bookmark and Settings, and open it in one tap. Pick just one and its button sits right on the bar. Choose them in Settings > Menu Settings > Quick menu, and drag ≡ on the right to change the order
-- Open Interlinear straight from the Unified view menu; going back returns to the same place in your Bible
-- New Verse number position and Verse alignment in Settings > Theme and Text (Hebrew and Arabic Bibles go right automatically)
-- New 'Reverse main menu when the bar is at the bottom' in Settings > Menu Settings
-- Fixed Manage data making you wait again for updates that were already available, and the original-language popup showing an "Other (research)" text
-- 8.0.7 added translation names on each line when parallel Bibles are open, and short names for each Bible
+- Unified view now has a chapter turn animation: when you swipe, the chapter moves with your finger. Turn it on or off with 'Chapter turn animation' in Settings > Viewer Settings.
+- Most of the app's settings can now be added as Quick menu buttons: toggles, lists, Night Mode, theme cycling, line and verse spacing and more, so you can change them while you read. In Settings > Menu Settings > Quick menu, open a group and pick buttons; they gather in 'In use' at the top, and the ? on each row explains it.
+- The Main menu and the Popup menu can be shown as icons (Settings > Menu Settings).
+- Turn off 'One column' in the Parallel Bibles & commentaries window to see them side by side in two columns even in portrait on a phone.
+- In lists you can reorder, you can now long-press a row to drag it, not only the handle.
+- Fixed the history buttons (↶ ↷), verse dividers in Unified view, the Hebrew font in Unified view and Interlinear (Ezra SIL) and more.
+- 8.0.8 added the Quick menu (lightning) button, Interlinear from the menu, and verse number position and alignment.
 
 ## 196 Bibles in many languages have been added.
 
