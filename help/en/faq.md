@@ -40,7 +40,7 @@ Change them in Menu (≡) > Settings > **Commentary and interlinear popup settin
 - Android app (8.0.0 or later): pick a commentary in **Parallel Bibles & commentaries** in the Unified view menu, and its notes appear in a box under the Bible line on each verse it covers. The first box of each chapter shows the commentary's name, the first verse of each chapter has a **Chapter intro** button and chapter 1 a **Book notes** button. Tap an underlined Bible reference in the box to see that verse in a small window. In the old reading screen, pick the commentary like a version in **Parallel Viewer** in the menu (the chapter intro and book notes are not shown there).
 - Web app: pick a commentary in **Parallel Bibles & commentaries** in the menu (☰) and read it next to the text, without a popup. Commentaries are long, so we recommend turning on **Compare translations in one column** (at the bottom of the same window, or ☰ > Settings > Viewer Settings). Read this way, only the notes on each verse are shown, not the chapter intro or book notes, so read those in the commentary popup.
 
-### Which commentaries can I use? Why do they cover different books?
+### Which commentaries are available? Why do they cover different books?
 
 Each commentary author covered a different range, and Lifove Bible only distributes material that is free of copyright concerns or used with permission. So the books covered differ from one commentary to the next. Here is what we offer now (you can get them from Download Bibles and Commentaries):
 
