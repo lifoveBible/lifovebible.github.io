@@ -560,6 +560,7 @@ dialog.quick-pop::backdrop { background: transparent; }
 /* 퀵 메뉴 설정 줄: 체크 줄 + 오른쪽 끝 순서 손잡이 ≡(잡고 끌면 자리를 바꾼다). 끄는 동안 화면이 스크롤되지 않게 touch-action: none */
 .quick-row { display: flex; align-items: center; }
 .quick-row .quick-opt { flex: 1; min-width: 0; }
+.quick-help { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: pointer; }
 .quick-grip { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: grab; touch-action: none; }
 .quick-row.dragging { opacity: 0.6; background: color-mix(in srgb, currentColor 8%, transparent); }
 .quick-opt .quick-icon { display: inline-flex; vertical-align: middle; width: 22px; justify-content: center; }
@@ -1340,3 +1341,4 @@ dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
 .release-notes p { margin: 6px 0; }
 .release-notes hr { margin: 16px 0 4px; border: 0; border-top: 1px solid var(--line); }
 .release-notes a { color: var(--accent); }
+#quickAbout h3 { margin: 0 0 8px; font-size: 1.1em; }

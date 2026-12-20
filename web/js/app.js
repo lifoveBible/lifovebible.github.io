@@ -3602,6 +3602,8 @@ for (const b of document.querySelectorAll('#settingsBox [data-sub]')) b.addEvent
 $('setMenuMainRow').textContent = S.menuMain;
 $('setQuickRow').textContent = S.quickMenu;
 $('quickHint').textContent = S.quickMenuHint;
+$('quickAboutOk').textContent = S.ok;
+$('quickAboutOk').addEventListener('click', () => $('quickAbout').close());
 // 기능마다 체크. 줄마다 바에 보일 모양을 앞에, 오른쪽 끝에 순서 손잡이 ≡(JC 2026-12-19, 앱과 같음)
 const quickRows = new Map(QUICK_ITEMS.map((m) => {
   const row = document.createElement('div');
@@ -3631,7 +3633,18 @@ const quickRows = new Map(QUICK_ITEMS.map((m) => {
   grip.innerHTML = svgIcon('M20 9H4v2h16V9zM4 15h16v-2H4v2z');
   label(grip, `${S.quickDrag}: ${quickName(m)}`);
   dragQuickRow(row, grip);
-  row.append(l, grip);
+  // 손잡이 바로 앞의 ?: 누르면 그 기능이 하는 일(2026-12-20 JC, 앱과 같음. 손잡이 옆이라 이름 길이와 상관없이 한 세로줄)
+  const help = document.createElement('button');
+  help.type = 'button';
+  help.className = 'icon quick-help';
+  help.innerHTML = svgIcon('M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z');
+  label(help, `${S.quickHelp}: ${quickName(m)}`);
+  help.addEventListener('click', () => {
+    $('quickAboutTitle').textContent = quickName(m);
+    $('quickAboutText').textContent = S.quickAbout[m];
+    $('quickAbout').showModal();
+  });
+  row.append(l, help, grip);
   return [m, row];
 }));
 /** 지금 목록 차례를 순서로 저장하고 바·펼친 줄에 바로 반영 */

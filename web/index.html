@@ -516,6 +516,15 @@
   </dialog>
 
   <!-- 동기화 제안(sync-format 4절·5a): "다른 기기에서 읽던 곳으로 갈까요?", "없는 역본을 받을까요?". 제안만 한다 -->
+  <!-- 퀵 메뉴 설정 줄의 ? 설명(2026-12-20 JC): 제목은 기능 이름 -->
+  <dialog id="quickAbout" class="ask">
+    <h3 id="quickAboutTitle"></h3>
+    <p id="quickAboutText"></p>
+    <div class="ask-btns">
+      <button id="quickAboutOk" class="primary"></button>
+    </div>
+  </dialog>
+
   <dialog id="syncAsk" class="ask">
     <p id="syncAskText"></p>
     <div class="ask-btns">
