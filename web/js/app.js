@@ -1099,7 +1099,7 @@ async function render() {
     const rtls = chapters.map(rtlRows);
     // 단의 역본 이름은 짧은 이름이 있으면 그것(색 점 창에서 정함). 복사·전송 글(shown.names)은 원래 이름
     const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
-    const tags = nameTags(vers, rows, !prefs.oneColumn);
+    const tags = nameTags(vers, rows);
     $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder, tags))));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
@@ -1334,15 +1334,15 @@ function boxColumnOrder(vers, boxCols) {
 
 /**
  * 본문 화면 대조 보기의 성경 이름 표(앱 통합 보기 ParallelNames, JC 2026-12-19). 함께 읽을 성경(읽을 성경 말고)이 이 장에
- * 글이 하나라도 있을 때만, 그때는 읽을 성경 칸에도. 1단은 설정대로 글 앞 또는 절 위 한 줄. 여러 단은 칸이 좁아 늘 절 위 한 줄
- * ('언제'는 1단과 같다). 주석 상자 이름은 따로(cmt.readingBoxes)
+ * 글이 하나라도 있을 때만, 그때는 읽을 성경 칸에도. 1단·여러 단 모두 설정대로 글 앞 또는 절 위 한 줄(JC 2026-12-21: 전에는
+ * 여러 단이면 늘 절 위 한 줄이었다. 칸 첫 절에만 이름을 두던 때의 규칙이라 '모든 절에'에서는 줄만 늘었다). 주석 상자 이름은 따로(cmt.readingBoxes)
  */
-function nameTags(vers, rows, columns) {
+function nameTags(vers, rows) {
   const p = namesPref(prefs.parNamesWhen, prefs.parNamesWhere);
   const firstOf = vers.map((v, i) => rows.find((r) => !r.cells[i]?.missing && r.cells[i]?.text)?.verse);
   const plainCount = firstOf.slice(1).filter((v) => v != null).length;
   if (!namesOn(p.when) || !namesEnough(plainCount)) return null;
-  const own = columns || p.where === WHERE_LINE;
+  const own = p.where === WHERE_LINE;
   return {
     own,
     // 여러 단도 '언제'는 이름 그대로(앱은 여러 단의 '모든 절에'를 칸 첫 절 한 번으로 했는데 JC가 이름대로 하자고 함, 2026-12-20)
@@ -2342,7 +2342,7 @@ function fillPeek(el, to, vers, chapters, cmtCodes, bx) {
       el.removeAttribute('lang');
       const rows = alignChapters(chapters, S.missingVerse);
       const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
-      const tags = nameTags(vers, rows, !prefs.oneColumn);
+      const tags = nameTags(vers, rows);
       items = rows.map((row) => withBoxes(compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), colOrder, tags)));
     }
   } finally {
