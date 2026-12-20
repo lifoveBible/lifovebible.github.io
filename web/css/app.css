@@ -349,9 +349,6 @@ html.verse-divider #verses > li { border-bottom: 1px solid color-mix(in srgb, va
 #verses.compare.two .cells { grid-template-columns: repeat(auto-fit, minmax(min(calc(50% - 0.45em), 18em), 1fr)); }
 /* 딱 2단이면 홀수 칸의 마지막이 두 단을 다 쓴다(markTwoCols가 단 수를 재어 .cols2, JC 2026-12-20 앱과 같이) */
 #verses.compare.two.cols2 .cells > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-#verses.compare .vname { color: var(--accent); font-size: 0.65em; margin-right: 0.2em; }
-/* 역본명은 앱처럼 기본은 숨김(앱 "여백 및 역본명 제거" 기본 켜짐). 본문화면설정의 "역본명 보이기"로 html.show-vname */
-html:not(.show-vname) #verses.compare .vname { display: none; }
 /* 2단은 칸이 좁지만 한글을 낱말 중간에서 끊으면(word-break: normal) 더 읽기 어려웠다. keep-all 그대로 둔다 */
 
 /* ---- 역본 고르기 ---- */
@@ -756,8 +753,6 @@ html.menu-icons .menu-tip:not([hidden]) {
 #verses .il-wbox .il-num { cursor: default; white-space: nowrap; }
 #verses .il-wbox .il-wtext { white-space: pre-wrap; }
 #verses .il-wbox .il-ref { color: var(--page-muted); font-size: 0.7em; }
-#verses .il-wbox > .vname { display: block; color: var(--accent); font-size: 0.65em; }
-html:not(.show-vname) #verses .il-wbox > .vname { display: none; }
 /* 함께 읽을 성경으로 고른 주석의 상자(앱 통합 보기 CommentBoxView): 머리 줄(이름·장 개요·책 해설, 스크롤되지 않음) + 글 상자
    (최대 높이는 역본마다 정한 '상자 최대 높이', 넘치면 안에서 스크롤). 이름은 장의 첫 상자와 '함께 읽을 성경 이름' 설정이 정한 상자에만 */
 #verses .cmt-box {

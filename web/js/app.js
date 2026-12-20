@@ -19,7 +19,7 @@ import { longPressDrag, GRIP_SVG } from './longPress.js';
 import { subsetOrder, isLla } from './verOrder.js';
 import { styleOf as verStyleOf, withStyle as withVerStyle, shownName, hexToAndroid } from './verStyle.js';
 import {
-  namesPref, namesOn, screenMarks, showName as showNameTag, nameLabel as tagLabel, enough as namesEnough, namesSummary, openNamesDialog, WHEN_SCREEN, WHERE_LINE,
+  namesPref, namesOn, screenMarks, showName as showNameTag, nameLabel as tagLabel, enough as namesEnough, namesSummary, openNamesDialog, WHEN_OFF, WHEN_FIRST, WHEN_SCREEN, WHERE_LINE,
   WHENS as NAME_WHENS, WHERES as NAME_WHERES,
 } from './parallelNames.js';
 import { openColorPicker } from './colorPicker.js';
@@ -75,6 +75,7 @@ import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from 
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
 import { menuIconUrl, menuIconSvg, gridColumns, reversedCell } from './menuIcons.js';
+import { appQuickIcon } from './quickIcons.js';
 import {
   SPEEDS, nextSpeed, speedLabel, speechRate, speechLang, speechItems, chapterTitle, pickVoice, cleanForSpeech,
   voiceKey, voicesFor, chosenVoice, voiceLabels, utterLang,
@@ -158,7 +159,7 @@ const hadDataBefore = (() => {
 const releaseSeenAtStart = (() => { try { return localStorage.getItem(RELEASE_SEEN_KEY); } catch { return null; } })();
 const prefs = loadPrefs();
 // prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기), menuIcons(☰ 메뉴를 아이콘으로, 메인 메뉴 설정 창의 체크),
-//          showVerName, versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
+//          versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
 //          lineSpacing·verseSpacing(앱 값 -5~20·-8~20, spacing.js), verseDivider(절 구분선, 처음 꺼짐),
@@ -377,7 +378,7 @@ const quickName = (m) => ({
   search: S.search, text: S.pickOneVersion, parallel: S.pickVersions, parallel_on: S.parallelToggle, original: S.ilMenu,
   font: S.textSize, memo: S.quickMemo,
   bookmark: S.addBookmark, settings: S.settingsMenu, quick: S.quickSettings, all: S.quickMenu,
-  bar_bottom: S.barBottom, verse_after_book: S.verseAfterBook, one_column: S.oneColumn, ver_name: S.showVerName,
+  bar_bottom: S.barBottom, verse_after_book: S.verseAfterBook, one_column: S.oneColumn,
   par_names: S.parNames, par_names_pos: S.parNamesPos,
   layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
@@ -385,42 +386,12 @@ const quickName = (m) => ({
   audio_read: S.ttsReadCheck, divider: S.verseDivider,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
-// 모양은 Material 아이콘. all은 '빠른'의 번개
+// 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
+// 만든다(앱 그림이 바뀌면 다시 돌린다). 처음에는 Material 아이콘을 손으로 옮기고 켜진 것은 빗금을 덧그렸는데 앱과 모양이 달랐다
 let slashSeq = 0;
-const QUICK_ICON = {
-  search: svgIcon('M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'),
-  font: svgIcon('M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z'),
-  memo: svgIcon('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'),
-  theme: svgIcon('M20 15.31 23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z'),
-  bookmark: svgIcon('M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z'),
-  text: svgIcon('M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z'),
-  parallel: svgIcon('M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z'),
-  original: svgIcon('M10.3 9.47 14.22 15H10.18L5.63 8.58Q4.77 9.43 4.55 12.41L4.36 15H1.02L1.27 12.24Q1.51 9.44 2.23 8.21Q2.94 6.99 4.03 6.31L1 2H5.03L8.79 7.32Q9.75 6.62 9.96 4.13L10.13 2H13.31L13.17 3.58Q12.91 6.34 12.21 7.51Q11.51 8.68 10.3 9.47ZM22.85 22H20.87L20.09 19.96H16.49L15.75 22H13.82L17.33 13H19.25ZM19.5 18.44 18.26 15.1 17.05 18.44Z'),
-  settings: svgIcon('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z'),
-  all: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'),
-  quick: svgIcon('M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'), // 퀵 메뉴 설정: 번개 그대로
-  // 바 위/아래는 누르면 갈 쪽 화살표(JC 2026-12-20: 바가 아래면 위로 가는 모양, 앱과 같음). bar_top은 바가 아래일 때
-  bar_bottom: svgIcon('M16 13h-3V3h-2v10H8l4 4 4-4zM4 19v2h16v-2H4z'),
-  bar_top: svgIcon('M8 11h3v10h2V11h3l-4-4-4 4zM4 3v2h16V3H4z'),
-  verse_after_book: svgIcon('M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z'),
-  one_column: svgIcon('M4 18h17v-6H4v6zM4 5v6h17V5H4z'),
-  // 1단이 켜졌을 때(누르면 2단): 두 줄을 반씩 나눈 네 칸(앱 ic_quick_two_columns, JC 2026-12-20: 빗금 대신 뜻이 보이게)
-  two_columns: svgIcon('M4 5h8v6H4zM13 5h8v6h-8zM4 12h8v6H4zM13 12h8v6h-8z'),
-  ver_name: svgIcon('M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'),
-  par_names: svgIcon('M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z'),
-  par_names_pos: svgIcon('M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3 3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z'),
-  // 앱 8.0.9의 단추들(ic_quick_*). 목록 열기·분해 항목은 ☰ 메뉴 아이콘(menuIcons.js), 간격·테마 차례는 그릴 때 정한다(quickDynIcon)
-  night: svgIcon('M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-0.46-0.04-0.92-0.1-1.36-0.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81 0.89-3.42 2.26-4.4-0.44-0.06-0.9-0.1-1.36-0.1z'),
-  keep_on: svgIcon('M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-0.9 2-2V5c0-1.11-0.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z'), // 커피잔
-  fullscreen: svgIcon('M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z'),
-  nav: svgIcon('M9 3L5 6.99h3V14h2V6.99h3L9 3zm7 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z'),
-  swipe: svgIcon('M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'),
-  swipe_anim: svgIcon('M10 4h10v16h-10zM12 6v12h6v-12zM14 9h2v2h-2zM14 13h2v2h-2zM3 7h5v2h-5zM1 11h7v2h-7zM3 15h5v2h-5z'),
-  divider: svgIcon('M3 3h18v2H3zM3 7h12v2H3zM3 15h18v2H3zM3 19h12v2H3zM1 11h22v2H1z'),
-  memo_mark: svgIcon('M2 10h10v2H2zM2 14h14v2H2zM2 18h14v2H2zM13.5 9.13V11h1.88l5.53-5.53-1.88-1.88zM22.35 4.02a0.5 0.5 0 0 0 0-0.71l-1.17-1.17a0.5 0.5 0 0 0-0.71 0l-0.91 0.91 1.88 1.88z'),
-  audio_read: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" transform="scale(0.78)" d="M22 5.18L10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10L22 5.18zm-2.21 5.04c0.13 0.57 0.21 1.17 0.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04 0.46 4.28 1.25l1.44-1.44C16.1 2.67 14.13 2 12 2 6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-0.22-2.33-0.6-3.39l-1.61 1.61z"/><path fill="currentColor" transform="translate(14 12.5) scale(0.5)" d="M12 3v10.55c-0.59-0.34-1.27-0.55-2-0.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>',
-  bookmark_on: svgIcon('M17 3H7c-1.1 0-1.99 0.9-1.99 2L5 21l7-3 7 3V5c0-1.1-0.9-2-2-2z'), // 이 절에 책갈피가 있을 때(누르면 지움)
-};
+/** 웹 키 → 앱 그림 이름이 다른 것(앱 QuickMenu 키). 책을 고른 뒤 절까지 선택은 앱 verse_pick, 퀵 메뉴 설정은 번개(all) */
+const QUICK_APP = { verse_after_book: 'verse_pick', quick: 'all', par_names: 'names_when', par_names_pos: 'names_where' };
+const appName = (m) => QUICK_APP[m] || m;
 /** 목록 열기·분해 항목 단추 → ☰ 메뉴 키(앱 QuickMenu.MENU_KEY). 아이콘도 메뉴 아이콘이라 메뉴를 아이콘으로 볼 때와 같다 */
 const QUICK_MENU_KEY = { bookmarks: 'bookmark', highlights: 'underline_list', memos: 'memo_list', read_table: 'read_check', layers: 'il_layers' };
 /** ☰ 메뉴 아이콘을 퀵 단추 크기·글자색으로. 표 자리 mask id는 아이콘마다 따로(slashIcon과 같은 까닭) */
@@ -447,46 +418,34 @@ function quickDynIcon(m) {
     + `<rect x="6" y="11.5" width="12" height="2" rx="1"/><rect x="6" y="16" width="8" height="2" rx="1"/></g></svg>`;
 }
 /** 아이콘: 바 위/아래만 지금 바 자리에 따라(설정 화면 줄도 이것) */
-const quickIcon = (m) => m === 'parallel_on' ? parallelBadge(false)
-  : QUICK_MENU_KEY[m] ? menuQuickIcon(QUICK_MENU_KEY[m])
-  : m === 'line_gap' || m === 'verse_gap' || m === 'theme_next' ? quickDynIcon(m) : QUICK_ITEMS_ICON(m);
-const QUICK_ITEMS_ICON = (m) => QUICK_ICON[m === 'bar_bottom' && !prefs.barTop ? 'bar_top' : m];
-const EYE = 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z';
-const EYE_OFF = 'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z';
-/**
- * 함께 읽을 성경 보이기/숨기기 아이콘(앱 ic_quick_parallel_on/off와 같은 모양, 2026-12-20 JC): 3단 아이콘 오른쪽 아래에 눈 배지.
- * 3단은 눈보다 조금 큰 눈 모양 자리를 뚫어(네모와 눈을 반대 방향으로 그린 clipPath) 눈 둘레가 비어 보인다.
- * hide면 빗금 눈(지금 보이는 중, 누르면 숨김). id는 아이콘마다 따로(slashIcon과 같은 까닭)
- */
-function parallelBadge(hide) {
-  const id = `qp${++slashSeq}`;
-  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><clipPath id="${id}"><path d="M-1 -1H25V25H-1ZM17 11.875C13.25 11.875 10.0475 14.2075 8.75 17.5C10.0475 20.7925 13.25 23.125 17 23.125C20.75 23.125 23.9525 20.7925 25.25 17.5C23.9525 14.2075 20.75 11.875 17 11.875Z"/></clipPath>`
-    + `<g clip-path="url(#${id})"><path fill="currentColor" d="M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z"/></g>`
-    + `<g transform="translate(9.8 10.3) scale(0.6)"><path fill="currentColor" d="${hide ? EYE_OFF : EYE}"/></g></svg>`;
-}
-/**
- * 켜진 단추는 빗금 아이콘(누르면 끈다는 뜻). JC 2026-12-20: 퀵 메뉴는 상태 바가 아니라 토글 스위치라 모든 단추가 누르면 할 일을
- * 보인다(앱 QuickMenu와 같음, 처음에는 켜지면 파란 글자). 빗금 둘레는 clipPath로 비운다(Material 모양). id는 아이콘마다 따로:
- * 같은 id를 여럿 두면 첫 것이 숨은(hidden) 단추 안에 있을 때 clipPath가 안 먹는 브라우저가 있다
- */
-function slashIcon(m) {
-  const id = `qs${++slashSeq}`;
-  const paths = [...QUICK_ICON[m].matchAll(/ d="([^"]+)"/g)].map((x) => `<path fill="currentColor" d="${x[1]}"/>`).join('');
-  return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><clipPath id="${id}"><path d="M3.1 0H24V20.9zM0 3.1V24H20.9z"/></clipPath>`
-    + `<g clip-path="url(#${id})">${paths}</g><path fill="currentColor" d="M3.21 1.79L22.21 20.79 20.79 22.21 1.79 3.21z"/></svg>`;
+/** 아이콘(설정 화면 줄도 이것): 목록 열기·분해 항목은 ☰ 메뉴 아이콘, 간격·테마 차례는 다음 값을 그린 것, 나머지는 앱 그림 */
+const quickIcon = (m) => QUICK_MENU_KEY[m] ? menuQuickIcon(QUICK_MENU_KEY[m])
+  : m === 'line_gap' || m === 'verse_gap' || m === 'theme_next' ? quickDynIcon(m) : quickSetIcon(m);
+/** 설정 값만으로 정해지는 앱 그림(앱 QuickMenu.icon(m, sp)): 바 위/아래는 갈 쪽, 켜진 설정은 빗금 판(_off), 이름 두 가지는 다음 값의 모양 */
+function quickSetIcon(m) {
+  switch (m) {
+    case 'bar_bottom': return appQuickIcon(prefs.barTop ? 'bar_bottom' : 'bar_top');
+    case 'fullscreen': return appQuickIcon(document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen');
+    case 'memo_mark': case 'swipe': case 'swipe_anim': case 'verse_after_book': case 'audio_read': case 'divider':
+      return appQuickIcon(appName(m) + (quickOn(m) ? '_off' : ''));
+    case 'par_names': { // 다음 값(표시 안 함 → 첫 절 → 화면마다 → 모든 절)의 이름 표 모양
+      const w = namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when;
+      return appQuickIcon(w === WHEN_OFF ? 'names_first' : w === WHEN_FIRST ? 'names_screen' : w === WHEN_SCREEN ? 'names_all' : 'names_off');
+    }
+    case 'par_names_pos': // 다음 값의 모양: 지금 절 위 한 줄이면 글 앞 아이콘
+      return appQuickIcon(namesPref(prefs.parNamesWhen, prefs.parNamesWhere).where === WHERE_LINE ? 'names_inline' : 'names_where');
+    default: return appQuickIcon(appName(m));
+  }
 }
 const quickPressable = (k) => k === 'memo' || QUICK_TOGGLES.has(k);
-/** 퀵 메뉴 단추에 보일 아이콘: 켜진 켜고 끄기 단추는 빗금 */
-const quickNowIcon = (m) => m === 'parallel_on' ? parallelBadge(quickOn(m))
-  : m === 'one_column' && quickOn(m) ? QUICK_ICON.two_columns
-  : m === 'bookmark' && bookmarkHere ? QUICK_ICON.bookmark_on
-  : quickPressable(m) && quickOn(m) ? slashIcon(m) : quickIcon(m);
+/** 켜졌는지 화면에 물어 보는 그림(앱 QuickMenu.icon(m, Host)): 켜졌으면 누르면 할 일의 모양 */
+const QUICK_NOW = { parallel_on: 'parallel_off', bookmark: 'bookmark_on', memo: 'memo_off', one_column: 'two_columns', keep_on: 'keep_on_off', night: 'night_off' };
+const quickNowIcon = (m) => QUICK_NOW[m] && (m === 'bookmark' ? bookmarkHere : quickOn(m)) ? appQuickIcon(QUICK_NOW[m]) : quickIcon(m);
 /** 켜고 끄는 단추가 켜져 있는가 */
 const quickOn = (m) => m === 'memo' ? memoMode
   : m === 'parallel_on' ? !(il.on ? prefs.il?.parallelOff : prefs.parallelOff)
   : m === 'verse_after_book' ? !!prefs.verseAfterBook
   : m === 'one_column' ? !!prefs.oneColumn
-  : m === 'ver_name' ? !!prefs.showVerName
   : m === 'memo_mark' ? prefs.memoMarkHidden !== false
   : m === 'night' ? !!prefs.night
   : m === 'fullscreen' ? !!document.fullscreenElement
@@ -634,11 +593,6 @@ function quickToggle(m) {
     savePrefs();
     if (prefs.versions.length > 1) render(); // 대조 보기일 때만 모양이 바뀐다
     else showToast(S.quickOnOff(S.oneColumn, prefs.oneColumn));
-  } else if (m === 'ver_name') {
-    prefs.showVerName = !prefs.showVerName;
-    savePrefs();
-    applyView();
-    showToast(S.quickOnOff(S.showVerName, prefs.showVerName));
   } else if (m === 'memo_mark') {
     prefs.memoMarkHidden = !quickOn(m);
     savePrefs();
@@ -745,6 +699,8 @@ $('quickPop').replaceChildren(...QUICK_ITEMS.map((m) => {
 const quickStays = (m) => (QUICK_SETS.has(m) && m !== 'fullscreen') || m === 'memo' || m === 'theme_next';
 $('quickPop').addEventListener('click', (e) => { if (e.target === $('quickPop')) $('quickPop').close(); });
 const DYN_QUICK = new Set(['line_gap', 'verse_gap', 'theme_next']);
+/** 다음 값의 모양을 앱 그림으로 보이는 단추(앱 names_when·names_where): 값이 바뀌면 다시 그린다 */
+const NAME_QUICK = ['par_names', 'par_names_pos'];
 /** 바의 단추 모양·이름과, 메모 모드가 켜져 있으면 메모 단추를 눌린 모양으로 */
 function applyQuick() {
   const now = quickNow(), m = quickBarMode(now), btn = $('searchBtn');
@@ -752,12 +708,13 @@ function applyQuick() {
   // 바 위/아래는 화살표, 켜고 끄기 단추는 빗금이 바뀐다
   const look = m === 'bar_bottom' ? `bar_bottom:${!!prefs.barTop}` : quickPressable(m) ? `${m}:${quickOn(m)}`
     : m === 'bookmark' ? `bookmark:${bookmarkHere}` : DYN_QUICK.has(m) ? `${m}:${quickDynIcon(m)}`
+    : NAME_QUICK.includes(m) ? `${m}:${prefs.parNamesWhen}:${prefs.parNamesWhere}`
     : m === 'all' || m === 'quick' ? `${m}:${!!prefs.night}` : m ?? '';
   if (btn.dataset.mode !== look) { // 원문분해 모드가 바뀔 때마다 불리므로 모양이 같으면 다시 넣지 않는다
     btn.dataset.mode = look;
-    if (m === 'search') btn.textContent = '🔍'; // 처음부터 있던 모양 그대로
+    // 검색도 앱 그림(2026-12-21 JC: 아이콘을 앱과 같게. 전에는 처음부터 있던 🔍 글자)
     // 야간 모드면 바의 번개 대신 달(앱 8.0.9: 밤에 어울리고 번개 노랑은 눈부심). 누르면 똑같이 펼친다
-    else if ((m === 'all' || m === 'quick') && prefs.night) btn.innerHTML = QUICK_ICON.night;
+    if ((m === 'all' || m === 'quick') && prefs.night) btn.innerHTML = appQuickIcon('night');
     else btn.innerHTML = m ? quickNowIcon(m) : '';
     btn.classList.toggle('bolt', m === 'all' || m === 'quick');
     btn.classList.toggle('moon', (m === 'all' || m === 'quick') && !!prefs.night);
@@ -768,7 +725,7 @@ function applyQuick() {
   pop.append(...quickOrder(prefs).map((k) => pop.querySelector(`[data-quick=${k}]`)));
   for (const b of pop.querySelectorAll('[data-quick]')) b.hidden = !now.includes(b.dataset.quick);
   pop.querySelector('[data-quick=bar_bottom]').innerHTML = quickIcon('bar_bottom');
-  for (const k of DYN_QUICK) pop.querySelector(`[data-quick=${k}]`).innerHTML = quickIcon(k); // 다음 값을 그린 아이콘
+  for (const k of [...DYN_QUICK, ...NAME_QUICK]) pop.querySelector(`[data-quick=${k}]`).innerHTML = quickIcon(k); // 다음 값을 그린 아이콘
   const bm = pop.querySelector('[data-quick=bookmark]');
   if (bm.dataset.marked !== String(bookmarkHere)) {
     bm.dataset.marked = String(bookmarkHere);
@@ -1474,13 +1431,10 @@ function compareCell(r, c, i, names, langs, rtls, tags) {
   cell.dataset.vi = i;
   if (langs[i]) cell.lang = langs[i];
   if (rtls[i]) cell.classList.add('rtl'); // 칸마다(히브리어와 한글을 나란히 둘 때 칸마다 다르게)
-  const vname = document.createElement('span');
-  vname.className = 'vname';
-  vname.textContent = names[i];
   const body = document.createElement('span');
   body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
   if (tags && !c.missing && c.text && tags.show(i, r.verse)) body.append(nameTagEl(tags.label(i), tags.own));
-  body.append(vname, ' ', verseText(c.text, c.missing));
+  body.append(' ', verseText(c.text, c.missing));
   cell.append(verseNum(r.verse), ' ', body);
   return cell;
 }
@@ -3903,7 +3857,7 @@ $statsBox.addEventListener('click', (e) => { if (e.target === $statsBox) $statsB
 // - 책·장 바를 아래에 표시(header_bottom_preference, 새로 설치하면 켜짐): 아래가 기본. 2단계부터 위쪽이었지만
 //   앱과 같게 모두 아래로 시작한다(barTop이 true일 때만 위). 처음에는 메뉴에 바로 두었다가 앱처럼 여기로 옮겼다
 // - 역본대조를 1단으로 보기: 역본대조보기 창의 체크와 같은 값
-// - 역본명 보이기: 앱의 "여백 및 역본명 제거"(기본 켜짐)의 반대. 그래서 기본은 숨김
+// - 역본명 보이기(앱 "여백 및 역본명 제거"의 반대)는 뺐다(2026-12-21 JC): 칸마다의 이름은 '함께 읽을 성경 이름'(성경 이름 표시)의 이름 표로만
 // - 글자색·배경색: 본문 화면만(바·창은 테마 색). 고르지 않았으면 테마(밝게/어둡게)를 따른다
 const root = document.documentElement;
 
@@ -3911,7 +3865,6 @@ function applyView() {
   root.classList.toggle('bar-top', !!prefs.barTop);
   // 바가 아래면 ☰ 메뉴가 ☰ 위로 펼쳐지므로 차례를 뒤집어 앞 항목을 ☰ 가까이(앱 8.0.8 menu_main_reverse_preference)
   root.classList.toggle('menu-rev', !!prefs.menuReverse && !prefs.barTop);
-  root.classList.toggle('show-vname', !!prefs.showVerName);
   const fg = validColor(prefs.fontColor), bg = validColor(prefs.bgColor);
   if (fg) root.style.setProperty('--page-fg', fg); else root.style.removeProperty('--page-fg');
   if (bg) root.style.setProperty('--page-bg', bg); else root.style.removeProperty('--page-bg');
@@ -4071,7 +4024,7 @@ const quickRows = new Map(QUICK_ITEMS.map((m) => {
   });
   const icon = document.createElement('span');
   icon.className = 'quick-icon';
-  icon.innerHTML = m === 'search' ? '🔍' : quickIcon(m);
+  icon.innerHTML = quickIcon(m);
   const name = document.createElement('span');
   name.textContent = quickName(m);
   l.append(r, ' ', icon, ' ', name);
@@ -4231,7 +4184,11 @@ function drawQuickPrefs() {
     placeQuickRows(box, shown);
   });
   quickRows.get('bar_bottom').querySelector('.quick-icon').innerHTML = quickIcon('bar_bottom'); // 지금 바 자리에 따른 화살표
-  for (const k of DYN_QUICK) quickRows.get(k).querySelector('.quick-icon').innerHTML = quickIcon(k); // 다음 값을 그린 아이콘
+  // 다음 값·켜진 설정을 그린 아이콘(앱 설정 창 줄도 QuickMenu.icon(m, sp))
+  for (const k of [...DYN_QUICK, ...NAME_QUICK, ...QUICK_TOGGLES]) {
+    const icon = quickRows.get(k)?.querySelector('.quick-icon');
+    if (icon) icon.innerHTML = quickIcon(k);
+  }
   $('setQuickKeep').checked = !!prefs.quickKeepOpen;
   $('setQuickNow').textContent = items.length ? items.map(quickName).join(', ') : S.quickNone;
 }
@@ -4245,8 +4202,6 @@ $('setUpdateNoticeHint').textContent = S.updateNoticeHint;
 $('setVerseAfterBookHint').textContent = S.verseAfterBookHint;
 $('setOneColumnLabel').textContent = S.oneColumn;
 $('setOneColumnHint').textContent = S.oneColumnHint;
-$('setVerNameLabel').textContent = S.showVerName;
-$('setVerNameHint').textContent = S.showVerNameHint;
 $('setBookNamesLabel').textContent = S.versionBookNames;
 $('setBookNamesHint').textContent = S.versionBookNamesHint;
 $('setMemoMarkLabel').textContent = S.memoMarkHidden;
@@ -4403,7 +4358,6 @@ function openSettings(page = '') {
   $('setMenuIcons').checked = !!prefs.menuIcons;
   $('setVerseAfterBook').checked = !!prefs.verseAfterBook;
   $('setOneColumn').checked = !!prefs.oneColumn;
-  $('setVerName').checked = !!prefs.showVerName;
   $('setBookNames').checked = !!prefs.versionBookNames;
   $('setMemoMark').checked = prefs.memoMarkHidden !== false;
   $('setNavBar').value = String(NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
@@ -4497,11 +4451,6 @@ $('setBookNames').addEventListener('change', (e) => {
   prefs.versionBookNames = e.target.checked;
   savePrefs();
   if (applyBookNames()) showRefName(); // 바(책 이름)와 창 제목만 다시. 본문은 그대로
-});
-$('setVerName').addEventListener('change', (e) => {
-  prefs.showVerName = e.target.checked;
-  savePrefs();
-  applyView(); // 역본명은 늘 그려 두고 CSS로 숨긴다(다시 그릴 필요 없음)
 });
 // input은 고르는 동안 계속 온다(바로 보이게). 한쪽만 바꿔도 다른 쪽은 지금 보이는 색으로 함께 저장한다
 $('fontColor').addEventListener('input', (e) => setColors(e.target.value, $('bgColor').value));

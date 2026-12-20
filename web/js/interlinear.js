@@ -1126,7 +1126,6 @@ export function createInterlinear(ctx) {
         if (look.style.bold) box.style.fontWeight = 'bold';
         if (look.style.italic) box.style.fontStyle = 'italic';
         if (look.style.size !== 100) box.style.fontSize = look.style.size + '%';
-        box.append(el('span', 'vname', ctx.shortNameOf(key) || displayName(meta, tag))); // 대조 보기 칸 이름과 같이 '역본명 보이기'로
         const label = refs.length === 1 && refs[0][0] === chapter && refs[0][1] === v ? '' : refLabel(refs);
         if (!layers.length) {
           const line = el('div', 'il-wtext', words.map((w) => w.text).join(' '));

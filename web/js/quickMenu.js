@@ -5,22 +5,22 @@
 /** 기능 차례(처음 순서. 바꾼 순서는 prefs.quickOrder, quickOrder로 읽는다) */
 // 읽을 성경(text)·여러 역본(parallel)·원문분해보기(original)는 JC가 더함(2026-12-19: 하나만 골라 두면 한 번에 간다)
 // quick(퀵 메뉴 설정, 번개)도 한 항목이라 뺄 수 있다. 앞의 세로선은 없앴다(JC 2026-12-20, 앱과 같음)
-// 설정을 바로 바꾸는 단추(2026-12-20 JC): 바 위/아래, 책을 고른 뒤 절까지 선택, 역본대조 1단, 역본명 보이기(켜고 끄기),
+// 설정을 바로 바꾸는 단추(2026-12-20 JC): 바 위/아래, 책을 고른 뒤 절까지 선택, 역본대조 1단(역본명 보이기는 2026-12-21 뺌: 성경 이름 표시로),
 // 함께 읽을 성경 이름·이름 위치(누를 때마다 다음 값)
 // 앱 8.0.9 따라가기(2026-12-20): 차례를 앱 QuickMenu.MODES와 같게(번개 맨 앞). 더한 것: 분해 항목 선택(원문분해 모드에만)·줄 간격·
 // 절 사이 간격·숨긴 메모 연필·야간 모드·테마 차례·목록 열기 넷·전체 화면·화면 켜 두기·이동 버튼 표시·옆으로 밀기·장 넘김 애니메이션·
 // 오디오 자동 읽음 체크·절 구분선. 밝게/어둡게(theme)는 앱처럼 야간 모드(night)로 합쳤다(넣어 둔 사람은 야간 모드로).
 // 앱에서 웹에 없는 것: 최근목록 창·메모 자리·메모 크기·자동 스크롤·여러 절 선택·화면 회전·볼륨키
-export const QUICK_ITEMS = ['quick', 'search', 'text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'ver_name',
+export const QUICK_ITEMS = ['quick', 'search', 'text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos',
   'original', 'layers', 'font', 'line_gap', 'verse_gap', 'memo', 'memo_mark', 'night', 'theme_next', 'bookmark', 'bookmarks', 'highlights',
   'memos', 'read_table', 'fullscreen', 'keep_on', 'bar_bottom', 'nav', 'swipe', 'swipe_anim', 'verse_after_book', 'audio_read', 'divider',
   'settings'];
 /** 예전에 꺼 두던 기능. 지금은 고른 적이 없으면 번개만 켜지므로(앱 8.0.9) 예전 'all' 고르기에서 옮길 때만 쓴다 */
-export const QUICK_DEFAULT_OFF = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'ver_name', 'par_names', 'par_names_pos',
+export const QUICK_DEFAULT_OFF = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'par_names', 'par_names_pos',
   'layers', 'line_gap', 'verse_gap', 'memo_mark', 'night', 'theme_next', 'bookmarks', 'highlights', 'memos', 'read_table', 'fullscreen',
   'keep_on', 'nav', 'swipe', 'swipe_anim', 'audio_read', 'divider']);
 /** 누르면 그 자리에서 켜고 끄는 기능(켜졌으면 빗금 아이콘, 2026-12-20 JC). 바 위/아래는 누르면 갈 쪽 화살표라 넣지 않는다 */
-export const QUICK_TOGGLES = new Set(['parallel_on', 'verse_after_book', 'one_column', 'ver_name', 'memo_mark', 'night', 'fullscreen',
+export const QUICK_TOGGLES = new Set(['parallel_on', 'verse_after_book', 'one_column', 'memo_mark', 'night', 'fullscreen',
   'keep_on', 'swipe', 'swipe_anim', 'audio_read', 'divider']);
 /** 누를 때마다 설정 목록의 다음 값으로 도는 기능(앱 CYCLES). 바꾼 값을 '이름: 값'으로 알린다 */
 export const QUICK_CYCLES = new Set(['par_names', 'par_names_pos', 'line_gap', 'verse_gap', 'nav', 'theme_next']);
@@ -30,8 +30,8 @@ export const QUICK_IL_ONLY = new Set(['layers']);
  * 원문분해 모드에 없는 기능(메뉴에서도 .rd-only). 원문분해보기는 이미 그 모드라 뺀다. 읽을 성경도 뺀다(2026-12-19 JC: 66권을 원문으로
  * 보는 곳이라 원문은 책에 따라 저절로, 앱 원문 모드와 같음). 여러 역본은 그 모드의 병행 역본 고르기로
  */
-// 역본대조 1단·역본명 보이기는 본문 화면의 대조 보기에만 쓰이므로 원문분해 모드에서 뺀다
-export const QUICK_RD = new Set(['search', 'text', 'original', 'memo', 'bookmark', 'one_column', 'ver_name']);
+// 역본대조 1단은 본문 화면의 대조 보기에만 쓰이므로 원문분해 모드에서 뺀다
+export const QUICK_RD = new Set(['search', 'text', 'original', 'memo', 'bookmark', 'one_column']);
 
 /**
  * 고른 기능(QUICK_ITEMS 차례). prefs.quickItems가 없으면 예전 한 가지 고르기(prefs.quickMenu)에서 옮긴다:
@@ -131,7 +131,7 @@ export function spacingBars(verse, level) {
 export const QUICK_BOLT = 'quick';
 /** 묶음마다의 기능(차례 고정, 앱 GROUPS를 웹 이름으로. 웹에 없는 기능은 뺐고 웹에만 있는 역본명 보이기는 성경·원문에) */
 export const QUICK_GROUPS = [
-  ['text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'ver_name', 'original', 'layers'],
+  ['text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'original', 'layers'],
   ['font', 'line_gap', 'verse_gap', 'night', 'theme_next', 'divider'],
   ['memo', 'memo_mark'],
   ['audio_read', 'verse_after_book'],

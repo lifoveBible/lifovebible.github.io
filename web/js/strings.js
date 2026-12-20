@@ -119,7 +119,7 @@ const STRINGS = {
     styleBox: (n) => `상자 최대 높이 ${n}%`, // text_style_box_height
     parNames: '함께 읽을 성경 이름', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '이름 위치', // text_pref_parallel_names_pos
-    parNamesHelp: '원문분해보기에서 읽을 성경과 함께 읽을 성경 줄마다 어느 역본인지 이름을 보여 줍니다. 함께 읽을 성경이 있을 때만 보입니다.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: '본문 화면과 원문분해보기에서 읽을 성경과 함께 읽을 성경 줄마다 어느 역본인지 이름을 보여 줍니다. 함께 읽을 성경이 있을 때만 보입니다.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `성경 이름 표시: ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: '표시 안 함', 1: '장 첫 절에만', 3: '화면마다 한 번', 2: '모든 절에' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: '글 앞에', line: '절 위 한 줄로' }, // entries_parallel_names_pos
@@ -175,7 +175,6 @@ const STRINGS = {
       bar_bottom: "책·장·절 바를 화면 아래나 위로 옮깁니다. 화살표는 옮겨 갈 쪽입니다.",
       verse_after_book: "책 버튼으로 책과 장을 고른 뒤 절 선택 창도 이어서 열지 정합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       one_column: "여러 역본을 볼 때 1단(아래로)과 여러 단(나란히) 사이에서 바꿉니다. 2단 아이콘이면 지금 1단이고, 누르면 여러 단이 됩니다.",
-      ver_name: "여러 역본을 볼 때 칸마다 역본 이름을 보이거나 숨깁니다. 빗금 아이콘이면 보이는 중입니다.",
       par_names: "함께 읽을 성경 이름을 언제 보일지(표시 안 함, 장 첫 절에만, 화면마다 한 번, 모든 절에) 다음 값으로 바꾸고, 바뀐 값을 알려 줍니다.",
       par_names_pos: "함께 읽을 성경 이름을 글 앞에 둘지 절 위 한 줄로 둘지 바꾸고, 바뀐 값을 알려 줍니다.",
       settings: "설정을 엽니다.",
@@ -198,8 +197,6 @@ const STRINGS = {
     quickNone: '없음(단추 숨김)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name} 옮기기 (끌거나 ↑ ↓ 키)`, // 메뉴 설정 손잡이 =의 이름(화면 읽기용)
     oneColumnHint: '끄면 화면 폭에 맞춰 2단 이상으로 나란히 봅니다. 넓은 화면에서는 여러 역본이 한 줄에 섭니다.',
-    showVerName: '역본명 보이기', // 앱은 반대 뜻의 "여백 및 역본명 제거"(text_pref_nomargin_preferences)
-    showVerNameHint: '여러 역본을 볼 때 칸마다 역본 이름을 보입니다.',
     versionBookNames: '역본의 책 이름',
     versionBookNamesHint: '보고 있는 성경 파일에 책 이름이 들어 있으면 그 이름으로 봅니다. 여러 역본을 볼 때는 첫 역본을 따릅니다.',
     fontColor: '글자색', // text_pref_fontcolor
@@ -681,7 +678,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     styleBox: (n) => `Max box height ${n}%`, // text_style_box_height
     parNames: 'Names of parallel Bibles', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Name position', // text_pref_parallel_names_pos
-    parNamesHelp: 'In Interlinear, show which translation each line is, for the main Bible and the parallel Bibles. Shown only when a parallel Bible is open.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: 'In the reading screen and Interlinear, show which translation each line is, for the main Bible and the parallel Bibles. Shown only when a parallel Bible is open.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `Bible names: ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: 'Don\'t show', 1: 'First verse of the chapter only', 3: 'Once per screen', 2: 'Every verse' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: 'Before the text', line: 'On its own line above' }, // entries_parallel_names_pos
@@ -737,7 +734,6 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       bar_bottom: "Moves the book/chapter bar to the bottom or top of the screen. The arrow shows where it will go.",
       verse_after_book: "Sets whether the verse picker opens right after you pick a book and chapter with the book button. A slashed icon means it is on.",
       one_column: "With several versions, switches between one column (stacked) and several columns (side by side). A two-column icon means one column now; tap it for several columns.",
-      ver_name: "With several versions, shows or hides the version name in each column. A slashed icon means the names are shown.",
       par_names: "Moves to the next choice of when parallel Bible names are shown (never, first verse of the chapter, once per screen, every verse) and tells you which.",
       par_names_pos: "Switches parallel Bible names between before the text and a line above the verse, and tells you which.",
       settings: "Opens Settings.",
@@ -760,8 +756,6 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     quickNone: 'None (button hidden)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Move ${name} (drag, or ↑ ↓ keys)`,
     oneColumnHint: 'When off, versions sit side by side in two or more columns to fit the screen width.',
-    showVerName: 'Show version names',
-    showVerNameHint: 'Show the version name in each column when reading several versions.',
     versionBookNames: "Bible's own names",
     versionBookNamesHint: 'Use the book names stored in the Bible file when it has them. With several versions, the first one decides.',
     fontColor: 'Text color', // text_pref_fontcolor
@@ -1242,7 +1236,7 @@ ${names}`,
     styleBox: (n) => `枠の最大の高さ ${n}%`, // text_style_box_height
     parNames: '併記する聖書の名前', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名前の位置', // text_pref_parallel_names_pos
-    parNamesHelp: '原語分解で、読む聖書と併記する聖書の各行がどの訳かを名前で示します。併記する聖書があるときだけ表示します。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: '本文画面と原語分解で、読む聖書と併記する聖書の各行がどの訳かを名前で示します。併記する聖書があるときだけ表示します。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `聖書の名前: ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: '表示しない', 1: '章の最初の節だけ', 3: '画面ごとに一度', 2: 'すべての節' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: '本文の前に', line: '節の上に一行で' }, // entries_parallel_names_pos
@@ -1298,7 +1292,6 @@ ${names}`,
       bar_bottom: "書・章・節のバーを画面の下か上に移します。矢印は移る方向です。",
       verse_after_book: "書ボタンで書と章を選んだあと、節の選択画面も続けて開くかを決めます。斜線のアイコンはオンを表します。",
       one_column: "複数の訳を見るとき、1段（縦に並べる）と複数段（横に並べる）を切り替えます。2段のアイコンは今1段で、押すと複数段になります。",
-      ver_name: "複数の訳を見るとき、欄ごとの訳名を表示・非表示にします。斜線のアイコンは表示中を表します。",
       par_names: "併記する聖書の名前をいつ表示するか（表示しない、章の最初の節だけ、画面ごとに一度、すべての節）を次に変え、変わった値をお知らせします。",
       par_names_pos: "併記する聖書の名前を本文の前に置くか節の上の一行にするかを切り替え、変わった値をお知らせします。",
       settings: "設定を開きます。",
@@ -1321,8 +1314,6 @@ ${names}`,
     quickNone: 'なし(ボタンを隠す)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `${name}を移動（ドラッグまたは ↑ ↓ キー）`,
     oneColumnHint: 'オフにすると、画面の幅に合わせて2列以上で並べて表示します。広い画面では複数の訳が1行に並びます。',
-    showVerName: '訳名を表示', // 앱은 반대 뜻의 text_pref_nomargin_preferences
-    showVerNameHint: '複数の訳を表示するとき、列ごとに訳名を表示します。',
     versionBookNames: '聖書自体の書名',
     versionBookNamesHint: '聖書ファイルに書名が入っていれば、その名前で表示します。複数の訳を表示するときは最初の訳に従います。',
     fontColor: '文字の色', // text_pref_fontcolor
@@ -1805,7 +1796,7 @@ ${names}`,
     styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
     parNames: '並列聖經名稱', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名稱位置', // text_pref_parallel_names_pos
-    parNamesHelp: '在原文分解中，於閱讀的聖經與每行並列聖經前顯示是哪個譯本。只在有並列聖經時顯示。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: '在經文畫面與原文分解中，於閱讀的聖經與每行並列聖經前顯示是哪個譯本。只在有並列聖經時顯示。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `聖經名稱：${v}`, // text_parallel_names_link
     parNamesWhens: { 0: '不顯示', 1: '只在章的第一節', 3: '每個畫面一次', 2: '每一節' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: '在經文前', line: '在節上方單獨一行' }, // entries_parallel_names_pos
@@ -1861,7 +1852,6 @@ ${names}`,
       bar_bottom: "將書卷·章·節列移到畫面下方或上方。箭頭表示要移去的方向。",
       verse_after_book: "設定用書卷按鈕選好書卷與章後，是否接著開啟經節選擇視窗。斜線圖示表示已開啟。",
       one_column: "檢視多個譯本時，在一欄（上下排列）與多欄（左右並排）之間切換。兩欄圖示表示目前為一欄，點按即變為多欄。",
-      ver_name: "檢視多個譯本時，顯示或隱藏每欄的譯本名稱。斜線圖示表示正在顯示。",
       par_names: "把並列聖經名稱的顯示時機（不顯示、只在章的第一節、每個畫面一次、每一節）換成下一個，並告訴您改成了什麼。",
       par_names_pos: "把並列聖經名稱在經文前與經節上方一行之間切換，並告訴您改成了什麼。",
       settings: "開啟設定。",
@@ -1884,8 +1874,6 @@ ${names}`,
     quickNone: '無(隱藏按鈕)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移動${name}（拖曳或按 ↑ ↓ 鍵）`,
     oneColumnHint: '關閉時，會依畫面寬度分成兩欄以上並排顯示。在寬螢幕上，多個譯本會排在同一列。',
-    showVerName: '顯示譯本名稱', // 앱은 반대 뜻의 text_pref_nomargin_preferences
-    showVerNameHint: '同時閱讀多個譯本時，在每一欄顯示譯本名稱。',
     versionBookNames: '該譯本的書卷名',
     versionBookNamesHint: '聖經檔案內含書卷名時，以該名稱顯示。同時閱讀多個譯本時，以第一個譯本為準。',
     fontColor: '文字顏色', // text_pref_fontcolor
@@ -2368,7 +2356,7 @@ ${names}`,
     styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
     parNames: '并列圣经名称', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名称位置', // text_pref_parallel_names_pos
-    parNamesHelp: '在原文分解中，于阅读的圣经与每行并列圣经前显示是哪个译本。只在有并列圣经时显示。', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: '在经文画面与原文分解中，于阅读的圣经与每行并列圣经前显示是哪个译本。只在有并列圣经时显示。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `圣经名称：${v}`, // text_parallel_names_link
     parNamesWhens: { 0: '不显示', 1: '只在章的第一节', 3: '每个画面一次', 2: '每一节' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: '在经文前', line: '在节上方单独一行' }, // entries_parallel_names_pos
@@ -2424,7 +2412,6 @@ ${names}`,
       bar_bottom: "将书卷·章·节列移到画面下方或上方。箭头表示要移去的方向。",
       verse_after_book: "设定用书卷按钮选好书卷与章后，是否接著开启经节选择视窗。斜线图示表示已开启。",
       one_column: "检视多个译本时，在一栏（上下排列）与多栏（左右并排）之间切换。两栏图示表示目前为一栏，点按即变为多栏。",
-      ver_name: "检视多个译本时，显示或隐藏每栏的译本名称。斜线图示表示正在显示。",
       par_names: "把并列圣经名称的显示时机（不显示、只在章的第一节、每个画面一次、每一节）换成下一个，并告诉您改成了什么。",
       par_names_pos: "把并列圣经名称在经文前与经节上方一行之间切换，并告诉您改成了什么。",
       settings: "开启设定。",
@@ -2447,8 +2434,6 @@ ${names}`,
     quickNone: '无(隐藏按钮)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `移动${name}（拖曳或按 ↑ ↓ 键）`,
     oneColumnHint: '关闭时，会依画面宽度分成两栏以上并排显示。在宽萤幕上，多个译本会排在同一列。',
-    showVerName: '显示译本名称', // 앱은 반대 뜻의 text_pref_nomargin_preferences
-    showVerNameHint: '同时阅读多个译本时，在每一栏显示译本名称。',
     versionBookNames: '该译本的书卷名',
     versionBookNamesHint: '圣经档案内含书卷名时，以该名称显示。同时阅读多个译本时，以第一个译本为准。',
     fontColor: '文字颜色', // text_pref_fontcolor
@@ -2930,7 +2915,7 @@ ${names}`,
     styleBox: (n) => `Altura máxima del cuadro ${n}%`, // text_style_box_height
     parNames: 'Nombres de las Biblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Posición del nombre', // text_pref_parallel_names_pos
-    parNamesHelp: 'En la vista interlineal, muestra a qué versión pertenece cada línea, de la Biblia principal y de las Biblias paralelas. Solo aparece cuando hay una Biblia paralela abierta.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: 'En la pantalla de lectura y en la vista interlineal, muestra a qué versión pertenece cada línea, de la Biblia principal y de las Biblias paralelas. Solo aparece cuando hay una Biblia paralela abierta.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `Nombres de las Biblias: ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: 'No mostrar', 1: 'Solo en el primer versículo del capítulo', 3: 'Una vez por pantalla', 2: 'En todos los versículos' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: 'Antes del texto', line: 'En su propia línea arriba' }, // entries_parallel_names_pos
@@ -2986,7 +2971,6 @@ ${names}`,
       bar_bottom: "Mueve la barra de libro/capítulo abajo o arriba de la pantalla. La flecha muestra adónde irá.",
       verse_after_book: "Decide si la ventana de versículos se abre justo después de elegir libro y capítulo con el botón del libro. Un icono tachado indica que está activado.",
       one_column: "Con varias versiones, cambia entre una columna (una debajo de otra) y varias columnas (lado a lado). Un icono de dos columnas indica que ahora hay una columna; tóquelo para varias.",
-      ver_name: "Con varias versiones, muestra u oculta el nombre de la versión en cada columna. Un icono tachado indica que se muestran.",
       par_names: "Pasa a la siguiente opción de cuándo se muestran los nombres de las Biblias paralelas (nunca, primer versículo del capítulo, una vez por pantalla, cada versículo) y le dice cuál.",
       par_names_pos: "Cambia los nombres de las Biblias paralelas entre antes del texto y una línea encima del versículo, y le dice cuál.",
       settings: "Abre los Ajustes.",
@@ -3009,8 +2993,6 @@ ${names}`,
     quickNone: 'Ninguna (botón oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arrastra o usa las teclas ↑ ↓)`,
     oneColumnHint: 'Si está desactivado, las versiones se muestran lado a lado en dos o más columnas según el ancho de la pantalla.',
-    showVerName: 'Mostrar nombre de la versión', // 앱은 반대 뜻의 text_pref_nomargin_preferences
-    showVerNameHint: 'Muestra el nombre de la versión en cada columna al leer varias versiones.',
     versionBookNames: 'Nombres de la propia Biblia',
     versionBookNamesHint: 'Usa los nombres de los libros guardados en el archivo de la Biblia, si los tiene. Con varias versiones, manda la primera.',
     fontColor: 'Color del texto', // text_pref_fontcolor
@@ -3492,7 +3474,7 @@ ${names}`,
     styleBox: (n) => `Altura máxima da caixa ${n}%`, // text_style_box_height
     parNames: 'Nomes das Bíblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Posição do nome', // text_pref_parallel_names_pos
-    parNamesHelp: 'Na visão interlinear, mostra a que tradução pertence cada linha, da Bíblia principal e das Bíblias paralelas. Aparece só quando há uma Bíblia paralela aberta.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: 'Na tela de leitura e na visão interlinear, mostra a que tradução pertence cada linha, da Bíblia principal e das Bíblias paralelas. Aparece só quando há uma Bíblia paralela aberta.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `Nomes das Bíblias: ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: 'Não mostrar', 1: 'Só no primeiro versículo do capítulo', 3: 'Uma vez por tela', 2: 'Em todos os versículos' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: 'Antes do texto', line: 'Numa linha própria acima' }, // entries_parallel_names_pos
@@ -3548,7 +3530,6 @@ ${names}`,
       bar_bottom: "Move a barra de livro/capítulo para baixo ou para cima da tela. A seta mostra para onde vai.",
       verse_after_book: "Define se a janela de versículos abre logo depois de escolher livro e capítulo com o botão do livro. Um ícone riscado indica que está ligado.",
       one_column: "Com várias versões, alterna entre uma coluna (uma abaixo da outra) e várias colunas (lado a lado). Um ícone de duas colunas indica uma coluna agora; toque para várias.",
-      ver_name: "Com várias versões, mostra ou oculta o nome da versão em cada coluna. Um ícone riscado indica que os nomes aparecem.",
       par_names: "Passa para a próxima opção de quando os nomes das Bíblias paralelas aparecem (nunca, primeiro versículo do capítulo, uma vez por tela, todo versículo) e avisa qual.",
       par_names_pos: "Alterna os nomes das Bíblias paralelas entre antes do texto e uma linha acima do versículo, e avisa qual.",
       settings: "Abre as Configurações.",
@@ -3571,8 +3552,6 @@ ${names}`,
     quickNone: 'Nenhuma (botão oculto)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Mover ${name} (arraste ou use as teclas ↑ ↓)`,
     oneColumnHint: 'Quando desativado, as traduções ficam lado a lado em duas ou mais colunas, conforme a largura da tela.',
-    showVerName: 'Mostrar nome da tradução', // 앱은 반대 뜻의 text_pref_nomargin_preferences
-    showVerNameHint: 'Mostra o nome da tradução em cada coluna ao ler várias traduções.',
     versionBookNames: 'Nomes da própria Bíblia',
     versionBookNamesHint: 'Usa os nomes dos livros gravados no arquivo da Bíblia, quando houver. Com várias traduções, vale a primeira.',
     fontColor: 'Cor do texto', // text_pref_fontcolor
@@ -4055,7 +4034,7 @@ ${names}`,
     styleBox: (n) => `Hauteur max. du cadre ${n} %`, // text_style_box_height
     parNames: 'Noms des Bibles parallèles', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Position du nom', // text_pref_parallel_names_pos
-    parNamesHelp: 'Dans la vue interlinéaire, indique à quelle version appartient chaque ligne, de la Bible principale et des Bibles parallèles. Affiché seulement quand une Bible parallèle est ouverte.', // text_pref_parallel_names_summary('통합 보기' 자리를 원문분해보기로)
+    parNamesHelp: 'Dans l’écran de lecture et la vue interlinéaire, indique à quelle version appartient chaque ligne, de la Bible principale et des Bibles parallèles. Affiché seulement quand une Bible parallèle est ouverte.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
     parNamesLink: (v) => `Noms des Bibles : ${v}`, // text_parallel_names_link
     parNamesWhens: { 0: 'Ne pas afficher', 1: 'Premier verset du chapitre seulement', 3: 'Une fois par écran', 2: 'Chaque verset' }, // entries_parallel_names(값 0·1·3·2)
     parNamesWheres: { inline: 'Devant le texte', line: 'Sur une ligne au-dessus' }, // entries_parallel_names_pos
@@ -4111,7 +4090,6 @@ ${names}`,
       bar_bottom: "Place la barre livre/chapitre en bas ou en haut de l’écran. La flèche montre où elle ira.",
       verse_after_book: "Choisit si la fenêtre des versets s’ouvre juste après le choix du livre et du chapitre avec le bouton du livre. Une icône barrée indique que c’est actif.",
       one_column: "Avec plusieurs versions, passe d’une colonne (l’une sous l’autre) à plusieurs colonnes (côte à côte). Une icône à deux colonnes indique une colonne maintenant ; touchez-la pour plusieurs.",
-      ver_name: "Avec plusieurs versions, affiche ou masque le nom de la version dans chaque colonne. Une icône barrée indique que les noms sont affichés.",
       par_names: "Passe au choix suivant pour l’affichage des noms des Bibles parallèles (jamais, premier verset du chapitre, une fois par écran, chaque verset) et vous l’indique.",
       par_names_pos: "Place les noms des Bibles parallèles avant le texte ou sur une ligne au-dessus du verset, et vous l’indique.",
       settings: "Ouvre les Réglages.",
@@ -4134,8 +4112,6 @@ ${names}`,
     quickNone: 'Aucune (bouton masqué)', // 아무것도 고르지 않았을 때 메뉴 설정 줄 아래
     menuDragItem: (name) => `Déplacer ${name} (glisser ou touches ↑ ↓)`,
     oneColumnHint: "Désactivé, les versions sont placées côte à côte sur deux colonnes ou plus selon la largeur de l'écran.",
-    showVerName: 'Afficher le nom des versions',
-    showVerNameHint: 'Afficher le nom de la version dans chaque colonne quand vous lisez plusieurs versions.',
     versionBookNames: 'Noms de la Bible elle-même',
     versionBookNamesHint: "Utiliser les noms des livres enregistrés dans le fichier de la Bible, s'il en contient. Avec plusieurs versions, la première décide.",
     fontColor: 'Couleur du texte',
