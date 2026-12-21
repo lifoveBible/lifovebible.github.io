@@ -38,7 +38,7 @@ import {
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
 } from './navBar.js';
 import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
-import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, isRtlText } from './verseLayout.js';
+import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, resolveSide, isRtlText, isRtlLang } from './verseLayout.js';
 import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
@@ -387,7 +387,7 @@ const quickName = (m) => ({
   layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
-  audio_read: S.ttsReadCheck, divider: S.verseDivider,
+  audio_read: S.ttsReadCheck, divider: S.verseDivider, verse_side: S.numSide,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -640,6 +640,12 @@ function quickToggle(m) {
     savePrefs();
     applyView();
     showToast(`${verse ? S.verseSpacing : S.lineSpacing}: ${(verse ? S.verseSpacings : S.lineSpacings)[list.indexOf(v)]}`);
+  } else if (m === 'verse_side') {
+    prefs.numSide = nextValue(NUM_SIDES, numSide(prefs.numSide));
+    savePrefs();
+    applyView();
+    $('setNumSide').value = prefs.numSide;
+    showToast(`${S.numSide}: ${S.numSides[prefs.numSide]}`);
   } else if (m === 'nav') {
     prefs.navBar = nextValue(NAV_OPTIONS, NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
     savePrefs();
@@ -3866,6 +3872,8 @@ $statsBox.addEventListener('click', (e) => { if (e.target === $statsBox) $statsB
 // - 글자색·배경색: 본문 화면만(바·창은 테마 색). 고르지 않았으면 테마(밝게/어둡게)를 따른다
 const root = document.documentElement;
 
+/** 기기(브라우저) 언어가 오른쪽부터 쓰는 언어인가. 절 번호 위치·절 정렬의 자동을 푸는 데 쓴다(앱 VerseSide.uiRtl) */
+const uiRtl = () => isRtlLang(navigator.languages?.[0] || navigator.language);
 function applyView() {
   root.classList.toggle('bar-top', !!prefs.barTop);
   // 바가 아래면 ☰ 메뉴가 ☰ 위로 펼쳐지므로 차례를 뒤집어 앞 항목을 ☰ 가까이(앱 8.0.8 menu_main_reverse_preference)
@@ -3876,10 +3884,11 @@ function applyView() {
   // 바·메뉴·창도 고른 배경의 밝기를 따른다(2026-12-19 JC, 앱 '상태바를 본문 배경색으로'와 비슷하게).
   // 배경을 고르지 않았으면 기기 모드 그대로. css 맨 위의 :root.ui-dark / .ui-light
   // 절 번호 위치(자동이면 클래스 없음: 오른쪽 읽기 줄만 오른쪽)와 절 정렬. 배치는 css "절 번호 위치·절 정렬"
-  const side = numSide(prefs.numSide);
+  // 자동은 기기 언어로 푼다(verseLayout.resolveSide): 왼쪽부터 쓰는 언어면 왼쪽, 오른쪽부터면 글 방향 따라
+  const side = resolveSide(numSide(prefs.numSide), uiRtl());
   root.classList.toggle('num-left', side === 'left');
   root.classList.toggle('num-right', side === 'right');
-  const align = verseAlign(prefs.verseAlign);
+  const align = resolveSide(verseAlign(prefs.verseAlign), uiRtl());
   for (const a of VERSE_ALIGNS) root.classList.toggle('align-' + a, a === align);
   // 본문 줄 간격·절 사이 간격(spacing.js)과 절 구분선(앱 8.0.9 따라가기). css "줄 간격·절 사이 간격"
   const gap = spacingEm(prefs.verseSpacing, prefs.lineSpacing);
