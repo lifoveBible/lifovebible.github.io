@@ -73,6 +73,7 @@ import { bookmarkList } from './bookmark.js';
 import { notesHtml, welcomeHtml, noticeTabHtml, isNewUser, releaseNoteState } from './releaseNotes.js';
 import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
+import { DATAINFO_URL, makeDataInfo } from './dataInfo.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
 import { menuIconUrl, menuIconSvg, gridColumns, reversedCell } from './menuIcons.js';
 import { appQuickIcon } from './quickIcons.js';
@@ -95,6 +96,7 @@ const PREFS_KEY = 'lifove.reading';
 const LIST_KEY = 'lifove.biblelist';
 // 받은 서버 언어 이름표(sync-format 6f). base.txt(26KB)와 화면 언어 파일 하나. 오프라인이거나 못 받으면 받아 둔 것
 const LANGNAMES_KEY = 'lifove.langnames.';
+const DATAINFO_KEY = 'lifove.datainfo.';
 // 최근목록(이동 버튼 ↶ ↷). 앱은 history.txt에 둔다. 화면 설정(prefs)과 따로 두어 자주 쓰여도 작게
 const HISTORY_KEY = 'lifove.history';
 // 처음 쓸 때 역본. 앱은 받은 역본 중 첫째를 쓰지만 웹은 받은 것이 없으므로 언어로 정한다
@@ -228,6 +230,7 @@ const il = createInterlinear({
   setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn, viewArea,
   openMemo, memoMode: () => memoMode, placeVerseAbove, screenRoom, moveTo,
   closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
+  infoButton: (name, key) => dataInfoButton(name, key), // 받기 창 원문분해·기타 탭 항목의 ⓘ
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
   showCommentary: (book0, chapter, verse, prefer) => cmt.show(book0, chapter, verse, undefined, prefer),
   // 병행 역본: 받아 둔(또는 넣은) 역본을 설정의 역본 순서대로
@@ -791,6 +794,7 @@ async function loadVersionList() {
     if (!text && !prefs.versions.length) setStatus(S.listFailed + ': ' + e.message, true);
   }
   if (!old) loadLangNames(); // 기다리지 않는다(본문 보기를 늦추지 않게). 받으면 열린 받기 창을 다시 그린다
+  if (!old) loadDataInfo(); // 받기 창 ⓘ 설명표(같은 방식)
   let list = [];
   try { list = text ? parseBibleList(text) : []; } catch { list = []; }
   listOld = old;
@@ -5330,6 +5334,52 @@ async function loadLangNames() {
   if ($dlBox.open && !dlRun && !isLlaTab(dlTab)) drawDownload();
 }
 
+// ---- 데이터 설명(받기 창 ⓘ, 앱 sync-format 6h) ----
+function storedDataInfo(file) {
+  try { return file ? localStorage.getItem(DATAINFO_KEY + file) : null; } catch { return null; }
+}
+let dataInfo = makeDataInfo(storedDataInfo('en.txt'), storedDataInfo(langNamesFile(lang)));
+
+/** 설명표를 받아 둔다. 못 받으면 받아 둔 것. 받으면 열린 받기 창을 다시 그린다 */
+async function loadDataInfo() {
+  const fetchOne = async (file) => {
+    if (!file) return null;
+    try {
+      const res = await fetch(DATAINFO_URL + file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      try { localStorage.setItem(DATAINFO_KEY + file, text); } catch { /* 없어도 된다 */ }
+      return text;
+    } catch {
+      return storedDataInfo(file);
+    }
+  };
+  const [en, ui] = await Promise.all([fetchOne('en.txt'), fetchOne(langNamesFile(lang))]);
+  dataInfo = makeDataInfo(en, ui);
+  if ($dlBox.open && !dlRun) {
+    if (isLlaTab(dlTab)) il.showDownload(dlTab, false);
+    else drawDownload();
+  }
+}
+
+/** 받기 창 항목 오른쪽 끝 ⓘ 단추(설명이 있을 때만, 없으면 null). 누르면 퀵 메뉴 ? 와 같은 설명 창 */
+function dataInfoButton(name, key) {
+  const text = dataInfo.text(key);
+  if (!text) return null;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'icon data-info';
+  b.innerHTML = svgIcon('M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z');
+  label(b, `${S.dataInfo}: ${name}`);
+  b.addEventListener('click', (e) => {
+    e.preventDefault();
+    $('quickAboutTitle').textContent = name;
+    $('quickAboutText').textContent = text;
+    $('quickAbout').showModal();
+  });
+  return b;
+}
+
 /** 브라우저가 아는 언어 이름. 모르면 null(Intl.DisplayNames는 모르는 코드를 그대로 돌려준다) */
 function systemLangNameOf() {
   const names = typeof Intl.DisplayNames === 'function'
@@ -5924,6 +5974,9 @@ function dlRow(v) {
   } else {
     li.append(dlCheck(v));
   }
+  // 주석 탭만 ⓘ(JC 2026-12-22: 주석·원문분해·기타. 성경 탭은 없음, 앱과 같다)
+  const info = dlTab === 'cmt' && !v.local ? dataInfoButton(v.name, v.code) : null;
+  if (info) li.append(info);
   return li;
 }
 

@@ -145,6 +145,7 @@ const STRINGS = {
     quickSettings: '퀵 메뉴 설정',
     quickDrag: '순서 바꾸기',
     quickHelp: "퀵 메뉴 설명",
+    dataInfo: "데이터 설명",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "성경 검색을 엽니다.",
@@ -706,6 +707,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     quickSettings: 'Quick menu settings',
     quickDrag: 'Change order',
     quickHelp: "Quick menu help",
+    dataInfo: "Data description",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "Opens Bible search.",
@@ -1266,6 +1268,7 @@ ${names}`,
     quickSettings: 'クイックメニューの設定',
     quickDrag: '順番を変える',
     quickHelp: "クイックメニューの説明",
+    dataInfo: "データの説明",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "聖書の検索を開きます。",
@@ -1828,6 +1831,7 @@ ${names}`,
     quickSettings: '快速選單設定',
     quickDrag: '調整順序',
     quickHelp: "快速選單說明",
+    dataInfo: "資料說明",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "開啟聖經搜尋。",
@@ -2390,6 +2394,7 @@ ${names}`,
     quickSettings: '快速选单设定',
     quickDrag: '调整顺序',
     quickHelp: "快速选单说明",
+    dataInfo: "数据说明",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "开启圣经搜寻。",
@@ -2951,6 +2956,7 @@ ${names}`,
     quickSettings: 'Ajustes del menú rápido',
     quickDrag: 'Cambiar el orden',
     quickHelp: "Ayuda del menú rápido",
+    dataInfo: "Descripción de los datos",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "Abre la búsqueda en la Biblia.",
@@ -3512,6 +3518,7 @@ ${names}`,
     quickSettings: 'Configurações do menu rápido',
     quickDrag: 'Mudar a ordem',
     quickHelp: "Ajuda do menu rápido",
+    dataInfo: "Descrição dos dados",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "Abre a busca na Bíblia.",
@@ -4074,6 +4081,7 @@ ${names}`,
     quickSettings: 'Réglages du menu rapide',
     quickDrag: 'Changer l’ordre',
     quickHelp: "Aide du menu rapide",
+    dataInfo: "Description des données",
     // 퀵 메뉴 설정 줄마다 ? 설명(2026-12-20 JC, 앱 quick_menu_descriptions와 같은 뜻, 웹 기능에 맞춤)
     quickAbout: {
       search: "Ouvre la recherche dans la Bible.",

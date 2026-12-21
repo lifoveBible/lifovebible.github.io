@@ -578,6 +578,7 @@ dialog.quick-pop::backdrop { background: transparent; }
 .quick-row { display: flex; align-items: center; }
 .quick-row .quick-opt { flex: 1; min-width: 0; }
 .quick-help { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: pointer; }
+.data-info { flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; } /* 받기 창 항목 설명 ⓘ */
 .quick-grip { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; opacity: 0.6; cursor: grab; touch-action: none; }
 .quick-row.dragging { opacity: 1; }
 .quick-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }

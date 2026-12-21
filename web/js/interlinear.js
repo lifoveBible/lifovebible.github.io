@@ -1477,6 +1477,8 @@ export function createInterlinear(ctx) {
         del.addEventListener('click', () => askDelete(e));
         line.append(del);
       }
+      const info = ctx.infoButton?.(name, e.id); // 데이터 설명 ⓘ(설명이 있을 때만)
+      if (info) line.append(info);
       if (isLayer) line.classList.add('il-layer');
       return line;
     };
