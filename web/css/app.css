@@ -1381,3 +1381,42 @@ dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
 /* 꾹 눌러 끌 줄: 길게 누를 때 글자 고르기·복사 메뉴가 뜨지 않게 */
 .quick-row, .menu-prefs li, .pick-row { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .menu-prefs .grip svg, .pick-row .grip svg { display: block; margin: auto; }
+
+/* ---- 스크롤 손잡이(2026-12-22 JC, js/scrollHandle.js, 앱 ScrollHandle) ----
+   넘치는 주석·원문분해 상자가 본문 화면에 있을 때만 뜨는 작은 원. 끌면 상자가 아니라 창이 스크롤된다.
+   자리는 transform으로(왼쪽 위 0,0 기준). 바·메모판(z 1~3) 위, 토스트(6) 아래 */
+.scroll-handle {
+  position: fixed; left: 0; top: 0; z-index: 4;
+  width: 48px; height: 48px; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center;
+  color: var(--page-fg);
+  background: color-mix(in srgb, var(--page-fg) 16%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--page-fg) 32%, transparent);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: grab;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.25s, visibility 0s 0.25s;
+}
+.scroll-handle svg { width: 22px; height: 22px; opacity: 0.55; }
+.scroll-handle.shown { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.15s; }
+.scroll-handle.active {
+  background: color-mix(in srgb, var(--page-fg) 32%, transparent);
+  border-color: color-mix(in srgb, var(--page-fg) 60%, transparent);
+  cursor: grabbing;
+}
+.scroll-handle.active svg { opacity: 0.9; }
+/* 놓으면 제자리로 살짝 튕기며(앱 OvershootInterpolator) */
+.scroll-handle.spring { transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s; }
+.scroll-handle.moving { transition: transform 0.12s ease-out; }
+.scroll-trash {
+  position: fixed; left: 50%; bottom: 36px; z-index: 4;
+  width: 56px; height: 56px; margin-left: -28px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--page-fg);
+  background: color-mix(in srgb, var(--page-fg) 22%, transparent);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.18s, visibility 0s 0.18s, transform 0.12s, background 0.12s;
+}
+.scroll-trash svg { width: 26px; height: 26px; }
+.scroll-trash.shown { opacity: 1; visibility: visible; transition: opacity 0.18s, transform 0.12s, background 0.12s; }
+.scroll-trash.hot { background: #D32F2F; color: #fff; transform: scale(1.15); }

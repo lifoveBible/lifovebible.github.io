@@ -39,6 +39,7 @@ import {
 } from './navBar.js';
 import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
 import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, wordsLtr, isRtlText, isRtlLang } from './verseLayout.js';
+import { createScrollHandle, boxNeedsHandle } from './scrollHandle.js';
 import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
@@ -388,7 +389,7 @@ const quickName = (m) => ({
   layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
-  audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr,
+  audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr, scroll_handle: S.scrollHandle,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -431,7 +432,7 @@ function quickSetIcon(m) {
   switch (m) {
     case 'bar_bottom': return appQuickIcon(prefs.barTop ? 'bar_bottom' : 'bar_top');
     case 'fullscreen': return appQuickIcon(document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen');
-    case 'memo_mark': case 'swipe': case 'swipe_anim': case 'verse_after_book': case 'audio_read': case 'divider': case 'words_ltr':
+    case 'memo_mark': case 'swipe': case 'swipe_anim': case 'verse_after_book': case 'audio_read': case 'divider': case 'words_ltr': case 'scroll_handle':
       return appQuickIcon(appName(m) + (quickOn(m) ? '_off' : ''));
     case 'par_names': { // 다음 값(표시 안 함 → 첫 절 → 화면마다 → 모든 절)의 이름 표 모양
       const w = namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when;
@@ -459,7 +460,8 @@ const quickOn = (m) => m === 'memo' ? memoMode
   : m === 'swipe_anim' ? prefs.swipeChapter !== false && prefs.swipeAnim !== false // 밀기를 끄면 꺼진 것으로(앱 prefOn)
   : m === 'audio_read' ? !!prefs.ttsReadCheck
   : m === 'divider' ? !!prefs.verseDivider
-  : m === 'words_ltr' ? wordsLtr(prefs.wordsLtr, uiRtl()) : false;
+  : m === 'words_ltr' ? wordsLtr(prefs.wordsLtr, uiRtl())
+  : m === 'scroll_handle' ? prefs.scrollHandle !== false : false;
 /** 지금 절(맨 위 절)에 책갈피가 있는가. 펼친 줄을 열 때·책갈피를 바꿀 때 다시 본다(앱 Host.isOn('bookmark')) */
 let bookmarkHere = false;
 async function checkBookmarkHere() {
@@ -642,6 +644,12 @@ function quickToggle(m) {
     savePrefs();
     applyView();
     showToast(`${verse ? S.verseSpacing : S.lineSpacing}: ${(verse ? S.verseSpacings : S.lineSpacings)[list.indexOf(v)]}`);
+  } else if (m === 'scroll_handle') {
+    prefs.scrollHandle = !quickOn(m);
+    savePrefs();
+    $('setScrollHandle').checked = prefs.scrollHandle;
+    checkScrollHandle();
+    showToast(S.quickOnOff(S.scrollHandle, prefs.scrollHandle));
   } else if (m === 'words_ltr') {
     prefs.wordsLtr = !quickOn(m);
     savePrefs();
@@ -3875,7 +3883,9 @@ $statsBox.addEventListener('click', (e) => { if (e.target === $statsBox) $statsB
 const root = document.documentElement;
 
 /** 기기(브라우저) 언어가 오른쪽부터 쓰는 언어인가. 원문 단어 왼쪽부터의 처음 값에 쓴다(앱 VerseSide.uiRtl) */
-const uiRtl = () => isRtlLang(navigator.languages?.[0] || navigator.language);
+// 함수 선언(끌어올림)이어야 한다: 시작할 때 퀵 아이콘을 만드는 코드(quickOn('words_ltr'))가 이 줄보다 앞에서 부른다.
+// const 화살표 함수였을 때 33a6fce부터 모든 시작이 'Cannot access uiRtl before initialization'으로 멈췄다(2026-12-22)
+function uiRtl() { return isRtlLang(navigator.languages?.[0] || navigator.language); }
 function applyView() {
   root.classList.toggle('bar-top', !!prefs.barTop);
   // 바가 아래면 ☰ 메뉴가 ☰ 위로 펼쳐지므로 차례를 뒤집어 앞 항목을 ☰ 가까이(앱 8.0.8 menu_main_reverse_preference)
@@ -4384,6 +4394,7 @@ function openSettings(page = '') {
   $('setVerseSpacing').value = String(verseSpacing(prefs.verseSpacing));
   $('setDivider').checked = !!prefs.verseDivider;
   $('setWordsLtr').checked = wordsLtr(prefs.wordsLtr, uiRtl());
+  $('setScrollHandle').checked = prefs.scrollHandle !== false;
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
   $('setDictPos').value = pp.dict;
@@ -6862,6 +6873,61 @@ $('setDivider').addEventListener('change', (e) => {
   savePrefs();
   applyView();
 });
+$('setScrollHandleLabel').textContent = S.scrollHandle;
+$('setScrollHandleHint').textContent = S.scrollHandleHint;
+$('setScrollHandle').addEventListener('change', (e) => {
+  prefs.scrollHandle = e.target.checked;
+  savePrefs();
+  checkScrollHandle();
+});
+
+// 스크롤 손잡이(2026-12-22 JC, 앱 8.0.10 ScrollHandle, js/scrollHandle.js). 설정 prefs.scrollHandle(없으면 켬),
+// 자리 prefs.scrollHandleX·Y(창 크기 비율). 넘치는 상자가 본문 화면에 보일 때만 뜬다(JC가 고름)
+const scrollHandle = createScrollHandle({
+  label: S.scrollHandle,
+  scrollBy: (dy) => window.scrollBy(0, dy),
+  onMoved: (x, y) => {
+    prefs.scrollHandleX = x;
+    prefs.scrollHandleY = y;
+    savePrefs();
+  },
+  onRemoved: () => {
+    prefs.scrollHandle = false;
+    savePrefs();
+    showToast(S.scrollHandleRemoved);
+  },
+});
+scrollHandle.setPos(prefs.scrollHandleX, prefs.scrollHandleY);
+function checkScrollHandle() {
+  if (prefs.scrollHandle === false) {
+    scrollHandle.hide();
+    return;
+  }
+  const area = viewArea();
+  let any = false;
+  for (const b of document.querySelectorAll('#verses .il-wbox, #verses .cmt-box-text')) {
+    const r = b.getBoundingClientRect();
+    if (r.bottom < area.top || r.top > area.bottom) continue;
+    if (boxNeedsHandle({ scrollHeight: b.scrollHeight, clientHeight: b.clientHeight, top: r.top, bottom: r.bottom }, area)) {
+      any = true;
+      break;
+    }
+  }
+  scrollHandle.setWanted(any);
+}
+let handleQueued = false;
+/** 스크롤·창 크기·본문이 바뀔 때마다 한 프레임에 한 번 다시 본다 */
+function queueScrollHandle() {
+  if (handleQueued) return;
+  handleQueued = true;
+  requestAnimationFrame(() => {
+    handleQueued = false;
+    checkScrollHandle();
+  });
+}
+window.addEventListener('scroll', queueScrollHandle, { passive: true });
+window.addEventListener('resize', queueScrollHandle);
+new MutationObserver(queueScrollHandle).observe($('verses'), { childList: true, subtree: true });
 // 함께 읽을 성경 이름(앱 본문화면설정의 같은 두 항목). 원문분해보기의 함께 읽을 성경 창 아래 줄에서도 바꾼다
 $('parNamesLabel').textContent = S.parNames;
 $('parNamesHint').textContent = S.parNamesHelp;
