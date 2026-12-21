@@ -26,7 +26,7 @@ ckjvsimpgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimpgod.lfa,中�
 chnncv,https://lifove-dl.lifovebible.workers.dev/data/chnncv.lfa,新译本简体,zh-CN,,1985884
 chnncvtr,https://lifove-dl.lifovebible.workers.dev/data/chnncvtr.lfa,新译本繁體,zh-TW,,1997177
 chunisimp,https://lifove-dl.lifovebible.workers.dev/data/chunisimp.lfa,和合本简体字版(Chinese Union Simplified),zh-CN,,1883694
-chnpinyin,https://lifove-dl.lifovebible.workers.dev/data/chnpinyin.lfa,和合本拼音,,,1976140
+chnpinyin,https://lifove-dl.lifovebible.workers.dev/data/chnpinyin.lfa,和合本拼音,zh-CN,,1976146
 chnunisimpnospace,https://lifove-dl.lifovebible.workers.dev/data/chnunisimpnospace.lfa,和合本简体字版 无空格(Chinese Union Simplified no spaces),zh-CN,,1900018
 chuni,https://lifove-dl.lifovebible.workers.dev/data/chuni.lfa,和合本繁體字版(Chinese Union Traditional),zh-TW,,1880640
 chuniwospace,https://lifove-dl.lifovebible.workers.dev/data/chuniwospace.lfa,和合本繁體字版 無空格(Chinese Union Traditional no spaces),zh-TW,,1894594
@@ -89,7 +89,7 @@ icelandic,https://lifove-dl.lifovebible.workers.dev/data/icelandic.lfa,Icelandic
 idntbaru,https://lifove-dl.lifovebible.workers.dev/data/idntbaru.lfa,IndonesiaTer.Baru,id,,2002961
 ilocano,https://lifove-dl.lifovebible.workers.dev/data/ilocano.lfa,Ilocano (ULB),ilo,,2025184
 jpnjct,https://lifove-dl.lifovebible.workers.dev/data/jpnjct.lfa,Japanese (口語訳),ja,,2120592
-jpnjctkana,https://lifove-dl.lifovebible.workers.dev/data/jpnjctkana.lfa,口語訳よみがな,,,2082156
+jpnjctkana,https://lifove-dl.lifovebible.workers.dev/data/jpnjctkana.lfa,口語訳よみがな,ja,,2082159
 jpnnew,https://lifove-dl.lifovebible.workers.dev/data/jpnnew.lfa,Japanese (新改訳),ja,,2234152
 jpnnit,https://lifove-dl.lifovebible.workers.dev/data/jpnnit.lfa,Japanese (新共同訳),ja,,2143124
 latvul,https://lifove-dl.lifovebible.workers.dev/data/latvul.lfa,Latin (Vulgate),la,,1683738
