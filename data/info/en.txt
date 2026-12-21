@@ -10,8 +10,8 @@ korbarnes	Korean translation of Albert Barnes' (1798-1870) Notes on the New Test
 korwesley	Korean translation of John Wesley's Notes on the Bible, the founder of Methodism's short notes on all 66 books. Translated by AI and not reviewed by a person.
 korfamily	Korean translation of Family Bible Notes (American Tract Society, 19th century): short notes on the 27 New Testament books, often with a practical lesson. Translated by AI and not reviewed by a person.
 korlightfoot	Korean translation of John Lightfoot's (1602-1675) commentary on the four Gospels from the Talmud and rabbinic writings, explaining words and Jewish customs. Only some verses have notes. Translated by AI and not reviewed by a person.
-tskkjvgb	Cross references (related Bible passages) from the Treasury of Scripture Knowledge, linked to the Korean KJV근본역 text. All 66 books.
-tsknkrv	Cross references (related Bible passages) from the Treasury of Scripture Knowledge, linked to the Korean New Korean Revised Version (개역개정). All 66 books.
+tskkjvgb	Cross references (related Bible passages) for every verse, from the Treasury of Scripture Knowledge. All 66 books.
+tsknkrv	Cross references (related Bible passages) for every verse, from the Treasury of Scripture Knowledge. All 66 books.
 barnesnt	Albert Barnes' Notes on the New Testament: plain verse-by-verse notes on the 27 New Testament books by a 19th-century American Presbyterian.
 clarke	Adam Clarke's Commentary (1810-1826) on all 66 books, strong on original-language words and historical background, from a Wesleyan Methodist position.
 calvin	John Calvin's commentaries on 48 books in English translation, a classic of Reformed theology.
