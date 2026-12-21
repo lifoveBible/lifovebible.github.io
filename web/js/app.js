@@ -38,7 +38,7 @@ import {
   loadHistory, jumpHistory, updateHistory, stepHistory, canBack, canForward,
 } from './navBar.js';
 import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
-import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, resolveSide, isRtlText, isRtlLang } from './verseLayout.js';
+import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, resolveSide, wordsLtr, isRtlText, isRtlLang } from './verseLayout.js';
 import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
@@ -250,6 +250,7 @@ const il = createInterlinear({
   shortNameOf: (key) => verStyleOf(prefs.verStyle, key).shortName,
   /** 함께 읽을 성경 이름 설정(앱 parallel_names_preference·parallel_names_pos_preference) */
   namesPref: () => namesPref(prefs.parNamesWhen, prefs.parNamesWhere),
+  wordsLtr: () => wordsLtr(prefs.wordsLtr, uiRtl()), // 설정 '원문 단어 왼쪽부터'(verseLayout.wordsLtr)
   setNamesPref: (p) => {
     prefs.parNamesWhen = p.when;
     prefs.parNamesWhere = p.where;
@@ -387,7 +388,7 @@ const quickName = (m) => ({
   layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
-  audio_read: S.ttsReadCheck, divider: S.verseDivider, verse_side: S.numSide,
+  audio_read: S.ttsReadCheck, divider: S.verseDivider, verse_side: S.numSide, words_ltr: S.wordsLtr,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -430,7 +431,7 @@ function quickSetIcon(m) {
   switch (m) {
     case 'bar_bottom': return appQuickIcon(prefs.barTop ? 'bar_bottom' : 'bar_top');
     case 'fullscreen': return appQuickIcon(document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen');
-    case 'memo_mark': case 'swipe': case 'swipe_anim': case 'verse_after_book': case 'audio_read': case 'divider':
+    case 'memo_mark': case 'swipe': case 'swipe_anim': case 'verse_after_book': case 'audio_read': case 'divider': case 'words_ltr':
       return appQuickIcon(appName(m) + (quickOn(m) ? '_off' : ''));
     case 'par_names': { // 다음 값(표시 안 함 → 첫 절 → 화면마다 → 모든 절)의 이름 표 모양
       const w = namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when;
@@ -457,7 +458,8 @@ const quickOn = (m) => m === 'memo' ? memoMode
   : m === 'swipe' ? prefs.swipeChapter !== false
   : m === 'swipe_anim' ? prefs.swipeChapter !== false && prefs.swipeAnim !== false // 밀기를 끄면 꺼진 것으로(앱 prefOn)
   : m === 'audio_read' ? !!prefs.ttsReadCheck
-  : m === 'divider' ? !!prefs.verseDivider : false;
+  : m === 'divider' ? !!prefs.verseDivider
+  : m === 'words_ltr' ? wordsLtr(prefs.wordsLtr, uiRtl()) : false;
 /** 지금 절(맨 위 절)에 책갈피가 있는가. 펼친 줄을 열 때·책갈피를 바꿀 때 다시 본다(앱 Host.isOn('bookmark')) */
 let bookmarkHere = false;
 async function checkBookmarkHere() {
@@ -640,6 +642,12 @@ function quickToggle(m) {
     savePrefs();
     applyView();
     showToast(`${verse ? S.verseSpacing : S.lineSpacing}: ${(verse ? S.verseSpacings : S.lineSpacings)[list.indexOf(v)]}`);
+  } else if (m === 'words_ltr') {
+    prefs.wordsLtr = !quickOn(m);
+    savePrefs();
+    $('setWordsLtr').checked = prefs.wordsLtr;
+    render();
+    showToast(S.quickOnOff(S.wordsLtr, prefs.wordsLtr));
   } else if (m === 'verse_side') {
     prefs.numSide = nextValue(NUM_SIDES, numSide(prefs.numSide));
     savePrefs();
@@ -4382,6 +4390,7 @@ function openSettings(page = '') {
   $('setLineSpacing').value = String(lineSpacing(prefs.lineSpacing));
   $('setVerseSpacing').value = String(verseSpacing(prefs.verseSpacing));
   $('setDivider').checked = !!prefs.verseDivider;
+  $('setWordsLtr').checked = wordsLtr(prefs.wordsLtr, uiRtl());
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
   $('setDictPos').value = pp.dict;
@@ -6836,6 +6845,13 @@ $('lineSpacingLabel').textContent = S.lineSpacing;
 $('verseSpacingLabel').textContent = S.verseSpacing;
 $('setDividerLabel').textContent = S.verseDivider;
 $('setDividerHint').textContent = S.verseDividerHint;
+$('setWordsLtrLabel').textContent = S.wordsLtr;
+$('setWordsLtrHint').textContent = S.wordsLtrHint;
+$('setWordsLtr').addEventListener('change', (e) => {
+  prefs.wordsLtr = e.target.checked;
+  savePrefs();
+  render();
+});
 $('setLineSpacing').append(...LINE_SPACINGS.map((v, i) => option(String(v), S.lineSpacings[i])));
 $('setVerseSpacing').append(...VERSE_SPACINGS.map((v, i) => option(String(v), S.verseSpacings[i])));
 $('setLineSpacing').addEventListener('change', (e) => {

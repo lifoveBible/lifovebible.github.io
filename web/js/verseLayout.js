@@ -27,6 +27,15 @@ export const verseAlign = (v) => (VERSE_ALIGNS.includes(v) ? v : 'auto');
  */
 export const resolveSide = (v, uiRtl) => (v === 'auto' ? (uiRtl ? 'text' : 'left') : v);
 
+/**
+ * 설정 '원문 단어 왼쪽부터'(2026-12-22 JC, 앱 VerseSide.PREF_WORDS_LTR와 같음): 켜면 히브리어처럼 오른쪽부터 쓰는 원문분해 단어도
+ * 첫 단어를 왼쪽에 두고 오른쪽으로 놓는다(낱말 안의 글자는 그대로). 고른 적이 없으면(prefs.wordsLtr 없음) 기기 언어를 따른다:
+ * 왼쪽부터 쓰는 언어면 켬, 오른쪽부터면 끔. 켜면 그 원문을 왼쪽부터 읽는 본문으로 보아 절 번호·정렬도 그쪽을 따른다
+ */
+export const wordsLtr = (v, uiRtl) => (typeof v === 'boolean' ? v : !uiRtl);
+/** 원문분해 단어를 오른쪽부터 흘릴지: 본문이 오른쪽부터 쓰는 글이고 '원문 단어 왼쪽부터'가 꺼져 있을 때만 */
+export const flowRtl = (textRtl, ltr) => !!textRtl && !ltr;
+
 // 오른쪽부터 쓰는 문자. 히브리·아랍(페르시아·우르두·쿠르드 소라니 포함)·시리아·타나(디베히)·응코·사마리아·만다·아들람
 const RTL_CHAR = /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Mandaic}\p{Script=Adlam}]/u;
 const LETTER = /\p{L}/u;

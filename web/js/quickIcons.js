@@ -67,6 +67,8 @@ export const APP_QUICK = {
   verse_side: ["0 0 24 24", "<path d=\"M2 4h5v5H2zM9 5h13v2H9zM9 11h13v2H9zM2 17h20v2H2z\" fill=\"currentColor\"/>"],
   volume_key: ["0 0 24 24", "<path d=\"M3 4.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5.25a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 3 9.75zM3 14.25a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 8 14.25v5.25A1.5 1.5 0 0 1 6.5 21h-2A1.5 1.5 0 0 1 3 19.5z\" fill=\"currentColor\"/><path d=\"M16 3l5 5.5h-3.8V11h-2.4V8.5H11zM16 21l5-5.5h-3.8V13h-2.4v2.5H11z\" fill=\"currentColor\"/>"],
   volume_key_off: ["0 0 24 24", "<g><clipPath id=\"__ID__0\"><path d=\"M3.1 0H24V20.9zM0 3.1V24H20.9z\"/></clipPath><g clip-path=\"url(#__ID__0)\"><path d=\"M3 4.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5.25a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 3 9.75zM3 14.25a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 8 14.25v5.25A1.5 1.5 0 0 1 6.5 21h-2A1.5 1.5 0 0 1 3 19.5z\" fill=\"currentColor\"/><path d=\"M16 3l5 5.5h-3.8V11h-2.4V8.5H11zM16 21l5-5.5h-3.8V13h-2.4v2.5H11z\" fill=\"currentColor\"/></g></g><path d=\"M3.21 1.79L22.21 20.79 20.79 22.21 1.79 3.21z\" fill=\"currentColor\"/>"],
+  words_ltr: ["0 0 24 24", "<path d=\"M9 10v5h2V4h2v11h2V4h2V2H9C6.79 2 5 3.79 5 6s1.79 4 4 4zm12 8l-4-4v3H5v2h12v3l4-4z\" fill=\"currentColor\"/>"],
+  words_ltr_off: ["0 0 24 24", "<g><clipPath id=\"__ID__0\"><path d=\"M3.1 0H24V20.9zM0 3.1V24H20.9z\"/></clipPath><g clip-path=\"url(#__ID__0)\"><path d=\"M9 10v5h2V4h2v11h2V4h2V2H9C6.79 2 5 3.79 5 6s1.79 4 4 4zm12 8l-4-4v3H5v2h12v3l4-4z\" fill=\"currentColor\"/></g></g><path d=\"M3.21 1.79L22.21 20.79 20.79 22.21 1.79 3.21z\" fill=\"currentColor\"/>"],
 };
 
 let seq = 0;

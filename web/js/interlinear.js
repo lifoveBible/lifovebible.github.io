@@ -12,6 +12,7 @@ import {
   bookIn, pick as pickLang,
 } from './llaLayer.js';
 import { createPickList } from './pickList.js';
+import { flowRtl } from './verseLayout.js';
 import { footKinds, pickedInOrder, isLla, LLA } from './verOrder.js';
 import { WHEN_SCREEN, WHERE_LINE, showName, nameLabel, namesSummary, screenMarks, openNamesDialog } from './parallelNames.js';
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter, refLabel } from './llaMap.js';
@@ -455,7 +456,8 @@ export function createInterlinear(ctx) {
     if (seq !== il.seq) return;
     il.verses = verses;
 
-    const rtl = il.text.meta.dir === 'rtl';
+    // 설정 '원문 단어 왼쪽부터'(verseLayout.flowRtl)면 히브리어도 왼쪽부터: 번호·병행 줄 정렬도 왼쪽부터 읽는 본문처럼
+    const rtl = flowRtl(il.text.meta.dir === 'rtl', ctx.wordsLtr());
     const lang = langAttr(il.text.meta);
     // 줄마다 역본 이름 표(앱 ParallelNames, 2026-12-19 JC): 이 장에 글이 있는 함께 읽을 성경 수와 역본마다 처음 글이 있는 절
     const names = ctx.namesPref();
@@ -1003,7 +1005,7 @@ export function createInterlinear(ctx) {
       if (off.has(m.id)) continue;
       try { layers.push(await getLayer(m.id)); } catch { /* 건너뛴다 */ }
     }
-    const rtl = t.dir === 'rtl';
+    const rtl = flowRtl(t.dir === 'rtl', ctx.wordsLtr());
     const column = [];
     for (const r of refs) {
       const cv = await combine(layer, layers, book0 + 1, r[0]);
@@ -1106,7 +1108,7 @@ export function createInterlinear(ctx) {
         continue;
       }
       const layers = await openLayersOf(meta);
-      const rtl = meta.dir === 'rtl';
+      const rtl = flowRtl(meta.dir === 'rtl', ctx.wordsLtr());
       const look = ctx.lineLook(key);
       const chapters = new Map(); // 원문 장 → 분해한 절들(장마다 한 번)
       for (const v of verseNumbers) {
