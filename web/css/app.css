@@ -1158,9 +1158,9 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
 :is(#verses:not(.compare, .il) > li, #verses.compare .cell) > * { direction: ltr; }
 :is(#verses.rtl:not(.compare, .il) > li > .text, #verses.compare .cell.rtl > .cbody) { direction: rtl; }
 /* 정렬: 본문(단일 보기 .text, 대조 보기 칸의 .cbody), 메모, 원문분해의 번역문.
-   글 방향 따라(align-text, 기기 언어가 오른쪽부터면 자동도)는 따로 정하지 않아 글의 시작 쪽(rtl 본문은 오른쪽). 오른쪽 읽기 줄의 한글 메모(ltr)는 오른쪽(.memo-rtl처럼).
+   자동(align-auto)은 따로 정하지 않아 글의 시작 쪽(rtl 본문은 오른쪽). 오른쪽 읽기 줄의 한글 메모(ltr)는 오른쪽(.memo-rtl처럼).
    양쪽 정렬은 넣었다가 뺐다(폰 폭에서 한글 낱말 사이가 크게 벌어져서) */
-.align-text #verses.rtl:not(.compare, .il) > li > .memo { text-align: right; }
+.align-auto #verses.rtl:not(.compare, .il) > li > .memo { text-align: right; }
 .align-left :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: left; }
 .align-right :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: right; }
 .align-center :is(#verses:not(.il) > li > .text, #verses .cbody, #verses .memo, #verses .il-par) { text-align: center; }

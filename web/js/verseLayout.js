@@ -1,31 +1,18 @@
 // 절 번호 위치와 절 정렬(설정 > 테마와 글자, 웹에만 있는 설정, 2026-12-19 JC). DOM을 쓰지 않는다.
-// 앱에도 같은 설정이 있다(VerseSide, 8.0.9).
-// 배치는 CSS가 한다: applyView가 뿌리에 num-left/num-right(글 방향 따라면 둘 다 없음)와 align-<값>(자동은 풀어서)을 붙이고,
+// 앱에는 없다. 앱은 원문분해 보기에서만 히브리어 원문을 오른쪽에 붙이고, 일반 본문은 늘 왼쪽이다.
+// 배치는 CSS가 한다: applyView가 뿌리에 num-left/num-right(자동이면 둘 다 없음)와 align-<값>을 붙이고,
 // 오른쪽 읽기 본문의 줄(단일 보기 #verses, 대조 보기 칸)에는 render가 .rtl을 붙인다(isRtlText)
 
-/**
- * 절 번호 위치. 화면에 보이는 순서(앱 entryvalues_verse_num_side와 같음). 문구는 strings.js numSides[값].
- * 자동(2026-12-22 JC, 앱과 같음): 기기 언어가 왼쪽부터 쓰는 언어면 왼쪽(한국어 화면에서 히브리어·아랍어 역본도 번호가 왼쪽),
- * 오른쪽부터 쓰는 언어(아랍어 등)면 '글 방향 따라'. 글 방향 따라(text): 오른쪽부터 읽는 역본이면 오른쪽, 아니면 왼쪽(예전 자동)
- */
-export const NUM_SIDES = ['auto', 'text', 'left', 'right'];
+/** 절 번호 위치. 자동: 오른쪽부터 읽는 역본이면 오른쪽, 아니면 왼쪽. 화면에 보이는 순서. 문구는 strings.js numSides[값] */
+export const NUM_SIDES = ['auto', 'left', 'right'];
 /** 절 정렬. 자동은 글이 시작하는 쪽(왼쪽부터 읽는 본문은 왼쪽, 오른쪽부터는 오른쪽. 이 설정 전과 같은 모양).
  *  양쪽 정렬은 넣었다가 뺐다(2026-12-19 JC): 폰 폭에서 한글(keep-all) 낱말 사이가 크게 벌어진다.
  *  화면에 보이는 순서. 문구는 strings.js verseAligns[값] */
-// 자동·글 방향 따라는 절 번호 위치와 같은 뜻(2026-12-22)
-export const VERSE_ALIGNS = ['auto', 'text', 'left', 'right', 'center'];
+export const VERSE_ALIGNS = ['auto', 'left', 'right', 'center'];
 
 /** 저장된 값을 검사한다. 모르는 값이면 자동 */
 export const numSide = (v) => (NUM_SIDES.includes(v) ? v : 'auto');
 export const verseAlign = (v) => (VERSE_ALIGNS.includes(v) ? v : 'auto');
-
-/**
- * 화면에 쓸 값: 자동을 기기 언어로 푼다(왼쪽부터 쓰는 언어면 left, 오른쪽부터면 text). 다른 값은 그대로.
- * 웹 화면 언어(8개)에는 오른쪽부터 쓰는 언어가 없어 브라우저 언어(navigator.language)로 본다(앱 VerseSide.resolve)
- * @param {string} v numSide·verseAlign으로 검사한 값
- * @param {boolean} uiRtl 기기 언어가 오른쪽부터 쓰는 언어인가
- */
-export const resolveSide = (v, uiRtl) => (v === 'auto' ? (uiRtl ? 'text' : 'left') : v);
 
 /**
  * 설정 '원문 단어 왼쪽부터'(2026-12-22 JC, 앱 VerseSide.PREF_WORDS_LTR와 같음): 켜면 히브리어처럼 오른쪽부터 쓰는 원문분해 단어도

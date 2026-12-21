@@ -14,17 +14,16 @@
 export const QUICK_ITEMS = ['quick', 'search', 'text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos',
   'original', 'layers', 'font', 'line_gap', 'verse_gap', 'memo', 'memo_mark', 'night', 'theme_next', 'bookmark', 'bookmarks', 'highlights',
   'memos', 'read_table', 'fullscreen', 'keep_on', 'bar_bottom', 'nav', 'swipe', 'swipe_anim', 'verse_after_book', 'audio_read', 'divider',
-  'settings', 'verse_side', 'words_ltr'];
+  'settings', 'words_ltr'];
 /** 예전에 꺼 두던 기능. 지금은 고른 적이 없으면 번개만 켜지므로(앱 8.0.9) 예전 'all' 고르기에서 옮길 때만 쓴다 */
 export const QUICK_DEFAULT_OFF = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'par_names', 'par_names_pos',
   'layers', 'line_gap', 'verse_gap', 'memo_mark', 'night', 'theme_next', 'bookmarks', 'highlights', 'memos', 'read_table', 'fullscreen',
-  'keep_on', 'nav', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'verse_side', 'words_ltr']);
+  'keep_on', 'nav', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'words_ltr']);
 /** 누르면 그 자리에서 켜고 끄는 기능(켜졌으면 빗금 아이콘, 2026-12-20 JC). 바 위/아래는 누르면 갈 쪽 화살표라 넣지 않는다 */
 export const QUICK_TOGGLES = new Set(['parallel_on', 'verse_after_book', 'one_column', 'memo_mark', 'night', 'fullscreen',
   'keep_on', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'words_ltr']);
 /** 누를 때마다 설정 목록의 다음 값으로 도는 기능(앱 CYCLES). 바꾼 값을 '이름: 값'으로 알린다 */
-// 절 번호 위치(verse_side, 2026-12-22 JC, 앱 8.0.9와 같이): 자동 → 글 방향 따라 → 왼쪽 → 오른쪽
-export const QUICK_CYCLES = new Set(['par_names', 'par_names_pos', 'line_gap', 'verse_gap', 'nav', 'theme_next', 'verse_side']);
+export const QUICK_CYCLES = new Set(['par_names', 'par_names_pos', 'line_gap', 'verse_gap', 'nav', 'theme_next']);
 /** 원문분해 모드에만 있는 기능(앱 분해 항목 선택은 원문분해 본문이 있을 때만) */
 export const QUICK_IL_ONLY = new Set(['layers']);
 /**
@@ -133,7 +132,7 @@ export const QUICK_BOLT = 'quick';
 /** 묶음마다의 기능(차례 고정, 앱 GROUPS를 웹 이름으로. 웹에 없는 기능은 뺐고 웹에만 있는 역본명 보이기는 성경·원문에) */
 export const QUICK_GROUPS = [
   ['text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'original', 'layers'],
-  ['font', 'line_gap', 'verse_gap', 'night', 'theme_next', 'divider', 'verse_side', 'words_ltr'],
+  ['font', 'line_gap', 'verse_gap', 'night', 'theme_next', 'divider', 'words_ltr'],
   ['memo', 'memo_mark'],
   ['audio_read', 'verse_after_book'],
   ['fullscreen', 'keep_on', 'bar_bottom', 'nav', 'swipe', 'swipe_anim'],
