@@ -1,0 +1,69 @@
+# Data descriptions (the ⓘ on the app's download screen). One per line: code<TAB>description. Code = first column of biblelist.txt or the id in odata/layerfilelist.txt. Format: app docs/sync-format.md 6h
+korcalvin	Korean translation of John Calvin's (1509-1564) commentaries on 48 books (he wrote none on Judges to Esther, Job, Proverbs, Ecclesiastes, the Song of Songs, 2-3 John and Revelation). Translated by AI from the English edition and not reviewed by a person.
+kormhcc	Korean translation of Matthew Henry's Concise Commentary, a devotional abridgement covering all 66 books. Translated by AI and not reviewed by a person.
+kormhc	Korean translation of Matthew Henry's (1662-1714) Complete Commentary, explaining all 66 books passage by passage with application. Translated by AI and not reviewed by a person; Bible quotations follow the Korean Revised Version (개역한글).
+korjfb	Korean translation of the Jamieson-Fausset-Brown Commentary (1871): short, clear notes on every verse of all 66 books from a conservative evangelical position. Translated by AI and not reviewed by a person; Bible quotations follow the Korean Revised Version (개역한글).
+korgeneva	Korean translation of the marginal notes of the 1599 Geneva Bible, a Reformation-era Protestant commentary on 63 books (not Judges, Jonah or Philemon). Translated by AI and not reviewed by a person.
+korcatena	Korean translation of the Catena Aurea, Thomas Aquinas's verse-by-verse collection of the Church Fathers on the four Gospels. Translated by AI and not reviewed by a person.
+korclarke	Korean translation of Adam Clarke's Commentary (1810-1826), strong on original-language words and historical background, from a Wesleyan Methodist position. All 66 books. Translated by AI and not reviewed by a person.
+korbarnes	Korean translation of Albert Barnes' (1798-1870) Notes on the New Testament: plain verse-by-verse notes on the 27 New Testament books. Translated by AI and not reviewed by a person.
+korwesley	Korean translation of John Wesley's Notes on the Bible, the founder of Methodism's short notes on all 66 books. Translated by AI and not reviewed by a person.
+korfamily	Korean translation of Family Bible Notes (American Tract Society, 19th century): short notes on the 27 New Testament books, often with a practical lesson. Translated by AI and not reviewed by a person.
+korlightfoot	Korean translation of John Lightfoot's (1602-1675) commentary on the four Gospels from the Talmud and rabbinic writings, explaining words and Jewish customs. Only some verses have notes. Translated by AI and not reviewed by a person.
+tskkjvgb	Cross references (related Bible passages) from the Treasury of Scripture Knowledge, linked to the Korean KJV근본역 text. All 66 books.
+tsknkrv	Cross references (related Bible passages) from the Treasury of Scripture Knowledge, linked to the Korean New Korean Revised Version (개역개정). All 66 books.
+barnesnt	Albert Barnes' Notes on the New Testament: plain verse-by-verse notes on the 27 New Testament books by a 19th-century American Presbyterian.
+clarke	Adam Clarke's Commentary (1810-1826) on all 66 books, strong on original-language words and historical background, from a Wesleyan Methodist position.
+calvin	John Calvin's commentaries on 48 books in English translation, a classic of Reformed theology.
+tsk	Treasury of Scripture Knowledge: a 19th-century list of related Bible passages for every verse of all 66 books.
+geneva	The marginal notes of the 1599 Geneva Bible, a Reformation-era Protestant commentary on 63 books (not Judges, Jonah or Philemon).
+catena	Catena Aurea: Thomas Aquinas's verse-by-verse collection of the Church Fathers on the four Gospels.
+rwp	Robertson's Word Pictures in the New Testament (1930-1933): the Greek scholar A. T. Robertson on the meaning and grammar of the Greek words of the 27 New Testament books.
+mhcc	Matthew Henry's Concise Commentary: a devotional abridgement of Matthew Henry's commentary on all 66 books.
+mhc	Matthew Henry's Complete Commentary: the full commentary, explaining all 66 books passage by passage with application.
+jfb	Jamieson-Fausset-Brown Commentary (1871): short, clear notes on every verse of all 66 books from a conservative evangelical position.
+gill	John Gill's Exposition of the Bible (1746-1763): the English Baptist pastor's large commentary on all 66 books, with many quotations from Jewish writings. Strict Calvinist position.
+wesley	John Wesley's Notes on the Bible: short notes on all 66 books by the founder of Methodism.
+family	Family Bible Notes: short New Testament notes from the American Tract Society's 19th-century Family Bible.
+burkitt	Burkitt's Expository Notes (1700, 1703): the Anglican minister William Burkitt explains the 27 New Testament books and draws practical lessons.
+lightfoot	John Lightfoot's Horae Hebraicae et Talmudicae in English: the four Gospels explained from the Talmud and rabbinic writings. Only some verses have notes.
+luther	A selection of Martin Luther's writings in English: his prefaces to 42 books, lectures on Genesis, sermons on the Gospels and Epistles, the Galatians commentary and more. Many books and verses have no notes.
+sblgnt	The SBL Greek New Testament (SBLGNT, 2010), a modern critical text from the Society of Biblical Literature. In Interlinear you can add meanings, grammar, Strong's numbers and pronunciation to every word.
+grcstat	The Statistical Restoration Greek New Testament (StatResGNT, Alan Bunning), restored by comparing the manuscripts statistically. In Interlinear you can add meanings, grammar, Strong's numbers and pronunciation to every word.
+hbowlc	The Westminster Leningrad Codex (WLC), the Hebrew Old Testament from the oldest complete manuscript. In Interlinear you can add meanings, grammar, Strong's numbers and pronunciation to every word.
+sblgnt_gloss_ko	The meaning of each SBLGNT word in its verse, in Korean. Machine (AI) made and not reviewed by a person.
+grcstat_gloss_ko	The meaning of each StatResGNT word in its verse, in Korean. Machine (AI) made and not reviewed by a person.
+hbowlc_gloss_ko	The meaning of each Hebrew Old Testament word in its verse, in Korean, including prefixes. Machine (AI) made and not reviewed by a person.
+sblgnt_gloss_en	The meaning of each SBLGNT word in its verse, in English (Macula Greek, Clear Bible).
+grcstat_gloss_en	The meaning of each StatResGNT word in its verse, in English (Macula Greek glosses matched word by word).
+hbowlc_gloss_en	The meaning of each Hebrew Old Testament word in its verse, in English (Macula Hebrew, Clear Bible).
+sblgnt_gloss_zh_cn	The meaning of each SBLGNT word in its verse, in Simplified Chinese (Macula Greek). Words without a meaning of their own, such as articles, are blank.
+sblgnt_gloss_zh_tw	The meaning of each SBLGNT word in its verse, in Traditional Chinese (converted from the Simplified Macula Greek glosses).
+hbowlc_gloss_zh_cn	The meaning of each Hebrew Old Testament word in its verse, in Simplified Chinese (Macula Hebrew).
+hbowlc_gloss_zh_tw	The meaning of each Hebrew Old Testament word in its verse, in Traditional Chinese (converted from the Simplified Macula Hebrew glosses).
+sblgnt_morph	Grammar codes (part of speech, tense, case …) for each SBLGNT word. Tap a code to read it in a grammar-code dictionary (downloaded separately).
+grcstat_morph	Grammar codes for each StatResGNT word (STEPBible TAGNT). Tap a code to read it in a grammar-code dictionary (downloaded separately).
+hbowlc_morph	Grammar codes (part of speech, stem, person …) for each Hebrew word (Open Scriptures Hebrew Bible). Tap a code to read it in a grammar-code dictionary (downloaded separately).
+sblgnt_strongs	Strong's numbers for each SBLGNT word. Tap a number to read it in a Strong's dictionary (downloaded separately).
+grcstat_strongs	Strong's numbers for each StatResGNT word. Tap a number to read it in a Strong's dictionary (downloaded separately).
+hbowlc_strongs	Strong's numbers for each Hebrew word (Open Scriptures Hebrew Bible). Tap a number to read it in a Strong's dictionary (downloaded separately).
+sblgnt_pron_ko	The sound of each Greek word written in Korean letters, made by rules; it may differ from real pronunciation.
+grcstat_pron_ko	The sound of each Greek word written in Korean letters, made by rules; it may differ from real pronunciation.
+hbowlc_pron_ko	The sound of each Hebrew word written in Korean letters, close to Korean Bible spelling. Made by rules; exceptions are guesses.
+sblgnt_pron_en	Each Greek word transliterated into Latin letters, made by rules.
+grcstat_pron_en	Each Greek word transliterated into Latin letters, made by rules.
+hbowlc_pron_en	Each Hebrew word transliterated into Latin letters (SBL style), made by rules.
+strongsg	The shared part of Strong's Greek dictionary (the Greek word, transliteration …). Used with the Strong's number layers.
+strongsg_en	The English definitions of Strong's Greek dictionary (James Strong, 1890).
+strongsg_ko	The definitions of Strong's Greek dictionary translated into Korean by machine (AI), not reviewed by a person.
+strongsh	The shared part of Strong's Hebrew dictionary (the Hebrew word, transliteration …). Used with the Strong's number layers.
+strongsh_en	The English definitions of Strong's Hebrew dictionary (James Strong, 1894).
+strongsh_ko	The definitions of Strong's Hebrew dictionary translated into Korean by machine (AI), not reviewed by a person.
+morphg_ko	A dictionary that explains Greek grammar codes (such as V-AAI-3S) in Korean. Used with the grammar code layers.
+morphg_en	A dictionary that explains Greek grammar codes in English. Used with the grammar code layers.
+morphh_ko	A dictionary that explains Hebrew grammar codes (Open Scriptures Hebrew Bible) in Korean. Used with the grammar code layers.
+morphh_en	A dictionary that explains Hebrew grammar codes in English. Used with the grammar code layers.
+lxxswete	The Apocrypha of the Septuagint (Greek Old Testament), the books not in the 66-book Protestant Bible (Tobit, Judith, Maccabees, Wisdom, Sirach …), in Swete's Greek text (1909-1930). For research.
+lxxbrenton	Brenton's English translation (1851) of the Septuagint Apocrypha, the same books as the Swete Greek Apocrypha. For research.
+lxxko	A Korean translation of the Septuagint Apocrypha, made by AI from Brenton's English and checked against the Greek, not reviewed by a person. For research.
+drc	The Douay-Rheims Bible (Challoner revision), the English Catholic translation of the Latin Vulgate, with 73 books and the Vulgate verse numbers as they are. Kept apart for research because its numbering differs from the KJV; the KJV-numbered edition is 'Douay-Rheims (KJV numbering)' in the Bibles tab.
