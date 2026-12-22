@@ -20,7 +20,7 @@ korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 �
 korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,4800749
 korfamily,https://lifove-dl.lifovebible.workers.dev/data/korfamily.lfa,가정 성경 주석(신약),ko,commentary,1341220
 korlightfoot,https://lifove-dl.lifovebible.workers.dev/data/korlightfoot.lfa,라이트풋 탈무드 복음서 주석,ko,commentary,1024810
-tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주,ko,commentary,6096715
+tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주,ko,commentary,6063201
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW,,1890242
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW,,1895551
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN,,1893294
@@ -307,5 +307,5 @@ yva,https://lifove-dl.lifovebible.workers.dev/data/yva.lfa,Yawa,yva,,885350
 korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2136634
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Swedish (Folkbibeln2015),sv,,1883415
 tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Tagalog (mag.bal.),fil,,2009102
-tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주(개역개정),ko,commentary,6063214
+tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko,commentary,6096730
 korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2203024
