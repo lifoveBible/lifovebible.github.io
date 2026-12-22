@@ -8,7 +8,7 @@
 // 글은 우리가 쓰는 고정 글이라 innerHTML로 넣는다. 끼워 넣는 S 문구만 esc로 감싼다.
 
 /** 이번 판 안내의 번호. 바뀌면 전부터 쓰던 사람에게 한 번 띄운다. 같은 날 두 번 배포하면 '2026-12-19b'처럼 */
-export const RELEASE_ID = '2026-12-20';
+export const RELEASE_ID = '2026-12-22';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const b = (t) => `<b>${esc(t)}</b>`;
@@ -27,11 +27,9 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
     notes: (S) => `
 <p>웹 앱이 새 버전으로 바뀌었습니다.</p>
 <ul>
-<li>${b(S.swipeAnim)}: 스마트폰·태블릿에서 본문을 손가락으로 옆으로 밀면 장이 손가락을 따라 움직이고, 손을 떼면 다음 장이나 이전 장으로 넘어갑니다. 휴대폰에 설치한 웹 앱에서 쓰기 좋습니다. PC에서는 마우스로 밀 수 없으니 키보드의 ← → 키로 장을 넘기세요. ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}에서 끌 수 있습니다.</li>
-<li>대부분의 설정을 ${b(S.quickMenu)}에 담았습니다. ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} 등을 설정 화면에 들어가지 않고 바에서 바로 바꿀 수 있습니다. 책갈피·형광펜·메모 목록과 읽기표도 바로 열 수 있습니다. 단추를 꾹 누르면 이름이 보입니다.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} 화면을 정리했습니다. 쓰는 기능은 위쪽 ${b(S.quickInUse)}에 모이고, 그 안에서 순서를 바꿉니다. 나머지는 여섯 묶음에 접혀 있습니다. 묶음에서 체크한 기능은 ${b(S.quickGather)}를 누르면 사용 중으로 올라갑니다.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}에 ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}이 생겼습니다.</li>
-<li>바의 ↶ ↷ 단추는 이동할 곳이 없으면 사라지지 않고 흐리게 보입니다.</li>
+<li>${b(S.scrollHandle)}: 주석·원문분해 상자가 화면에 있으면 작은 원이 나오고, 원을 끌면 상자 안이 아니라 화면 전체가 스크롤됩니다. 꾹 눌러 자리를 옮기고, 아래 휴지통에 놓으면 꺼집니다. ${b(S.quickMenu)}와 설정에서 켜고 끌 수 있습니다.</li>
+<li>${b(S.wordsLtr)}: 켜면 히브리어처럼 오른쪽부터 쓰는 원문분해 단어도 첫 단어를 왼쪽에 두고 오른쪽으로 이어 놓습니다. 처음 값은 기기(브라우저) 언어에 따라 정해집니다.</li>
+<li>데이터 받기 창의 주석·원문분해 항목 오른쪽 끝 ⓘ를 누르면 그 자료의 짧은 설명이 나옵니다.</li>
 </ul>`,
     permission: `
 <h3>성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.</h3>
@@ -43,13 +41,11 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
 ${installed ? '' : `<p>You can ${b('install')} this web app on your phone, tablet or PC. Once installed, it opens like a standalone app without the browser's address bar, and the Bibles you have downloaded can be read without the Internet. On iPhone and iPad, the browser and the installed app keep separate storage, so please install it first and then start using it. How to install is under ☰ → ${b(S.help)} → ${b('Install')}.</p>`}
 <p>For details on how to use it, tap the ☰ menu button and open ${b(S.help)}.</p>`,
     notes: (S) => `
-<p>The web app has been updated.</p>
+<p>The web app has been updated to a new version.</p>
 <ul>
-<li>${b(S.swipeAnim)}: on a phone or tablet, when you swipe the text sideways with your finger, the chapter moves with your finger, and when you let go the next or previous chapter comes in. It works best in the web app installed on your phone. On a PC you cannot swipe with the mouse, so use the ← → keys on the keyboard to change chapters. You can turn it off in ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
-<li>Most settings are now in the ${b(S.quickMenu)}. You can change ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} and more right from the bar without opening the settings. The bookmark, highlight and memo lists and the reading table can be opened from it too. Press and hold a button to see its name.</li>
-<li>The ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} screen has been tidied up. The features you use gather in ${b(S.quickInUse)} at the top, where you can change their order. The rest are folded into six groups. Items you check in a group move up to In use when you tap ${b(S.quickGather)}.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} now has ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
-<li>The ↶ ↷ buttons on the bar no longer disappear when there is nowhere to go; they are shown dimmed.</li>
+<li>${b(S.scrollHandle)}: when commentary or interlinear boxes are on screen, a small circle appears. Drag it to scroll the whole screen instead of the box. Long-press to move it, or drop it on the trash at the bottom to turn it off. You can turn it on and off in the ${b(S.quickMenu)} and in Settings.</li>
+<li>${b(S.wordsLtr)}: when on, right-to-left interlinear words such as Hebrew are laid out with the first word on the left. The default follows your device (browser) language.</li>
+<li>In the data download window, tap the ⓘ at the right end of a commentary or interlinear item to see a short description of it.</li>
 </ul>`,
     permission: `
 <h3>Permission from the Korean Bible Society</h3>
@@ -63,11 +59,9 @@ ${installed ? '' : `<p>このウェブアプリはスマートフォン・タブ
     notes: (S) => `
 <p>ウェブアプリが新しいバージョンになりました。</p>
 <ul>
-<li>${b(S.swipeAnim)}：スマートフォン・タブレットで本文を指で横にスワイプすると、章が指に合わせて動き、指を離すと次の章や前の章に移ります。スマートフォンにインストールしたウェブアプリでの利用がおすすめです。PCではマウスでスワイプできないので、キーボードの ← → キーで章を移動してください。${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}でオフにできます。</li>
-<li>ほとんどの設定を${b(S.quickMenu)}に入れました。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}などを、設定画面を開かずにバーからすぐ変えられます。しおり・蛍光ペン・メモの一覧と読書表もすぐ開けます。ボタンを長押しすると名前が表示されます。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}の画面を整理しました。使う機能は上の${b(S.quickInUse)}に集まり、その中で順番を変えられます。残りは六つのグループにたたまれています。グループでチェックした機能は${b(S.quickGather)}を押すと使用中に移ります。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}に${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}ができました。</li>
-<li>バーの ↶ ↷ ボタンは、移動先がないときも消えずに薄く表示されます。</li>
+<li>${b(S.scrollHandle)}：注解・原語分解の枠が画面にあると小さな円が表示され、円をドラッグすると枠の中ではなく画面全体がスクロールします。長押しで移動でき、下のごみ箱に置くとオフになります。${b(S.quickMenu)}と設定でオン・オフできます。</li>
+<li>${b(S.wordsLtr)}：オンにすると、ヘブライ語のように右から書く原語分解の単語も最初の単語を左に置き、右へ並べます。初期値は端末(ブラウザ)の言語に合わせて決まります。</li>
+<li>データのダウンロード画面で、注解・原語分解の項目の右端の ⓘ を押すと、その資料の短い説明が表示されます。</li>
 </ul>`,
     permission: `
 <h3>韓国聖書公会の使用許可</h3>
@@ -81,11 +75,9 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
     notes: (S) => `
 <p>網頁應用程式已更新為新版本。</p>
 <ul>
-<li>${b(S.swipeAnim)}：在手機或平板上用手指左右滑動經文時，章會跟著手指移動，放開後就換到下一章或上一章。在手機上安裝的網頁應用程式中使用效果最好。電腦上無法用滑鼠滑動，請用鍵盤的 ← → 鍵換章。可在${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}關閉。</li>
-<li>大部分的設定都放進了${b(S.quickMenu)}。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}等，不必進入設定畫面，就能在列上直接更改。書籤、螢光筆、備忘列表和讀經表也能直接開啟。長按按鈕可看到名稱。</li>
-<li>整理了${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}畫面。使用的功能集中在上方的${b(S.quickInUse)}，可在其中調整順序。其餘的收在六個分組裡。在分組中勾選的功能，按${b(S.quickGather)}後會移到使用中。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}。</li>
-<li>列上的 ↶ ↷ 按鈕在沒有可去之處時不再消失，而是變淡顯示。</li>
+<li>${b(S.scrollHandle)}：畫面上有註釋或原文分解框時會出現一個小圓圈，拖動它可捲動整個畫面，而不是框內。長按可移動位置，放到下方的垃圾桶即可關閉。可在${b(S.quickMenu)}和設定中開啟或關閉。</li>
+<li>${b(S.wordsLtr)}：開啟後，希伯來文等由右至左書寫的原文分解單字，也會把第一個單字放在左邊，向右排列。預設值依裝置（瀏覽器）語言而定。</li>
+<li>在資料下載視窗中，點按註釋或原文分解項目右端的 ⓘ，即可看到該資料的簡短說明。</li>
 </ul>`,
     permission: `
 <h3>韓國聖經公會的使用許可</h3>
@@ -99,11 +91,9 @@ ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、�
     notes: (S) => `
 <p>网页应用程序已更新为新版本。</p>
 <ul>
-<li>${b(S.swipeAnim)}：在手机或平板上用手指左右滑动经文时，章会跟着手指移动，放开后就换到下一章或上一章。在手机上安装的网页应用程序中使用效果最好。电脑上无法用鼠标滑动，请用键盘的 ← → 键换章。可在${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}关闭。</li>
-<li>大部分的设定都放进了${b(S.quickMenu)}。${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join('、')}等，不必进入设定画面，就能在列上直接更改。书签、荧光笔、备忘列表和读经表也能直接开启。长按按钮可看到名称。</li>
-<li>整理了${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}画面。使用的功能集中在上方的${b(S.quickInUse)}，可在其中调整顺序。其余的收在六个分组里。在分组中勾选的功能，按${b(S.quickGather)}后会移到使用中。</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)}新增了${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join('、')}。</li>
-<li>列上的 ↶ ↷ 按钮在没有可去之处时不再消失，而是变淡显示。</li>
+<li>${b(S.scrollHandle)}：画面上有注释或原文分解框时会出现一个小圆圈，拖动它可滚动整个画面，而不是框内。长按可移动位置，放到下方的垃圾桶即可关闭。可在${b(S.quickMenu)}和设定中开启或关闭。</li>
+<li>${b(S.wordsLtr)}：开启后，希伯来文等由右至左书写的原文分解单词，也会把第一个单词放在左边，向右排列。预设值依装置（浏览器）语言而定。</li>
+<li>在资料下载视窗中，点按注释或原文分解项目右端的 ⓘ，即可看到该资料的简短说明。</li>
 </ul>`,
     permission: `
 <h3>韩国圣经公会的使用许可</h3>
@@ -115,13 +105,11 @@ ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、�
 ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfono, tableta o PC. Una vez instalada, se abre como una aplicación independiente, sin la barra de direcciones del navegador, y las Biblias descargadas se pueden leer sin Internet. En iPhone y iPad, el navegador y la aplicación instalada guardan los datos por separado, así que instálela primero y luego empiece a usarla. Cómo instalarla está en ☰ → ${b(S.help)} → ${b('Instalar')}.</p>`}
 <p>Para ver cómo usarla en detalle, pulse el botón de menú ☰ y abra ${b(S.help)}.</p>`,
     notes: (S) => `
-<p>La aplicación web se ha actualizado.</p>
+<p>La aplicación web se ha actualizado a una nueva versión.</p>
 <ul>
-<li>${b(S.swipeAnim)}: en un teléfono o tableta, al deslizar el texto hacia un lado con el dedo, el capítulo se mueve con el dedo y, al soltar, entra el capítulo siguiente o el anterior. Funciona mejor en la aplicación web instalada en el teléfono. En un PC no se puede deslizar con el ratón; use las teclas ← → del teclado para cambiar de capítulo. Puede desactivarlo en ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
-<li>La mayoría de los ajustes están ahora en el ${b(S.quickMenu)}. Puede cambiar ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} y más directamente desde la barra, sin abrir los ajustes. También puede abrir desde ahí las listas de marcadores, resaltados y notas, y la tabla de lectura. Mantenga pulsado un botón para ver su nombre.</li>
-<li>Se ha ordenado la pantalla ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)}. Las funciones que usa se reúnen arriba en ${b(S.quickInUse)}, donde puede cambiar su orden. Las demás quedan plegadas en seis grupos. Lo que marque en un grupo sube a En uso al pulsar ${b(S.quickGather)}.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} ahora tiene ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
-<li>Los botones ↶ ↷ de la barra ya no desaparecen cuando no hay adónde ir; se muestran atenuados.</li>
+<li>${b(S.scrollHandle)}: cuando hay cuadros de comentario o interlineales en la pantalla, aparece un pequeño círculo; arrástrelo para desplazar toda la pantalla en lugar del cuadro. Manténgalo pulsado para moverlo, o suéltelo en la papelera de abajo para desactivarlo. Se activa y desactiva en el ${b(S.quickMenu)} y en Ajustes.</li>
+<li>${b(S.wordsLtr)}: si está activada, las palabras interlineales que se escriben de derecha a izquierda, como el hebreo, se colocan con la primera palabra a la izquierda. El valor inicial sigue el idioma del dispositivo (navegador).</li>
+<li>En la ventana de descarga de datos, toque la ⓘ al final de un elemento de comentario o interlineal para ver una breve descripción.</li>
 </ul>`,
     permission: `
 <h3>Permiso de la Sociedad Bíblica de Corea</h3>
@@ -133,13 +121,11 @@ ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfo
 ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celular, tablet ou PC. Depois de instalado, ele abre como um aplicativo independente, sem a barra de endereço do navegador, e as Bíblias baixadas podem ser lidas sem Internet. No iPhone e no iPad, o navegador e o aplicativo instalado guardam os dados separadamente; por isso, instale primeiro e depois comece a usar. Como instalar está em ☰ → ${b(S.help)} → ${b('Instalar')}.</p>`}
 <p>Para saber como usar em detalhes, toque no botão de menu ☰ e abra ${b(S.help)}.</p>`,
     notes: (S) => `
-<p>O aplicativo web foi atualizado.</p>
+<p>O aplicativo web foi atualizado para uma nova versão.</p>
 <ul>
-<li>${b(S.swipeAnim)}: no celular ou tablet, ao deslizar o texto para o lado com o dedo, o capítulo acompanha o dedo e, ao soltar, entra o capítulo seguinte ou o anterior. Funciona melhor no aplicativo web instalado no celular. No PC não é possível deslizar com o mouse; use as teclas ← → do teclado para mudar de capítulo. Você pode desativá-la em ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
-<li>A maioria das configurações agora está no ${b(S.quickMenu)}. Você pode mudar ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} e mais direto na barra, sem abrir as configurações. As listas de marcadores, destaques e notas e a tabela de leitura também podem ser abertas por ali. Toque e segure um botão para ver o nome dele.</li>
-<li>A tela ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} foi organizada. As funções que você usa ficam reunidas em ${b(S.quickInUse)}, no alto, onde você pode mudar a ordem. As outras ficam recolhidas em seis grupos. O que você marcar em um grupo sobe para Em uso ao tocar em ${b(S.quickGather)}.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} agora tem ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
-<li>Os botões ↶ ↷ da barra não somem mais quando não há para onde ir; eles aparecem esmaecidos.</li>
+<li>${b(S.scrollHandle)}: quando há caixas de comentário ou interlineares na tela, aparece um pequeno círculo; arraste-o para rolar a tela inteira em vez da caixa. Toque e segure para movê-lo ou solte-o na lixeira embaixo para desativá-lo. Ela pode ser ligada e desligada no ${b(S.quickMenu)} e nas Configurações.</li>
+<li>${b(S.wordsLtr)}: quando ativada, as palavras interlineares escritas da direita para a esquerda, como o hebraico, são dispostas com a primeira palavra à esquerda. O padrão segue o idioma do dispositivo (navegador).</li>
+<li>Na janela de download de dados, toque no ⓘ no fim de um item de comentário ou interlinear para ver uma breve descrição dele.</li>
 </ul>`,
     permission: `
 <h3>Permissão da Sociedade Bíblica da Coreia</h3>
@@ -151,13 +137,11 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
 ${installed ? '' : `<p>Vous pouvez ${b('installer')} cette application web sur votre téléphone, votre tablette ou votre PC. Une fois installée, elle s’ouvre comme une application indépendante, sans la barre d’adresse du navigateur, et les Bibles téléchargées se lisent sans Internet. Sur iPhone et iPad, le navigateur et l’application installée gardent leurs données séparément : installez-la d’abord, puis commencez à l’utiliser. La façon de l’installer se trouve dans ☰ → ${b(S.help)} → ${b('Installer')}.</p>`}
 <p>Pour savoir en détail comment l’utiliser, appuyez sur le bouton de menu ☰ et ouvrez ${b(S.help)}.</p>`,
     notes: (S) => `
-<p>L’application web a été mise à jour.</p>
+<p>L’application web a été mise à jour vers une nouvelle version.</p>
 <ul>
-<li>${b(S.swipeAnim)} : sur un téléphone ou une tablette, quand vous faites glisser le texte sur le côté avec le doigt, le chapitre suit votre doigt et, quand vous relâchez, le chapitre suivant ou précédent arrive. Cela fonctionne le mieux dans l’application web installée sur le téléphone. Sur un PC, on ne peut pas faire glisser avec la souris ; utilisez les touches ← → du clavier pour changer de chapitre. Vous pouvez la désactiver dans ${b(S.settingsMenu + ' > ' + S.viewerSettings + ' > ' + S.swipeAnim)}.</li>
-<li>La plupart des réglages sont maintenant dans le ${b(S.quickMenu)}. Vous pouvez changer ${[S.nightMode, S.themeNext, S.lineSpacing, S.verseSpacing, S.quickFullscreen, S.keepOn].map(b).join(', ')} et d’autres directement depuis la barre, sans ouvrir les réglages. Les listes de signets, de surlignages et de notes ainsi que le tableau de lecture s’ouvrent aussi depuis là. Appuyez longuement sur un bouton pour voir son nom.</li>
-<li>L’écran ${b(S.settingsMenu + ' > ' + S.prefMenu + ' > ' + S.quickMenu)} a été réorganisé. Les fonctions que vous utilisez sont réunies en haut dans ${b(S.quickInUse)}, où vous pouvez changer leur ordre. Les autres sont repliées en six groupes. Ce que vous cochez dans un groupe monte dans Utilisés quand vous touchez ${b(S.quickGather)}.</li>
-<li>${b(S.settingsMenu + ' > ' + S.prefThemeText)} propose maintenant ${[S.lineSpacing, S.verseSpacing, S.verseDivider].map(b).join(', ')}.</li>
-<li>Les boutons ↶ ↷ de la barre ne disparaissent plus quand il n’y a nulle part où aller ; ils sont affichés en grisé.</li>
+<li>${b(S.scrollHandle)} : quand des cadres de commentaire ou d’interlinéaire sont à l’écran, un petit cercle apparaît ; faites-le glisser pour faire défiler tout l’écran au lieu du cadre. Appuyez longuement pour le déplacer, ou déposez-le sur la corbeille en bas pour le désactiver. Elle s’active et se désactive dans le ${b(S.quickMenu)} et les Réglages.</li>
+<li>${b(S.wordsLtr)} : activée, elle place les mots interlinéaires écrits de droite à gauche, comme l’hébreu, avec le premier mot à gauche. La valeur par défaut suit la langue de l’appareil (navigateur).</li>
+<li>Dans la fenêtre de téléchargement des données, touchez le ⓘ au bout d’un élément de commentaire ou d’interlinéaire pour en voir une courte description.</li>
 </ul>`,
     permission: `
 <h3>Autorisation de la Société biblique de Corée</h3>
