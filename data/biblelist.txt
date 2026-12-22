@@ -5,6 +5,8 @@ korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko
 kchnkrv,https://lifove-dl.lifovebible.workers.dev/data/kchnkrv.lfa,개역개정국한문,ko,,3264912
 kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,3279500
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en,,1904950
+engbsb,https://lifove-dl.lifovebible.workers.dev/data/engbsb.lfa,BSB,en,,1871882
+engweb,https://lifove-dl.lifovebible.workers.dev/data/engweb.lfa,WEB,en,,1868266
 korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko,,2480210
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2273961
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2287777
@@ -37,15 +39,13 @@ chncath,https://lifove-dl.lifovebible.workers.dev/data/chncath.lfa,思高繁体�
 chncbs,https://lifove-dl.lifovebible.workers.dev/data/chncbs.lfa,当代译本,zh-CN,,1865934
 chncbt,https://lifove-dl.lifovebible.workers.dev/data/chncbt.lfa,當代譯本,zh-TW,,1869947
 engasv,https://lifove-dl.lifovebible.workers.dev/data/engasv.lfa,ASV,en,,1876053
+engbbe,https://lifove-dl.lifovebible.workers.dev/data/engbbe.lfa,BBE,en,,1865730
 engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1872753
+engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
 engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1831341
 enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1850241
 engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,694651
 engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1881446
-engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
-engbsb,https://lifove-dl.lifovebible.workers.dev/data/engbsb.lfa,BSB,en,,1871882
-engweb,https://lifove-dl.lifovebible.workers.dev/data/engweb.lfa,WEB,en,,1868266
-engbbe,https://lifove-dl.lifovebible.workers.dev/data/engbbe.lfa,BBE,en,,1865730
 barnesnt,https://lifove-dl.lifovebible.workers.dev/data/barnesnt.lfa,Barnes' Notes (NT),en,commentary,5974941
 clarke,https://lifove-dl.lifovebible.workers.dev/data/clarke.lfa,Clarke's Commentary,en,commentary,9274346
 calvin,https://lifove-dl.lifovebible.workers.dev/data/calvin.lfa,Calvin's Commentaries,en,commentary,16941210
