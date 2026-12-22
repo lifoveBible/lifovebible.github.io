@@ -1,15 +1,14 @@
-<!-- 2026-12-20 8.0.9 -->
+<!-- 2026-12-22 8.0.10 -->
 
-## Version 8.0.9 has been released! Please update from the Play Store.
+## Version 8.0.10 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- Unified view now has a chapter turn animation: when you swipe, the chapter moves with your finger. Turn it on or off with 'Chapter turn animation' in Settings > Viewer Settings.
-- Most of the app's settings can now be added as Quick menu buttons: toggles, lists, Night Mode, theme cycling, line and verse spacing and more, so you can change them while you read. In Settings > Menu Settings > Quick menu, open a group and pick buttons; they gather in 'In use' at the top, and the ? on each row explains it.
-- The Main menu and the Popup menu can be shown as icons (Settings > Menu Settings).
-- Turn off 'One column' in the Parallel Bibles & commentaries window to see them side by side in two columns even in portrait on a phone.
-- In lists you can reorder, you can now long-press a row to drag it, not only the handle.
-- Fixed the history buttons (↶ ↷), verse dividers in Unified view, the Hebrew font in Unified view and Interlinear (Ezra SIL) and more.
+- Unified view now has a scroll handle. When commentary or interlinear boxes are on screen, a small circle appears; drag it to scroll the whole screen instead of the box. Long-press to move it, or drop it on the trash at the bottom to turn it off (Quick menu, Settings > Viewer Settings).
+- New 'Original words left to right' setting. When on, right-to-left interlinear words such as Hebrew are laid out with the first word on the left. The default is set automatically by your phone's language (Quick menu, Settings > Viewer Settings).
+- On the data management screen, tap the ⓘ at the right end of a commentary or interlinear item to see a short description of it. You can also add a 'Manage and download data' button to the Quick menu.
+- The play button in Unified view is now a small circle, and reading that is paused stays paused when you go to another chapter.
+- Fixed various issues in Unified view.
 
 ## 196 Bibles in many languages have been added.
 
