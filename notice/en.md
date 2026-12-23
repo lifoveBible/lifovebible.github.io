@@ -1,14 +1,10 @@
-<!-- 2026-12-23 8.0.11 -->
+<!-- 2026-12-23 8.0.14 -->
 
-## Version 8.0.11 has been released! Please update from the Play Store.
+## Version 8.0.14 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- With 和合本简体拼音 or 口語訳(ふりがな) downloaded, Unified view shows pinyin above the Chinese Union Version (simplified) and furigana above the kanji of the Japanese Colloquial Bible. Turn it off or pick its size (50–80%) in Settings > Theme and Text > Show pronunciation, or change it with a Quick menu button.
-- The search screen now has Bible, Memos and Commentary boxes, so memos and commentary notes can be searched too; turn off Bible to search only memos or commentary. Commentary search covers the commentary you are reading, in the book you are reading.
-- New setting to open the app straight into Unified view at the last place you read (default: off).
-- Added 'Open as a new window' to the chapter picker in Unified view. Tick it and pick a chapter, or long-press a chapter, to open it in a new window.
-- Fixed a crash when choosing a commentary to read alongside right after downloading or updating data, and long Chinese and Japanese verses being cut off in Unified view.
+- Fixed pinyin and furigana being cut off above the first line of a verse in Unified view columns.
 
 ## 196 Bibles in many languages have been added.
 
