@@ -1388,6 +1388,7 @@ dialog.names-dlg { width: min(420px, calc(100vw - 16px)); }
 .release-notes hr { margin: 16px 0 4px; border: 0; border-top: 1px solid var(--line); }
 .release-notes a { color: var(--accent); }
 #quickAbout h3 { margin: 0 0 8px; font-size: 1.1em; }
+#quickAboutText { white-space: pre-line; } /* 데이터 설명 ⓘ의 업데이트 기록을 빈 줄로 떼어 보임(dataInfo.js) */
 
 /* 끄는 줄(퀵 메뉴 설정·메뉴 설정·함께 읽을 성경 선택): 강조색 테두리와 바탕에 살짝 크게(앱 DragLift와 같음, JC 2026-12-20:
    흐리게 하면 옮기는 줄이 오히려 안 보였다). 다른 줄 위로 지나가도 밑 글자가 비치지 않게 불투명 바탕 */
