@@ -82,7 +82,7 @@ Statistical Restoration Greek New Testament (StatResGNT), edited by Alan Bunning
 
 **Greek New Testament SBLGNT**
 
-The Greek New Testament: SBL Edition, edited by Michael W. Holmes, © 2010 Society of Biblical Literature and Logos Bible Software, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://sblgnt.com . The word-by-word layers are based on MACULA Greek (SBLGNT, Biblica, Inc. and Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ ); some Strong's numbers were changed to dictionary headword numbers. The Korean contextual meanings for the SBLGNT were carried over from the StatResGNT meanings by word, and the rest were written by AI and not reviewed by a person. The original authors do not necessarily endorse these changes.
+The Greek New Testament: SBL Edition, edited by Michael W. Holmes, © 2010 Society of Biblical Literature and Logos Bible Software, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://sblgnt.com . The word-by-word layers are based on MACULA Greek (SBLGNT, Biblica, Inc. and Clear Bible, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://github.com/Clear-Bible/macula-greek/ ); some Strong's numbers were changed to dictionary headword numbers. The original authors do not necessarily endorse these changes.
 
 **Hebrew Old Testament text and Strong's numbers**
 
@@ -92,17 +92,17 @@ The text is the Westminster Leningrad Codex (WLC), which is in the public domain
 
 Hebrew from OSHB ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), Greek from STEPBible TAGNT (Tyndale House and STEPBible.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Source: https://STEPBible.github.io/STEPBible-Data . The grammar explanations were generated from the code tables, and the data was adapted to match the text.
 
-**Strong's dictionaries (English and Korean)**
+**Strong's dictionaries**
 
-_Strong's Greek Dictionary_ (James Strong, 1890) and _A Concise Dictionary of the Words in the Hebrew Bible_ (James Strong, 1894). The originals are in the public domain; the edition used is the JSON edition by Open Scriptures, licensed under [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/). The Korean dictionary is a translation made for Lifove Bible and is distributed under the same CC BY-SA license. The original authors do not necessarily endorse the translation.
+_Strong's Greek Dictionary_ (James Strong, 1890) and _A Concise Dictionary of the Words in the Hebrew Bible_ (James Strong, 1894). The originals are in the public domain; the edition used is the JSON edition by Open Scriptures, licensed under [Creative Commons Attribution-ShareAlike (CC BY-SA)](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **KJV verse-number mapping**
 
 The table that maps Hebrew verse numbers to KJV numbering is based on STEPBible's TVTMS (Tyndale House, Cambridge), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). https://github.com/STEPBible/STEPBible-Data
 
-**Pronunciations and Korean contextual meanings**
+**Pronunciations**
 
-The pronunciations (Korean and Latin letters) and the Korean contextual meanings were made for Lifove Bible by rules and by AI. They have not been reviewed by people and may contain errors.
+The pronunciations in Latin letters were made for Lifove Bible by rules and by AI. They have not been reviewed by people and may contain errors.
 
 **English contextual meanings**
 
