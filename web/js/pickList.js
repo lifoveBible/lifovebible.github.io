@@ -24,6 +24,8 @@ const el = (tag, cls, text) => {
  * @param {() => void} [o.onChange] 체크가 바뀌었을 때
  * @param {(key: string) => string} [o.colorOf] 색 점의 색(CSS). 빈 글이면 본문 글자색. 없으면 색 점을 두지 않는다
  * @param {(item: object) => Promise<any>} [o.onDot] 색 점을 눌렀을 때(색 창). 끝나면 점 색을 다시 칠한다
+ * @param {boolean} [o.single] 하나만 고르기(읽을 성경 선택, 앱 pickText의 PickList single). 맨 위 '읽을 성경' 줄과 모두 해제는 없고
+ *   고른 이름 줄을 늘 보인다(앱 chosenLine)
  * @param {object} o.S 문구
  * @param {(el: HTMLElement, text: string) => void} o.label 화면 읽기 이름 붙이기
  */
@@ -41,7 +43,8 @@ export function createPickList(o) {
   // 목록이 길어 스크롤이 생기면 고른 이름을 고정해 보인다. 이름을 누르면 그 줄이 목록 맨 위로(앱 2026-12-15)
   const chosen = el('p', 'pick-chosen');
   chosen.hidden = true;
-  top.append(head, chosen);
+  if (o.single) top.append(chosen);
+  else top.append(head, chosen);
 
   const list = el('ul', 'pick-list');
   let firstComment = true;
@@ -54,7 +57,7 @@ export function createPickList(o) {
       if (list.childElementCount) li.classList.add('first-comment'); // 역본과 주석 사이 구분선(앱 2026-12-15)
     }
     li.tabIndex = 0;
-    li.setAttribute('role', 'checkbox');
+    li.setAttribute('role', o.single ? 'radio' : 'checkbox');
     const mark = el('span', 'pick-mark');
     mark.setAttribute('aria-hidden', 'true');
     const name = el('span', 'pick-name', isLla(it.key) ? LLA_MARK + it.name : it.name);
@@ -98,7 +101,11 @@ export function createPickList(o) {
   if (o.foot.length) wrap.append(el('p', 'pick-foot', LLA_MARK + o.foot.join(' · ')));
 
   function toggle(key) {
-    if (!checked.delete(key)) checked.add(key);
+    if (o.single) {
+      // 하나만: 고른 줄을 다시 눌러도 풀지 않는다(읽을 성경은 하나 꼭 있어야 한다)
+      checked.clear();
+      checked.add(key);
+    } else if (!checked.delete(key)) checked.add(key);
     refresh();
     o.onChange?.();
   }
@@ -139,7 +146,7 @@ export function createPickList(o) {
     });
     // 스크롤이 없으면 목록에 다 보이므로 숨긴다. 줄이 보이면 칸 높이가 바뀌므로 숨긴 채로 잰다
     chosen.hidden = true;
-    chosen.hidden = !picked.length || scroller.scrollHeight <= scroller.clientHeight;
+    chosen.hidden = !picked.length || !o.single && scroller.scrollHeight <= scroller.clientHeight;
   }
 
   /** 손잡이에서 ↑ ↓: 같은 묶음(역본·주석) 안에서 한 칸 */

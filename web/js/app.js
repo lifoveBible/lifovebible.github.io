@@ -26,7 +26,7 @@ import { openColorPicker } from './colorPicker.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
-  alignChapters, toggleCode, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions, splitCommentaries,
+  alignChapters, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions, splitCommentaries,
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
@@ -5577,15 +5577,19 @@ function dropFromSelection(code) {
 // 앱처럼 받아 둔 역본과 직접 넣은 역본만 보인다(compare.pickableVersions). 받기는 성경다운로드에서
 let draft = []; // 창에서 고르는 중인 코드들(순서대로). 확인을 눌러야 적용
 let verMode = 'multi';
+let oneMoved = false; // 읽을 성경 창에서 순서·색·글자 모양을 바꿨나(닫을 때 다시 그린다)
+let oneSaving = Promise.resolve(); // 읽을 성경 창에서 끈 순서 저장(닫을 때 끝난 뒤의 순서로 단을 놓으려고)
 
 async function openVerPicker(mode) {
   verMode = mode;
   const one = mode === 'one';
   $('verTitle').textContent = one ? S.pickOneVersion : S.pickVersions;
-  // 함께 읽을 성경 창은 앱처럼 안내 글 대신 맨 위 고정 줄('읽을 성경: ○○', pickList)
-  $('verHint').textContent = one ? S.pickOneHint : '';
-  $('verHint').hidden = !one;
+  // 두 창 모두 앱처럼 안내 글 대신 맨 위 고정 줄(함께 읽을 성경: '읽을 성경: ○○', 읽을 성경: '✓ 고른 이름', pickList).
+  // 읽을 성경 창의 안내 글(pickOneHint)은 2026-12-23 손잡이 목록으로 바꾸며 뺐다
+  $('verHint').textContent = '';
+  $('verHint').hidden = true;
   pp = null;
+  oneMoved = false;
   $oneColumn.closest('label').hidden = one; // 1단/2단은 대조 보기에만
   // 읽을 성경 선택은 앱처럼 '이 성경만 보기'(확인 자리)와 '함께 읽기' 두 단추(2026-12-21 JC). 함께 읽을 성경 창은 확인 하나
   $verOk.textContent = one ? S.mainBibleOnly : S.ok;
@@ -5608,43 +5612,28 @@ function drawVerList() {
     drawPickList(bibles, commentaries);
     return;
   }
-  // 역본 순서가 있으면(앱에서 정한 순서를 동기화로 받음) 앱처럼 한 목록으로 그 순서대로. 없으면 언어별 묶음
-  const parts = [];
-  if (verOrder.size) {
-    const ul = document.createElement('ul');
-    ul.className = 'ver-list';
-    ul.append(...bibles.map(verRow));
-    parts.push(ul);
-  } else {
-    parts.push(...groupedList(bibles, verRow));
-  }
+  // 함께 읽을 성경 창과 같은 목록(✓·이름·색 점·≡ 손잡이)에서 하나만(앱 pickText의 PickList single, 2026-12-23 JC).
+  // 예전에는 라디오 목록이라 순서를 바꾸거나 색·글자 모양을 정할 수 없었고, 역본 순서가 없으면 언어별로 묶었다.
   // 주석은 읽을 성경이 될 수 없다(앱 통합 보기 '읽을 성경 선택'과 같다, 2026-12-19 JC). 주석은 함께 읽을 성경 창에서만
-  $verList.replaceChildren(...parts);
+  const items = bibles.map((v) => ({ key: v.code, name: v.name }));
+  const checked = new Set(draft);
+  const one = createPickList({
+    items, checked, single: true, mainName: '', foot: [], scroller: $('verBody'), S, label,
+    colorOf: verDotColor,
+    onChange: () => {
+      draft = [...checked];
+      updateDraft();
+    },
+    onDot: async (it) => { if (await pickVerColor(it)) oneMoved = true; },
+    onVersionOrder: (keys) => {
+      oneMoved = true;
+      oneSaving = saveVersionOrder(keys);
+    },
+    onCommentOrder: null,
+  });
+  $verList.replaceChildren(one.el);
   $('verEmpty').hidden = bibles.length > 0;
   updateDraft();
-}
-
-function verRow(v) {
-  const li = document.createElement('li');
-  li.dataset.code = v.code;
-  const lab = document.createElement('label');
-  const box = document.createElement('input');
-  box.type = verMode === 'one' ? 'radio' : 'checkbox';
-  box.name = 'ver';
-  box.checked = draft.includes(v.code);
-  box.addEventListener('change', () => {
-    draft = verMode === 'one' ? [v.code] : toggleCode(draft, v.code, box.checked);
-    updateDraft();
-  });
-  const order = document.createElement('span');
-  order.className = 'order';
-  const name = document.createElement('span');
-  name.className = 'name';
-  name.textContent = v.name;
-  lab.append(box, order, name);
-  li.append(lab);
-  if (v.local) li.append(badgeEl(S.localBadge));
-  return li;
 }
 
 // ---- 함께 읽을 성경·주석 선택(2026-12-19 JC: 앱 통합 보기 pickParallel과 똑같이, js/pickList.js) ----
@@ -5778,15 +5767,8 @@ function closePickList(apply) {
 }
 
 /**
- * 대조 보기에서 몇째 단인지(둘 이상일 때만)와 확인 버튼. 단 차례는 고른 순서.
- * 예전에는 앱에서 받은 역본 순서(verOrder)로 단을 다시 섞었는데, 그 순서에 없는 직접 넣은 역본은 늘 뒤로 가고
- * 번호가 누를 때마다 뒤바뀌어 헷갈렸다(2026-11-30 JC 결정). 역본 순서는 목록을 늘어놓는 데에만 쓴다
- */
+/** 읽을 성경 창의 단추들: 하나는 꼭 골라야 확인(이 성경만 보기), 함께 읽을 것이 있어야 함께 읽기 */
 function updateDraft() {
-  for (const li of $verList.querySelectorAll('li')) {
-    const i = draft.indexOf(li.dataset.code);
-    li.querySelector('.order').textContent = draft.length > 1 && i >= 0 ? i + 1 : '';
-  }
   $verOk.disabled = !draft.length; // 앱처럼 하나는 꼭 골라야 한다
   // 함께 읽기: 고른 성경 말고 함께 읽을 것(성경·주석·원문분해)이 하나도 없으면 흐리게(눌러도 한 성경만 보임). 고를 때마다 다시
   // (앱 2026-12-21 JC: 창을 연 본문 기준으로만 정해 다른 성경을 골라도 흐린 채였다)
@@ -5815,6 +5797,7 @@ function applyMainBible(together) {
   if (!main) return;
   const changed = main.code !== prefs.versions[0]?.code;
   if (!changed && together === !prefs.parallelOff) return;
+  oneMoved = false; // 아래에서 다시 그린다
   useVersions([main, ...parallelsBesides(main.code)]);
   prefs.parallelOff = !together;
   savePrefs();
@@ -5853,6 +5836,19 @@ $verPicker.addEventListener('cancel', (e) => {
   e.preventDefault();
   if (verMode === 'multi') closePickList(true);
   else outsideMainBible();
+});
+// 읽을 성경 창에서 순서·색을 바꾸고 닫았으면(적용해 다시 그린 경우는 빼고) 함께 읽을 단을 새 역본 순서로 다시 그린다
+// (앱 pickText onDismiss: 병행 줄 차례·색도 새로). 주석은 차례를 주석 설정이 정하므로 역본 뒤에 그대로
+$verPicker.addEventListener('close', async () => {
+  if (verMode !== 'one' || !oneMoved) return;
+  oneMoved = false;
+  await oneSaving;
+  const [main, ...rest] = prefs.versions;
+  const bibles = orderVersions(rest.filter((v) => !isCmtVersion(v)), verOrder);
+  prefs.versions = [main, ...bibles, ...rest.filter(isCmtVersion)].filter(Boolean);
+  savePrefs();
+  $verses.replaceChildren();
+  render();
 });
 $('verNames').addEventListener('click', async () => {
   const p = await openNamesDialog(S, namesPref(prefs.parNamesWhen, prefs.parNamesWhere));
