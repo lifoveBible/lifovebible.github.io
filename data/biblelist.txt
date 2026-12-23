@@ -40,7 +40,7 @@ engbsb,https://lifove-dl.lifovebible.workers.dev/data/engbsb.lfa,BSB,en,,1871882
 engweb,https://lifove-dl.lifovebible.workers.dev/data/engweb.lfa,WEB,en,,1868266
 engasv,https://lifove-dl.lifovebible.workers.dev/data/engasv.lfa,ASV,en,,1876053
 engbbe,https://lifove-dl.lifovebible.workers.dev/data/engbbe.lfa,BBE,en,,1865730
-engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1872753
+engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1870351
 engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
 engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1831341
 enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1850241
