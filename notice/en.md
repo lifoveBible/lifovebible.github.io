@@ -19,7 +19,7 @@ To support the work of missionaries, we have added 196 Bibles in 183 languages f
 - 15 languages of Ethiopia: Dawro, Gamo, Gofa, Wolaytta and more. Where a language has both an Ethiopic-script and a Latin-script edition, both are available.
 - Widely read free translations: BSB, WEB and BBE (English), 当代译本 (Chinese), and contemporary versions in Hindi, Bengali, Persian and Vietnamese
 
-60 of them have the whole Bible; the others have the New Testament or some books only. The 51 small New Testament files can be downloaded in version 8.0.4 or later, so please update the app if you do not see them in the list. The copyright and source of each translation are on the [Licenses](https://lifovebible.github.io/licenses.html) page.
+60 of them have the whole Bible; the others have the New Testament or some books only. The 51 small New Testament files can be downloaded in version 8.0.4 or later, so please update the app if you do not see them in the list. The copyright and source of each translation are on the [Sources and licenses](https://lifovebible.github.io/licenses.html) page.
 
 ## Commentaries and cross-references
 
@@ -27,8 +27,8 @@ You can download the following commentaries and cross-references from Menu (≡)
 
 - English: Barnes’ Notes (NT), Clarke’s Commentary, Calvin’s Commentaries, Matthew Henry’s Concise Commentary, Jamieson-Fausset-Brown Commentary, John Gill’s Exposition of the Bible, John Wesley’s Notes on the Bible, Family Bible Notes (NT), Burkitt’s Expository Notes (NT), Lightfoot: Gospels from the Talmud, Luther’s Commentary (selections), Treasury of Scripture Knowledge, Geneva Bible Notes (1599), Catena Aurea (Aquinas) (Gospels), Robertson’s Word Pictures (NT)
 
-The English commentaries are converted from the SWORD modules of the CrossWire Bible Society. Volumes 5 and 6 of Robertson’s Word Pictures are used by permission of Broadman Press for free non-commercial distribution only. Full sources are on the [Licenses](https://lifovebible.github.io/licenses.html) page.
+The English commentaries are converted from the SWORD modules of the CrossWire Bible Society. Volumes 5 and 6 of Robertson’s Word Pictures are used by permission of Broadman Press for free non-commercial distribution only. Full sources are on the [Sources and licenses](https://lifovebible.github.io/licenses.html) page.
 
-## Licenses
+## Sources and licenses
 
-The copyright and license information for the Bibles, interlinear data and commentaries is collected on the [Licenses](https://lifovebible.github.io/licenses.html) page.
+The sources and licenses of the Bibles, interlinear data and commentaries are collected on the [Sources and licenses](https://lifovebible.github.io/licenses.html) page.
