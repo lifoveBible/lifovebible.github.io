@@ -8,7 +8,7 @@
 // 글은 우리가 쓰는 고정 글이라 innerHTML로 넣는다. 끼워 넣는 S 문구만 esc로 감싼다.
 
 /** 이번 판 안내의 번호. 바뀌면 전부터 쓰던 사람에게 한 번 띄운다. 같은 날 두 번 배포하면 '2026-12-19b'처럼 */
-export const RELEASE_ID = '2026-12-22';
+export const RELEASE_ID = '2026-12-23';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const b = (t) => `<b>${esc(t)}</b>`;
@@ -27,9 +27,9 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
     notes: (S) => `
 <p>웹 앱이 새 버전으로 바뀌었습니다.</p>
 <ul>
-<li>${b(S.scrollHandle)}: 주석·원문분해 상자가 화면에 있으면 작은 원이 나오고, 원을 끌면 상자 안이 아니라 화면 전체가 스크롤됩니다. 꾹 눌러 자리를 옮기고, 아래 휴지통에 놓으면 꺼집니다. ${b(S.quickMenu)}와 설정에서 켜고 끌 수 있습니다.</li>
-<li>${b(S.wordsLtr)}: 켜면 히브리어처럼 오른쪽부터 쓰는 원문분해 단어도 첫 단어를 왼쪽에 두고 오른쪽으로 이어 놓습니다. 처음 값은 기기(브라우저) 언어에 따라 정해집니다.</li>
-<li>데이터 받기 창의 주석·원문분해 항목 오른쪽 끝 ⓘ를 누르면 그 자료의 짧은 설명이 나옵니다.</li>
+<li>${b(S.rubySize)}: 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문을 받아 두면 글자 위에 병음, 후리가나, 한자 독음이 나옵니다. 함께 읽을 성경과 여러 단 보기에서도 나옵니다. 크기는 ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}에서 고르고(끔, 50~80%), ${b(S.quickMenu)}에 단추를 두면 바로 바꿀 수 있습니다.</li>
+<li>${b(S.search)}: 검색 창에 ${b(S.searchKinds[0])}·${b(S.searchKinds[1])}·${b(S.searchKinds[2])} 체크를 두었습니다. 메모와 주석을 켜면 검색어가 든 메모와 주석이 성경 결과 사이에 장·절 차례로 들어갑니다. 주석은 고른 주석 하나에서 지금 보는 책만 찾습니다. 성경을 끄면 메모와 주석만 찾습니다.</li>
+<li>데이터 받기 창에서 내 화면 언어와 브라우저에 설정한 다른 언어, 그리고 영어 성경이 먼저 나옵니다. 성경 탭의 병음·후리가나 성경에도 ⓘ 설명이 생겼습니다.</li>
 </ul>`,
     permission: `
 <h3>성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.</h3>
@@ -43,9 +43,9 @@ ${installed ? '' : `<p>You can ${b('install')} this web app on your phone, table
     notes: (S) => `
 <p>The web app has been updated to a new version.</p>
 <ul>
-<li>${b(S.scrollHandle)}: when commentary or interlinear boxes are on screen, a small circle appears. Drag it to scroll the whole screen instead of the box. Long-press to move it, or drop it on the trash at the bottom to turn it off. You can turn it on and off in the ${b(S.quickMenu)} and in Settings.</li>
-<li>${b(S.wordsLtr)}: when on, right-to-left interlinear words such as Hebrew are laid out with the first word on the left. The default follows your device (browser) language.</li>
-<li>In the data download window, tap the ⓘ at the right end of a commentary or interlinear item to see a short description of it.</li>
+<li>${b(S.rubySize)}: if you have downloaded 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, pinyin, furigana and hanja readings appear above the characters, also in parallel Bibles and in the multi-column view. Choose the size under ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (off, 50–80%), or put a button in the ${b(S.quickMenu)} to change it right away.</li>
+<li>${b(S.search)}: the search window now has ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} and ${b(S.searchKinds[2])} checkboxes. With memos and commentary on, memos and commentary that contain the search words are placed among the Bible results in chapter and verse order. Commentary is searched in the one chosen commentary, in the book you are reading only. With the Bible off, only memos and commentary are searched.</li>
+<li>The data download window now lists Bibles in your screen language, the other languages set in your browser and English first. Pinyin and furigana Bibles on the Bible tab now have an ⓘ description too.</li>
 </ul>`,
     permission: `
 <h3>Permission from the Korean Bible Society</h3>
@@ -59,9 +59,9 @@ ${installed ? '' : `<p>このウェブアプリはスマートフォン・タブ
     notes: (S) => `
 <p>ウェブアプリが新しいバージョンになりました。</p>
 <ul>
-<li>${b(S.scrollHandle)}：注解・原語分解の枠が画面にあると小さな円が表示され、円をドラッグすると枠の中ではなく画面全体がスクロールします。長押しで移動でき、下のごみ箱に置くとオフになります。${b(S.quickMenu)}と設定でオン・オフできます。</li>
-<li>${b(S.wordsLtr)}：オンにすると、ヘブライ語のように右から書く原語分解の単語も最初の単語を左に置き、右へ並べます。初期値は端末(ブラウザ)の言語に合わせて決まります。</li>
-<li>データのダウンロード画面で、注解・原語分解の項目の右端の ⓘ を押すと、その資料の短い説明が表示されます。</li>
+<li>${b(S.rubySize)}：和合本简体拼音, 口語訳(ふりがな), 개역한글국한문をダウンロードしていると、文字の上にピンイン、ふりがな、漢字の読みが表示されます。一緒に読む聖書や複数列表示でも表示されます。大きさは${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}で選び(オフ、50〜80%)、${b(S.quickMenu)}にボタンを置くとすぐに切り替えられます。</li>
+<li>${b(S.search)}：検索画面に${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}のチェックを置きました。メモと注解をオンにすると、検索語を含むメモと注解が聖書の結果の間に章・節の順に入ります。注解は選んだ注解一つの、今読んでいる書だけを検索します。聖書をオフにするとメモと注解だけを検索します。</li>
+<li>データのダウンロード画面で、画面の言語とブラウザに設定した他の言語、そして英語の聖書が先に表示されます。聖書タブのピンイン・ふりがな聖書にもⓘの説明が付きました。</li>
 </ul>`,
     permission: `
 <h3>韓国聖書公会の使用許可</h3>
@@ -75,9 +75,9 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
     notes: (S) => `
 <p>網頁應用程式已更新為新版本。</p>
 <ul>
-<li>${b(S.scrollHandle)}：畫面上有註釋或原文分解框時會出現一個小圓圈，拖動它可捲動整個畫面，而不是框內。長按可移動位置，放到下方的垃圾桶即可關閉。可在${b(S.quickMenu)}和設定中開啟或關閉。</li>
-<li>${b(S.wordsLtr)}：開啟後，希伯來文等由右至左書寫的原文分解單字，也會把第一個單字放在左邊，向右排列。預設值依裝置（瀏覽器）語言而定。</li>
-<li>在資料下載視窗中，點按註釋或原文分解項目右端的 ⓘ，即可看到該資料的簡短說明。</li>
+<li>${b(S.rubySize)}：下載了和合本简体拼音, 口語訳(ふりがな), 개역한글국한문後，文字上方會顯示拼音、假名注音、漢字讀音。在一同閱讀的聖經和多欄檢視中也會顯示。大小可在${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}中選擇(關閉、50～80%)，把按鈕放在${b(S.quickMenu)}中即可立即切換。</li>
+<li>${b(S.search)}：搜尋視窗中加入了${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}勾選。開啟備忘和註釋後，含有搜尋字詞的備忘和註釋會依章節順序插入聖經結果之間。註釋只在所選的一部註釋中搜尋目前閱讀的書卷。關閉聖經則只搜尋備忘和註釋。</li>
+<li>資料下載視窗會先列出畫面語言、瀏覽器中設定的其他語言以及英文的聖經。聖經分頁中的拼音・假名注音聖經也有ⓘ說明了。</li>
 </ul>`,
     permission: `
 <h3>韓國聖經公會的使用許可</h3>
@@ -91,9 +91,9 @@ ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、�
     notes: (S) => `
 <p>网页应用程序已更新为新版本。</p>
 <ul>
-<li>${b(S.scrollHandle)}：画面上有注释或原文分解框时会出现一个小圆圈，拖动它可滚动整个画面，而不是框内。长按可移动位置，放到下方的垃圾桶即可关闭。可在${b(S.quickMenu)}和设定中开启或关闭。</li>
-<li>${b(S.wordsLtr)}：开启后，希伯来文等由右至左书写的原文分解单词，也会把第一个单词放在左边，向右排列。预设值依装置（浏览器）语言而定。</li>
-<li>在资料下载视窗中，点按注释或原文分解项目右端的 ⓘ，即可看到该资料的简短说明。</li>
+<li>${b(S.rubySize)}：下载了和合本简体拼音, 口語訳(ふりがな), 개역한글국한문后，文字上方会显示拼音、假名注音、汉字读音。在一同阅读的圣经和多栏检视中也会显示。大小可在${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}中选择(关闭、50～80%)，把按钮放在${b(S.quickMenu)}中即可立即切换。</li>
+<li>${b(S.search)}：搜寻视窗中加入了${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}勾选。开启备忘和注释后，含有搜寻字词的备忘和注释会依章节顺序插入圣经结果之间。注释只在所选的一部注释中搜寻目前阅读的书卷。关闭圣经则只搜寻备忘和注释。</li>
+<li>资料下载视窗会先列出画面语言、浏览器中设定的其他语言以及英文的圣经。圣经分页中的拼音・假名注音圣经也有ⓘ说明了。</li>
 </ul>`,
     permission: `
 <h3>韩国圣经公会的使用许可</h3>
@@ -107,9 +107,9 @@ ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfo
     notes: (S) => `
 <p>La aplicación web se ha actualizado a una nueva versión.</p>
 <ul>
-<li>${b(S.scrollHandle)}: cuando hay cuadros de comentario o interlineales en la pantalla, aparece un pequeño círculo; arrástrelo para desplazar toda la pantalla en lugar del cuadro. Manténgalo pulsado para moverlo, o suéltelo en la papelera de abajo para desactivarlo. Se activa y desactiva en el ${b(S.quickMenu)} y en Ajustes.</li>
-<li>${b(S.wordsLtr)}: si está activada, las palabras interlineales que se escriben de derecha a izquierda, como el hebreo, se colocan con la primera palabra a la izquierda. El valor inicial sigue el idioma del dispositivo (navegador).</li>
-<li>En la ventana de descarga de datos, toque la ⓘ al final de un elemento de comentario o interlineal para ver una breve descripción.</li>
+<li>${b(S.rubySize)}: si descargó 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, aparecen sobre los caracteres el pinyin, los furigana y la lectura de los hanja, también en las Biblias paralelas y en la vista de varias columnas. Elija el tamaño en ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (desactivado, 50–80%) o ponga un botón en el ${b(S.quickMenu)} para cambiarlo al instante.</li>
+<li>${b(S.search)}: la ventana de búsqueda tiene ahora las casillas ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} y ${b(S.searchKinds[2])}. Con notas y comentario activados, las notas y los comentarios que contienen las palabras buscadas se colocan entre los resultados de la Biblia por capítulo y versículo. El comentario se busca en el comentario elegido y solo en el libro que está leyendo. Con la Biblia desactivada, solo se buscan notas y comentario.</li>
+<li>La ventana de descarga de datos muestra primero las Biblias en el idioma de la pantalla, en los demás idiomas configurados en el navegador y en inglés. Las Biblias con pinyin y furigana de la pestaña Biblia también tienen ahora una descripción ⓘ.</li>
 </ul>`,
     permission: `
 <h3>Permiso de la Sociedad Bíblica de Corea</h3>
@@ -123,9 +123,9 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
     notes: (S) => `
 <p>O aplicativo web foi atualizado para uma nova versão.</p>
 <ul>
-<li>${b(S.scrollHandle)}: quando há caixas de comentário ou interlineares na tela, aparece um pequeno círculo; arraste-o para rolar a tela inteira em vez da caixa. Toque e segure para movê-lo ou solte-o na lixeira embaixo para desativá-lo. Ela pode ser ligada e desligada no ${b(S.quickMenu)} e nas Configurações.</li>
-<li>${b(S.wordsLtr)}: quando ativada, as palavras interlineares escritas da direita para a esquerda, como o hebraico, são dispostas com a primeira palavra à esquerda. O padrão segue o idioma do dispositivo (navegador).</li>
-<li>Na janela de download de dados, toque no ⓘ no fim de um item de comentário ou interlinear para ver uma breve descrição dele.</li>
+<li>${b(S.rubySize)}: se você baixou 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, o pinyin, os furigana e a leitura dos hanja aparecem sobre os caracteres, também nas Bíblias paralelas e na visualização em várias colunas. Escolha o tamanho em ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (desativado, 50–80%) ou coloque um botão no ${b(S.quickMenu)} para mudar na hora.</li>
+<li>${b(S.search)}: a janela de busca agora tem as caixas ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} e ${b(S.searchKinds[2])}. Com notas e comentário ativados, as notas e os comentários que contêm as palavras buscadas entram entre os resultados da Bíblia na ordem de capítulo e versículo. O comentário é buscado no comentário escolhido, apenas no livro que você está lendo. Com a Bíblia desativada, só notas e comentário são buscados.</li>
+<li>A janela de download de dados mostra primeiro as Bíblias no idioma da tela, nos outros idiomas definidos no navegador e em inglês. As Bíblias com pinyin e furigana da aba Bíblia agora também têm uma descrição ⓘ.</li>
 </ul>`,
     permission: `
 <h3>Permissão da Sociedade Bíblica da Coreia</h3>
@@ -139,9 +139,9 @@ ${installed ? '' : `<p>Vous pouvez ${b('installer')} cette application web sur v
     notes: (S) => `
 <p>L’application web a été mise à jour vers une nouvelle version.</p>
 <ul>
-<li>${b(S.scrollHandle)} : quand des cadres de commentaire ou d’interlinéaire sont à l’écran, un petit cercle apparaît ; faites-le glisser pour faire défiler tout l’écran au lieu du cadre. Appuyez longuement pour le déplacer, ou déposez-le sur la corbeille en bas pour le désactiver. Elle s’active et se désactive dans le ${b(S.quickMenu)} et les Réglages.</li>
-<li>${b(S.wordsLtr)} : activée, elle place les mots interlinéaires écrits de droite à gauche, comme l’hébreu, avec le premier mot à gauche. La valeur par défaut suit la langue de l’appareil (navigateur).</li>
-<li>Dans la fenêtre de téléchargement des données, touchez le ⓘ au bout d’un élément de commentaire ou d’interlinéaire pour en voir une courte description.</li>
+<li>${b(S.rubySize)} : si vous avez téléchargé 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, le pinyin, les furigana et la lecture des hanja s’affichent au-dessus des caractères, aussi dans les Bibles parallèles et la vue en plusieurs colonnes. Choisissez la taille dans ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (désactivé, 50–80 %) ou placez un bouton dans le ${b(S.quickMenu)} pour la changer aussitôt.</li>
+<li>${b(S.search)} : la fenêtre de recherche a maintenant les cases ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} et ${b(S.searchKinds[2])}. Avec les notes et le commentaire activés, les notes et commentaires qui contiennent les mots cherchés s’insèrent parmi les résultats de la Bible dans l’ordre des chapitres et versets. Le commentaire est cherché dans le commentaire choisi, uniquement dans le livre que vous lisez. Si la Bible est désactivée, seuls les notes et le commentaire sont cherchés.</li>
+<li>La fenêtre de téléchargement des données affiche d’abord les Bibles dans la langue de l’écran, dans les autres langues réglées dans le navigateur et en anglais. Les Bibles avec pinyin et furigana de l’onglet Bible ont aussi une description ⓘ.</li>
 </ul>`,
     permission: `
 <h3>Autorisation de la Société biblique de Corée</h3>
