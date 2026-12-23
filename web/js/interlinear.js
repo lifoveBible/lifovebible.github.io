@@ -387,25 +387,43 @@ export function createInterlinear(ctx) {
     const perVersion = [];
     for (const v of list) {
       const chapters = new Map();
+      const raw = new Map(); // 장 → 절 → 다듬지 않은 글(읽기 표의 CRC는 이 글로 잰다)
+      const rubies = new Map(); // 장 → 읽기 표(글자 위 읽기, 없으면 없음)
       try {
         const lfa = await lfaOf(v);
         for (const c of needed) {
           const text = await lfa.chapterText(il.book - 1, c);
           if (text == null) continue;
-          chapters.set(c, parallelChapter(rowsOf(text, il.book - 1, c)));
+          const rows = rowsOf(text, il.book - 1, c);
+          chapters.set(c, parallelChapter(rows));
+          const table = await ctx.rubyTableOf(lfa, { book: il.book - 1, chapter: c }, v.code);
+          if (table) {
+            rubies.set(c, table);
+            raw.set(c, new Map(rows.map((r) => [r.verse, r.text])));
+          }
         }
       } catch (e) {
         console.warn('parallel version unavailable', v.code, e); // 읽지 못하면 조용히 원문만
       }
-      perVersion.push({ v, chapters });
+      perVersion.push({ v, chapters, raw, rubies });
     }
     for (const verse of verses) {
       const parts = [];
-      for (const { v, chapters } of perVersion) {
+      for (const { v, chapters, raw, rubies } of perVersion) {
         const m = findParallel(map, il.book, il.chapter, verse.number, chapters);
         if (m.isEmpty) continue;
         // 역본 이름은 적지 않는다. 번호가 원문과 다른 절만 그 역본의 원래 장절을 앞에 붙인다
-        parts.push({ key: v.code, text: m.text, label: m.sameNumber ? '' : `[${m.refLabel}] `, lang: v.lang });
+        const part = { key: v.code, text: m.text, label: m.sameNumber ? '' : `[${m.refLabel}] `, lang: v.lang };
+        // 글자 위 읽기는 역본 한 절에 맞을 때만(여러 절을 이은 줄은 읽기 없이)
+        if (m.refs.length === 1) {
+          const [c, vn] = m.refs[0];
+          const row = rubies.get(c)?.get(vn);
+          if (row) {
+            part.text = raw.get(c).get(vn);
+            part.ruby = row;
+          }
+        }
+        parts.push(part);
       }
       if (parts.length) out.set(verse.number, parts);
     }
@@ -501,7 +519,8 @@ export function createInterlinear(ctx) {
           if (p.label) line.append(el('b', null, p.label));
           // 역본별 색·글자 모양(함께 읽을 성경 창의 색 점, 앱 통합 보기와 같게)
           const look = ctx.lineLook(p.key);
-          const span = el('span', null, p.text);
+          const span = el('span', null, p.ruby ? null : p.text);
+          if (p.ruby) ctx.fillRuby(span, p.text, p.ruby);
           if (look.color) line.style.color = look.color;
           if (look.style.bold) span.style.fontWeight = 'bold';
           if (look.style.italic) span.style.fontStyle = 'italic';

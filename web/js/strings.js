@@ -175,6 +175,7 @@ const STRINGS = {
       divider: "절과 절 사이에 가는 선을 긋습니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       words_ltr: "히브리어처럼 오른쪽부터 쓰는 원문 단어를 왼쪽부터 놓기를 켜고 끕니다. 빗금 아이콘이면 켜져 있는 것입니다. 처음 값은 기기(브라우저) 언어가 왼쪽부터 쓰는 언어면 켜짐입니다.",
       scroll_handle: "주석·원문분해 상자가 있을 때 화면 전체를 스크롤하는 원(스크롤 손잡이)을 켜고 끕니다. 빗금 아이콘이면 켜져 있는 것입니다.",
+      ruby: '발음(병음·후리가나) 크기를 끔 → 50% → 60% → 70% → 80% → 끔 차례로 바꿉니다. 和合本简体拼音이나 口語訳(ふりがな)를 받아 두었을 때 나옵니다.',
       bar_bottom: "책·장·절 바를 화면 아래나 위로 옮깁니다. 화살표는 옮겨 갈 쪽입니다.",
       verse_after_book: "책 버튼으로 책과 장을 고른 뒤 절 선택 창도 이어서 열지 정합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       one_column: "여러 역본을 볼 때 1단(아래로)과 여러 단(나란히) 사이에서 바꿉니다. 2단 아이콘이면 지금 1단이고, 누르면 여러 단이 됩니다.",
@@ -236,6 +237,9 @@ const STRINGS = {
     verseDividerHint: '본문화면에 절 구분선을 출력합니다.',
     wordsLtr: '원문 단어 왼쪽부터',
     wordsLtrHint: '히브리어처럼 오른쪽부터 쓰는 원문분해 단어도 첫 단어를 왼쪽에 두고 오른쪽으로 놓습니다(낱말 안의 글자는 그대로). 처음 값은 기기(브라우저) 언어를 따릅니다. 절 번호 위치·절 정렬이 자동이면 이 설정을 따릅니다.',
+    rubySize: '발음 표시', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: '和合本简体拼音이나 口語訳(ふりがな)를 받아 두면 和合本(간체) 글자 위에 병음, 口語訳 글자 위에 후리가나를 보입니다. 크기는 본문 글자 대비로 고르고, 끔이면 보이지 않습니다.', // 앱 text_pref_ruby_summary
+    rubyOff: '끔', // 앱 text_ruby_off
     scrollHandle: "스크롤 손잡이", // text_scroll_handle
     scrollHandleHint: "주석·원문분해 상자가 화면에 있으면 작은 원이 나옵니다. 원을 끌면 상자 안이 아니라 화면 전체가 스크롤됩니다. 꾹 눌러 옮길 수 있고, 아래 휴지통에 놓으면 꺼집니다.", // text_scroll_handle_summary
     scrollHandleRemoved: "스크롤 손잡이를 껐습니다. 퀵 메뉴나 설정에서 다시 켤 수 있습니다.", // text_scroll_handle_removed
@@ -380,6 +384,10 @@ const STRINGS = {
     searching: (book) => `검색중입니다. ${book}`, // text_searching
     noResult: '검색 결과가 없습니다.', // text_no_search_result
     found: (n) => `총 ${n}개 절을 찾았습니다.`, // text_total_count + text_found_verses
+    searchKinds: ['성경', '메모', '주석'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: '메모', // text_search_row_memo
+    searchRowCmt: '주석', // text_search_row_commentary
+    foundItems: (n) => `${n}개를 찾았습니다.`, // text_search_found_items
     searchCanceled: (n) => `검색이 취소 되었습니다. ${n}개 절을 찾았습니다.`, // text_search_canceled
     searchFailed: '검색하지 못했습니다',
     stop: '중지',
@@ -744,6 +752,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       divider: "Draws a thin line between verses. A slashed icon means it is on.",
       words_ltr: "Turns on and off laying out right-to-left original words such as Hebrew from the left. A slashed icon means it is on. The default is on if your device (browser) language reads left to right.",
       scroll_handle: "Turns on and off the circle (scroll handle) that scrolls the whole screen when commentary or interlinear boxes are shown. A slashed icon means it is on.",
+      ruby: 'Cycles the pronunciation (pinyin, furigana) size: off, 50%, 60%, 70%, 80%, then off again. Shown when you have downloaded 和合本简体拼音 or 口語訳(ふりがな).',
       bar_bottom: "Moves the book/chapter bar to the bottom or top of the screen. The arrow shows where it will go.",
       verse_after_book: "Sets whether the verse picker opens right after you pick a book and chapter with the book button. A slashed icon means it is on.",
       one_column: "With several versions, switches between one column (stacked) and several columns (side by side). A two-column icon means one column now; tap it for several columns.",
@@ -805,6 +814,9 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     verseDividerHint: 'You can display the verse divider.',
     wordsLtr: 'Original words left to right',
     wordsLtrHint: 'Lays out right-to-left originals such as Hebrew with the first word on the left (the letters in each word stay as they are). The default follows your device (browser) language. With Auto, verse number position and alignment follow this setting.',
+    rubySize: 'Show pronunciation', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: 'Shows pinyin above the Chinese Union Version (simplified) and furigana above the Japanese Colloquial Bible when you have downloaded 和合本简体拼音 or 口語訳(ふりがな). Choose the size relative to the text, or Off.', // 앱 text_pref_ruby_summary
+    rubyOff: 'Off', // 앱 text_ruby_off
     scrollHandle: "Scroll handle", // text_scroll_handle
     scrollHandleHint: "When commentary or interlinear boxes are on screen, a small circle appears. Drag it to scroll the whole screen instead of the box. Long-press to move it, or drop it on the trash at the bottom to turn it off.", // text_scroll_handle_summary
     scrollHandleRemoved: "Scroll handle turned off. You can turn it back on in the quick menu or Settings.", // text_scroll_handle_removed
@@ -949,6 +961,10 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     searching: (book) => `Searching... ${book}`,
     noResult: 'No results!',
     found: (n) => `${n} verses found.`,
+    searchKinds: ['Bible', 'Memos', 'Commentary'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: 'Memo', // text_search_row_memo
+    searchRowCmt: 'Commentary', // text_search_row_commentary
+    foundItems: (n) => `Results found: ${n}`, // text_search_found_items
     searchCanceled: (n) => `Search canceled. ${n} verses found.`,
     searchFailed: 'Could not search',
     stop: 'Stop',
@@ -1312,6 +1328,7 @@ ${names}`,
       divider: "節と節の間に細い線を引きます。斜線のアイコンはオンを表します。",
       words_ltr: "ヘブライ語のように右から書く原語の単語を左から並べるかを切り替えます。斜線のアイコンはオンを表します。初期値は端末(ブラウザ)の言語が左から書く言語ならオンです。",
       scroll_handle: "注解・原語分解の枠があるとき画面全体をスクロールする円(スクロールハンドル)をオン・オフします。斜線のアイコンはオンを表します。",
+      ruby: '読み(ピンイン・ふりがな)の大きさをオフ → 50% → 60% → 70% → 80% → オフの順に切り替えます。和合本简体拼音または口語訳(ふりがな)をダウンロードしているときに表示されます。',
       bar_bottom: "書・章・節のバーを画面の下か上に移します。矢印は移る方向です。",
       verse_after_book: "書ボタンで書と章を選んだあと、節の選択画面も続けて開くかを決めます。斜線のアイコンはオンを表します。",
       one_column: "複数の訳を見るとき、1段（縦に並べる）と複数段（横に並べる）を切り替えます。2段のアイコンは今1段で、押すと複数段になります。",
@@ -1373,6 +1390,9 @@ ${names}`,
     verseDividerHint: '節と節の間に線を表示します。',
     wordsLtr: '原語の単語を左から',
     wordsLtrHint: 'ヘブライ語のように右から書く原語分解の単語も、最初の単語を左に置いて右へ並べます(単語内の文字はそのまま)。初期値は端末(ブラウザ)の言語に合わせます。節番号の位置と節の揃えが自動なら、この設定に従います。',
+    rubySize: '読みを表示', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: '和合本简体拼音または口語訳(ふりがな)をダウンロードしていると、和合本(簡体字)の上にピンイン、口語訳の漢字の上にふりがなを表示します。本文の文字に対する大きさを選び、オフにすると表示しません。', // 앱 text_pref_ruby_summary
+    rubyOff: 'オフ', // 앱 text_ruby_off
     scrollHandle: "スクロールハンドル", // text_scroll_handle
     scrollHandleHint: "注解・原語分解の枠が画面にあると、小さな円が表示されます。円をドラッグすると、枠の中ではなく画面全体がスクロールします。長押しで移動でき、下のごみ箱に置くとオフになります。", // text_scroll_handle_summary
     scrollHandleRemoved: "スクロールハンドルをオフにしました。クイックメニューまたは設定で再びオンにできます。", // text_scroll_handle_removed
@@ -1517,6 +1537,10 @@ ${names}`,
     searching: (book) => `検索中… ${book}`, // text_searching
     noResult: '結果がありません。', // text_no_search_result
     found: (n) => `合計 ${n}節が見つかりました。`, // text_total_count + text_found_verses
+    searchKinds: ['聖書', 'メモ', '注解'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: 'メモ', // text_search_row_memo
+    searchRowCmt: '注解', // text_search_row_commentary
+    foundItems: (n) => `${n}件見つかりました。`, // text_search_found_items
     searchCanceled: (n) => `検索を中止しました。${n}節が見つかりました。`, // text_search_canceled
     searchFailed: '検索できませんでした',
     stop: '中止',
@@ -1882,6 +1906,7 @@ ${names}`,
       divider: "在經節之間畫一條細線。斜線圖示表示已開啟。",
       words_ltr: "切換是否把希伯來文等由右至左的原文單字由左邊排起。斜線圖示表示已開啟。裝置(瀏覽器)語言由左至右書寫時預設開啟。",
       scroll_handle: "開啟或關閉在有註釋・原文分解框時捲動整個畫面的圓圈(捲動把手)。斜線圖示表示已開啟。",
+      ruby: '依序切換讀音(拼音・假名注音)大小：關閉 → 50% → 60% → 70% → 80% → 關閉。下載了和合本简体拼音或口語訳(ふりがな)時才會出現。',
       bar_bottom: "將書卷·章·節列移到畫面下方或上方。箭頭表示要移去的方向。",
       verse_after_book: "設定用書卷按鈕選好書卷與章後，是否接著開啟經節選擇視窗。斜線圖示表示已開啟。",
       one_column: "檢視多個譯本時，在一欄（上下排列）與多欄（左右並排）之間切換。兩欄圖示表示目前為一欄，點按即變為多欄。",
@@ -1943,6 +1968,9 @@ ${names}`,
     verseDividerHint: '你可以顯示經節分隔線。',
     wordsLtr: '原文單字由左至右',
     wordsLtrHint: '希伯來文等由右至左書寫的原文分解單字，也把第一個字放在左邊、向右排列(字內的字母不變)。預設值依裝置(瀏覽器)語言。節號位置和經節對齊為自動時，依此設定。',
+    rubySize: '顯示讀音', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: '下載了和合本简体拼音或口語訳(ふりがな)後，於和合本(簡體)文字上方顯示拼音，於日語口語譯漢字上方顯示假名注音。可選擇相對於經文文字的大小，選「關閉」則不顯示。', // 앱 text_pref_ruby_summary
+    rubyOff: '關閉', // 앱 text_ruby_off
     scrollHandle: "捲動把手", // text_scroll_handle
     scrollHandleHint: "畫面上有註釋或原文分解框時，會出現一個小圓圈。拖動它可捲動整個畫面，而不是框內。長按可移動位置，放到下方的垃圾桶即可關閉。", // text_scroll_handle_summary
     scrollHandleRemoved: "已關閉捲動把手。可在快速選單或設定中重新開啟。", // text_scroll_handle_removed
@@ -2087,6 +2115,10 @@ ${names}`,
     searching: (book) => `搜尋中…… ${book}`, // text_searching
     noResult: '沒有結果！', // text_no_search_result
     found: (n) => `總數 ${n} 節經文被找到。`, // text_total_count + text_found_verses
+    searchKinds: ['聖經', '備忘', '註釋'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: '備忘', // text_search_row_memo
+    searchRowCmt: '註釋', // text_search_row_commentary
+    foundItems: (n) => `找到 ${n} 筆結果。`, // text_search_found_items
     searchCanceled: (n) => `搜尋取消。找到 ${n} 節經文。`, // text_search_canceled
     searchFailed: '無法搜尋',
     stop: '停止',
@@ -2452,6 +2484,7 @@ ${names}`,
       divider: "在经节之间画一条细线。斜线图示表示已开启。",
       words_ltr: "切换是否把希伯来文等从右到左的原文单词从左边排起。斜线图标表示已开启。设备(浏览器)语言从左到右书写时默认开启。",
       scroll_handle: "开启或关闭在有注释・原文分解框时滚动整个画面的圆圈(滚动把手)。斜线图标表示已开启。",
+      ruby: '依序切换读音(拼音・假名注音)大小：关闭 → 50% → 60% → 70% → 80% → 关闭。下载了和合本简体拼音或口語訳(ふりがな)时才会出现。',
       bar_bottom: "将书卷·章·节列移到画面下方或上方。箭头表示要移去的方向。",
       verse_after_book: "设定用书卷按钮选好书卷与章后，是否接著开启经节选择视窗。斜线图示表示已开启。",
       one_column: "检视多个译本时，在一栏（上下排列）与多栏（左右并排）之间切换。两栏图示表示目前为一栏，点按即变为多栏。",
@@ -2513,6 +2546,9 @@ ${names}`,
     verseDividerHint: '你可以显示经节分隔线。',
     wordsLtr: '原文单词从左到右',
     wordsLtrHint: '希伯来文等从右到左书写的原文分解单词，也把第一个词放在左边、向右排列(词内的字母不变)。默认值依设备(浏览器)语言。节号位置和经节对齐为自动时，依此设置。',
+    rubySize: '显示读音', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: '下载了和合本简体拼音或口語訳(ふりがな)后，于和合本(简体)文字上方显示拼音，于日语口语译汉字上方显示假名注音。可选择相对于经文文字的大小，选「关闭」则不显示。', // 앱 text_pref_ruby_summary
+    rubyOff: '关闭', // 앱 text_ruby_off
     scrollHandle: "滚动把手", // text_scroll_handle
     scrollHandleHint: "画面上有注释或原文分解框时，会出现一个小圆圈。拖动它可滚动整个画面，而不是框内。长按可移动位置，放到下方的垃圾桶即可关闭。", // text_scroll_handle_summary
     scrollHandleRemoved: "已关闭滚动把手。可在快速选单或设定中重新开启。", // text_scroll_handle_removed
@@ -2657,6 +2693,10 @@ ${names}`,
     searching: (book) => `搜寻中…… ${book}`, // text_searching
     noResult: '没有结果！', // text_no_search_result
     found: (n) => `总数 ${n} 节经文被找到。`, // text_total_count + text_found_verses
+    searchKinds: ['圣经', '备忘', '注释'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: '备忘', // text_search_row_memo
+    searchRowCmt: '注释', // text_search_row_commentary
+    foundItems: (n) => `找到 ${n} 笔结果。`, // text_search_found_items
     searchCanceled: (n) => `搜寻取消。找到 ${n} 节经文。`, // text_search_canceled
     searchFailed: '无法搜寻',
     stop: '停止',
@@ -3021,6 +3061,7 @@ ${names}`,
       divider: "Traza una línea fina entre los versículos. Un icono tachado indica que está activado.",
       words_ltr: "Activa o desactiva colocar desde la izquierda las palabras originales de derecha a izquierda, como el hebreo. Un icono tachado indica que está activado. Viene activado si el idioma del dispositivo (navegador) se lee de izquierda a derecha.",
       scroll_handle: "Activa o desactiva el círculo (asa de desplazamiento) que desplaza toda la pantalla cuando hay cuadros de comentario o interlineales. Un icono tachado indica que está activado.",
+      ruby: 'Cambia el tamaño de la pronunciación (pinyin, furigana): desactivado, 50%, 60%, 70%, 80% y de nuevo desactivado. Aparece si descargó 和合本简体拼音 o 口語訳(ふりがな).',
       bar_bottom: "Mueve la barra de libro/capítulo abajo o arriba de la pantalla. La flecha muestra adónde irá.",
       verse_after_book: "Decide si la ventana de versículos se abre justo después de elegir libro y capítulo con el botón del libro. Un icono tachado indica que está activado.",
       one_column: "Con varias versiones, cambia entre una columna (una debajo de otra) y varias columnas (lado a lado). Un icono de dos columnas indica que ahora hay una columna; tóquelo para varias.",
@@ -3082,6 +3123,9 @@ ${names}`,
     verseDividerHint: 'Muestra una línea entre los versículos.',
     wordsLtr: 'Palabras originales de izquierda a derecha',
     wordsLtrHint: 'Coloca también las palabras del original que se escriben de derecha a izquierda, como el hebreo, con la primera a la izquierda (las letras de cada palabra no cambian). El valor inicial sigue el idioma del dispositivo (navegador). Con Automático, la posición del número y la alineación siguen este ajuste.',
+    rubySize: 'Mostrar pronunciación', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: 'Si descargó 和合本简体拼音 o 口語訳(ふりがな), el texto muestra pinyin sobre la Versión Unión china (simplificada) y furigana sobre la Biblia japonesa coloquial. Elija el tamaño respecto al texto, o Desactivado.', // 앱 text_pref_ruby_summary
+    rubyOff: 'Desactivado', // 앱 text_ruby_off
     scrollHandle: "Asa de desplazamiento", // text_scroll_handle
     scrollHandleHint: "Cuando hay cuadros de comentario o interlineales en la pantalla, aparece un pequeño círculo. Arrástrelo para desplazar toda la pantalla en lugar del cuadro. Manténgalo pulsado para moverlo, o suéltelo en la papelera de abajo para desactivarlo.", // text_scroll_handle_summary
     scrollHandleRemoved: "Asa de desplazamiento desactivada. Puede volver a activarla en el menú rápido o en Ajustes.", // text_scroll_handle_removed
@@ -3226,6 +3270,10 @@ ${names}`,
     searching: (book) => `Buscando... ${book}`, // text_searching
     noResult: '¡Sin resultados!', // text_no_search_result
     found: (n) => `Total: ${n} versículos encontrados.`, // text_total_count + text_found_verses
+    searchKinds: ['Biblia', 'Notas', 'Comentario'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: 'Nota', // text_search_row_memo
+    searchRowCmt: 'Comentario', // text_search_row_commentary
+    foundItems: (n) => `Resultados encontrados: ${n}`, // text_search_found_items
     searchCanceled: (n) => `Búsqueda cancelada. ${n} versículos encontrados.`, // text_search_canceled
     searchFailed: 'No se pudo buscar',
     stop: 'Detener',
@@ -3590,6 +3638,7 @@ ${names}`,
       divider: "Traça uma linha fina entre os versículos. Um ícone riscado indica que está ligado.",
       words_ltr: "Liga ou desliga colocar a partir da esquerda as palavras originais da direita para a esquerda, como o hebraico. Um ícone riscado indica que está ligado. Vem ligado se o idioma do dispositivo (navegador) é lido da esquerda para a direita.",
       scroll_handle: "Liga ou desliga o círculo (alça de rolagem) que rola a tela inteira quando há caixas de comentário ou interlineares. Um ícone riscado indica que está ligado.",
+      ruby: 'Alterna o tamanho da pronúncia (pinyin, furigana): desativado, 50%, 60%, 70%, 80% e de novo desativado. Aparece se você baixou 和合本简体拼音 ou 口語訳(ふりがな).',
       bar_bottom: "Move a barra de livro/capítulo para baixo ou para cima da tela. A seta mostra para onde vai.",
       verse_after_book: "Define se a janela de versículos abre logo depois de escolher livro e capítulo com o botão do livro. Um ícone riscado indica que está ligado.",
       one_column: "Com várias versões, alterna entre uma coluna (uma abaixo da outra) e várias colunas (lado a lado). Um ícone de duas colunas indica uma coluna agora; toque para várias.",
@@ -3651,6 +3700,9 @@ ${names}`,
     verseDividerHint: 'Mostra uma linha entre os versículos.',
     wordsLtr: 'Palavras originais da esquerda para a direita',
     wordsLtrHint: 'Coloca também as palavras do original escritas da direita para a esquerda, como o hebraico, com a primeira à esquerda (as letras de cada palavra não mudam). O valor inicial segue o idioma do dispositivo (navegador). Com Automático, a posição do número e o alinhamento seguem esta opção.',
+    rubySize: 'Mostrar pronúncia', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: 'Se você baixou 和合本简体拼音 ou 口語訳(ふりがな), o texto mostra pinyin sobre a Versão União chinesa (simplificada) e furigana sobre a Bíblia japonesa coloquial. Escolha o tamanho em relação ao texto, ou Desativado.', // 앱 text_pref_ruby_summary
+    rubyOff: 'Desativado', // 앱 text_ruby_off
     scrollHandle: "Alça de rolagem", // text_scroll_handle
     scrollHandleHint: "Quando há caixas de comentário ou interlineares na tela, aparece um pequeno círculo. Arraste-o para rolar a tela inteira em vez da caixa. Toque e segure para movê-lo ou solte-o na lixeira embaixo para desativá-lo.", // text_scroll_handle_summary
     scrollHandleRemoved: "Alça de rolagem desativada. Você pode ativá-la de novo no menu rápido ou em Configurações.", // text_scroll_handle_removed
@@ -3795,6 +3847,10 @@ ${names}`,
     searching: (book) => `Pesquisando... ${book}`, // text_searching
     noResult: 'Nenhum resultado!', // text_no_search_result
     found: (n) => `Total: ${n} versículos encontrados.`, // text_total_count + text_found_verses
+    searchKinds: ['Bíblia', 'Notas', 'Comentário'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: 'Nota', // text_search_row_memo
+    searchRowCmt: 'Comentário', // text_search_row_commentary
+    foundItems: (n) => `Resultados encontrados: ${n}`, // text_search_found_items
     searchCanceled: (n) => `Pesquisa cancelada. ${n} versículos encontrados.`, // text_search_canceled
     searchFailed: 'Não foi possível pesquisar',
     stop: 'Parar',
@@ -4160,6 +4216,7 @@ ${names}`,
       divider: "Trace une fine ligne entre les versets. Une icône barrée indique que c'est actif.",
       words_ltr: "Active ou désactive le placement depuis la gauche des mots originaux de droite à gauche, comme l'hébreu. Une icône barrée indique que c'est actif. Activé par défaut si la langue de l'appareil (navigateur) se lit de gauche à droite.",
       scroll_handle: "Active ou désactive le cercle (poignée de défilement) qui fait défiler tout l’écran quand des cadres de commentaire ou d’interlinéaire sont affichés. Une icône barrée indique que c’est actif.",
+      ruby: 'Fait tourner la taille de la prononciation (pinyin, furigana) : désactivé, 50 %, 60 %, 70 %, 80 %, puis de nouveau désactivé. Apparaît si vous avez téléchargé 和合本简体拼音 ou 口語訳(ふりがな).',
       bar_bottom: "Place la barre livre/chapitre en bas ou en haut de l’écran. La flèche montre où elle ira.",
       verse_after_book: "Choisit si la fenêtre des versets s’ouvre juste après le choix du livre et du chapitre avec le bouton du livre. Une icône barrée indique que c’est actif.",
       one_column: "Avec plusieurs versions, passe d’une colonne (l’une sous l’autre) à plusieurs colonnes (côte à côte). Une icône à deux colonnes indique une colonne maintenant ; touchez-la pour plusieurs.",
@@ -4221,6 +4278,9 @@ ${names}`,
     verseDividerHint: 'Affiche une ligne entre les versets.',
     wordsLtr: 'Mots originaux de gauche à droite',
     wordsLtrHint: 'Place aussi les mots de l\'original écrits de droite à gauche, comme l\'hébreu, avec le premier à gauche (les lettres de chaque mot ne changent pas). La valeur initiale suit la langue de l\'appareil (navigateur). En mode automatique, la position du numéro et l\'alignement suivent ce réglage.',
+    rubySize: 'Afficher la prononciation', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
+    rubySizeHint: 'Si vous avez téléchargé 和合本简体拼音 ou 口語訳(ふりがな), le texte affiche le pinyin au-dessus de la Version de l\'Union chinoise (simplifiée) et les furigana au-dessus de la Bible japonaise en langue courante. Choisissez la taille par rapport au texte, ou Désactivé.', // 앱 text_pref_ruby_summary
+    rubyOff: 'Désactivé', // 앱 text_ruby_off
     scrollHandle: "Poignée de défilement", // text_scroll_handle
     scrollHandleHint: "Quand des cadres de commentaire ou d’interlinéaire sont à l’écran, un petit cercle apparaît. Faites-le glisser pour faire défiler tout l’écran au lieu du cadre. Appuyez longuement pour le déplacer, ou déposez-le sur la corbeille en bas pour le désactiver.", // text_scroll_handle_summary
     scrollHandleRemoved: "Poignée de défilement désactivée. Vous pouvez la réactiver dans le menu rapide ou les Réglages.", // text_scroll_handle_removed
@@ -4365,6 +4425,10 @@ ${names}`,
     searching: (book) => `Recherche... ${book}`,
     noResult: 'Aucun résultat !',
     found: (n) => (n === 1 ? '1 verset trouvé.' : `${n} versets trouvés.`),
+    searchKinds: ['Bible', 'Notes', 'Commentaire'], // text_search_bible_check·memo_check·commentary_check (성경·메모·주석 찾기 체크)
+    searchRowMemo: 'Note', // text_search_row_memo
+    searchRowCmt: 'Commentaire', // text_search_row_commentary
+    foundItems: (n) => `Résultats trouvés : ${n}`, // text_search_found_items
     searchCanceled: (n) => `Recherche annulée. ${n} verset(s) trouvé(s).`,
     searchFailed: 'Impossible de rechercher',
     stop: 'Arrêter',

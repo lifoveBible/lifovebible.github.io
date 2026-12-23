@@ -166,3 +166,36 @@ export function highlightParts(text, words) {
 export function sortResults(list) {
   return list.sort((x, y) => x.book - y.book || x.chapter - y.chapter || x.verse - y.verse);
 }
+
+// ---- 메모·주석도 찾기(앱 8.0.11 SearchView.findExtras·CommentarySearch) ----
+// 검색어 규칙은 성경 절과 같다. 찾은 메모·주석 줄은 성경 결과 사이에 책·장·절 차례로 끼운다
+
+/** 메모·주석 글이 검색어에 맞는가: A가 있고, B가 있으면 B도(대소문자 무시, 앞 공백 검색어는 첫 낱말에도. searchText와 같다) */
+export function textMatches(text, q) {
+  if (!q?.a || text == null) return false;
+  const lower = ' ' + String(text).toLowerCase();
+  return lower.includes(q.a) && (!q.b || lower.includes(q.b));
+}
+
+/** 목록에 보일 한 줄 글(앱 CommentarySearch.snippet): 문단 표시를 공백으로, 첫 검색어 앞뒤 radius자쯤. 잘랐으면 앞뒤에 … */
+export function snippet(text, a, radius = 60) {
+  const plain = String(text).replace(/\s*¶\s*/g, ' ');
+  const at = Math.max(0, plain.toLowerCase().indexOf((a || '').trim()));
+  const start = Math.max(0, at - radius);
+  const end = Math.min(plain.length, at + (a || '').length + radius * 2);
+  return (start > 0 ? '…' : '') + plain.slice(start, end).trim() + (end < plain.length ? '…' : '');
+}
+
+const KIND_RANK = { bible: 0, memo: 1, cmt: 2 };
+
+/**
+ * 성경 결과와 메모·주석 줄을 한 목록으로: 책·장·절 차례, 같은 곳이면 성경 → 메모 → 주석(앱: 같은 절이면 성경 줄 뒤, 메모가 주석 앞).
+ * 줄은 {kind, book, chapter, verse}. 주석의 책 해설은 chapter 0·verse 0, 장 개요는 verse 0이라 그 책·장 맨 앞에 온다.
+ * kind가 없는 줄은 성경으로 본다. 같은 열쇠끼리는 넣은 차례를 지킨다
+ */
+export function mergeResults(bible, extras) {
+  const all = [...bible, ...extras].map((r, i) => [r, i]);
+  all.sort(([x, i], [y, j]) => x.book - y.book || x.chapter - y.chapter || x.verse - y.verse
+    || (KIND_RANK[x.kind || 'bible'] - KIND_RANK[y.kind || 'bible']) || i - j);
+  return all.map(([r]) => r);
+}

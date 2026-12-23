@@ -49,9 +49,10 @@ export function toggleCode(codes, code, checked) {
  * 언어 코드는 앞부분만 본다(zh-TW와 zh-CN은 다른 묶음, pt-BR은 pt 묶음이 아니라 그대로).
  * @param {{code: string, lang: string}[]} list
  * @param {string} uiLang 'ko' | 'en' ...
+ * @param {string[]} homeLangs 화면 언어 다음에 둘 언어(앞부분 코드, 차례대로). 그 뒤가 나머지
  * @returns {{lang: string, items: object[]}[]}
  */
-export function groupByLang(list, uiLang) {
+export function groupByLang(list, uiLang, homeLangs = []) {
   const groups = new Map();
   for (const v of list) {
     const key = v.lang || '';
@@ -66,7 +67,11 @@ export function groupByLang(list, uiLang) {
   const rank = (g) => {
     const l = g.lang.toLowerCase();
     if (l === ui || (ui === 'zh' && /^zh-(tw|hk|mo|hant)\b/.test(l))) return 0;
-    return l.split('-')[0] === uiBase ? 1 : 2;
+    const base = l.split('-')[0];
+    if (base === uiBase) return 1;
+    // 그다음 homeLangs 차례(받기 창: 브라우저의 다른 언어, 영어. 앱 8.0.12 '기기 언어 + 나라 언어 + 영어'와 같은 뜻)
+    const h = homeLangs.indexOf(base);
+    return h >= 0 ? 2 + h : 2 + homeLangs.length;
   };
   return all.map((g, i) => [rank(g), i, g]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
 }

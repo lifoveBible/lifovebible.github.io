@@ -460,6 +460,8 @@
       <label class="setting stack"><span id="verseAlignLabel"></span><select id="setVerseAlign"></select></label>
       <label class="setting"><input type="checkbox" id="setWordsLtr">
         <span><span id="setWordsLtrLabel"></span><small id="setWordsLtrHint"></small></span></label>
+      <!-- 발음 표시(2026-12-23, 앱 8.0.11 ruby_size_preference): 읽기 표가 든 성경(和合本简体拼音 등)의 글자 위 읽기 크기 -->
+      <label class="setting stack"><span><span id="rubySizeLabel"></span><small id="rubySizeHint"></small></span><select id="setRubySize"></select></label>
       <!-- 스크롤 손잡이(2026-12-22 JC, 앱 8.0.10과 같이, js/scrollHandle.js). 처음부터 켜짐 -->
       <label class="setting"><input type="checkbox" id="setScrollHandle">
         <span><span id="setScrollHandleLabel"></span><small id="setScrollHandleHint"></small></span></label>
@@ -797,6 +799,13 @@
         <select id="searchRange"></select>
         <select id="searchVer"></select>
         <button id="searchGo" type="submit" class="primary"></button>
+      </div>
+      <!-- 무엇을 찾을지(앱 8.0.11 성경·메모·주석 체크). 주석은 받아 둔 주석이 있을 때만, 켜면 범위가 지금 책으로 잠기고 주석을 고른다 -->
+      <div class="search-row search-kinds">
+        <label><input type="checkbox" id="sKindBible"> <span></span></label>
+        <label><input type="checkbox" id="sKindMemo"> <span></span></label>
+        <label id="sKindCmtRow"><input type="checkbox" id="sKindCmt"> <span></span></label>
+        <select id="searchCmt" hidden></select>
       </div>
     </form>
     <div id="searchBody">

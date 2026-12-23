@@ -8,8 +8,10 @@
 import { listZip, readEntry } from './zip.js';
 import { bookKeyOf } from './chapterLines.js';
 import { parseBooks, parseVersemap } from './lfaInfo.js';
+import { parseLfy } from './rubyText.js';
 
 const CHAPTER_ENTRY = /(\d\d)_(\d+)\.lfb$/i;
+const RUBY_ENTRY = /(\d\d)_(\d+)\.lfy$/i; // 글자 위 읽기 표(앱 sync-format 6j)
 
 /**
  * zip 목록에서 장 파일 찾기표를 만든다.
@@ -32,6 +34,50 @@ export class LfaFile {
     this.buf = buf;
     this.entries = listZip(buf);
     this.chapters = indexChapters(this.entries);
+    this.rubyChapters = new Map(); // "01_1" → .lfy 항목
+    for (const e of this.entries) {
+      const m = RUBY_ENTRY.exec(e.name);
+      if (m) this.rubyChapters.set(m[1] + '_' + Number(m[2]), e);
+    }
+    this.rubyTables = new Map(); // "01_1" → Promise<읽기 표>(한 장 한 번만 푼다)
+  }
+
+  /**
+   * 이 파일의 읽기 표가 읽기를 다는 역본 코드(`ruby` 첫 줄). 없으면 ''. 지금 서버의 읽기 표는 모두 그 역본 파일 자신에 있다
+   * (chnpinyin·jpnjctkana·kchhrv, 2026-12-23). 앱처럼 다른 파일의 표를 찾아 쓰지는 않는다(서버에 그런 파일이 없다)
+   */
+  rubyBase() {
+    if (this.rubyBasePromise === undefined) {
+      const e = this.entries.find((x) => x.name === 'ruby');
+      this.rubyBasePromise = !e ? Promise.resolve('') : readEntry(this.buf, e)
+        .then((b) => new TextDecoder('utf-8').decode(b).replace(/^\uFEFF/, '').split('\n')[0].trim())
+        .catch(() => '');
+    }
+    return this.rubyBasePromise;
+  }
+
+  /**
+   * 읽기 표가 이 파일 자신의 본문에 다는 것인가(`ruby` 첫 줄 = 장 항목 이름의 코드). 역본 코드 대신 항목 이름으로 보아
+   * 직접 넣은 파일(코드가 다를 수 있다)도 된다
+   */
+  async ownRuby() {
+    const base = (await this.rubyBase()).toLowerCase();
+    const first = this.chapters.values().next().value;
+    return !!base && !!first && first.name.toLowerCase().replace(CHAPTER_ENTRY, '').split('/').pop() === base;
+  }
+
+  /** 한 장의 읽기 표(절 → 줄, rubyText.parseLfy). 없으면 빈 표 */
+  rubyChapter(bookIndex, chapter) {
+    const key = bookKeyOf(bookIndex) + '_' + chapter;
+    let p = this.rubyTables.get(key);
+    if (!p) {
+      const e = this.rubyChapters.get(key);
+      p = !e ? Promise.resolve(new Map()) : readEntry(this.buf, e)
+        .then((b) => parseLfy(new TextDecoder('utf-8').decode(b)))
+        .catch(() => new Map());
+      this.rubyTables.set(key, p);
+    }
+    return p;
   }
 
   /** 그 장이 파일에 있는가 */

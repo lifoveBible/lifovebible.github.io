@@ -316,6 +316,62 @@ export function createCommentary(ctx) {
   }
 
   /**
+   * 검색 화면 '주석'이 처음 고를 주석(앱 SearchView.currentCommentary): 함께 읽을 것에 주석이 있으면(숨기지 않았을 때) 그 첫째,
+   * 아니면 주석 창에서 마지막에 고른 것, 아니면 켠 주석의 첫째, 아니면 받아 둔 첫째. 없으면 null
+   */
+  function defaultCode(parallelCodes = []) {
+    const have = (c) => installed.find((v) => c && key(v.code) === key(c))?.code || null;
+    for (const c of parallelCodes) if (have(c)) return have(c);
+    return have(P().last) || on[0]?.code || ordered(installed.map((v) => v.code), P().order || [])[0] || null;
+  }
+
+  /**
+   * 검색 화면 '주석'(앱 8.0.11 CommentarySearch): code 주석의 book0 책 한 권에서 찾는다. 책 해설 → (장 개요 → 절) 차례.
+   * 66권이 아니라 한 책인 것은 주석이 장마다 파일이라 다 열면 느리고 결과도 너무 많아서(앱과 같다).
+   * 절 주석의 표제어는 검색할 성경(version)의 문구로 바꾼 뒤에 찾고 보인다(팝업과 같은 .lfq 바꾸기, 앱 JC 2026-12-22).
+   * match(text)가 참인 곳만 {kind:'cmt', code, book, chapter, verse, intro, text}로. 책 해설은 chapter 0·verse 0(intro 'book'),
+   * 장 개요는 verse 0(intro 'chapter'). stopped()가 참이면 남은 장을 읽지 않는다
+   */
+  async function searchBook(code, book0, chapterCount, match, version, stopped = () => false) {
+    const f = await fileFor(code);
+    const out = [];
+    if (!f) return out;
+    const read = (n) => (n ? f.zip.text(n).catch(() => null) : Promise.resolve(null));
+    const hit = (chapter, verse, intro, text) => out.push({ kind: 'cmt', code, book: book0, chapter, verse, intro, text });
+    let bookDone = false;
+    for (let ch = 1; ch <= chapterCount; ch++) {
+      if (stopped()) break;
+      const lfb = f.lfbName(book0, ch);
+      if (!lfb) continue;
+      if (!bookDone) { // 책 해설은 그 책의 아무 장 이름에서 만든다(앱 bookIntroEntry)
+        bookDone = true;
+        const b = introText(await read(bookIntroEntry(lfb)));
+        if (b && match(b)) hit(0, 0, 'book', b);
+      }
+      const c = introText(await read(chapterIntroEntry(lfb)));
+      if (c && match(c)) hit(ch, 0, 'chapter', c);
+      const texts = await f.verses(book0, ch);
+      const lfq = version ? await read(lfb.replace(/\.lfb$/i, '.lfq')) : null;
+      const table = lfq != null ? parseHeadwords(lfq) : null;
+      let rowsOfVersion = null; // 검색할 성경의 그 장(표제어를 바꿀 절이 있을 때만 한 번 읽는다)
+      for (let v = 1; v < texts.length; v++) {
+        let t = texts[v];
+        if (isNone(t)) continue;
+        const hw = table?.get(v);
+        if (hw) {
+          t = await applyHeadwords(t, hw, [version.code], async (_code, n) => {
+            rowsOfVersion ||= ctx.chapterRows(version, { book: book0, chapter: ch }).catch((e) => e.partial || null);
+            const r = (await rowsOfVersion)?.[n - 1];
+            return r && r.verse === n && !r.missing ? r.text : null;
+          }).catch(() => t);
+        }
+        if (match(t)) hit(ch, v, null, t);
+      }
+    }
+    return out;
+  }
+
+  /**
    * 팝업이 열린 채 역본을 바꾸면 같은 주석·절로 다시 열어 표제어를 새 역본의 문구로 보인다
    * (앱 7.8.9 refreshVersions: 전에는 팝업을 닫았다 다시 열어야 했다)
    */
@@ -647,5 +703,9 @@ export function createCommentary(ctx) {
     },
     /** 받아 둔 역본 code가 주석인가 */
     isCommentary: (code) => installed.some((v) => v.code === code),
+    /** 받아 둔 주석({code, name}), 설정 차례. 검색 화면의 주석 고르기 */
+    installedList: () => ordered(installed.map((v) => v.code), P().order || []).map((c) => installed.find((v) => v.code === c)),
+    defaultCode,
+    searchBook,
   };
 }

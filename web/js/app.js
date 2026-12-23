@@ -41,6 +41,7 @@ import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
 import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, wordsLtr, isRtlText, isRtlLang } from './verseLayout.js';
 import { createScrollHandle, boxNeedsHandle } from './scrollHandle.js';
 import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
+import { rubyPieces, rubyRuns, RUBY_SIZES, rubySize } from './rubyText.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
 import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
@@ -89,6 +90,7 @@ import {
 } from './memoBook.js';
 import {
   THEMES, booksOfRange, normalizeQuery, checkQuery, searchText, readJobs, highlightParts, sortResults,
+  textMatches, snippet, mergeResults,
 } from './search.js';
 
 const DATA_ROOT = 'https://lifovebible.github.io/data/';
@@ -252,6 +254,8 @@ const il = createInterlinear({
   /** 함께 읽을 성경 이름 설정(앱 parallel_names_preference·parallel_names_pos_preference) */
   namesPref: () => namesPref(prefs.parNamesWhen, prefs.parNamesWhere),
   wordsLtr: () => wordsLtr(prefs.wordsLtr, uiRtl()), // 설정 '원문 단어 왼쪽부터'(verseLayout.wordsLtr)
+  rubyTableOf: (lfa, p, code) => rubyTableOf(lfa, p, code), // 함께 읽을 성경 줄의 글자 위 읽기
+  fillRuby: (box, text, row) => fillRuby(box, text, row),
   setNamesPref: (p) => {
     prefs.parNamesWhen = p.when;
     prefs.parNamesWhere = p.where;
@@ -356,6 +360,8 @@ label($('qA'), S.keywordA);
 label($('qB'), S.keywordB);
 label($('searchRange'), S.searchRange);
 label($('searchVer'), S.searchVersion);
+['sKindBible', 'sKindMemo', 'sKindCmt'].forEach((id, i) => { $(id).nextElementSibling.textContent = S.searchKinds[i]; });
+label($('searchCmt'), S.searchKinds[2]);
 
 // ---- 글자 크기 ----
 function applyFont() {
@@ -377,7 +383,8 @@ function applyFont() {
 // 브라우저가 못 하는 것(전체 화면·화면 켜 두기)과 이 화면에 고를 것이 없는 것(분해 항목)은 뺀다(앱 Host.available)
 const quickAvailable = (k) => k === 'fullscreen' ? !!document.documentElement.requestFullscreen
   : k === 'keep_on' ? 'wakeLock' in navigator
-  : k === 'layers' ? !!(il.on && il.menuState().layers) : true;
+  : k === 'layers' ? !!(il.on && il.menuState().layers)
+  : k === 'ruby' ? rubyInstalled() : true; // 발음 표시는 읽기 표가 든 성경을 받아 두었을 때만(앱 RubyTables.anyInstalled)
 const quickNow = () => usableQuick(quickItems(prefs), root.classList.contains('il-mode')).filter(quickAvailable);
 const quickMode = () => quickBarMode(quickNow());
 const quickName = (m) => ({
@@ -389,7 +396,7 @@ const quickName = (m) => ({
   layers: S.ilLayers, line_gap: S.lineSpacing, verse_gap: S.verseSpacing, memo_mark: S.memoMarkHidden, night: S.nightMode,
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
-  audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr, scroll_handle: S.scrollHandle,
+  audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr, scroll_handle: S.scrollHandle, ruby: S.rubySize,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -438,6 +445,8 @@ function quickSetIcon(m) {
       const w = namesPref(prefs.parNamesWhen, prefs.parNamesWhere).when;
       return appQuickIcon(w === WHEN_OFF ? 'names_first' : w === WHEN_FIRST ? 'names_screen' : w === WHEN_SCREEN ? 'names_all' : 'names_off');
     }
+    case 'ruby': // 80%면 다음이 끔이라 빗금(앱 QuickMenu.icon)
+      return appQuickIcon(rubySize(prefs.rubySize) >= 80 ? 'ruby_off' : 'ruby');
     case 'par_names_pos': // 다음 값의 모양: 지금 절 위 한 줄이면 글 앞 아이콘
       return appQuickIcon(namesPref(prefs.parNamesWhen, prefs.parNamesWhere).where === WHERE_LINE ? 'names_inline' : 'names_where');
     default: return appQuickIcon(appName(m));
@@ -656,6 +665,13 @@ function quickToggle(m) {
     $('setWordsLtr').checked = prefs.wordsLtr;
     render();
     showToast(S.quickOnOff(S.wordsLtr, prefs.wordsLtr));
+  } else if (m === 'ruby') {
+    prefs.rubySize = nextValue(RUBY_SIZES, rubySize(prefs.rubySize));
+    savePrefs();
+    $('setRubySize').value = String(prefs.rubySize);
+    applyRubySize();
+    render();
+    showToast(`${S.rubySize}: ${rubySizeName(prefs.rubySize)}`);
   } else if (m === 'nav') {
     prefs.navBar = nextValue(NAV_OPTIONS, NAV_OPTIONS.includes(prefs.navBar) ? prefs.navBar : NAV_DEFAULT);
     savePrefs();
@@ -981,8 +997,84 @@ async function chapterRows(v, p) {
   const lfa = await openVersion(v);
   const text = await lfa.chapterText(p.book, p.chapter);
   if (text == null) return null; // 장 수가 1189가 아닌 역본이 있다(enggnt, grestg, latvul)
-  return readChapter(text, p.book, p.chapter, S.missingVerse);
+  const rows = readChapter(text, p.book, p.chapter, S.missingVerse);
+  rows.ruby = await rubyTableOf(lfa, p, v.code); // 글자 위 읽기 표(없거나 끔이면 null). verseItem·compareItem이 쓴다
+  return rows;
 }
+
+// ---- 글자 위 읽기(병음·후리가나·국한문 독음, 앱 8.0.11, sync-format 6j) ----
+// 읽기 표는 역본 파일 안(`ruby`·.lfy). 앱의 WordFlowView·RubySpan 대신 <ruby>로 그려 줄바꿈과 줄 높이는 브라우저가 맞춘다
+// (앱 aa82052a의 여러 단 첫 줄 잘림 같은 문제가 없다). 크기는 설정 '발음 표시'(prefs.rubySize, 끔·50~80%, 처음 50)
+// 아래 셋은 함수 선언이어야 한다: 시작할 때 퀵 아이콘을 그리는 코드(quickAvailable('ruby'))가 이 줄보다 앞에서 부른다
+/** 읽기 표가 든 것으로 본 역본 코드(localStorage lifove.rubyCodes, 기기마다). 퀵 단추를 보일지 */
+function rubyCodeSet() {
+  if (!rubyCodeSet.set) {
+    try {
+      rubyCodeSet.set = new Set(JSON.parse(localStorage.getItem('lifove.rubyCodes')) || []);
+    } catch {
+      rubyCodeSet.set = new Set();
+    }
+  }
+  return rubyCodeSet.set;
+}
+
+/** 역본 파일의 이 장 읽기 표. 파일 자신의 표가 아니거나 설정이 끔이거나 이 장에 없으면 null */
+async function rubyTableOf(lfa, p, code) {
+  if (!lfa?.ownRuby || !(await lfa.ownRuby())) return null;
+  const codes = rubyCodeSet();
+  if (!codes.has(code)) {
+    codes.add(code);
+    localStorage.setItem('lifove.rubyCodes', JSON.stringify([...codes]));
+    applyQuick(); // 퀵 메뉴 발음 단추가 이제 보인다
+  }
+  if (!rubySize(prefs.rubySize)) return null;
+  const table = await lfa.rubyChapter(p.book, p.chapter);
+  return table.size ? table : null;
+}
+
+/** 읽기 표가 있는 역본을 받아 두었나(퀵 메뉴 발음 단추. 앱 RubyTables.anyInstalled) */
+function rubyInstalled() {
+  const codes = rubyCodeSet();
+  if (!codes.size) return false;
+  return versionList.some((v) => codes.has(v.code) && (v.local || cachedSet.has(v.url)))
+    || prefs.versions.some((v) => codes.has(v.code));
+}
+
+/** 글 상자에 절 글을 넣는다. 읽기 줄(row)이 맞으면 낱말 위에 <rt>. 본문은 글자로만 넣는다(HTML로 해석하지 않음) */
+function fillRuby(box, text, row) {
+  const pieces = row ? rubyPieces(text, row) : null;
+  if (!pieces) {
+    box.textContent = text;
+    return;
+  }
+  for (const run of rubyRuns(pieces)) {
+    if (run.s) {
+      box.append(run.s);
+      continue;
+    }
+    // 한글이 섞인 낱말(국한문 '太初에')은 한 덩이로(<ruby>와 '에' 사이에서 줄이 갈리지 않게)
+    const host = run.nowrap ? document.createElement('span') : box;
+    if (run.nowrap) host.className = 'ruby-word';
+    for (const p of run.pieces) {
+      if (!p.r) {
+        host.append(p.t);
+        continue;
+      }
+      const ruby = document.createElement('ruby');
+      const rt = document.createElement('rt');
+      rt.textContent = p.r;
+      ruby.append(p.t, rt);
+      host.append(ruby);
+    }
+    if (host !== box) box.append(host);
+  }
+}
+
+/** 읽기 크기를 CSS 변수로(rt 글자 크기 = 본문 × 이 값) */
+function applyRubySize() {
+  document.documentElement.style.setProperty('--ruby-scale', String((rubySize(prefs.rubySize) || RUBY_SIZES[1]) / 100));
+}
+applyRubySize();
 
 /**
  * 책 장 이름이 칸보다 길면 글자를 조금씩 줄여 다 보이게 한다. 폰 폭(360px)에서 바가 한 줄이라
@@ -1111,7 +1203,7 @@ async function render() {
   else $verses.removeAttribute('lang');
   if (vers.length === 1 && !colOrder) {
     $verses.className = rtlRows(chapters[0]) ? 'rtl' : ''; // 오른쪽 읽기 본문: 절 번호 '자동'이면 오른쪽, 본문은 rtl(css)
-    $verses.replaceChildren(...(chapters[0] || []).map((r) => withBoxes(verseItem(r))));
+    $verses.replaceChildren(...(chapters[0] || []).map((r) => withBoxes(verseItem(r, chapters[0].ruby))));
     shown = { rows: rowsOfSingle(chapters[0] || []), names: [vers[0].name], codes: [vers[0].code] };
   } else {
     $verses.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two');
@@ -1121,7 +1213,8 @@ async function render() {
     // 단의 역본 이름은 짧은 이름이 있으면 그것(색 점 창에서 정함). 복사·전송 글(shown.names)은 원래 이름
     const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
     const tags = nameTags(vers, rows);
-    $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder, tags))));
+    const tables = chapters.map((c) => c?.ruby);
+    $verses.replaceChildren(...rows.map((r) => withBoxes(compareItem(r, shortNames, vers.map((v) => v.lang), rtls, colOrder, tags, tables))));
     shown = { rows, names, codes: vers.map((v) => v.code) };
   }
   markTwoCols();
@@ -1318,17 +1411,19 @@ function verseNum(verse) {
   return num;
 }
 
-function verseText(text, missing) {
+/** ruby: 그 절의 읽기 줄(rubyText.parseLfy, 없으면 null) */
+function verseText(text, missing, ruby) {
   const body = document.createElement('span');
   body.className = missing ? 'text missing' : 'text'; // .text: 형광펜을 칠할 곳(paintHighlights)
-  body.textContent = text; // 본문은 textContent로만 넣는다(HTML로 해석하지 않음)
+  fillRuby(body, text, missing ? null : ruby); // 본문은 글자로만 넣는다(HTML로 해석하지 않음)
   return body;
 }
 
-function verseItem(r) {
+/** table: 그 역본 장의 읽기 표(chapterRows가 붙인 rows.ruby) */
+function verseItem(r, table) {
   const li = document.createElement('li');
   li.id = 'v' + r.verse;
-  li.append(verseNum(r.verse), ' ', verseText(r.text, r.missing));
+  li.append(verseNum(r.verse), ' ', verseText(r.text, r.missing, table?.get(r.verse)));
   return li;
 }
 
@@ -1418,7 +1513,8 @@ $verses.addEventListener('wheel', (e) => {
   window.scrollBy(0, e.deltaY * unit);
 }, { passive: false });
 
-function compareItem(r, names, langs, rtls, colOrder, tags) {
+/** tables[i]: i번 역본 장의 읽기 표(없으면 null) */
+function compareItem(r, names, langs, rtls, colOrder, tags, tables) {
   const li = document.createElement('li');
   li.id = 'v' + r.verse;
   const cells = document.createElement('div');
@@ -1433,7 +1529,7 @@ function compareItem(r, names, langs, rtls, colOrder, tags) {
         x.append(...(c.box.boxes.get(r.verse) || []));
         cells.append(x);
       } else {
-        cells.append(compareCell(r, r.cells[c.bible], c.bible, names, langs, rtls, tags));
+        cells.append(compareCell(r, r.cells[c.bible], c.bible, names, langs, rtls, tags, tables));
       }
     }
     li.append(cells);
@@ -1441,12 +1537,12 @@ function compareItem(r, names, langs, rtls, colOrder, tags) {
   }
   // 절 번호는 역본 칸마다 붙인다(사용자 요청). 여러 단에서 오른쪽·아래 칸도 몇 절인지 바로 보이게.
   // 칸 안에서 번호와 본문을 나눠(단일 보기와 같게) 본문이 여러 줄이어도 번호 밑으로 들어가지 않는다
-  r.cells.forEach((c, i) => cells.append(compareCell(r, c, i, names, langs, rtls, tags)));
+  r.cells.forEach((c, i) => cells.append(compareCell(r, c, i, names, langs, rtls, tags, tables)));
   li.append(cells);
   return li;
 }
 
-function compareCell(r, c, i, names, langs, rtls, tags) {
+function compareCell(r, c, i, names, langs, rtls, tags, tables) {
   const cell = document.createElement('div');
   cell.className = 'cell';
   cell.dataset.vi = i;
@@ -1455,7 +1551,7 @@ function compareCell(r, c, i, names, langs, rtls, tags) {
   const body = document.createElement('span');
   body.className = 'cbody'; // 절 정렬을 받을 칸(격자 칸이라 블록. 안의 .text는 줄 안 글이라 정렬이 안 먹는다)
   if (tags && !c.missing && c.text && tags.show(i, r.verse)) body.append(nameTagEl(tags.label(i), tags.own));
-  body.append(' ', verseText(c.text, c.missing));
+  body.append(' ', verseText(c.text, c.missing, tables?.[i]?.get(r.verse)));
   cell.append(verseNum(r.verse), ' ', body);
   return cell;
 }
@@ -2357,14 +2453,15 @@ function fillPeek(el, to, vers, chapters, cmtCodes, bx) {
     if (vers.length === 1 && !colOrder) {
       el.className = rtlRows(chapters[0]) ? 'rtl' : '';
       if (vers[0].lang) el.lang = vers[0].lang;
-      items = chapters[0].map((r) => withBoxes(verseItem(r)));
+      items = chapters[0].map((r) => withBoxes(verseItem(r, chapters[0].ruby)));
     } else {
       el.className = 'compare ' + (prefs.oneColumn ? 'one' : 'two') + ($verses.classList.contains('cols2') ? ' cols2' : '');
       el.removeAttribute('lang');
       const rows = alignChapters(chapters, S.missingVerse);
       const shortNames = vers.map((v) => shownName(prefs.verStyle, v.code, v.name));
       const tags = nameTags(vers, rows);
-      items = rows.map((row) => withBoxes(compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), colOrder, tags)));
+      const tables = chapters.map((c) => c?.ruby);
+      items = rows.map((row) => withBoxes(compareItem(row, shortNames, vers.map((v) => v.lang), chapters.map(rtlRows), colOrder, tags, tables)));
     }
   } finally {
     pos = saved;
@@ -4394,6 +4491,7 @@ function openSettings(page = '') {
   $('setVerseSpacing').value = String(verseSpacing(prefs.verseSpacing));
   $('setDivider').checked = !!prefs.verseDivider;
   $('setWordsLtr').checked = wordsLtr(prefs.wordsLtr, uiRtl());
+  $('setRubySize').value = String(rubySize(prefs.rubySize));
   $('setScrollHandle').checked = prefs.scrollHandle !== false;
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
@@ -5418,10 +5516,10 @@ function langNameOf() {
 }
 
 /** 언어별로 묶은 목록(h3 + ul). 직접 넣은 역본 묶음(언어 '')은 맨 앞 */
-function groupedList(list, rowOf) {
+function groupedList(list, rowOf, homeLangs = []) {
   const sys = systemLangNameOf();
   const langName = (code) => langLabel(langNames, code, sys); // 현지 이름이 다르면 함께(스와힐리어 · Kiswahili)
-  const groups = groupByLang(list, lang);
+  const groups = groupByLang(list, lang, homeLangs);
   groups.sort((a, b) => (a.lang === '' ? 0 : 1) - (b.lang === '' ? 0 : 1));
   const parts = [];
   for (const g of groups) {
@@ -5957,13 +6055,27 @@ async function openDownload(preselect = [], tab) {
   if (!isLlaTab(dlTab)) drawDownload();
 }
 
+/**
+ * 받기 창에서 화면 언어 다음에 둘 언어: 브라우저에 설정한 다른 언어들, 그다음 영어(2026-12-23 JC, 앱 8.0.12: 영어 성경·주석은
+ * 대개 다들 받고, 사는 나라의 언어가 화면 언어와 다를 수 있음). 앱은 통신망의 나라로 아는데 웹은 그 정보가 없어 브라우저 언어 목록으로
+ */
+function dlHomeLangs() {
+  const out = [];
+  for (const l of navigator.languages || []) {
+    const b = String(l).toLowerCase().split('-')[0];
+    if (b && !out.includes(b)) out.push(b);
+  }
+  if (!out.includes('en')) out.push('en');
+  return out;
+}
+
 function drawDownload() {
   // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에). 탭에 맞는 것(성경 또는 주석)만
   const langText = dlLangTextOf();
   const server = versionList.filter((v) => (!v.local || serverList.some((x) => x.code === v.code))
     && isCommentaryEntry(v) === (dlTab === 'cmt')
     && matchesState(dlStateFilter, lfaState(v)) && matchesQuery(dlQuery, v, langText));
-  $dlList.replaceChildren(...groupedList(server, dlRow));
+  $dlList.replaceChildren(...groupedList(server, dlRow, dlHomeLangs()));
   $('dlEmpty').textContent = S.dlEmpty;
   $('dlEmpty').hidden = server.length > 0;
   drawUpdateBar();
@@ -5996,8 +6108,8 @@ function dlRow(v) {
   } else {
     li.append(dlCheck(v));
   }
-  // 주석 탭만 ⓘ(JC 2026-12-22: 주석·원문분해·기타. 성경 탭은 없음, 앱과 같다)
-  const info = dlTab === 'cmt' && !v.local ? dataInfoButton(v.name, v.code) : null;
+  // 주석 탭은 ⓘ(JC 2026-12-22: 주석·원문분해·기타). 성경 탭은 설명표에 있는 역본만(앱 f0e1b1d6: 병음·후리가나 같은 읽기 데이터)
+  const info = !v.local ? dataInfoButton(v.name, v.code) : null;
   if (info) li.append(info);
   return li;
 }
@@ -6411,6 +6523,67 @@ function buildRangeOptions() {
 }
 buildRangeOptions();
 
+// ---- 무엇을 찾을지: 성경·메모·주석(앱 8.0.11 search_bible·search_memo·search_commentary, 처음 켬·켬·끔) ----
+// 메모는 지금 메모책에서 범위 안의 책만. 주석은 고른 주석 하나의 지금 책 한 권만(켜면 범위를 그 책으로 잠근다, 앱: 안전하게).
+// 찾은 메모·주석 줄은 성경 결과 사이에 책·장·절 차례로 끼운다. 셋 가운데 하나는 늘 켜져 있다
+const searchKinds = () => ({ bible: true, memo: true, cmt: false, ...(prefs.searchKinds || {}) });
+let searchCmtCode = null; // 이 창에서 고른 주석(앱처럼 저장하지 않는다: 다음에 열면 다시 '지금 보는 주석')
+let rangeBeforeLock = null; // 주석을 켜 범위를 잠그기 전의 범위
+let searchCmtBook = 0; // 주석을 찾을 책(창을 열 때 지금 책)
+
+/** 주석이 켜져 있고 받아 둔 주석이 있으면 찾을 주석 코드, 아니면 null */
+const searchCmtOn = () => (searchKinds().cmt && cmt.hasInstalled() && searchCmtCode) || null;
+
+/** 체크 상자와 주석 고르기·범위 잠금을 설정대로 */
+function applySearchKinds() {
+  const k = searchKinds();
+  const hasCmt = cmt.hasInstalled();
+  $('sKindBible').checked = k.bible;
+  $('sKindMemo').checked = k.memo;
+  $('sKindCmt').checked = k.cmt && hasCmt;
+  $('sKindCmtRow').hidden = !hasCmt;
+  const locked = !!searchCmtOn();
+  $('searchCmt').hidden = !locked;
+  const range = $('searchRange');
+  if (locked) {
+    if (rangeBeforeLock == null) rangeBeforeLock = range.value;
+    range.value = 'book:' + searchCmtBook;
+  } else if (rangeBeforeLock != null) {
+    range.value = rangeBeforeLock;
+    rangeBeforeLock = null;
+  }
+  range.disabled = locked;
+}
+
+function changeSearchKind(name, box) {
+  const k = { ...searchKinds(), [name]: box.checked };
+  // 마지막 하나를 끄면 다시 켠다(앱 keepOneOn). 주석이 없어 숨었으면 주석은 친구로 치지 않는다
+  if (!k.bible && !k.memo && !(k.cmt && cmt.hasInstalled())) k[name] = box.checked = true;
+  prefs.searchKinds = k;
+  savePrefs();
+  applySearchKinds();
+}
+$('sKindBible').addEventListener('change', (e) => changeSearchKind('bible', e.target));
+$('sKindMemo').addEventListener('change', (e) => changeSearchKind('memo', e.target));
+$('sKindCmt').addEventListener('change', (e) => changeSearchKind('cmt', e.target));
+$('searchCmt').addEventListener('change', (e) => { searchCmtCode = e.target.value; });
+
+/** 주석 고르기 목록을 채운다(설정 차례). 고른 것이 없거나 지워졌으면 '지금 보는 주석'(앱 currentCommentary) */
+function fillSearchCmt() {
+  const list = cmt.installedList();
+  if (!list.some((v) => v.code === searchCmtCode)) {
+    const parallel = prefs.parallelOff ? [] : prefs.versions.slice(1).map((v) => v.code);
+    searchCmtCode = cmt.defaultCode(parallel);
+  }
+  $('searchCmt').replaceChildren(...list.map((v) => {
+    const o = document.createElement('option');
+    o.value = v.code;
+    o.textContent = v.name;
+    return o;
+  }));
+  if (searchCmtCode) $('searchCmt').value = searchCmtCode;
+}
+
 function openSearch() {
   // 검색할 역본은 지금 고른 역본 중에서(앱은 주 역본만). 하나면 상자를 숨긴다
   const sel = $('searchVer');
@@ -6425,6 +6598,12 @@ function openSearch() {
   sel.hidden = prefs.versions.length < 2;
   // 앱 기본값처럼 처음에는 지금 읽는 책을 범위로. 한 번 찾은 뒤에는 그 범위를 그대로 둔다
   if (!searchDone && !searchRun) $('searchRange').value = 'book:' + pos.book;
+  // 주석은 지금 책에서만 찾는다. 열 때마다 지금 책으로(잠겨 있으면 범위도 따라간다)
+  if (!searchRun) {
+    searchCmtBook = pos.book;
+    fillSearchCmt();
+    applySearchKinds();
+  }
   $search.showModal();
   if (!searchDone) $('qA').focus();
 }
@@ -6445,7 +6624,10 @@ async function runSearch() {
     return;
   }
   const v = prefs.versions.find((x) => x.url === $('searchVer').value) || prefs.versions[0];
-  if (!v) return;
+  const kinds = searchKinds();
+  const cmtCode = searchCmtOn();
+  const wantBible = kinds.bible || (!kinds.memo && !cmtCode); // 하나도 없으면 성경(주석을 지워 주석만 켜 있던 경우)
+  if (!v && wantBible) return;
   const books = booksOfRange(rangeValue);
   const run = { stop: false };
   searchRun = run;
@@ -6457,8 +6639,17 @@ async function runSearch() {
   const results = [];
   let failed = null;
   let versemap = null;
+  const extras = [];
   try {
     setSearchStatus(S.searching(''));
+    // 메모·주석부터(빠르다). 성경을 끄면 이것만
+    if (kinds.memo) extras.push(...await searchMemos(books, q));
+    if (cmtCode && !run.stop) {
+      setSearchStatus(S.searching(NAMES[searchCmtBook]));
+      extras.push(...await cmt.searchBook(cmtCode, searchCmtBook, CHAPTERS[searchCmtBook], (t) => textMatches(t, q), v || null,
+        () => run.stop));
+    }
+    if (!wantBible) throw SKIP_BIBLE;
     const source = await openVersion(v); // 처음이면 받는다(진행률은 읽기 화면 상태 줄에)
     versemap = source.info ? (await source.info()).versemap : null; // 결과에 그 역본의 원래 절 번호를 보인다
     if (searchCache.source !== source) searchCache = { source, texts: new Map() };
@@ -6481,19 +6672,77 @@ async function runSearch() {
       if (text) results.push(...searchText(text, bookSet, q));
     }
   } catch (e) {
-    console.warn('search failed', e);
-    failed = e;
+    if (e !== SKIP_BIBLE) {
+      console.warn('search failed', e);
+      failed = e;
+    }
   } finally {
     searchRun = null;
     $searchStop.hidden = true;
     $('searchGo').disabled = false;
   }
   sortResults(results);
-  searchDone = { results, words: [q.a, q.b].filter(Boolean), shown: 0, versemap };
+  const all = mergeResults(results, extras);
+  const cmtName = cmtCode ? shownName(prefs.verStyle, cmtCode, cmt.installedList().find((x) => x.code === cmtCode)?.name || cmtCode) : '';
+  searchDone = { results: all, words: [q.a, q.b].filter(Boolean), shown: 0, versemap, cmtName };
   if (failed) setSearchStatus(S.searchFailed + ': ' + failed.message, true);
-  else if (run.stop) setSearchStatus(S.searchCanceled(results.length));
-  else setSearchStatus(results.length ? S.found(results.length) : S.noResult);
+  else if (run.stop) setSearchStatus(S.searchCanceled(all.length));
+  else if (!all.length) setSearchStatus(S.noResult);
+  // 성경을 찾았으면 예전처럼 절 수(메모·주석은 목록에서 보인다), 메모·주석만이면 찾은 개수(앱 text_search_found_items)
+  else setSearchStatus(wantBible ? S.found(results.length) : S.foundItems(all.length));
   showMoreResults();
+}
+
+const SKIP_BIBLE = Symbol('skip bible'); // 성경을 끈 검색: 성경 찾기만 건너뛴다
+
+/** 지금 메모책에서 범위 안의 책에 든, 검색어가 맞는 메모({kind:'memo', book, chapter, verse, text}) */
+async function searchMemos(books, q) {
+  await (memoBooksReady || refreshMemoBooks());
+  let rows = [];
+  try {
+    rows = await allMemos();
+  } catch (e) {
+    console.warn('memos unavailable', e);
+    return [];
+  }
+  const inRange = new Set(books);
+  return memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(m.text, q))
+    .map((m) => ({ kind: 'memo', book: m.book, chapter: m.chapter, verse: m.verse, text: m.text.trim() }));
+}
+
+/** 찾은 주석 줄의 자리 이름: "창세기 3:16", "창세기 3 장 개요", "창세기 책 해설" */
+function cmtPlace(r) {
+  if (r.intro === 'book') return NAMES[r.book] + ' ' + S.cmtBook;
+  if (r.intro === 'chapter') return NAMES[r.book] + ' ' + r.chapter + ' ' + S.cmtChapter;
+  return NAMES[r.book] + ' ' + r.chapter + ':' + r.verse;
+}
+
+/** 검색어를 칠한 글(span, HTML로 해석하지 않는다. 나의메모목록의 markedText를 쓴다) */
+function markedSpan(text, words) {
+  const body = document.createElement('span');
+  markedText(body, text, words);
+  return body;
+}
+
+/** 주석 줄을 눌렀을 때: 주석 글 전체(검색어 칠함)를 창에, '그 절로 가기'(앱도 팝업이 아니라 검색 화면의 창) */
+function showCmtHit(r, words, name) {
+  const body = document.createElement('div');
+  body.className = 'search-cmt-text';
+  for (const para of r.text.split('¶').map((x) => x.trim()).filter(Boolean)) {
+    const p = document.createElement('p');
+    p.append(markedSpan(para, words));
+    body.append(p);
+  }
+  il.openBox({
+    title: cmtPlace(r) + ' · ' + name,
+    body,
+    okText: S.cmtGoVerse,
+    cancelText: S.close,
+    onOk: () => {
+      $search.close();
+      jumpTo({ book: r.book, chapter: Math.max(1, r.chapter) }, Math.max(1, r.verse));
+    },
+  });
 }
 
 /** 결과를 PAGE개씩 더 그린다 */
@@ -6501,14 +6750,15 @@ function showMoreResults() {
   const d = searchDone;
   if (!d) return;
   const more = d.results.slice(d.shown, d.shown + PAGE);
-  $searchResults.append(...more.map((r) => resultItem(r, d.words, d.versemap)));
+  $searchResults.append(...more.map((r) => resultItem(r, d.words, d.versemap, d.cmtName)));
   d.shown += more.length;
   const left = d.results.length - d.shown;
   $searchMore.hidden = left <= 0;
   $searchMore.textContent = S.more(left);
 }
 
-function resultItem(r, words, versemap) {
+function resultItem(r, words, versemap, cmtName) {
+  if (r.kind) return extraItem(r, words, cmtName);
   const li = document.createElement('li');
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -6528,6 +6778,37 @@ function resultItem(r, words, versemap) {
   }
   btn.append(ref, ' ', body);
   btn.addEventListener('click', () => {
+    $search.close();
+    jumpTo({ book: r.book, chapter: r.chapter }, r.verse);
+  });
+  li.append(btn);
+  return li;
+}
+
+/** 메모·주석 줄: 머리는 '창세기 1:1 · 메모'(굵게), 주석이면 '· 주석 · 이름'(앱 SearchAdapter), 글은 메모 전체·주석은 검색어 앞뒤만 */
+function extraItem(r, words, cmtName) {
+  const li = document.createElement('li');
+  li.className = r.kind === 'memo' ? 'memo-row' : 'cmt-row';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  const ref = document.createElement('span');
+  ref.className = 'sref';
+  const tag = document.createElement('span');
+  tag.className = 'stag';
+  if (r.kind === 'memo') {
+    tag.textContent = S.searchRowMemo;
+    ref.append(NAMES[r.book] + ' ' + r.chapter + ':' + r.verse + ' · ', tag);
+  } else {
+    tag.textContent = S.searchRowCmt;
+    ref.append(cmtPlace(r) + ' · ', tag, ' · ' + cmtName);
+  }
+  const text = r.kind === 'memo' ? r.text : snippet(r.text, words[0], 60);
+  btn.append(ref, ' ', markedSpan(text, words));
+  btn.addEventListener('click', () => {
+    if (r.kind === 'cmt') {
+      showCmtHit(r, words, cmtName);
+      return;
+    }
     $search.close();
     jumpTo({ book: r.book, chapter: r.chapter }, r.verse);
   });
@@ -6854,6 +7135,18 @@ $('setWordsLtrHint').textContent = S.wordsLtrHint;
 $('setWordsLtr').addEventListener('change', (e) => {
   prefs.wordsLtr = e.target.checked;
   savePrefs();
+  render();
+});
+// 설정 > 테마와 글자 '발음 표시'(앱 ruby_size_preference): 끔·50~80%
+const rubySizeName = (v) => (v ? v + '%' : S.rubyOff);
+$('rubySizeLabel').textContent = S.rubySize;
+$('rubySizeHint').textContent = S.rubySizeHint;
+$('setRubySize').append(...RUBY_SIZES.map((v) => option(String(v), rubySizeName(v))));
+$('setRubySize').addEventListener('change', (e) => {
+  prefs.rubySize = Number(e.target.value);
+  savePrefs();
+  applyRubySize();
+  applyQuick();
   render();
 });
 $('setLineSpacing').append(...LINE_SPACINGS.map((v, i) => option(String(v), S.lineSpacings[i])));
