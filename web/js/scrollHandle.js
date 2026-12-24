@@ -38,6 +38,15 @@ export function boxNeedsHandle(box, area) {
 }
 
 /**
+ * 스크롤 상자의 위아래 흐림(앱 BoxScroll의 세로 fading edge, 2026-12-20): 위로 가린 글이 있으면 top, 아래로 남은 글이 있으면 bottom.
+ * box: { scrollTop, scrollHeight, clientHeight }. 1px은 반올림 차이로 본다
+ */
+export function boxFades(box) {
+  if (box.scrollHeight <= box.clientHeight + 1) return { top: false, bottom: false };
+  return { top: box.scrollTop > 1, bottom: box.scrollTop + box.clientHeight < box.scrollHeight - 1 };
+}
+
+/**
  * 손잡이를 만든다. host: { scrollBy(dy), onMoved(x, y), onRemoved(), label }.
  * 돌려주는 것: setWanted(on), setPos(x, y), hide()
  */

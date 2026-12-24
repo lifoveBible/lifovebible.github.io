@@ -39,7 +39,7 @@ import {
 } from './navBar.js';
 import { swipeDirection, SWIPE_MAX_SLOPE, SWIPE_EDGE } from './swipe.js';
 import { NUM_SIDES, VERSE_ALIGNS, numSide, verseAlign, wordsLtr, isRtlText, isRtlLang } from './verseLayout.js';
-import { createScrollHandle, boxNeedsHandle } from './scrollHandle.js';
+import { createScrollHandle, boxNeedsHandle, boxFades } from './scrollHandle.js';
 import { LINE_SPACINGS, VERSE_SPACINGS, lineSpacing, verseSpacing, lineHeight, spacingEm } from './spacing.js';
 import { rubyPieces, rubyRuns, RUBY_SIZES, rubySize } from './rubyText.js';
 import { groupFiles, prepareGroup, openRecord, mergeLocal, classifyName, detectLang, bibleNameText } from './localBible.js';
@@ -7187,7 +7187,18 @@ const scrollHandle = createScrollHandle({
   },
 });
 scrollHandle.setPos(prefs.scrollHandleX, prefs.scrollHandleY);
+/** 상자 하나의 위아래 흐림 표시(CSS .fade-top·.fade-bottom이 mask로 흐린다) */
+function markBoxFade(b) {
+  const f = boxFades(b);
+  b.classList.toggle('fade-top', f.top);
+  b.classList.toggle('fade-bottom', f.bottom);
+}
+// 상자 안 스크롤은 창 scroll로 오지 않으므로 잡기 단계에서 받는다
+$verses.addEventListener('scroll', (e) => {
+  if (e.target.matches?.('.il-wbox, .cmt-box-text')) markBoxFade(e.target);
+}, { capture: true, passive: true });
 function checkScrollHandle() {
+  for (const b of document.querySelectorAll('#verses .il-wbox, #verses .cmt-box-text')) markBoxFade(b);
   if (prefs.scrollHandle === false) {
     scrollHandle.hide();
     return;

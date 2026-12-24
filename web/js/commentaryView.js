@@ -638,6 +638,7 @@ export function createCommentary(ctx) {
         if (note && lfq != null) text = await headwordsFor(book0, chapter, n)(text, lfq).catch(() => text);
         const box = el('div', 'cmt-box');
         box.dataset.code = code;
+        if (lk.color) box.style.setProperty('--cmt-color', lk.color); // 머리 줄 이름·단추도 주석 색(앱 styleTag)
         const hd = el('div', 'cmt-box-head');
         const name = el('span', 'cmt-box-name', v.name);
         hd.append(name, el('span', 'spacer'));

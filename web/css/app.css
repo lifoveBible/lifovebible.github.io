@@ -744,6 +744,7 @@ html.menu-icons .menu-tip:not([hidden]) {
   margin: calc(var(--version-gap, 0.36em) * 0.55) 0 calc(var(--version-gap, 0.36em) * 0.7); /* '절 사이 간격'을 따름(앱 8.0.9) */
   padding: 0.15em 0.5em;
   border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--page-fg) 28%, var(--page-bg)); /* 앱 ListScreen.boxLine: 바탕과 글자색 28%, 테마마다 */
   background: color-mix(in srgb, var(--page-fg) 7%, transparent);
   overflow-y: auto;
   overscroll-behavior: auto; /* 안쪽 스크롤이 끝나면 본문 화면이 이어서 움직이게(JC 2026-12-19, 예전 contain) */
@@ -761,6 +762,7 @@ html.menu-icons .menu-tip:not([hidden]) {
   margin: calc(var(--version-gap, 0.36em) * 0.55) 0 calc(var(--version-gap, 0.36em) * 0.7);
   padding: 0 0.5em;
   border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--page-fg) 28%, var(--page-bg));
   background: color-mix(in srgb, var(--page-fg) 7%, transparent);
   cursor: default;
 }
@@ -774,17 +776,30 @@ html.menu-icons .menu-tip:not([hidden]) {
 /* 칸이 좁으면 머리 줄 단추가 '장…'으로 잘려서 줄을 넘긴다 */
 #verses.compare .xcell .cmt-box-head { flex-wrap: wrap; }
 #verses.compare .xcell .cmt-box-name { max-width: 100%; }
-#verses .cmt-box-head { display: flex; align-items: center; gap: 0.3em; padding-top: 0.3em; font-size: 0.6em; }
+#verses .cmt-box-head { display: flex; align-items: center; gap: 0.3em; padding-top: 0.3em; font-size: 0.72em; }
 #verses .cmt-box-head .spacer { flex: 1; }
 #verses .cmt-box:not(.show-name) .cmt-box-name { display: none; }
 #verses .cmt-box:not(.show-name) .cmt-box-head.only-name { display: none; }
+/* 머리 줄 이름·장 개요·책 해설은 역본 이름 표(.il-name, 앱 NameTag)처럼: 주석 색 글자, 같은 색 60% 둥근 테두리, 바탕 없음(앱 styleTag
+   2026-12-20, 예전 회색 테두리 네모 단추는 머리 줄이 자리를 너무 차지하고 눈에 덜 띄었다). 크기는 본문의 0.72배(.cmt-box-head) */
 #verses :is(.cmt-box-name, .cmt-box-intro) {
-  font: inherit; font-weight: bold; color: var(--page-fg); min-height: 0;
-  padding: 0.3em 0.9em; border-radius: 6px; border: 1px solid var(--line); background: var(--page-bg);
+  font: inherit; font-weight: bold; line-height: 1.35; color: var(--cmt-color, var(--page-fg)); min-height: 0;
+  padding: 0.14em 0.55em; border-radius: 0.8em; background: transparent;
+  border: max(1px, 0.083em) solid color-mix(in srgb, var(--cmt-color, var(--page-fg)) 60%, transparent);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 #verses .cmt-box-name { max-width: 50%; }
 #verses .cmt-box-intro { cursor: pointer; }
+#verses .cmt-box-intro:is(:hover, :active) { background: color-mix(in srgb, var(--cmt-color, var(--page-fg)) 20%, transparent); } /* 앱의 같은 색 20% 물결 */
+/* 스크롤로 가린 글이 있는 쪽을 20px 흐린다(앱 BoxScroll fading edge: 상자 바탕색으로 덮음). 표시는 app.js markBoxFade.
+   mask-image는 원문분해 상자(.il-wbox)의 테두리까지 흐려 '상자 끝'이 안 보여서 쓰지 않는다 */
+#verses :is(.il-wbox, .cmt-box-text):is(.fade-top, .fade-bottom) { --fade-bg: color-mix(in srgb, var(--page-fg) 7%, var(--page-bg)); }
+#verses :is(.il-wbox, .cmt-box-text).fade-top::before,
+#verses :is(.il-wbox, .cmt-box-text).fade-bottom::after {
+  content: ''; display: block; position: sticky; height: 20px; pointer-events: none; z-index: 1;
+}
+#verses :is(.il-wbox, .cmt-box-text).fade-top::before { top: 0; margin-bottom: -20px; background: linear-gradient(var(--fade-bg), transparent); }
+#verses :is(.il-wbox, .cmt-box-text).fade-bottom::after { bottom: 0; margin-top: -20px; background: linear-gradient(transparent, var(--fade-bg)); }
 #verses .cmt-box-text {
   font-size: 0.8em; line-height: 1.55; overflow-y: auto; overscroll-behavior: auto; /* 끝까지 내리면 본문 화면이 이어서(JC 2026-12-19) */
   padding: 0.3em 0 0.4em; white-space: pre-wrap; overflow-wrap: anywhere;
