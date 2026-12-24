@@ -1,10 +1,12 @@
-<!-- 2026-12-23 8.0.14 -->
+<!-- 2026-12-25 8.0.15 -->
 
-## Version 8.0.14 has been released! Please update from the Play Store.
+## Version 8.0.15 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- Fixed pinyin and furigana being cut off above the first line of a verse in Unified view columns.
+- With **Open the app in Unified view** on, pressing Back in Unified view now closes the app instead of showing the book list.
+- Fixed words with pinyin, furigana or Hanja readings showing in the default text color instead of the Bible's chosen color in Unified view's parallel lines and columns.
+- In Unified view, when the text color you chose for a Bible or commentary is hard to see on the current theme's background, its lightness is now flipped (dark navy becomes sky blue on black).
 
 ## 196 Bibles in many languages have been added.
 
