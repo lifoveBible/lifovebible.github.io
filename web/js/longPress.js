@@ -51,3 +51,45 @@ export function longPressDrag(row, start, skip = '.grip') {
     e.stopPropagation();
   }, true);
 }
+
+/**
+ * el을 꾹 누르거나(손가락·마우스 왼쪽) 오른쪽 클릭하면 fn()을 부른다(받기 창의 지우기 선택 모드, 앱 setOnItemLongClickListener).
+ * 꾹 누른 뒤 손을 뗄 때 오는 누르기(click)는 버린다. 안드로이드 크롬은 꾹 누르면 contextmenu도 보내므로 한 번만 부른다
+ */
+export function onLongPress(el, fn) {
+  let timer = 0, x0 = 0, y0 = 0, firedAt = 0, swallowUntil = 0;
+  const clear = () => { clearTimeout(timer); timer = 0; };
+  const fire = () => {
+    firedAt = Date.now();
+    navigator.vibrate?.(15);
+    fn();
+  };
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    x0 = e.clientX;
+    y0 = e.clientY;
+    clear();
+    timer = setTimeout(() => {
+      timer = 0;
+      swallowUntil = Date.now() + 1000; // 손을 뗄 때의 누르기만 버린다(오른쪽 클릭 뒤의 다음 누르기는 그대로)
+      fire();
+    }, LONG_PRESS_MS);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (timer && Math.hypot(e.clientX - x0, e.clientY - y0) > SLOP) clear();
+  });
+  el.addEventListener('pointerup', clear);
+  el.addEventListener('pointercancel', clear);
+  el.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (Date.now() - firedAt < 1000) return; // 꾹 누르기로 이미 불렀다
+    clear();
+    fire();
+  });
+  el.addEventListener('click', (e) => {
+    if (Date.now() > swallowUntil) return;
+    swallowUntil = 0;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+}

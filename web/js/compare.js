@@ -50,9 +50,11 @@ export function toggleCode(codes, code, checked) {
  * @param {{code: string, lang: string}[]} list
  * @param {string} uiLang 'ko' | 'en' ...
  * @param {string[]} homeLangs 화면 언어 다음에 둘 언어(앞부분 코드, 차례대로). 그 뒤가 나머지
+ * @param {(lang: string) => string} [nameOf] 주면 나머지 묶음을 이 이름의 가나다·ABC 순으로(받기 창, 앱 DataDownload.sortLanguages와 같게,
+ *   2026-12-24 JC). 없으면 처음 나온 순서
  * @returns {{lang: string, items: object[]}[]}
  */
-export function groupByLang(list, uiLang, homeLangs = []) {
+export function groupByLang(list, uiLang, homeLangs = [], nameOf) {
   const groups = new Map();
   for (const v of list) {
     const key = v.lang || '';
@@ -73,7 +75,10 @@ export function groupByLang(list, uiLang, homeLangs = []) {
     const h = homeLangs.indexOf(base);
     return h >= 0 ? 2 + h : 2 + homeLangs.length;
   };
-  return all.map((g, i) => [rank(g), i, g]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  const rest = 2 + homeLangs.length;
+  const coll = nameOf ? new Intl.Collator(uiLang, { sensitivity: 'base', numeric: true }) : null;
+  const byName = (a, b) => (coll && a[0] === rest ? coll.compare(nameOf(a[2].lang), nameOf(b[2].lang)) : 0);
+  return all.map((g, i) => [rank(g), i, g]).sort((a, b) => a[0] - b[0] || byName(a, b) || a[1] - b[1]).map((x) => x[2]);
 }
 
 /** 위쪽 막대에 보일 역본 이름. 하나면 그 이름, 둘이면 "가 + 나", 셋 이상이면 "가 + 2" */
@@ -247,7 +252,7 @@ function fromHsl(h, s, l) {
 }
 
 /**
- * 역본 글자색을 지금 배경에서 읽히게: 대비 3:1 이상이면 그 색. 아니면 색상·채도는 두고 HSL 밝기만, 배경이 어두우면 밝게
+ * 역본 글자색을 지금 배경에서 읽히게: 대비 3:1 이상이면 그 색. 아니면 밝기를 뒤집은 색(3.1:1 이상이면). 그래도 안 되면 색상·채도는 두고 HSL 밝기만, 배경이 어두우면 밝게
  * 밝으면 진하게, 3.1:1이 되는 가장 가까운 밝기(이분 탐색 30번). 흰색·검은색까지 가도 안 되면 null(기본 글자색).
  * 지정 안 함이면 null, 배경을 모르면(읽지 못함) 고른 색 그대로
  */
@@ -255,8 +260,12 @@ export function readableColor(color, bg) {
   if (!color) return null;
   const r = contrastRatio(color, bg);
   if (Number.isNaN(r) || r >= 3) return color;
-  const lighter = contrastRatio('#ffffff', bg) >= contrastRatio('#000000', bg);
   const [h, s, l] = toHsl(color);
+  // 먼저 밝기를 뒤집어 본다(L → 1−L, 남색 → 하늘빛, 2026-12-24 JC 폰에서 고름). 가장 조금만 바꾸면 경계에 붙은 탁한 색이 됐다.
+  // 뒤집어도 안 읽히면(L이 0.5 근처) 아래의 조절로. 앱 ReadableColor.adjust와 같은 결과(sync-format 4a)
+  const inverted = fromHsl(h, s, 1 - l);
+  if (contrastRatio(inverted, bg) >= 3.1) return inverted;
+  const lighter = contrastRatio('#ffffff', bg) >= contrastRatio('#000000', bg);
   let good = lighter ? 1 : 0, bad = l;
   if (contrastRatio(fromHsl(h, s, good), bg) < 3.1) return null;
   for (let i = 0; i < 30; i++) {

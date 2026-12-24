@@ -55,6 +55,15 @@ const STRINGS = {
     dlStates: ['전체', '받은 것', '업데이트 있음', '안 받은 것'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `업데이트 ${n}개`, // text_dl_updates
     dlUpdateAll: '모두 업데이트', // text_dl_update_all
+    dlAllLangs: '모든 언어', // text_dl_all_languages
+    dlLangOther: '기타', // text_dl_lang_other
+    dlGet: (n, s) => `받기 ${n}개 (${s})`, // text_dl_get
+    dlGetNone: '받을 것을 고르세요', // text_dl_get_none
+    dlLongPress: '받은 항목을 꾹 누르면(PC는 오른쪽 클릭) 여러 개를 골라 지울 수 있습니다', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `지우기 ${n}개 (${s})`, // text_dl_delete_n
+    dlDeleteNone: '지울 항목을 고르세요', // text_dl_delete_none
+    dlDeleteMany: (n) => `${n}개를 이 기기에서 지울까요?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `${n}개를 지웠습니다`, // text_dl_deleted_n
     ilGet: (n) => `받기 (${n})`, // text_interlinear_get
     ilOtOriginal: '구약 원문', // text_interlinear_ot_original
     ilNtOriginal: '신약 원문', // text_interlinear_nt_original
@@ -166,6 +175,7 @@ const STRINGS = {
       highlights: "형광펜을 칠한 절 목록을 엽니다.",
       memos: "메모 목록을 엽니다.",
       read_table: "성경 읽기 통계를 엽니다.",
+      download: "다운로드 창을 마지막으로 보던 탭으로 엽니다. 성경·주석·원문분해·연구용 데이터를 받고, 업데이트하고, 지울 수 있습니다.",
       fullscreen: "브라우저를 전체 화면으로 바꿔 주소창과 시스템 바를 숨깁니다. 다시 누르거나 뒤로 가기로 나옵니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       keep_on: "읽는 동안 화면이 꺼지지 않게 합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       nav: "이동 버튼(한 화면·장·최근목록 이동)을 어떻게 보일지 차례로 바꿉니다.",
@@ -632,6 +642,15 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     dlStates: ['All', 'Downloaded', 'Update available', 'Not downloaded'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `${n} updates`, // text_dl_updates
     dlUpdateAll: 'Update all', // text_dl_update_all
+    dlAllLangs: 'All languages', // text_dl_all_languages
+    dlLangOther: 'Other', // text_dl_lang_other
+    dlGet: (n, s) => `Download ${n} (${s})`, // text_dl_get
+    dlGetNone: 'Choose what to download', // text_dl_get_none
+    dlLongPress: 'Long-press (or right-click) a downloaded item to select several and delete them', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `Delete ${n} (${s})`, // text_dl_delete_n
+    dlDeleteNone: 'Choose items to delete', // text_dl_delete_none
+    dlDeleteMany: (n) => `Delete ${n} items from this device?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `Deleted ${n}`, // text_dl_deleted_n
     ilGet: (n) => `Download (${n})`, // text_interlinear_get
     ilOtOriginal: 'Old Testament original', // text_interlinear_ot_original
     ilNtOriginal: 'New Testament original', // text_interlinear_nt_original
@@ -743,6 +762,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       highlights: "Opens the list of your highlights.",
       memos: "Opens the list of your memos.",
       read_table: "Opens the Bible reading statistics.",
+      download: "Opens the download window at the tab you last used, where you can download, update and delete Bibles, commentaries, original-language and study texts.",
       fullscreen: "Switches the browser to full screen, hiding the address bar and system bars. Tap again or go back to leave. A slashed icon means it is on.",
       keep_on: "Keeps the screen from turning off while you read. A slashed icon means it is on.",
       nav: "Steps through which move buttons (screen, chapter, history) are shown.",
@@ -1208,6 +1228,15 @@ ${names}`,
     dlStates: ['すべて', '取得済み', '更新あり', '未取得'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `更新 ${n}件`, // text_dl_updates
     dlUpdateAll: 'すべて更新', // text_dl_update_all
+    dlAllLangs: 'すべての言語', // text_dl_all_languages
+    dlLangOther: 'その他', // text_dl_lang_other
+    dlGet: (n, s) => `${n}件をダウンロード (${s})`, // text_dl_get
+    dlGetNone: 'ダウンロードするものを選んでください', // text_dl_get_none
+    dlLongPress: 'ダウンロード済みの項目を長押し(PCは右クリック)すると複数選んで削除できます', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `${n}件を削除 (${s})`, // text_dl_delete_n
+    dlDeleteNone: '削除する項目を選んでください', // text_dl_delete_none
+    dlDeleteMany: (n) => `${n}件をこの端末から削除しますか?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `${n}件を削除しました`, // text_dl_deleted_n
     ilGet: (n) => `ダウンロード（${n}）`, // text_interlinear_get
     ilOtOriginal: '旧約の原語', // text_interlinear_ot_original
     ilNtOriginal: '新約の原語', // text_interlinear_nt_original
@@ -1319,6 +1348,7 @@ ${names}`,
       highlights: "ラインを引いた節の一覧を開きます。",
       memos: "メモの一覧を開きます。",
       read_table: "通読の統計を開きます。",
+      download: "ダウンロード画面を最後に見ていたタブで開きます。聖書・注解・原文分解・研究用データをダウンロード・更新・削除できます。",
       fullscreen: "ブラウザを全画面表示にし、アドレスバーとシステムバーを隠します。もう一度タップするか戻ると元に戻ります。斜線のアイコンはオンを表します。",
       keep_on: "読んでいる間、画面が消えないようにします。斜線のアイコンはオンを表します。",
       nav: "移動ボタン（1画面・章・履歴の移動）の表示を順に切り替えます。",
@@ -1786,6 +1816,15 @@ ${names}`,
     dlStates: ['全部', '已下載', '有更新', '未下載'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `${n} 項更新`, // text_dl_updates
     dlUpdateAll: '全部更新', // text_dl_update_all
+    dlAllLangs: '所有語言', // text_dl_all_languages
+    dlLangOther: '其他', // text_dl_lang_other
+    dlGet: (n, s) => `下載 ${n} 項 (${s})`, // text_dl_get
+    dlGetNone: '請選擇要下載的項目', // text_dl_get_none
+    dlLongPress: '長按（電腦按右鍵）已下載的項目即可選取多個並刪除', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `刪除 ${n} 項 (${s})`, // text_dl_delete_n
+    dlDeleteNone: '請選擇要刪除的項目', // text_dl_delete_none
+    dlDeleteMany: (n) => `要從此裝置刪除 ${n} 項嗎？`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `已刪除 ${n} 項`, // text_dl_deleted_n
     ilGet: (n) => `下載（${n}）`, // text_interlinear_get
     ilOtOriginal: '舊約原文', // text_interlinear_ot_original
     ilNtOriginal: '新約原文', // text_interlinear_nt_original
@@ -1897,6 +1936,7 @@ ${names}`,
       highlights: "開啟精選經節清單。",
       memos: "開啟備忘清單。",
       read_table: "開啟聖經閱讀統計。",
+      download: "以上次看的分頁開啟下載畫面，可以下載、更新、刪除聖經、註釋、原文分解、研究用資料。",
       fullscreen: "將瀏覽器切換為全螢幕，隱藏網址列與系統列。再點一下或返回即可離開。斜線圖示表示已開啟。",
       keep_on: "閱讀時讓螢幕不會關閉。斜線圖示表示已開啟。",
       nav: "依序切換要顯示哪些移動按鈕（一頁、章、紀錄）。",
@@ -2364,6 +2404,15 @@ ${names}`,
     dlStates: ['全部', '已下载', '有更新', '未下载'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `${n} 项更新`, // text_dl_updates
     dlUpdateAll: '全部更新', // text_dl_update_all
+    dlAllLangs: '所有语言', // text_dl_all_languages
+    dlLangOther: '其他', // text_dl_lang_other
+    dlGet: (n, s) => `下载 ${n} 项 (${s})`, // text_dl_get
+    dlGetNone: '请选择要下载的项目', // text_dl_get_none
+    dlLongPress: '长按（电脑按右键）已下载的项目即可选取多个并删除', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `删除 ${n} 项 (${s})`, // text_dl_delete_n
+    dlDeleteNone: '请选择要删除的项目', // text_dl_delete_none
+    dlDeleteMany: (n) => `要从此设备删除 ${n} 项吗？`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `已删除 ${n} 项`, // text_dl_deleted_n
     ilGet: (n) => `下载（${n}）`, // text_interlinear_get
     ilOtOriginal: '旧约原文', // text_interlinear_ot_original
     ilNtOriginal: '新约原文', // text_interlinear_nt_original
@@ -2475,6 +2524,7 @@ ${names}`,
       highlights: "开启精选经节清单。",
       memos: "开启备忘清单。",
       read_table: "开启圣经阅读统计。",
+      download: "以上次看的分页开启下载画面，可以下载、更新、删除圣经、注释、原文分解、研究用资料。",
       fullscreen: "将浏览器切换为全萤幕，隐藏网址列与系统列。再点一下或返回即可离开。斜线图示表示已开启。",
       keep_on: "阅读时让萤幕不会关闭。斜线图示表示已开启。",
       nav: "依序切换要显示哪些移动按钮（一页、章、纪录）。",
@@ -2941,6 +2991,15 @@ ${names}`,
     dlStates: ['Todos', 'Descargados', 'Actualización disponible', 'No descargados'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `${n} actualizaciones`, // text_dl_updates
     dlUpdateAll: 'Actualizar todo', // text_dl_update_all
+    dlAllLangs: 'Todos los idiomas', // text_dl_all_languages
+    dlLangOther: 'Otros', // text_dl_lang_other
+    dlGet: (n, s) => `Descargar ${n} (${s})`, // text_dl_get
+    dlGetNone: 'Elige qué descargar', // text_dl_get_none
+    dlLongPress: 'Mantén pulsado (o haz clic derecho en) un elemento descargado para seleccionar varios y eliminarlos', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `Eliminar ${n} (${s})`, // text_dl_delete_n
+    dlDeleteNone: 'Elige los elementos que eliminar', // text_dl_delete_none
+    dlDeleteMany: (n) => `¿Eliminar ${n} elementos de este dispositivo?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `${n} eliminados`, // text_dl_deleted_n
     ilGet: (n) => `Descargar (${n})`, // text_interlinear_get
     ilOtOriginal: 'Original del Antiguo Testamento', // text_interlinear_ot_original
     ilNtOriginal: 'Original del Nuevo Testamento', // text_interlinear_nt_original
@@ -3052,6 +3111,7 @@ ${names}`,
       highlights: "Abre la lista de sus resaltados.",
       memos: "Abre la lista de sus notas.",
       read_table: "Abre las estadísticas de lectura de la Biblia.",
+      download: "Abre la ventana de descarga en la última pestaña usada, donde puedes descargar, actualizar y eliminar Biblias, comentarios, textos originales y de estudio.",
       fullscreen: "Pone el navegador en pantalla completa y oculta la barra de direcciones y las barras del sistema. Toque de nuevo o vuelva atrás para salir. Un icono tachado indica que está activado.",
       keep_on: "Evita que la pantalla se apague mientras lee. Un icono tachado indica que está activado.",
       nav: "Cambia por orden qué botones de desplazamiento (pantalla, capítulo, historial) se muestran.",
@@ -3518,6 +3578,15 @@ ${names}`,
     dlStates: ['Todos', 'Baixados', 'Atualização disponível', 'Não baixados'], // text_dl_state_all·installed·update·new
     dlUpdates: (n) => `${n} atualizações`, // text_dl_updates
     dlUpdateAll: 'Atualizar tudo', // text_dl_update_all
+    dlAllLangs: 'Todos os idiomas', // text_dl_all_languages
+    dlLangOther: 'Outros', // text_dl_lang_other
+    dlGet: (n, s) => `Baixar ${n} (${s})`, // text_dl_get
+    dlGetNone: 'Escolha o que baixar', // text_dl_get_none
+    dlLongPress: 'Toque e segure (ou clique com o botão direito em) um item baixado para selecionar vários e excluí-los', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `Excluir ${n} (${s})`, // text_dl_delete_n
+    dlDeleteNone: 'Escolha os itens a excluir', // text_dl_delete_none
+    dlDeleteMany: (n) => `Excluir ${n} itens deste aparelho?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `${n} excluídos`, // text_dl_deleted_n
     ilGet: (n) => `Baixar (${n})`, // text_interlinear_get
     ilOtOriginal: 'Original do Antigo Testamento', // text_interlinear_ot_original
     ilNtOriginal: 'Original do Novo Testamento', // text_interlinear_nt_original
@@ -3629,6 +3698,7 @@ ${names}`,
       highlights: "Abre a lista dos seus destaques.",
       memos: "Abre a lista das suas notas.",
       read_table: "Abre as estatísticas de leitura da Bíblia.",
+      download: "Abre a janela de download na última aba usada, onde pode baixar, atualizar e excluir Bíblias, comentários, textos originais e de estudo.",
       fullscreen: "Coloca o navegador em tela cheia, ocultando a barra de endereço e as barras do sistema. Toque de novo ou volte para sair. Um ícone riscado indica que está ligado.",
       keep_on: "Impede que a tela se apague durante a leitura. Um ícone riscado indica que está ligado.",
       nav: "Muda em sequência quais botões de navegação (tela, capítulo, histórico) aparecem.",
@@ -4096,6 +4166,15 @@ ${names}`,
     dlStates: ['Tout', 'Téléchargés', 'Mise à jour disponible', 'Non téléchargés'],
     dlUpdates: (n) => `${n} mises à jour`,
     dlUpdateAll: 'Tout mettre à jour',
+    dlAllLangs: 'Toutes les langues', // text_dl_all_languages
+    dlLangOther: 'Autres', // text_dl_lang_other
+    dlGet: (n, s) => `Télécharger ${n} (${s})`, // text_dl_get
+    dlGetNone: 'Choisissez quoi télécharger', // text_dl_get_none
+    dlLongPress: 'Appuyez longuement (ou faites un clic droit) sur un élément téléchargé pour en sélectionner plusieurs et les supprimer', // text_dl_long_press_delete
+    dlDeleteN: (n, s) => `Supprimer ${n} (${s})`, // text_dl_delete_n
+    dlDeleteNone: 'Choisissez les éléments à supprimer', // text_dl_delete_none
+    dlDeleteMany: (n) => `Supprimer ${n} éléments de cet appareil ?`, // text_dl_delete_many_confirm
+    dlDeletedN: (n) => `${n} supprimés`, // text_dl_deleted_n
     ilGet: (n) => `Télécharger (${n})`, // text_interlinear_get
     ilOtOriginal: 'Original de l’Ancien Testament', // text_interlinear_ot_original
     ilNtOriginal: 'Original du Nouveau Testament', // text_interlinear_nt_original
@@ -4207,6 +4286,7 @@ ${names}`,
       highlights: "Ouvre la liste de vos surlignages.",
       memos: "Ouvre la liste de vos notes.",
       read_table: "Ouvre les statistiques de lecture de la Bible.",
+      download: "Ouvre la fenêtre de téléchargement sur le dernier onglet utilisé, où vous pouvez télécharger, mettre à jour et supprimer Bibles, commentaires, textes originaux et d’étude.",
       fullscreen: "Passe le navigateur en plein écran en masquant la barre d’adresse et les barres système. Touchez de nouveau ou revenez en arrière pour quitter. Une icône barrée indique que c’est actif.",
       keep_on: "Empêche l'écran de s'éteindre pendant la lecture. Une icône barrée indique que c'est actif.",
       nav: "Change dans l'ordre les boutons de déplacement affichés (écran, chapitre, historique).",

@@ -380,13 +380,43 @@ button.link { border: 0; background: none; color: var(--accent); padding: 4px 0;
 .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .dl-pane[hidden] { display: none; } /* 받기 창: 탭에 따라 성경·주석 판과 원문분해 판 중 하나(.picker-foot의 display를 덮는다) */
 #dlEmpty[hidden] { display: none; }
-/* 받기 창 찾기 칸·상태 고르기(앱 DataDownload). 폰 폭에서는 찾기 칸이 넓게, 고르기는 이름 길이만큼 */
-.dl-tools { display: flex; gap: 6px; padding: 8px 12px 0; flex: none; }
+/* 받기 창 언어 고르기·상태 고르기 한 줄, 그 아래 찾기 칸(앱 DataDownload). 언어 고르기가 숨으면 상태 고르기가 그 줄을 다 쓴다 */
+.dl-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; flex: none; }
 .dl-tools input {
-  flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 4px 8px;
+  flex: 1 1 100%; min-width: 0; min-height: 40px; padding: 4px 8px; box-sizing: border-box;
   font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
 }
-.dl-tools select { flex: 0 1 auto; min-width: 0; max-width: 36%; }
+.dl-tools select { flex: 1 1 0; min-width: 0; min-height: 36px; }
+.dl-tools select[hidden] { display: none; }
+/* 받기 창 목록: 두 판(성경·주석 / 원문분해·기타)과 떠 있는 지우기 단추 */
+.dl-panes { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.dl-panes > .scroll { flex: 1 1 auto; min-height: 0; }
+.dl-list { list-style: none; margin: 0; padding: 0 0 64px; } /* 아래 여백: 떠 있는 지우기 단추가 마지막 줄을 가리지 않게 */
+.dl-row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 2px; box-sizing: border-box;
+  border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; } /* 꾹 누를 때 글자 고르기·메뉴가 뜨지 않게 */
+.dl-row.dl-indent { padding-left: 28px; }
+.dl-row.dl-dim { cursor: default; }
+.dl-row.dl-dim .dl-name { color: var(--muted); }
+.dl-row input { width: 20px; height: 20px; flex: none; margin: 0; pointer-events: none; }
+.dl-texts { flex: 1 1 auto; min-width: 0; }
+.dl-name { font-size: 1.02rem; overflow-wrap: anywhere; line-height: 1.3; }
+.dl-name.bold { font-weight: 600; }
+.dl-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.dl-sub.strong { color: var(--fg); font-weight: 600; }
+/* 지우기 선택 모드의 동그라미: 빈 원 = 안 고름, 채운 원 + ✓ = 고름. 받지 않은 줄은 자리만 */
+.dl-circle { flex: none; width: 22px; height: 22px; border: 2px solid var(--fg); border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--bg); }
+.dl-circle.on { background: var(--fg); }
+.dl-circle.on::after { content: '\2713'; }
+.dl-circle.none { visibility: hidden; }
+.dl-fab { position: absolute; right: 20px; bottom: 16px; z-index: 1; padding: 12px 20px; border: 0; border-radius: 28px;
+  background: var(--fg); color: var(--bg); font: inherit; font-weight: 700; box-shadow: 0 3px 10px rgb(0 0 0 / 0.3); cursor: pointer; }
+.dl-fab[hidden] { display: none; }
+.dl-del-hint { flex: none; margin: 0; padding: 4px 12px 0; font-size: 0.8rem; color: var(--muted); }
+.dl-del-hint.on { color: var(--fg); }
+.dl-del-hint[hidden] { display: none; }
+#dlList h3, #ilDlList h3 { margin: 12px 0 2px; }
 /* 업데이트 띠: 모든 탭을 합친 개수. 탭·언어 이름은 누르는 글(밑줄) */
 .dl-upd { display: flex; align-items: center; gap: 8px; margin: 8px 12px 0; padding: 6px 10px; flex: none;
   border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; line-height: 1.6; }
@@ -742,7 +772,8 @@ html.menu-icons .menu-tip:not([hidden]) {
 #verses .il-wbox {
   grid-column: 2;
   margin: calc(var(--version-gap, 0.36em) * 0.55) 0 calc(var(--version-gap, 0.36em) * 0.7); /* '절 사이 간격'을 따름(앱 8.0.9) */
-  padding: 0.15em 0.5em;
+  --pad-t: 0.15em; --pad-b: 0.15em; --pad-x: 0.5em; /* 흐림(fade)이 이 여백만큼 밖으로 나가 테두리에 닿는다 */
+  padding: var(--pad-t) var(--pad-x) var(--pad-b);
   border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--page-fg) 28%, var(--page-bg)); /* 앱 ListScreen.boxLine: 바탕과 글자색 28%, 테마마다 */
   background: color-mix(in srgb, var(--page-fg) 7%, transparent);
@@ -792,17 +823,20 @@ html.menu-icons .menu-tip:not([hidden]) {
 #verses .cmt-box-intro { cursor: pointer; }
 #verses .cmt-box-intro:is(:hover, :active) { background: color-mix(in srgb, var(--cmt-color, var(--page-fg)) 20%, transparent); } /* 앱의 같은 색 20% 물결 */
 /* 스크롤로 가린 글이 있는 쪽을 20px 흐린다(앱 BoxScroll fading edge: 상자 바탕색으로 덮음). 표시는 app.js markBoxFade.
-   mask-image는 원문분해 상자(.il-wbox)의 테두리까지 흐려 '상자 끝'이 안 보여서 쓰지 않는다 */
+   mask-image는 원문분해 상자(.il-wbox)의 테두리까지 흐려 '상자 끝'이 안 보여서 쓰지 않는다.
+   sticky는 스크롤 상자의 padding만큼 안쪽에 멈춰서, 처음엔 흐림과 테두리 사이에 여백만큼 선명한 글 띠가 남았다(2026-12-24 JC).
+   그래서 top/bottom을 여백만큼 음수로(--pad-t/-b, 상자마다 padding과 같은 값), 좌우도 여백만큼 넓힌다 */
 #verses :is(.il-wbox, .cmt-box-text):is(.fade-top, .fade-bottom) { --fade-bg: color-mix(in srgb, var(--page-fg) 7%, var(--page-bg)); }
 #verses :is(.il-wbox, .cmt-box-text).fade-top::before,
 #verses :is(.il-wbox, .cmt-box-text).fade-bottom::after {
   content: ''; display: block; position: sticky; height: 20px; pointer-events: none; z-index: 1;
+  margin-inline: calc(-1 * var(--pad-x, 0px));
 }
-#verses :is(.il-wbox, .cmt-box-text).fade-top::before { top: 0; margin-bottom: -20px; background: linear-gradient(var(--fade-bg), transparent); }
-#verses :is(.il-wbox, .cmt-box-text).fade-bottom::after { bottom: 0; margin-top: -20px; background: linear-gradient(transparent, var(--fade-bg)); }
+#verses :is(.il-wbox, .cmt-box-text).fade-top::before { top: calc(-1 * var(--pad-t, 0px)); margin-bottom: -20px; background: linear-gradient(var(--fade-bg), transparent); }
+#verses :is(.il-wbox, .cmt-box-text).fade-bottom::after { bottom: calc(-1 * var(--pad-b, 0px)); margin-top: -20px; background: linear-gradient(transparent, var(--fade-bg)); }
 #verses .cmt-box-text {
   font-size: 0.8em; line-height: 1.55; overflow-y: auto; overscroll-behavior: auto; /* 끝까지 내리면 본문 화면이 이어서(JC 2026-12-19) */
-  padding: 0.3em 0 0.4em; white-space: pre-wrap; overflow-wrap: anywhere;
+  --pad-t: 0.3em; --pad-b: 0.4em; --pad-x: 0px; padding: var(--pad-t) var(--pad-x) var(--pad-b); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 #verses .cmt-box-text p { margin: 0 0 0.5em; }
 #verses .cmt-box-text p:last-child { margin-bottom: 0; }

@@ -26,7 +26,7 @@ import { openColorPicker } from './colorPicker.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
-  alignChapters, groupByLang, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions, splitCommentaries,
+  alignChapters, isCached, pickableVersions, fallbackVersions, verOrderMap, verOrderOf, orderVersions, splitCommentaries,
   readableColor,
 } from './compare.js';
 import { pickLang, stringsFor } from './strings.js';
@@ -73,7 +73,8 @@ import { suggestPosition, suggestTranslations } from './syncMerge.js';
 import { highlightMap, targetsOf, highlightActions, highlightList, highlightsText } from './highlight.js';
 import { bookmarkList } from './bookmark.js';
 import { notesHtml, welcomeHtml, noticeTabHtml, isNewUser, releaseNoteState } from './releaseNotes.js';
-import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary } from './dlFilter.js';
+import { DL_STATES, normQuery, matchesState, matchesQuery, updateSummary, languageChoices, defaultLanguage, langOk, MINE_AND_EN, sizeText, totalSizeText } from './dlFilter.js';
+import { makeDlRow, makeDlList } from './dlRow.js';
 import { LANGNAMES_URL, uiFile as langNamesFile, makeLangNames, langName as tableLangName, langLabel } from './langNames.js';
 import { DATAINFO_URL, makeDataInfo } from './dataInfo.js';
 import { MAIN_KEYS, MAIN_REQUIRED, MAIN_DEFAULT_HIDDEN, menuLayout, move as moveMenuKey, saveLayout as saveMenuLayout } from './menuPrefs.js';
@@ -274,6 +275,8 @@ const il = createInterlinear({
   onOpenDownload: () => markUpdateNewsShown(),
   openDownloadTab: (tab) => openDownload([], tab), // 원문분해 받기는 받기 창의 원문분해 탭
   dlFilter: () => ({ query: dlQuery, state: dlStateFilter }), // 받기 창의 찾기·상태 고르기(원문분해 탭도 같이)
+  dlDelete: () => dlDelApi, // 받기 창의 지우기 선택 모드(원문분해 탭도 같이, 탭을 바꿔도 고른 것은 남는다. 앱과 같다)
+  dlLangName: (l) => (l ? langNameOf()(l) : ''), // 기타(연구용) 탭 줄의 언어(앱: 그 탭은 언어 고르기가 없어 줄에 보인다)
   onDownloadDrawn: () => drawUpdateBar(),
 });
 // ---- 주석 팝업(앱 7.8.5) ----
@@ -330,10 +333,8 @@ $('menuHelp').textContent = S.help;
 $('helpTitle').textContent = S.help;
 label($('helpClose'), S.close);
 $('dlTitle').textContent = S.download;
-$('dlHint').textContent = S.downloadHint;
 label($('dlClose'), S.close);
 $('dlCancel').textContent = S.close;
-$dlGo.textContent = S.download;
 $('importTitle').textContent = S.importTitle;
 label($('importClose'), S.close);
 $('localTitle').textContent = S.localGroup;
@@ -397,6 +398,7 @@ const quickName = (m) => ({
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
   audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr, scroll_handle: S.scrollHandle, ruby: S.rubySize,
+  download: S.download,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -406,7 +408,8 @@ let slashSeq = 0;
 const QUICK_APP = { verse_after_book: 'verse_pick', quick: 'all', par_names: 'names_when', par_names_pos: 'names_where' };
 const appName = (m) => QUICK_APP[m] || m;
 /** 목록 열기·분해 항목 단추 → ☰ 메뉴 키(앱 QuickMenu.MENU_KEY). 아이콘도 메뉴 아이콘이라 메뉴를 아이콘으로 볼 때와 같다 */
-const QUICK_MENU_KEY = { bookmarks: 'bookmark', highlights: 'underline_list', memos: 'memo_list', read_table: 'read_check', layers: 'il_layers' };
+const QUICK_MENU_KEY = { bookmarks: 'bookmark', highlights: 'underline_list', memos: 'memo_list', read_table: 'read_check', layers: 'il_layers',
+  download: 'download' };
 /** ☰ 메뉴 아이콘을 퀵 단추 크기·글자색으로. 표 자리 mask id는 아이콘마다 따로(slashIcon과 같은 까닭) */
 function menuQuickIcon(key) {
   const id = `qm${++slashSeq}`;
@@ -701,6 +704,8 @@ function runQuick(m) {
   else if (m === 'highlights') openHighlights();
   else if (m === 'memos') openMemoList();
   else if (m === 'read_table') openStats();
+  // 받기 창을 마지막으로 보던 탭으로(앱 DataDownload TAB_LAST). ☰ 메뉴의 다운로드는 늘 성경 탭
+  else if (m === 'download') openDownload([], DL_TABS.some(([t]) => t === prefs.dlLastTab) ? prefs.dlLastTab : 'bible');
   else if (m === 'layers') il.pickLayers();
   else if (m === 'settings') openSettings();
   else if (m === 'quick') openSettings('quick'); // 퀵 메뉴 설정 바로(펼친 줄 맨 끝 번개)
@@ -5515,53 +5520,6 @@ function langNameOf() {
   return (code) => (code ? tableLangName(langNames, code, sys) : '?');
 }
 
-/** 언어별로 묶은 목록(h3 + ul). 직접 넣은 역본 묶음(언어 '')은 맨 앞 */
-function groupedList(list, rowOf, homeLangs = []) {
-  const sys = systemLangNameOf();
-  const langName = (code) => langLabel(langNames, code, sys); // 현지 이름이 다르면 함께(스와힐리어 · Kiswahili)
-  const groups = groupByLang(list, lang, homeLangs);
-  groups.sort((a, b) => (a.lang === '' ? 0 : 1) - (b.lang === '' ? 0 : 1));
-  const parts = [];
-  for (const g of groups) {
-    const h = document.createElement('h3');
-    h.textContent = g.lang === '' ? S.localGroup : langName(g.lang);
-    h.dataset.lang = g.lang; // 업데이트 띠의 언어를 누르면 이 묶음으로 굴린다
-    const ul = document.createElement('ul');
-    ul.className = 'ver-list';
-    for (const v of g.items) ul.append(rowOf(v));
-    parts.push(h, ul);
-  }
-  return parts;
-}
-
-function badgeEl(text) {
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = text;
-  return badge;
-}
-
-function deleteButton(name, onClick) {
-  const del = document.createElement('button');
-  del.className = 'icon del';
-  del.textContent = '🗑';
-  label(del, S.delete + ' ' + name);
-  del.addEventListener('click', onClick);
-  return del;
-}
-
-/** 이름만 있는 줄(체크 상자 없음). 체크 상자 자리만큼 비워 이름 위치를 맞춘다 */
-function nameLabel(v) {
-  const lab = document.createElement('label');
-  const pad = document.createElement('span');
-  pad.className = 'pad';
-  const name = document.createElement('span');
-  name.className = 'name';
-  name.textContent = v.name;
-  lab.append(pad, name);
-  return lab;
-}
-
 /** 지금 고른 역본에서 빼고, 다 빠지면 다른 받은 역본으로. 화면을 다시 그린다 */
 function dropFromSelection(code) {
   if (!prefs.versions.some((v) => v.code === code)) return;
@@ -5905,9 +5863,64 @@ $('dlSearch').addEventListener('input', () => {
   redrawDlPane();
 });
 $('dlState').addEventListener('change', () => {
+  const old = dlStateFilter;
   dlStateFilter = $('dlState').value;
+  // '받은 것'은 모든 언어로 보이고, 다른 상태로 바꾸면 고르던 언어로 되돌린다(앱 stateSpinner)
+  if (dlStateFilter === 'installed') {
+    for (const t of ['bible', 'cmt']) {
+      if (dlLangOf[t]) { dlLangBefore[t] = dlLangOf[t]; dlLangOf[t] = ''; }
+    }
+  } else if (old === 'installed') {
+    for (const t of ['bible', 'cmt']) {
+      if (dlLangBefore[t] != null) dlLangOf[t] = dlLangBefore[t];
+      dlLangBefore[t] = null;
+    }
+  }
   redrawDlPane();
 });
+
+// 언어 고르기(앱 DataDownload.fillLanguages, 2026-12-24 JC): 언어 제목 묶음 대신. 탭(성경·주석)마다 고른 언어를 따로 기억한다.
+// 처음 값은 '화면 언어 + 브라우저 언어 + 영어' 줄(그 언어가 둘 이상 있을 때), 없으면 화면 언어. 찾는 중에는 모든 언어에서 찾는다
+const dlLangOf = { bible: null, cmt: null }; // null이면 아직 안 정함(창을 열 때마다)
+const dlLangBefore = { bible: null, cmt: null }; // '받은 것'으로 바꾸기 전의 언어
+$('dlLang').setAttribute('aria-label', S.dlAllLangs);
+$('dlLang').addEventListener('change', () => {
+  if (isLlaTab(dlTab)) return;
+  dlLangOf[dlTab] = $('dlLang').value;
+  dlLangBefore[dlTab] = null;
+  drawDownload();
+});
+
+/** 집 언어(앞부분 코드): 화면 언어, 브라우저의 다른 언어, 영어(앱 homeLangs: 기기 언어, 나라 언어, 영어) */
+const dlHomeBases = () => [...new Set([lang.toLowerCase().split('-')[0], ...dlHomeLangs()])];
+
+/** 이 탭(성경·주석)의 언어 고르기 줄을 채운다. 목록이 바뀔 때마다 부른다(개수가 바뀐다) */
+function fillDlLanguages(items) {
+  const sel = $('dlLang');
+  const nameOf = (l) => (l ? langNameOf()(l) : S.dlLangOther);
+  const sys = systemLangNameOf();
+  const labelOf = (l) => (l ? langLabel(langNames, l, sys) : S.dlLangOther); // 현지 이름이 다르면 함께(스와힐리어 · Kiswahili)
+  const home = dlHomeBases();
+  const c = languageChoices(items.map((v) => v.lang || ''), lang, home, nameOf);
+  const opts = [['', `${S.dlAllLangs} (${c.total})`]];
+  if (c.combo) opts.push([MINE_AND_EN, `${c.combo.langs.map(nameOf).join(' + ')} (${c.combo.count})`]);
+  for (const x of c.langs) opts.push([x.lang, `${labelOf(x.lang)} (${x.count})`]);
+  if (dlLangOf[dlTab] == null) {
+    let first = defaultLanguage(c, lang);
+    // '받은 것'으로 열었으면 모든 언어로 시작하고, 다른 상태로 바꾸면 처음 값으로(앱과 같다)
+    if (dlStateFilter === 'installed' && first) { dlLangBefore[dlTab] = first; first = ''; }
+    dlLangOf[dlTab] = first;
+  }
+  if (!opts.some(([v]) => v === dlLangOf[dlTab])) dlLangOf[dlTab] = ''; // 그 언어가 다 지워졌으면
+  sel.replaceChildren(...opts.map(([v, text]) => {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = text;
+    return o;
+  }));
+  sel.value = dlLangOf[dlTab];
+  return home;
+}
 $('dlUpdAll').textContent = S.dlUpdateAll;
 $('dlUpdAll').addEventListener('click', updateAllDownloads);
 
@@ -5916,6 +5929,8 @@ function resetDlFilter() {
   dlStateFilter = 'all';
   $('dlSearch').value = '';
   $('dlState').value = 'all';
+  dlLangOf.bible = dlLangOf.cmt = null;
+  dlLangBefore.bible = dlLangBefore.cmt = null;
 }
 
 /** 지금 탭의 목록을 다시 그린다(찾기·상태가 바뀌었을 때) */
@@ -5976,13 +5991,13 @@ function drawUpdateBar() {
   $('dlUpdText').replaceChildren(...lines);
 }
 
-/** 띠의 탭·언어를 눌렀을 때: 그 탭을 '업데이트 있음'으로, 언어를 눌렀으면 그 언어 묶음으로 굴린다 */
+/** 띠의 탭·언어를 눌렀을 때: 그 탭을 '업데이트 있음'으로, 언어를 눌렀으면 그 언어로 거른다 */
 function showUpdates(tab, l) {
   resetDlFilter();
   dlStateFilter = 'update';
   $('dlState').value = 'update';
+  if (!isLlaTab(tab)) dlLangOf[tab] = l || ''; // 탭을 누르면 모든 언어, 언어를 누르면 그 언어(앱 showUpdates)
   selectDlTab(tab);
-  if (l) $dlList.querySelector(`h3[data-lang="${CSS.escape(l)}"]`)?.scrollIntoView({ block: 'start' });
 }
 
 /** '모두 업데이트': 성경·주석 다음 원문분해. 받는 쪽 탭으로 옮겨 진행이 보이게 한다 */
@@ -6003,6 +6018,7 @@ async function updateAllDownloads() {
 
 function selectDlTab(tab) {
   dlTab = tab;
+  if (prefs.dlLastTab !== tab) { prefs.dlLastTab = tab; savePrefs(); } // 퀵 메뉴 다운로드가 이 탭으로 연다(앱 data_download_last_tab)
   for (const b of $('dlTabs').children) {
     b.setAttribute('aria-selected', String(b.dataset.tab === tab));
     // 프랑스어처럼 탭 이름이 길면 탭 줄이 옆으로 밀리므로, 고른 탭(원문분해 메뉴로 열 때 등)이 보이게 한다
@@ -6010,6 +6026,7 @@ function selectDlTab(tab) {
   }
   const lla = isLlaTab(tab);
   for (const el of $dlBox.querySelectorAll('.dl-pane')) el.hidden = (el.dataset.pane === 'lla') !== lla;
+  $('dlLang').hidden = lla; // 원문분해·기타는 항목이 적어 언어 고르기를 숨긴다(앱과 같다)
   if (lla) {
     il.showDownload(tab, !dlLlaLoaded);
     dlLlaLoaded = true;
@@ -6036,6 +6053,7 @@ async function openDownload(preselect = [], tab) {
   $('dlUpdBar').hidden = true;
   $dlList.replaceChildren();
   $dlBox.showModal();
+  refreshDelUi();
   const first = typeof tab === 'string' ? tab
     : pre.length && pre.every((c) => isCommentaryEntry(versionList.find((v) => v.code === c) || { code: c })) ? 'cmt' : 'bible';
   selectDlTab(first);
@@ -6066,12 +6084,16 @@ function dlHomeLangs() {
 }
 
 function drawDownload() {
-  // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에). 탭에 맞는 것(성경 또는 주석)만
+  // 서버 목록만(서버에 없는 직접 넣은 역본은 성경 파일 넣기 창에). 탭에 맞는 것(성경 또는 주석)만.
+  // 앱처럼 언어 제목 없이 한 목록, 언어는 위의 고르기로 거른다(2026-12-24 JC)
   const langText = dlLangTextOf();
-  const server = versionList.filter((v) => (!v.local || serverList.some((x) => x.code === v.code))
-    && isCommentaryEntry(v) === (dlTab === 'cmt')
+  const inTab = versionList.filter((v) => (!v.local || serverList.some((x) => x.code === v.code))
+    && isCommentaryEntry(v) === (dlTab === 'cmt'));
+  const home = fillDlLanguages(inTab);
+  const sel = dlLangOf[dlTab];
+  const server = inTab.filter((v) => (dlQuery || langOk(sel, v.lang, home)) // 찾는 중에는 모든 언어에서
     && matchesState(dlStateFilter, lfaState(v)) && matchesQuery(dlQuery, v, langText));
-  $dlList.replaceChildren(...groupedList(server, dlRow, dlHomeLangs()));
+  $dlList.replaceChildren(...(server.length ? [makeDlList(server.map(dlRow))] : []));
   $('dlEmpty').textContent = S.dlEmpty;
   $('dlEmpty').hidden = server.length > 0;
   drawUpdateBar();
@@ -6083,54 +6105,127 @@ function drawDownload() {
   updateDownloadFoot();
 }
 
+/** 받기 창 줄(앱 RowAdapter): 체크 + 이름, 아래 '언어 · 크기 · 받음/업데이트 있음', ⓘ. 받은 것은 꾹 눌러 지우기 선택 */
 function dlRow(v) {
-  const li = document.createElement('li');
-  if (v.local) {
-    // 같은 코드의 파일을 직접 넣었다. 그 파일로 읽으므로 받지 않는다
-    li.append(nameLabel(v), badgeEl(S.localBadge));
-  } else if (cacheOk && isCached(v, cachedSet)) {
-    // 업데이트가 있으면 받지 않은 역본처럼 체크해서 다시 받는다
-    const upd = isCached(v, outdatedSet);
-    li.append(upd ? dlCheck(v) : nameLabel(v), badgeEl(upd ? S.dlUpdate : S.downloaded), deleteButton(v.name, async () => {
-      if (!confirm(S.deleteConfirm(v.name))) return;
-      await deleteLfa(v.url);
-      opened.delete(v.url);
-      dlChecked.delete(v.code);
-      await refreshCached();
-      await refreshOutdated();
-      drawDownload();
-      dropFromSelection(v.code);
-    }));
-  } else {
-    li.append(dlCheck(v));
-  }
-  // 주석 탭은 ⓘ(JC 2026-12-22: 주석·원문분해·기타). 성경 탭은 설명표에 있는 역본만(앱 f0e1b1d6: 병음·후리가나 같은 읽기 데이터)
-  const info = !v.local ? dataInfoButton(v.name, v.code) : null;
-  if (info) li.append(info);
-  return li;
+  const st = lfaState(v);
+  const key = 'b:' + v.code;
+  const selecting = dlDelApi.active();
+  // 직접 넣은 것은 그 파일로 읽으므로 받지 않고, 지우기도 성경 파일 넣기 창에서 한다
+  const deletable = !v.local && st !== 'new' && !dlRun;
+  const sub = [v.lang ? langNameOf()(v.lang) : '', v.size > 0 ? sizeText(v.size) : '',
+    v.local ? S.localBadge : st === 'update' ? S.dlUpdate : st === 'installed' ? S.downloaded : ''].filter(Boolean).join(' \u00B7 ');
+  const toggle = () => {
+    if (dlChecked.has(v.code)) dlChecked.delete(v.code);
+    else dlChecked.add(v.code);
+    drawDownload();
+  };
+  return makeDlRow({
+    name: v.name,
+    sub,
+    subStrong: st === 'update',
+    checked: st === 'installed' || dlChecked.has(v.code) || !!dlRun?.codes.includes(v.code),
+    installed: st === 'installed',
+    enabled: selecting ? deletable : !dlRun && st !== 'installed',
+    selecting,
+    deletable,
+    marked: dlDelApi.has(key),
+    // 주석 탭은 ⓘ(JC 2026-12-22: 주석·원문분해·기타). 성경 탭은 설명표에 있는 역본만(앱 f0e1b1d6: 병음·후리가나 같은 읽기 데이터)
+    info: !v.local ? dataInfoButton(v.name, v.code) : null,
+    onClick: selecting ? () => dlDelApi.toggle(key, v.size) : toggle,
+    onLongPress: deletable ? () => dlDelApi.press(key, v.size) : null,
+  });
 }
 
-/** 받을 역본 체크 칸(받지 않은 역본, 업데이트가 있는 역본) */
-function dlCheck(v) {
-  const lab = document.createElement('label');
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.checked = dlChecked.has(v.code) || !!dlRun?.codes.includes(v.code);
-  box.disabled = !!dlRun;
-  box.addEventListener('change', () => {
-    if (box.checked) dlChecked.add(v.code);
-    else dlChecked.delete(v.code);
-    updateDownloadFoot();
-  });
-  const name = document.createElement('span');
-  name.className = 'name';
-  name.textContent = v.name;
-  lab.append(box, name);
-  return lab;
+// ---- 받기 창 지우기 선택 모드(앱 askDelete·confirmDeleteMany·refreshButton, 2026-12-24 JC) ----
+// 받은 것을 꾹 누르면(PC는 오른쪽 클릭) 선택 모드가 되고 그 항목이 골라진다. 동그라미로 여러 개 고르고, 떠 있는 '🗑 지우기 N개 (크기)'를
+// 누르면 한 번 묻고 지운다. 뒤로 가기·Esc로 끝. 키는 'b:<역본 코드>'(성경·주석), 'l:<id>'(원문분해·기타). 탭을 바꿔도 고른 것은 남는다
+let dlDel = null; // 선택 모드면 Map(키 → 크기)
+const dlDelApi = {
+  active: () => !!dlDel,
+  has: (key) => !!dlDel?.has(key),
+  /** 꾹 누름: 선택 모드가 아니면 시작하고, 그 항목 고르기를 바꾼다 */
+  press(key, size) {
+    if (dlRun || il.downloadBusy()) return;
+    if (!dlDel) dlDel = new Map();
+    this.toggle(key, size);
+  },
+  toggle(key, size) {
+    if (!dlDel) return;
+    if (dlDel.has(key)) dlDel.delete(key);
+    else dlDel.set(key, size > 0 ? size : 0);
+    redrawDlPane();
+    refreshDelUi();
+  },
+  end() {
+    if (!dlDel) return;
+    dlDel = null;
+    redrawDlPane();
+    refreshDelUi();
+  },
+};
+
+/** 떠 있는 지우기 단추·아래 안내·받기 단추(선택 모드에서는 숨김, 앱과 같다) */
+function refreshDelUi() {
+  const on = !!dlDel;
+  const fab = $('dlDelFab');
+  fab.hidden = !on || !dlDel.size;
+  if (on) {
+    const total = [...dlDel.values()].reduce((a, b) => a + b, 0);
+    fab.textContent = '\u{1F5D1} ' + S.dlDeleteN(dlDel.size, sizeText(total));
+  }
+  const hint = $('dlDelHint');
+  hint.textContent = on ? S.dlDeleteNone : S.dlLongPress;
+  hint.classList.toggle('on', on);
+  $dlGo.hidden = on;
+  $('ilDlGo').hidden = on;
 }
+
+$('dlDelFab').addEventListener('click', async () => {
+  if (!dlDel?.size) return;
+  const keys = [...dlDel.keys()];
+  if (!confirm(S.dlDeleteMany(keys.length))) return;
+  const codes = keys.filter((k) => k.startsWith('b:')).map((k) => k.slice(2));
+  const ids = keys.filter((k) => k.startsWith('l:')).map((k) => k.slice(2));
+  dlDel = null;
+  refreshDelUi();
+  for (const code of codes) {
+    const v = versionList.find((x) => x.code === code);
+    if (!v || v.local) continue;
+    await deleteLfa(v.url);
+    opened.delete(v.url);
+    dlChecked.delete(code);
+  }
+  if (codes.length) {
+    await refreshCached();
+    await refreshOutdated();
+    // 지금 고른 역본에서 뺀다. 다 빠지면 다른 받은 역본으로(dropFromSelection을 한 번에)
+    const before = prefs.versions.length;
+    prefs.versions = prefs.versions.filter((v) => !codes.includes(v.code));
+    if (prefs.versions.length !== before) {
+      syncPrefsVersions();
+      render();
+    }
+  }
+  if (ids.length) await il.deleteDownloads(ids);
+  redrawDlPane();
+  showToast(S.dlDeletedN(keys.length));
+});
+
+// 선택 모드에서 Esc·뒤로 가기는 창을 닫지 않고 선택 모드만 끝낸다(앱 onBackPressed)
+$dlBox.addEventListener('cancel', (e) => {
+  if (!dlDel) return;
+  e.preventDefault();
+  dlDelApi.end();
+});
+$dlBox.addEventListener('close', () => {
+  if (dlDel) { dlDel = null; refreshDelUi(); }
+});
 
 function updateDownloadFoot() {
   $dlGo.disabled = !!dlRun || !dlChecked.size;
+  // '받기 N개 (크기)'(앱 refreshButton). 업데이트로 다시 받는 것도 센다
+  const todo = versionList.filter((v) => dlChecked.has(v.code) && !v.local);
+  $dlGo.textContent = todo.length ? S.dlGet(todo.length, totalSizeText(todo.map((v) => v.size))) : S.dlGetNone;
   const st = $('dlStatus');
   if (dlRun) {
     const n = dlRun.now;

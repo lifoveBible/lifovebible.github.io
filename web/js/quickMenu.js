@@ -11,14 +11,16 @@
 // 절 사이 간격·숨긴 메모 연필·야간 모드·테마 차례·목록 열기 넷·전체 화면·화면 켜 두기·이동 버튼 표시·옆으로 밀기·장 넘김 애니메이션·
 // 오디오 자동 읽음 체크·절 구분선. 밝게/어둡게(theme)는 앱처럼 야간 모드(night)로 합쳤다(넣어 둔 사람은 야간 모드로).
 // 앱에서 웹에 없는 것: 최근목록 창·메모 자리·메모 크기·자동 스크롤·여러 절 선택·화면 회전·볼륨키
+// 다운로드(2026-12-24 JC, 앱 8.0.10 data_manage '데이터 관리 및 다운로드'): 웹의 '데이터 관리'는 동기화·백업 창이라 받기 창을 연다.
+// 키를 data_manage로 하지 않은 것은 웹 ☰ 메뉴의 data_manage(백업 창)와 헷갈리지 않게
 export const QUICK_ITEMS = ['quick', 'search', 'text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos',
   'original', 'layers', 'font', 'line_gap', 'verse_gap', 'memo', 'memo_mark', 'night', 'theme_next', 'bookmark', 'bookmarks', 'highlights',
   'memos', 'read_table', 'fullscreen', 'keep_on', 'bar_bottom', 'nav', 'swipe', 'swipe_anim', 'verse_after_book', 'audio_read', 'divider',
-  'settings', 'words_ltr', 'scroll_handle', 'ruby'];
+  'settings', 'download', 'words_ltr', 'scroll_handle', 'ruby'];
 /** 예전에 꺼 두던 기능. 지금은 고른 적이 없으면 번개만 켜지므로(앱 8.0.9) 예전 'all' 고르기에서 옮길 때만 쓴다 */
 export const QUICK_DEFAULT_OFF = new Set(['bar_bottom', 'verse_after_book', 'one_column', 'par_names', 'par_names_pos',
   'layers', 'line_gap', 'verse_gap', 'memo_mark', 'night', 'theme_next', 'bookmarks', 'highlights', 'memos', 'read_table', 'fullscreen',
-  'keep_on', 'nav', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'words_ltr', 'scroll_handle', 'ruby']);
+  'keep_on', 'nav', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'download', 'words_ltr', 'scroll_handle', 'ruby']);
 /** 누르면 그 자리에서 켜고 끄는 기능(켜졌으면 빗금 아이콘, 2026-12-20 JC). 바 위/아래는 누르면 갈 쪽 화살표라 넣지 않는다 */
 export const QUICK_TOGGLES = new Set(['parallel_on', 'verse_after_book', 'one_column', 'memo_mark', 'night', 'fullscreen',
   'keep_on', 'swipe', 'swipe_anim', 'audio_read', 'divider', 'words_ltr', 'scroll_handle']);
@@ -132,7 +134,7 @@ export function spacingBars(verse, level) {
 export const QUICK_BOLT = 'quick';
 /** 묶음마다의 기능(차례 고정, 앱 GROUPS를 웹 이름으로. 웹에 없는 기능은 뺐고 웹에만 있는 역본명 보이기는 성경·원문에) */
 export const QUICK_GROUPS = [
-  ['text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'original', 'layers'],
+  ['text', 'parallel', 'parallel_on', 'one_column', 'par_names', 'par_names_pos', 'original', 'layers', 'download'],
   ['font', 'line_gap', 'verse_gap', 'night', 'theme_next', 'divider', 'words_ltr', 'ruby'],
   ['memo', 'memo_mark'],
   ['scroll_handle', 'audio_read', 'verse_after_book'],

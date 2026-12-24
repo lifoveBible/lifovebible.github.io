@@ -622,30 +622,36 @@
       <button id="dlClose" class="icon">✕</button>
     </div>
     <div id="dlTabs" class="tabs" role="tablist"></div>
-    <!-- 앱 받기 화면처럼 찾기 칸·상태 고르기·업데이트 띠(2026-12-19 JC 요청). 네 탭이 함께 쓴다 -->
+    <!-- 앱 받기 화면처럼 언어 고르기·상태 고르기, 그 아래 찾기 칸, 업데이트 띠(2026-12-19·12-24 JC 요청). 네 탭이 함께 쓴다.
+         언어 고르기는 성경·주석 탭에만(앱도 원문분해·기타는 항목이 적어 숨긴다) -->
     <div class="dl-tools">
-      <input id="dlSearch" type="text" autocomplete="off" enterkeyhint="search"> <!-- search는 Esc로 글을 지우는 등 브라우저마다 달라 text(위 검색 칸과 같은 까닭) -->
+      <select id="dlLang"></select>
       <select id="dlState"></select>
+      <input id="dlSearch" type="text" autocomplete="off" enterkeyhint="search"> <!-- search는 Esc로 글을 지우는 등 브라우저마다 달라 text(위 검색 칸과 같은 까닭) -->
     </div>
     <div id="dlUpdBar" class="dl-upd" hidden>
       <div id="dlUpdText"></div>
       <button id="dlUpdAll" type="button"></button>
     </div>
-    <div id="dlBody" class="scroll dl-pane" data-pane="lfa">
-      <p id="dlHint" class="hint"></p>
-      <p id="dlNote" class="hint error" hidden></p>
-      <div id="dlList"></div>
-      <p id="dlEmpty" class="empty" hidden></p>
+    <!-- 두 판을 감싸 떠 있는 '지우기 N개' 단추(지우기 선택 모드, 앱 deleteFab)를 목록 오른쪽 아래에 둔다 -->
+    <div class="dl-panes">
+      <div id="dlBody" class="scroll dl-pane" data-pane="lfa">
+        <p id="dlNote" class="hint error" hidden></p>
+        <div id="dlList"></div>
+        <p id="dlEmpty" class="empty" hidden></p>
+      </div>
+      <div id="ilDlBody" class="scroll dl-pane" data-pane="lla" hidden>
+        <p id="ilDlNote" class="hint error" hidden></p>
+        <div id="ilDlList"></div>
+      </div>
+      <button id="dlDelFab" class="dl-fab" type="button" hidden></button>
     </div>
+    <p id="dlDelHint" class="dl-del-hint"></p>
     <div class="picker-foot dl-pane" data-pane="lfa">
       <p id="dlStatus" class="foot-status" role="status"></p>
       <span class="spacer"></span>
       <button id="dlCancel"></button>
       <button id="dlGo" class="primary"></button>
-    </div>
-    <div id="ilDlBody" class="scroll dl-pane" data-pane="lla" hidden>
-      <p id="ilDlNote" class="hint error" hidden></p>
-      <div id="ilDlList"></div>
     </div>
     <div class="picker-foot dl-pane" data-pane="lla" hidden>
       <p id="ilDlStatus" class="foot-status" role="status"></p>

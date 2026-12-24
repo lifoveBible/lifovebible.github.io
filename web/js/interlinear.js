@@ -18,11 +18,12 @@ import { WHEN_SCREEN, WHERE_LINE, showName, nameLabel, namesSummary, screenMarks
 import { parseVerseMap, EMPTY_MAP, originals, findParallel, neededChapters, parallelChapter, refLabel } from './llaMap.js';
 import {
   parseCatalog, LIST_URL, entryName, groups, commons, isOther, state, selectable, toDownload, sortMetas, layersFor, textMetas,
-  deletionSet, parseOrder, applyOrder, mergeOrder, moveItem, INSTALLED, UPDATE,
+  deletionSet, parseOrder, applyOrder, mergeOrder, moveItem, NOT_INSTALLED, INSTALLED, UPDATE,
 } from './llaCatalog.js';
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
 import { readChapter } from './chapterLines.js';
-import { matchesState, matchesQuery } from './dlFilter.js';
+import { matchesState, matchesQuery, sizeText, totalSizeText } from './dlFilter.js';
+import { makeDlRow, makeDlList } from './dlRow.js';
 import { holdLeftMs } from './updateNotice.js';
 import { popupPrefs, canCross, findAcross } from './popupPrefs.js';
 
@@ -1461,7 +1462,6 @@ export function createInterlinear(ctx) {
     if (listHoldLeft()) for (const e of dl.all) if (state(e, have) === UPDATE) have.set(e.id, e.md5);
     return have;
   };
-  const size = (bytes) => (bytes < 1024 ? bytes + ' B' : bytes < 1048576 ? Math.round(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB');
 
   /** 받기 창 상태 고르기에 쓰는 항목 상태 */
   const stateName = (e, have) => {
@@ -1473,47 +1473,48 @@ export function createInterlinear(ctx) {
     const have = installedMd5();
     // 받기 창의 찾기·상태 고르기(app.js가 정한다). 원문분해 항목은 언어로 찾지 않는다(앱도 성경·주석 탭만)
     const f = ctx.dlFilter?.() || { query: '', state: 'all' };
+    const del = ctx.dlDelete?.();
+    const selecting = !!del?.active();
     const pass = (e) => matchesState(f.state, stateName(e, have));
     const hit = (e, name) => matchesQuery(f.query, { name, code: e.id });
     const parts = [];
-    const header = (text) => el('h3', 'il-dl-head', text);
-    const row = (e, name, isLayer) => {
+    let rows = [];
+    const flush = () => { if (rows.length) parts.push(makeDlList(rows)); rows = []; };
+    // 줄은 앱 RowAdapter처럼: 원문은 굵게, 그 원문에 얹는 층과 공통 사전은 들여쓰기(2026-12-24 JC, 원문마다 제목 줄을 두던 것 대신).
+    // 아래 작은 줄은 '크기 · 받음/업데이트 있음'(기타(연구용) 탭은 언어 고르기가 없어 언어를 앞에, 앱과 같다)
+    const row = (e, name, indent) => {
       const st = state(e, have);
-      const line = el('div', 'il-row');
-      const label = el('label', 'il-grow');
-      const box = el('input');
-      box.type = 'checkbox';
-      box.checked = dl.selected.has(e.id) || st === INSTALLED;
-      box.disabled = dl.busy || st === INSTALLED || !selectable(e, have, [...dl.selected]);
-      box.addEventListener('change', () => toggle(e, box.checked));
-      const sub = el('span', 'il-sub-note',
-        [size(e.size), st === INSTALLED ? S.ilInstalled : st === UPDATE ? S.ilUpdate
-          : !selectable(e, have, [...dl.selected]) ? S.ilNeedText : ''].filter(Boolean).join(' · '));
-      label.append(box, ' ', name, el('br'), sub);
-      line.append(label);
-      if (st === INSTALLED || st === UPDATE) {
-        const del = el('button', null, S.delete);
-        del.type = 'button';
-        del.disabled = dl.busy;
-        del.addEventListener('click', () => askDelete(e));
-        line.append(del);
-      }
-      const info = ctx.infoButton?.(name, e.id); // 데이터 설명 ⓘ(설명이 있을 때만)
-      if (info) line.append(info);
-      if (isLayer) line.classList.add('il-layer');
-      return line;
+      const ok = selectable(e, have, [...dl.selected]);
+      const key = 'l:' + e.id;
+      const deletable = st !== NOT_INSTALLED && !dl.busy;
+      const sub = [dl.tab === 'other' ? ctx.dlLangName?.(e.lang) : '', e.size > 0 ? sizeText(e.size) : '',
+        st === INSTALLED ? S.ilInstalled : st === UPDATE ? S.ilUpdate : !ok ? S.ilNeedText : ''].filter(Boolean).join(' \u00B7 ');
+      rows.push(makeDlRow({
+        name,
+        sub,
+        subStrong: st === UPDATE,
+        checked: dl.selected.has(e.id) || st === INSTALLED,
+        installed: st === INSTALLED,
+        enabled: selecting ? deletable : !dl.busy && st !== INSTALLED && ok,
+        selecting,
+        deletable,
+        marked: !!del?.has(key),
+        bold: e.type === 'text',
+        indent,
+        info: ctx.infoButton?.(name, e.id), // 데이터 설명 ⓘ(설명이 있을 때만)
+        onClick: selecting ? () => del.toggle(key, e.size) : () => toggle(e, !dl.selected.has(e.id)),
+        onLongPress: deletable && del ? () => del.press(key, e.size) : null,
+      }));
     };
     const group = (g) => {
       const name = g.text ? entryName(g.text, tag) : g.baseId;
       // 원문 이름이 찾는 글에 맞으면 그 원문에 얹는 층도 모두 보인다(예: 'SBLGNT'로 찾으면 그 뜻·문법 층까지)
       const groupHit = g.text ? hit(g.text, name) : hit({ id: g.baseId }, name);
-      const rows = [];
-      if (g.text && pass(g.text) && groupHit) rows.push(row(g.text, name, false));
+      if (g.text && pass(g.text) && groupHit) row(g.text, name, false);
       for (const l of g.layers) {
         const ln = entryName(l, tag);
-        if (pass(l) && (groupHit || hit(l, ln))) rows.push(row(l, ln, true));
+        if (pass(l) && (groupHit || hit(l, ln))) row(l, ln, !!g.text);
       }
-      if (rows.length) parts.push(header(name), ...rows);
     };
     // 앱 8.0.0 데이터 관리의 탭처럼 원문분해와 기타(연구용)를 나눈다. 외경·DRC가 원문 사이에 같은 모양으로 섞여
     // 연구용임이 전해지지 않았다. 2026-12-15에는 한 창에 큰 제목 둘이었고, 2026-12-19 JC 요청으로 앱처럼 탭(받기 창과 한 창)
@@ -1524,15 +1525,18 @@ export function createInterlinear(ctx) {
       all.filter((g) => !isOther(g.text)).forEach(group);
       const cs = commons(dl.all).filter((d) => pass(d) && hit(d, entryName(d, tag)));
       if (cs.length) {
-        parts.push(header(S.ilCommons));
-        for (const d of cs) parts.push(row(d, entryName(d, tag), false));
+        flush();
+        parts.push(el('h3', 'il-dl-head', S.ilCommons));
+        for (const d of cs) row(d, entryName(d, tag), true);
       }
     }
+    flush();
     if (!parts.length) parts.push(el('p', 'empty', S.dlEmpty)); // 앱 text_dl_empty
     $('ilDlList').replaceChildren(...parts);
-    const n = toDownload(dl.all, [...dl.selected], have).length;
-    $('ilDlGo').textContent = S.ilGet(n);
-    $('ilDlGo').disabled = dl.busy || n === 0;
+    // '받기 N개 (크기)'(앱 refreshButton): 필요한 사전까지 센다
+    const todo = toDownload(dl.all, [...dl.selected], have);
+    $('ilDlGo').textContent = todo.length ? S.dlGet(todo.length, totalSizeText(todo.map((e) => e.size))) : S.dlGetNone;
+    $('ilDlGo').disabled = dl.busy || todo.length === 0;
     ctx.onDownloadDrawn?.(); // 업데이트 띠를 다시 센다
   }
 
@@ -1578,18 +1582,18 @@ export function createInterlinear(ctx) {
     drawDownload();
   }
 
-  /** 설치된 항목 삭제: 원문이면 그 원문에 얹힌 층도 같이 지워진다 */
-  async function askDelete(e) {
-    const set = deletionSet(metas, e.id);
-    if (!set.length) return;
-    let msg = S.ilDeleteConfirm(entryName(e, tag));
-    if (set.length > 1) msg += '\n' + S.ilDeleteWith(set.length - 1);
-    if (!confirm(msg)) return;
-    await deleteLla(set);
+  /**
+   * 받기 창 지우기 선택 모드에서 고른 것들을 지운다(묻기는 app.js가 한 번에). 원문이면 그 원문에 얹힌 층도 같이(deletionSet)
+   * @param {string[]} ids
+   */
+  async function deleteDownloads(ids) {
+    const set = new Set();
+    for (const id of ids) for (const x of deletionSet(metas, id)) set.add(x);
+    if (!set.size) return;
+    await deleteLla([...set]);
     await refreshInstalled();
-    dl.selected.delete(e.id);
+    for (const id of set) dl.selected.delete(id);
     drawDownload();
-    ctx.showToast(S.ilDeleted);
     ctx.onInstalledChanged?.();
   }
 
@@ -1652,7 +1656,7 @@ export function createInterlinear(ctx) {
     refit: () => updateDock(false),
     // 글자 크기를 바꾼 뒤: '화면마다 한 번' 이름 둘 절을 다시 정한다
     queueNames,
-    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickLayers, pickParallel,
+    open, close, render, openFromReading, showPopup, closePopup, reopenAfterReturn, hasOriginal, updateIds, downloadUpdates, updateAllDownloads, deleteDownloads, downloadBusy: () => dl.busy, openBox, closeBox: () => $('ilBox').close(), openDownload, showDownload, pickLayers, pickParallel,
     goChapter, hasPrev, hasNext, memoPos, nextPos, rowOfMemo, lastMemoVerse, onClick,
     showBooks, showChapters, showVerses,
     refreshInstalled, hasTexts,
