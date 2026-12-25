@@ -2,23 +2,23 @@
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027901
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018826
-kchnkrv,https://lifove-dl.lifovebible.workers.dev/data/kchnkrv.lfa,개역개정국한문,ko,,3265677
-kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,3280710
+kchnkrv,https://lifove-dl.lifovebible.workers.dev/data/kchnkrv.lfa,개역개정국한문,ko,,3265676
+kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,3280767
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en,,1904950
 korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko,,2480210
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2273961
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2287777
 korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko,,869537
 kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2181393
-korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,19968984
+korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,19969116
 kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary,2813078
-kormhc,https://lifove-dl.lifovebible.workers.dev/data/kormhc.lfa,매튜 헨리 주석 전집,ko,commentary,16485896
-korjfb,https://lifove-dl.lifovebible.workers.dev/data/korjfb.lfa,제이미슨-포셋-브라운 주석,ko,commentary,9563018
+kormhc,https://lifove-dl.lifovebible.workers.dev/data/kormhc.lfa,매튜 헨리 주석 전집,ko,commentary,16487000
+korjfb,https://lifove-dl.lifovebible.workers.dev/data/korjfb.lfa,제이미슨-포셋-브라운 주석,ko,commentary,9563065
 korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary,2886022
 korcatena,https://lifove-dl.lifovebible.workers.dev/data/korcatena.lfa,카테나 아우레아 교부 주석,ko,commentary,2815504
-korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 클라크 주석,ko,commentary,12883453
-korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary,7843970
-korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,5860614
+korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 클라크 주석,ko,commentary,12892548
+korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary,7844135
+korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,5863098
 korfamily,https://lifove-dl.lifovebible.workers.dev/data/korfamily.lfa,가정 성경 주석(신약),ko,commentary,1667048
 korlightfoot,https://lifove-dl.lifovebible.workers.dev/data/korlightfoot.lfa,라이트풋 탈무드 복음서 주석,ko,commentary,1142014
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주,ko,commentary,10324840
