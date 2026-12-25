@@ -4,10 +4,10 @@
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
+- Unified view is now the app's first screen. **Open the app in Unified view** is now the default, so the app opens straight to where you last read in Unified view, without going through the book and chapter lists. If the app still starts with the book list, turn on Settings > Viewer Settings > Open the app in Unified view.
 - Added **Show/hide parallel Bibles** to the popup menu you get by long-pressing a verse in Unified view, so one tap hides or shows them. It is hidden at first; turn it on in Settings > Menu Setting > Popup menu.
 - Added **Show/hide memos** below **Write/show a memo** in the Unified view popup menu, so one tap hides or shows the memos in the chapter. It appears only when the chapter has memos. It is hidden at first; turn it on in Settings > Menu Setting > Popup menu.
 - Fixed Unified view not recording where you were reading when the history buttons were hidden in Show navigation buttons, which made **Open the app in Unified view** and the recent position in the book list go to an earlier place.
-- On a new install, **Open the app in Unified view** is now on from the start, so the app opens right where you last read. If you already use the app, turn it on or off in Settings > Viewer Settings > Open the app in Unified view.
 
 ## 196 Bibles in many languages have been added.
 
