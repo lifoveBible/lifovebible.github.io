@@ -604,6 +604,8 @@ function quickToggle(m) {
     prefs.barTop = !prefs.barTop;
     savePrefs();
     applyView();
+    // 열어 두기로 펼친 줄이 남아 있으면 옮긴 바를 따라가게 다시 놓는다(앱처럼. 예전에는 원래 자리에 떠 있었다, 2026-12-26 JC)
+    if ($('quickPop').open) placeAtQuick($('quickPop'), true);
   } else if (m === 'verse_after_book') {
     prefs.verseAfterBook = !prefs.verseAfterBook;
     savePrefs();
