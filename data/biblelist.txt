@@ -1,4 +1,4 @@
-301
+303
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027890
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018826
@@ -43,6 +43,7 @@ engbbe,https://lifove-dl.lifovebible.workers.dev/data/engbbe.lfa,BBE,en,,1865730
 engdrb,https://lifove-dl.lifovebible.workers.dev/data/engdrb.lfa,Darby,en,,1870351
 engdrc,https://lifove-dl.lifovebible.workers.dev/data/engdrc.lfa,Douay-Rheims (KJV numbering),en,,1863937
 engesv,https://lifove-dl.lifovebible.workers.dev/data/engesv.lfa,ESV,en,,1831341
+enggnv,https://lifove-dl.lifovebible.workers.dev/data/enggnv.lfa,Geneva Bible (1599),en,,1885944
 enggnt,https://lifove-dl.lifovebible.workers.dev/data/enggnt.lfa,GNT,en,,1850241
 engwmt,https://lifove-dl.lifovebible.workers.dev/data/engwmt.lfa,Weymouth (NT),en,,694651
 engylt,https://lifove-dl.lifovebible.workers.dev/data/engylt.lfa,YLT,en,,1881446
@@ -120,6 +121,7 @@ amharic,https://lifove-dl.lifovebible.workers.dev/data/amharic.lfa,አማርኛ(
 bengali,https://lifove-dl.lifovebible.workers.dev/data/bengali.lfa,Bengali (পবিত্র বাইবেল),bn,,2696300
 bengalicv,https://lifove-dl.lifovebible.workers.dev/data/bengalicv.lfa,Bengali(OBCV),bn,,2565624
 italian,https://lifove-dl.lifovebible.workers.dev/data/italian.lfa,Italiano(La Sacra Bibbia),it,,2044518
+itadiodati,https://lifove-dl.lifovebible.workers.dev/data/itadiodati.lfa,Italiano(Diodati 1885),it,,2030409
 kannada,https://lifove-dl.lifovebible.workers.dev/data/kannada.lfa,ಕನ್ನಡ(ಪವಿತ್ರ ಬೈಬಲ್),kn,,2408429
 luganda,https://lifove-dl.lifovebible.workers.dev/data/luganda.lfa,Baibuli y'Oluganda,lg,,1861257
 swhonen,https://lifove-dl.lifovebible.workers.dev/data/swhonen.lfa,Kiswahili(Neno),sw,,1897892
