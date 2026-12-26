@@ -1,27 +1,27 @@
 303
-kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027890
+kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027773
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
-korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018826
-kchnkrv,https://lifove-dl.lifovebible.workers.dev/data/kchnkrv.lfa,개역개정국한문,ko,,3265668
-kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,3280767
+korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018804
+kchnkrv,https://lifove-dl.lifovebible.workers.dev/data/kchnkrv.lfa,개역개정국한문,ko,,3265658
+kchhrv,https://lifove-dl.lifovebible.workers.dev/data/kchhrv.lfa,개역한글국한문,ko,,3280755
 engkjv,https://lifove-dl.lifovebible.workers.dev/data/engkjv.lfa,KJV,en,,1904950
 korskjb,https://lifove-dl.lifovebible.workers.dev/data/korskjb.lfa,KJV표준역,ko,,2480210
 korkjvgb,https://lifove-dl.lifovebible.workers.dev/data/korkjvgb.lfa,KJV근본역,ko,,2273961
 korhkjv,https://lifove-dl.lifovebible.workers.dev/data/korHKJV.lfa,KJV흠정역,ko,,2287777
 korbansuk,https://lifove-dl.lifovebible.workers.dev/data/korbansuk.lfa,반석성경(신약),ko,,869537
 kor1911,https://lifove-dl.lifovebible.workers.dev/data/kor1911.lfa,셩경젼셔(1911),ko,,2181393
-korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,19968649
-kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary,2813076
-kormhc,https://lifove-dl.lifovebible.workers.dev/data/kormhc.lfa,매튜 헨리 주석 전집,ko,commentary,16486898
-korjfb,https://lifove-dl.lifovebible.workers.dev/data/korjfb.lfa,제이미슨-포셋-브라운 주석,ko,commentary,9562950
-korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary,2885994
-korcatena,https://lifove-dl.lifovebible.workers.dev/data/korcatena.lfa,카테나 아우레아 교부 주석,ko,commentary,2815498
-korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 클라크 주석,ko,commentary,12896579
-korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary,7845745
-korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,5863495
-korfamily,https://lifove-dl.lifovebible.workers.dev/data/korfamily.lfa,가정 성경 주석(신약),ko,commentary,1667039
-korlightfoot,https://lifove-dl.lifovebible.workers.dev/data/korlightfoot.lfa,라이트풋 탈무드 복음서 주석,ko,commentary,1142016
-tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주,ko,commentary,10324802
+korcalvin,https://lifove-dl.lifovebible.workers.dev/data/korcalvin.lfa,칼빈 주석,ko,commentary,20134510
+kormhcc,https://lifove-dl.lifovebible.workers.dev/data/kormhcc.lfa,매튜 헨리 요약 주석,ko,commentary,2817147
+kormhc,https://lifove-dl.lifovebible.workers.dev/data/kormhc.lfa,매튜 헨리 주석 전집,ko,commentary,16499270
+korjfb,https://lifove-dl.lifovebible.workers.dev/data/korjfb.lfa,제이미슨-포셋-브라운 주석,ko,commentary,9813891
+korgeneva,https://lifove-dl.lifovebible.workers.dev/data/korgeneva.lfa,제네바 성경 난외주(1599),ko,commentary,3002433
+korcatena,https://lifove-dl.lifovebible.workers.dev/data/korcatena.lfa,카테나 아우레아 교부 주석,ko,commentary,2851870
+korclarke,https://lifove-dl.lifovebible.workers.dev/data/korclarke.lfa,애덤 클라크 주석,ko,commentary,13129638
+korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 신약 주석,ko,commentary,7996508
+korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,6065835
+korfamily,https://lifove-dl.lifovebible.workers.dev/data/korfamily.lfa,가정 성경 주석(신약),ko,commentary,1725707
+korlightfoot,https://lifove-dl.lifovebible.workers.dev/data/korlightfoot.lfa,라이트풋 탈무드 복음서 주석,ko,commentary,1151651
+tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주,ko,commentary,10715176
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW,,1890242
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW,,1895551
 ckjvsimp,https://lifove-dl.lifovebible.workers.dev/data/ckjvsimp.lfa,中文英皇钦定本上帝版简体,zh-CN,,1893294
@@ -307,8 +307,8 @@ yva,https://lifove-dl.lifovebible.workers.dev/data/yva.lfa,Yawa,yva,,885350
 
 
 
-korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2136634
+korktv,https://lifove-dl.lifovebible.workers.dev/data/korktv.lfa,바른성경,ko,,2136625
 swefolk,https://lifove-dl.lifovebible.workers.dev/data/swefolk.lfa,Svenska(Folkbibeln2015),sv,,1883415
 tagamag,https://lifove-dl.lifovebible.workers.dev/data/tagamag.lfa,Magandang Balita Biblia,fil,,2009102
 tskkjvgb,https://lifove-dl.lifovebible.workers.dev/data/tskkjvgb.lfa,관주(KJV근본역),ko,commentary,6096730
-korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2203024
+korcath,https://lifove-dl.lifovebible.workers.dev/data/korcath.lfa,가톨릭성경,ko,,2203009
