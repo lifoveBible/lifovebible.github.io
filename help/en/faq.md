@@ -32,6 +32,46 @@ Verse numbers follow the KJV, so in some places they differ from the original (f
 **5. Please note**
 The contextual meanings and pronunciations were made with rules and AI and have not been reviewed by a person. Rather than drawing a conclusion from the meaning of a single word, use them as a help alongside the context, several translations and commentaries. If you find a mistake, please let us know and we will fix it.
 
+### How do I use multi-verse memos?
+
+A multi-verse memo is one memo for a run of consecutive verses (for example John 3:16-21) instead of a single verse. Use it when you think of several verses as one unit, such as a sermon text, a Bible study passage or the passage you meditated on that day. It is available in Unified view in the Android app from 8.2.1.
+
+**1. Writing one**
+- In Unified view, tap the verses of the range to select them, then long-press a verse and choose **Multi-verse memo**. Tapping just the first and last verse makes everything in between the range.
+- If you put **Multi-verse memo** in the quick menu (Quick menu settings), you can tap it right after selecting the verses.
+- While writing a memo for one verse, you can also tap **Multi-verse** in the memo panel to switch.
+- In the window, fill in the range, title, date and time, and memo. If you leave the title empty, a title is made from the date and range, like '2026-12-27 (Sun) Dawn John 3:16-21'. You can clear the time with ✕.
+- Multi-verse memos only cover consecutive ranges. If you select verses that are apart, the app asks whether to use the whole range from the first to the last.
+- You can keep several multi-verse memos on the same range.
+
+**2. Viewing and editing**
+- A multi-verse memo appears as a folded box at the first verse of its range. Tap the box to open it; the app remembers whether it is open.
+- When you tap the pencil next to a verse, or the memo item in the popup menu, you can choose between the multi-verse memos that include that verse and the memo for that verse.
+
+**3. Showing the verse memos in the range (linking)**
+Turn on **Also show the verse memos in the range** in the memo window, and the memos you wrote on each verse of the range appear under the multi-verse memo. When you edit a verse memo, the change shows here right away. If you have several memo books, you can choose which memo book's verse memos to show (**Memo book to show**).
+
+**4. Gathering scattered verse memos into one**
+Select several verses that have memos, long-press (or use the quick menu) and choose **Gather memos**. You then pick one of three ways:
+- **Copy into a new memo**: the verse memos are copied into a new multi-verse memo with verse labels like '[v. 16] …'. You edit it apart from the originals, and after saving, the app asks whether to delete the original verse memos.
+- **Link into a new memo**: the verse memos stay as they are and the new multi-verse memo shows them (the same as 3).
+- **Copy and add to "…"**: if a multi-verse memo already covers the selected verses, the memos are added to its end. The range is widened if needed. You can also gather verse memos from other memo books into one memo by switching memo books between runs.
+
+**5. Memo books**
+Multi-verse memos do not belong to a memo book, so they always show whatever memo book you choose. Deleting a memo book does not delete multi-verse memos.
+
+**6. Listing and searching**
+- Choose **Multi-verse memos** from the ▾ at the top of My Memos to see only multi-verse memos; tap one to go to its first verse.
+- With **Memos** on in Search, the titles and text of multi-verse memos are searched too. Tap a result to open the whole memo in a window, and use **Go to this verse** to go to the verse. You can long-press the text in the window to select and copy it.
+- Multi-verse memos are included in Google Drive sync and in backup and restore.
+
+**7. Ideas**
+- **Preparing a sermon or Bible study**: write an outline for the whole passage as a multi-verse memo, write detailed notes on each verse as verse memos, and link them to see the outline and the verse notes together.
+- **A meditation journal**: the date and time become the title, so writing down your daily quiet time passage turns into a journal. You can look back through it in the multi-verse memos of My Memos.
+- **Tidying old memos**: use Gather memos to bring memos you wrote on separate verses over the years into one piece of writing.
+- **The same passage read many times**: you can keep several multi-verse memos on the same range, one per date, and compare what you received each time.
+- **Tags in the title**: start titles with a tag like '[Sermon]' or '[QT]' and use Search to pick out multi-verse memos of the same kind.
+
 ### Can I use Lifove Bible on an iPhone or PC?
 
 Yes. Since December 2026, Lifove Bible is also available as a web app. Go to [https://lifovebible.github.io/](https://lifovebible.github.io/) and click **Open the web app**.

@@ -32,6 +32,46 @@ La numérotation des versets suit la KJV, elle diffère donc par endroits de cel
 **5. À savoir**
 Les sens dans le contexte et les prononciations ont été produits par des règles et une IA et n’ont pas été relus par une personne. Plutôt que de conclure à partir du sens d’un seul mot, servez-vous-en comme d’une aide, avec le contexte, plusieurs traductions et les commentaires. Si vous trouvez une erreur, signalez-la-nous et nous la corrigerons.
 
+### Comment utiliser les notes sur plusieurs versets ?
+
+Une note sur plusieurs versets est une seule note pour une suite de versets qui se suivent (par exemple Jean 3.16-21), au lieu d’un seul verset. Utilisez-la quand vous pensez plusieurs versets comme un tout : le texte d’une prédication, un passage d’étude biblique ou le passage médité ce jour-là. Elle est disponible dans la vue unifiée de l’app Android à partir de la version 8.2.1.
+
+**1. Écrire**
+- Dans la vue unifiée, touchez les versets de la plage pour les choisir, puis appuyez longuement sur un verset et choisissez **Note sur plusieurs versets**. Il suffit de toucher le premier et le dernier verset pour que tout ce qui est entre eux forme la plage.
+- Si vous mettez **Note sur plusieurs versets** dans le menu rapide (Réglages du menu rapide), vous pouvez la toucher juste après avoir choisi les versets.
+- Pendant que vous écrivez la note d’un verset, vous pouvez aussi toucher **Plusieurs versets** dans le panneau de la note pour passer à une note sur plusieurs versets.
+- Dans la fenêtre, remplissez la plage, le titre, la date et l’heure, et la note. Si vous laissez le titre vide, il est formé avec la date et la plage, par exemple « 27/12/2026 (Dim) Aube Jn 3.16-21 ». L’heure peut être effacée avec ✕.
+- Les notes sur plusieurs versets ne couvrent que des plages continues. Si vous choisissez des versets séparés, l’app demande s’il faut utiliser toute la plage, du premier au dernier.
+- Vous pouvez garder plusieurs notes sur la même plage.
+
+**2. Voir et modifier**
+- La note apparaît comme un encadré replié au premier verset de la plage. Touchez l’encadré pour l’ouvrir ; l’app se souvient s’il est ouvert.
+- Quand vous touchez le crayon à côté d’un verset, ou la note dans le menu contextuel, vous choisissez entre les notes sur plusieurs versets qui contiennent ce verset et la note de ce verset.
+
+**3. Afficher les notes des versets de la plage (lien)**
+Activez **Afficher aussi les notes des versets de la plage** dans la fenêtre de la note, et les notes que vous avez écrites sur chaque verset de la plage s’affichent sous la note sur plusieurs versets. Quand vous modifiez une note de verset, le changement s’y voit tout de suite. Si vous avez plusieurs carnets, vous pouvez choisir de quel carnet afficher les notes (**Carnet affiché**).
+
+**4. Rassembler des notes éparses en une seule**
+Choisissez plusieurs versets qui ont des notes, appuyez longuement (ou utilisez le menu rapide) et choisissez **Rassembler les notes**. Vous choisissez alors une des trois façons :
+- **Copier dans une nouvelle note** : les notes sont copiées dans une nouvelle note sur plusieurs versets avec des repères comme « [v. 16] … ». Vous la modifiez à part des notes d’origine et, après l’enregistrement, l’app demande s’il faut supprimer les notes d’origine.
+- **Lier dans une nouvelle note** : les notes de verset restent telles quelles et la nouvelle note sur plusieurs versets les affiche (comme au point 3).
+- **Copier et ajouter à « … »** : si une note sur plusieurs versets couvre déjà les versets choisis, les notes sont ajoutées à sa fin. La plage est élargie si besoin. Vous pouvez aussi rassembler dans une même note des notes d’autres carnets, en changeant de carnet entre deux fois.
+
+**5. Carnets de notes**
+Les notes sur plusieurs versets n’appartiennent à aucun carnet : elles s’affichent toujours, quel que soit le carnet choisi. Supprimer un carnet ne supprime pas les notes sur plusieurs versets.
+
+**6. Lister et rechercher**
+- Choisissez **Notes sur plusieurs versets** dans le ▾ du titre de Mes notes pour ne voir qu’elles ; touchez-en une pour aller à son premier verset.
+- Avec **Notes** activé dans Rechercher, les titres et textes des notes sur plusieurs versets sont aussi recherchés. Touchez un résultat pour ouvrir la note entière dans une fenêtre, et utilisez **Aller au verset** pour aller au verset. Vous pouvez appuyer longuement sur le texte de la fenêtre pour le sélectionner et le copier.
+- Elles sont comprises dans la synchronisation Google Drive et dans la sauvegarde et la restauration.
+
+**7. Idées**
+- **Préparer une prédication ou une étude biblique** : écrivez un plan du passage entier dans une note sur plusieurs versets, les observations de chaque verset dans des notes de verset, et liez-les pour tout voir ensemble.
+- **Journal de méditation** : la date et l’heure forment le titre ; noter chaque jour le passage du temps de recueillement devient un journal, que vous pouvez relire dans les notes sur plusieurs versets de Mes notes.
+- **Ranger d’anciennes notes** : utilisez Rassembler les notes pour réunir en un seul texte les notes écrites sur des versets séparés au fil des années.
+- **Le même passage lu plusieurs fois** : vous pouvez garder plusieurs notes sur la même plage, une par date, et comparer ce que vous avez reçu chaque fois.
+- **Étiquettes dans le titre** : commencez les titres par une étiquette comme « [Prédication] » ou « [Méditation] » et utilisez Rechercher pour retrouver les notes du même genre.
+
 ### Puis-je utiliser Lifove Bible sur un iPhone ou un PC ?
 
 Oui. Depuis décembre 2026, Lifove Bible est aussi disponible en application web. Rendez-vous sur [https://lifovebible.github.io/](https://lifovebible.github.io/) et cliquez sur **Ouvrir la version web**.

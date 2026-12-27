@@ -32,6 +32,46 @@ La numeración de los versículos sigue la KJV, así que en algunos lugares difi
 **5. Tenga en cuenta**
 Los significados en contexto y las pronunciaciones se hicieron con reglas e IA y no los ha revisado una persona. En lugar de sacar conclusiones del sentido de una sola palabra, úselos como ayuda junto con el contexto, varias traducciones y los comentarios. Si encuentra un error, avísenos y lo corregiremos.
 
+### ¿Cómo uso las notas de varios versículos?
+
+Una nota de varios versículos es una nota para una serie de versículos seguidos (por ejemplo Juan 3:16-21), en lugar de un solo versículo. Úsela cuando piensa en varios versículos como una unidad, como el texto de un sermón, un pasaje de estudio bíblico o el pasaje que meditó ese día. Está disponible en la vista unificada de la app Android desde la versión 8.2.1.
+
+**1. Escribir**
+- En la vista unificada, toque los versículos del rango para elegirlos, luego mantenga pulsado un versículo y elija **Nota de varios versículos**. Basta con tocar el primero y el último para que todo lo que hay entre ellos sea el rango.
+- Si pone **Nota de varios versículos** en el menú rápido (Ajustes del menú rápido), puede tocarla justo después de elegir los versículos.
+- Mientras escribe la nota de un versículo, también puede tocar **Varios versículos** en el panel de la nota para cambiar.
+- En la ventana, rellene el rango, el título, la fecha y la hora, y la nota. Si deja el título vacío, se forma con la fecha y el rango, como '27/12/2026 (Dom) Madrugada Jn 3:16-21'. La hora se puede borrar con ✕.
+- Las notas de varios versículos solo cubren rangos seguidos. Si elige versículos separados, la app pregunta si quiere usar todo el rango, del primero al último.
+- Puede haber varias notas de varios versículos en el mismo rango.
+
+**2. Ver y editar**
+- La nota de varios versículos aparece como un recuadro cerrado en el primer versículo del rango. Tóquelo para abrirlo; la app recuerda si está abierto.
+- Al tocar el lápiz junto a un versículo, o la nota del menú emergente, puede elegir entre las notas de varios versículos que incluyen ese versículo y la nota de ese versículo.
+
+**3. Mostrar las notas de los versículos del rango (vínculo)**
+Active **Mostrar también las notas de los versículos del rango** en la ventana de la nota, y las notas que escribió en cada versículo del rango aparecen debajo de la nota de varios versículos. Al editar una nota de versículo, el cambio se ve aquí al instante. Si tiene varios cuadernos, puede elegir de qué cuaderno mostrar las notas (**Cuaderno que mostrar**).
+
+**4. Juntar notas sueltas en una**
+Elija varios versículos con notas, mantenga pulsado (o use el menú rápido) y elija **Juntar notas**. Luego elija una de tres formas:
+- **Copiar en una nota nueva**: las notas se copian en una nueva nota de varios versículos con etiquetas como '[v. 16] …'. La edita aparte de las originales y, después de guardar, la app pregunta si quiere borrar las notas originales.
+- **Vincular en una nota nueva**: las notas de los versículos quedan como están y la nueva nota de varios versículos las muestra (igual que el punto 3).
+- **Copiar y añadir a "…"**: si ya hay una nota de varios versículos que cubre los versículos elegidos, las notas se añaden al final. El rango se amplía si hace falta. También puede juntar notas de otros cuadernos en una sola nota, cambiando de cuaderno entre una vez y otra.
+
+**5. Cuadernos de notas**
+Las notas de varios versículos no pertenecen a un cuaderno, así que se muestran siempre, sea cual sea el cuaderno elegido. Borrar un cuaderno no borra las notas de varios versículos.
+
+**6. Listar y buscar**
+- Elija **Notas de varios versículos** en el ▾ del título de Mis notas para ver solo esas notas; toque una para ir a su primer versículo.
+- Con **Notas** activado en Buscar, también se buscan los títulos y textos de las notas de varios versículos. Toque un resultado para abrir la nota completa en una ventana y use **Ir al versículo** para ir al versículo. Puede mantener pulsado el texto de la ventana para seleccionarlo y copiarlo.
+- Entran en la sincronización con Google Drive y en la copia de seguridad y restauración.
+
+**7. Ideas**
+- **Preparar un sermón o un estudio bíblico**: escriba un esquema del pasaje completo en una nota de varios versículos, las observaciones de cada versículo en notas de versículo, y vincúlelas para verlo todo junto.
+- **Diario de meditación**: la fecha y la hora forman el título, así que anotar cada día el pasaje del devocional se convierte en un diario. Puede repasarlo en las notas de varios versículos de Mis notas.
+- **Ordenar notas antiguas**: use Juntar notas para reunir en un solo texto las notas que escribió en versículos sueltos a lo largo de los años.
+- **El mismo pasaje leído muchas veces**: puede tener varias notas en el mismo rango, una por fecha, y comparar lo que recibió cada vez.
+- **Etiquetas en el título**: empiece los títulos con una etiqueta como '[Sermón]' o '[Devocional]' y use Buscar para encontrar las notas del mismo tipo.
+
 ### ¿Puedo usar Lifove Bible en un iPhone o PC?
 
 Sí. Desde diciembre de 2026, Lifove Bible también está disponible como aplicación web. Visita [https://lifovebible.github.io/](https://lifovebible.github.io/) y pulsa **Abrir la versión web**.
