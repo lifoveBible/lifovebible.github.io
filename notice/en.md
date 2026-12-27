@@ -1,13 +1,19 @@
-<!-- 2026-12-26 8.1.1 -->
+<!-- 2026-12-27 8.2.1 -->
 
-## Version 8.1.1 has been released! Please update from the Play Store.
+## Version 8.2.1 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- Unified view is now the app's first screen. **Open the app in Unified view** is now the default, so the app opens straight to where you last read in Unified view, without going through the book and chapter lists. If the app still starts with the book list, turn on Settings > Viewer Settings > Open the app in Unified view.
-- Added **Show/hide parallel Bibles** to the popup menu you get by long-pressing a verse in Unified view, so one tap hides or shows them. It is hidden at first; turn it on in Settings > Menu Setting > Popup menu.
-- Added **Show/hide memos** below **Write/show a memo** in the Unified view popup menu, so one tap hides or shows the memos in the chapter. It appears only when the chapter has memos. It is hidden at first; turn it on in Settings > Menu Setting > Popup menu.
-- Fixed Unified view not recording where you were reading when the history buttons were hidden in Show navigation buttons, which made **Open the app in Unified view** and the recent position in the book list go to an earlier place.
+- Added **multi-verse memos** to Unified view. You can write one memo, with a title, date and time, for a run of consecutive verses. For details, see Help > FAQ: **How do I use multi-verse memos?**
+- Tap verses to select a run of consecutive verses, then long-press a verse and choose **Multi-verse memo**. The memo appears as a folded box at the first verse of the range; tap it to open it.
+- Turn on **Also show the verse memos in the range** in a multi-verse memo to show, inside its box, the memos you wrote on each verse of the range.
+- Added **Gather memos** to the menu you get by long-pressing a verse. Select several verses that have memos to copy or link them into one multi-verse memo, or add them to an existing multi-verse memo.
+- **Multi-verse memo** and **Gather memos** are also available in the quick menu (turn them on in Quick menu settings).
+- Choose **Multi-verse memos** from the ▾ at the top of My Memos to see only multi-verse memos. With **Memos** on in Search, multi-verse memos are searched too.
+- Memo results in Search now show only the text around the word you searched for. Tapping one no longer jumps to the verse; it opens the whole memo in a window. Use **Go to this verse** there to go to the verse, and long-press the text to select and copy it (commentary results work the same way).
+- Multi-verse memos always show whatever memo book you choose, and they are included in Google Drive sync and in backup and restore.
+- Single-verse memos and multi-verse memos now have different icons in menus and in the text.
+- Multi-verse memos and Gather memos are also available in the web app, and sync carries them between the web app and the Android app.
 
 ## 196 Bibles in many languages have been added.
 
