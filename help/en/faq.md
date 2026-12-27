@@ -34,11 +34,12 @@ The contextual meanings and pronunciations were made with rules and AI and have 
 
 ### How do I use multi-verse memos?
 
-A multi-verse memo is one memo for a run of consecutive verses (for example John 3:16-21) instead of a single verse. Use it when you think of several verses as one unit, such as a sermon text, a Bible study passage or the passage you meditated on that day. It is available in Unified view in the Android app from 8.2.1.
+A multi-verse memo is one memo for a run of consecutive verses (for example John 3:16-21) instead of a single verse. Use it when you think of several verses as one unit, such as a sermon text, a Bible study passage or the passage you meditated on that day. It is available in the Android app (in Unified view, from 8.2.1) and in the web app, and sync carries it between them.
 
 **1. Writing one**
 - In Unified view, tap the verses of the range to select them, then long-press a verse and choose **Multi-verse memo**. Tapping just the first and last verse makes everything in between the range.
-- If you put **Multi-verse memo** in the quick menu (Quick menu settings), you can tap it right after selecting the verses.
+- Web app: tap verses to select them, then tap **Multi-verse memo**, which appears next to the book and chapter bar.
+- If you put **Multi-verse memo** in the quick menu (Android app, Quick menu settings), you can tap it right after selecting the verses.
 - While writing a memo for one verse, you can also tap **Multi-verse** in the memo panel to switch.
 - In the window, fill in the range, title, date and time, and memo. If you leave the title empty, a title is made from the date and range, like '2026-12-27 (Sun) Dawn John 3:16-21'. You can clear the time with ✕.
 - Multi-verse memos only cover consecutive ranges. If you select verses that are apart, the app asks whether to use the whole range from the first to the last.
@@ -52,7 +53,7 @@ A multi-verse memo is one memo for a run of consecutive verses (for example John
 Turn on **Also show the verse memos in the range** in the memo window, and the memos you wrote on each verse of the range appear under the multi-verse memo. When you edit a verse memo, the change shows here right away. If you have several memo books, you can choose which memo book's verse memos to show (**Memo book to show**).
 
 **4. Gathering scattered verse memos into one**
-Select several verses that have memos, long-press (or use the quick menu) and choose **Gather memos**. You then pick one of three ways:
+Select several verses that have memos and tap **Gather memos**: in the Android app it is in the long-press menu or the quick menu, in the web app next to the book and chapter bar. You then pick one of three ways:
 - **Copy into a new memo**: the verse memos are copied into a new multi-verse memo with verse labels like '[v. 16] …'. You edit it apart from the originals, and after saving, the app asks whether to delete the original verse memos.
 - **Link into a new memo**: the verse memos stay as they are and the new multi-verse memo shows them (the same as 3).
 - **Copy and add to "…"**: if a multi-verse memo already covers the selected verses, the memos are added to its end. The range is widened if needed. You can also gather verse memos from other memo books into one memo by switching memo books between runs.
@@ -61,7 +62,7 @@ Select several verses that have memos, long-press (or use the quick menu) and ch
 Multi-verse memos do not belong to a memo book, so they always show whatever memo book you choose. Deleting a memo book does not delete multi-verse memos.
 
 **6. Listing and searching**
-- Choose **Multi-verse memos** from the ▾ at the top of My Memos to see only multi-verse memos; tap one to go to its first verse.
+- Tap the title of My Memos (in the Android app, the ▾ next to it) and choose **Multi-verse memos** to see only multi-verse memos; tap one to go to its first verse.
 - With **Memos** on in Search, the titles and text of multi-verse memos are searched too. Tap a result to open the whole memo in a window, and use **Go to this verse** to go to the verse. You can long-press the text in the window to select and copy it.
 - Multi-verse memos are included in Google Drive sync and in backup and restore.
 

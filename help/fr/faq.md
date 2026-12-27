@@ -34,11 +34,12 @@ Les sens dans le contexte et les prononciations ont été produits par des règl
 
 ### Comment utiliser les notes sur plusieurs versets ?
 
-Une note sur plusieurs versets est une seule note pour une suite de versets qui se suivent (par exemple Jean 3.16-21), au lieu d’un seul verset. Utilisez-la quand vous pensez plusieurs versets comme un tout : le texte d’une prédication, un passage d’étude biblique ou le passage médité ce jour-là. Elle est disponible dans la vue unifiée de l’app Android à partir de la version 8.2.1.
+Une note sur plusieurs versets est une seule note pour une suite de versets qui se suivent (par exemple Jean 3.16-21), au lieu d’un seul verset. Utilisez-la quand vous pensez plusieurs versets comme un tout : le texte d’une prédication, un passage d’étude biblique ou le passage médité ce jour-là. Elle est disponible dans l’app Android (dans la vue unifiée, à partir de la 8.2.1) et dans l’application web, et la synchronisation la fait passer de l’une à l’autre.
 
 **1. Écrire**
 - Dans la vue unifiée, touchez les versets de la plage pour les choisir, puis appuyez longuement sur un verset et choisissez **Note sur plusieurs versets**. Il suffit de toucher le premier et le dernier verset pour que tout ce qui est entre eux forme la plage.
-- Si vous mettez **Note sur plusieurs versets** dans le menu rapide (Réglages du menu rapide), vous pouvez la toucher juste après avoir choisi les versets.
+- Application web : touchez des versets pour les choisir, puis touchez **Note sur plusieurs versets**, qui apparaît à côté de la barre du livre et du chapitre.
+- Si vous mettez **Note sur plusieurs versets** dans le menu rapide (app Android, Réglages du menu rapide), vous pouvez la toucher juste après avoir choisi les versets.
 - Pendant que vous écrivez la note d’un verset, vous pouvez aussi toucher **Plusieurs versets** dans le panneau de la note pour passer à une note sur plusieurs versets.
 - Dans la fenêtre, remplissez la plage, le titre, la date et l’heure, et la note. Si vous laissez le titre vide, il est formé avec la date et la plage, par exemple « 27/12/2026 (Dim) Aube Jn 3.16-21 ». L’heure peut être effacée avec ✕.
 - Les notes sur plusieurs versets ne couvrent que des plages continues. Si vous choisissez des versets séparés, l’app demande s’il faut utiliser toute la plage, du premier au dernier.
@@ -52,7 +53,7 @@ Une note sur plusieurs versets est une seule note pour une suite de versets qui 
 Activez **Afficher aussi les notes des versets de la plage** dans la fenêtre de la note, et les notes que vous avez écrites sur chaque verset de la plage s’affichent sous la note sur plusieurs versets. Quand vous modifiez une note de verset, le changement s’y voit tout de suite. Si vous avez plusieurs carnets, vous pouvez choisir de quel carnet afficher les notes (**Carnet affiché**).
 
 **4. Rassembler des notes éparses en une seule**
-Choisissez plusieurs versets qui ont des notes, appuyez longuement (ou utilisez le menu rapide) et choisissez **Rassembler les notes**. Vous choisissez alors une des trois façons :
+Choisissez plusieurs versets qui ont des notes et touchez **Rassembler les notes** : dans l’app Android, il se trouve dans le menu de l’appui long ou dans le menu rapide ; dans l’application web, à côté de la barre du livre et du chapitre. Vous choisissez alors une des trois façons :
 - **Copier dans une nouvelle note** : les notes sont copiées dans une nouvelle note sur plusieurs versets avec des repères comme « [v. 16] … ». Vous la modifiez à part des notes d’origine et, après l’enregistrement, l’app demande s’il faut supprimer les notes d’origine.
 - **Lier dans une nouvelle note** : les notes de verset restent telles quelles et la nouvelle note sur plusieurs versets les affiche (comme au point 3).
 - **Copier et ajouter à « … »** : si une note sur plusieurs versets couvre déjà les versets choisis, les notes sont ajoutées à sa fin. La plage est élargie si besoin. Vous pouvez aussi rassembler dans une même note des notes d’autres carnets, en changeant de carnet entre deux fois.
@@ -61,7 +62,7 @@ Choisissez plusieurs versets qui ont des notes, appuyez longuement (ou utilisez 
 Les notes sur plusieurs versets n’appartiennent à aucun carnet : elles s’affichent toujours, quel que soit le carnet choisi. Supprimer un carnet ne supprime pas les notes sur plusieurs versets.
 
 **6. Lister et rechercher**
-- Choisissez **Notes sur plusieurs versets** dans le ▾ du titre de Mes notes pour ne voir qu’elles ; touchez-en une pour aller à son premier verset.
+- Touchez le titre de Mes notes (dans l’app Android, le ▾ à côté) et choisissez **Notes sur plusieurs versets** pour ne voir qu’elles ; touchez-en une pour aller à son premier verset.
 - Avec **Notes** activé dans Rechercher, les titres et textes des notes sur plusieurs versets sont aussi recherchés. Touchez un résultat pour ouvrir la note entière dans une fenêtre, et utilisez **Aller au verset** pour aller au verset. Vous pouvez appuyer longuement sur le texte de la fenêtre pour le sélectionner et le copier.
 - Elles sont comprises dans la synchronisation Google Drive et dans la sauvegarde et la restauration.
 

@@ -34,11 +34,12 @@ Los significados en contexto y las pronunciaciones se hicieron con reglas e IA y
 
 ### ¿Cómo uso las notas de varios versículos?
 
-Una nota de varios versículos es una nota para una serie de versículos seguidos (por ejemplo Juan 3:16-21), en lugar de un solo versículo. Úsela cuando piensa en varios versículos como una unidad, como el texto de un sermón, un pasaje de estudio bíblico o el pasaje que meditó ese día. Está disponible en la vista unificada de la app Android desde la versión 8.2.1.
+Una nota de varios versículos es una nota para una serie de versículos seguidos (por ejemplo Juan 3:16-21), en lugar de un solo versículo. Úsela cuando piensa en varios versículos como una unidad, como el texto de un sermón, un pasaje de estudio bíblico o el pasaje que meditó ese día. Está disponible en la app Android (en la vista unificada, desde la 8.2.1) y en la aplicación web, y la sincronización las lleva de una a otra.
 
 **1. Escribir**
 - En la vista unificada, toque los versículos del rango para elegirlos, luego mantenga pulsado un versículo y elija **Nota de varios versículos**. Basta con tocar el primero y el último para que todo lo que hay entre ellos sea el rango.
-- Si pone **Nota de varios versículos** en el menú rápido (Ajustes del menú rápido), puede tocarla justo después de elegir los versículos.
+- Aplicación web: toque los versículos para elegirlos y toque **Nota de varios versículos**, que aparece junto a la barra de libro y capítulo.
+- Si pone **Nota de varios versículos** en el menú rápido (app Android, Ajustes del menú rápido), puede tocarla justo después de elegir los versículos.
 - Mientras escribe la nota de un versículo, también puede tocar **Varios versículos** en el panel de la nota para cambiar.
 - En la ventana, rellene el rango, el título, la fecha y la hora, y la nota. Si deja el título vacío, se forma con la fecha y el rango, como '27/12/2026 (Dom) Madrugada Jn 3:16-21'. La hora se puede borrar con ✕.
 - Las notas de varios versículos solo cubren rangos seguidos. Si elige versículos separados, la app pregunta si quiere usar todo el rango, del primero al último.
@@ -52,7 +53,7 @@ Una nota de varios versículos es una nota para una serie de versículos seguido
 Active **Mostrar también las notas de los versículos del rango** en la ventana de la nota, y las notas que escribió en cada versículo del rango aparecen debajo de la nota de varios versículos. Al editar una nota de versículo, el cambio se ve aquí al instante. Si tiene varios cuadernos, puede elegir de qué cuaderno mostrar las notas (**Cuaderno que mostrar**).
 
 **4. Juntar notas sueltas en una**
-Elija varios versículos con notas, mantenga pulsado (o use el menú rápido) y elija **Juntar notas**. Luego elija una de tres formas:
+Elija varios versículos con notas y toque **Juntar notas**: en la app Android está en el menú al mantener pulsado o en el menú rápido, en la aplicación web junto a la barra de libro y capítulo. Luego elija una de tres formas:
 - **Copiar en una nota nueva**: las notas se copian en una nueva nota de varios versículos con etiquetas como '[v. 16] …'. La edita aparte de las originales y, después de guardar, la app pregunta si quiere borrar las notas originales.
 - **Vincular en una nota nueva**: las notas de los versículos quedan como están y la nueva nota de varios versículos las muestra (igual que el punto 3).
 - **Copiar y añadir a "…"**: si ya hay una nota de varios versículos que cubre los versículos elegidos, las notas se añaden al final. El rango se amplía si hace falta. También puede juntar notas de otros cuadernos en una sola nota, cambiando de cuaderno entre una vez y otra.
@@ -61,7 +62,7 @@ Elija varios versículos con notas, mantenga pulsado (o use el menú rápido) y 
 Las notas de varios versículos no pertenecen a un cuaderno, así que se muestran siempre, sea cual sea el cuaderno elegido. Borrar un cuaderno no borra las notas de varios versículos.
 
 **6. Listar y buscar**
-- Elija **Notas de varios versículos** en el ▾ del título de Mis notas para ver solo esas notas; toque una para ir a su primer versículo.
+- Toque el título de Mis notas (en la app Android, el ▾ junto a él) y elija **Notas de varios versículos** para ver solo esas notas; toque una para ir a su primer versículo.
 - Con **Notas** activado en Buscar, también se buscan los títulos y textos de las notas de varios versículos. Toque un resultado para abrir la nota completa en una ventana y use **Ir al versículo** para ir al versículo. Puede mantener pulsado el texto de la ventana para seleccionarlo y copiarlo.
 - Entran en la sincronización con Google Drive y en la copia de seguridad y restauración.
 
