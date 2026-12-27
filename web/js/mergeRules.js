@@ -8,6 +8,8 @@
 // - 시각이 같으면 지금 쪽을 남긴다(쓸데없는 쓰기를 막음)
 // - 시각이 없는 옛 백업(DB 버전 8 이하, 앱 7.5.2까지)은 updatedAt = NO_TIME으로 넘긴다. 그러면 지금 기록이 늘 이긴다
 
+import { md5 } from './md5.js';
+
 /** 시각이 없는 옛 기록. 어떤 기록보다도 오래된 것으로 본다 */
 export const NO_TIME = 0;
 
@@ -214,4 +216,49 @@ export function syncVerOrder(lists) {
   for (const rows of Object.values(lists)) for (const r of rows) if (!Number(r.deleted) && !out.includes(r.ver)) rest.add(r.ver);
   out.push(...[...rest].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
   return out;
+}
+
+// ---- 여러 절 메모(range_memo, 앱 DB 15·16, sync-format 5절) ----
+// vv로 보는 것은 메모와 같지만, 서로 모르는 고침이면 묻지 않고 둘 다 남긴다(같은 범위에 여러 개를 둘 수 있어서).
+// 앱 MergeRules.syncRange·rangeCopyUid를 그대로 옮겼다. 공통 사례는 앱 docs/sync-cases.json의 range_cases·range_uid_cases
+
+/** 둘 다 남김: 내 것이 원래 uid, 다른 쪽은 rangeCopyUid 새 행(앱 RangeChoice.BOTH_LOCAL_WINS) */
+export const BOTH_LOCAL_WINS = 'both-local';
+/** 둘 다 남김: 다른 쪽이 원래 uid, 내 것은 rangeCopyUid 새 행 */
+export const BOTH_OTHER_WINS = 'both-other';
+
+/**
+ * 여러 절 메모(앱 syncRange). local·other는 syncRec(values는 3절 표 나머지 칸 memo_book … created_at), lvv·ovv는 vv.
+ * - 한쪽 vv가 다른 쪽을 모두 알면 그쪽, 같은 vv면 syncLatest
+ * - 서로 모르는 고침: 한쪽만 지웠으면 살아 있는 쪽(지우는 동안 고친 글을 잃지 않게), 둘 다 지웠거나 내용이 같으면
+ *   syncLatest, 둘 다 살아 있고 다르면 둘 다 남긴다. 원래 uid는 syncLatest로 이기는 쪽
+ * 부르는 쪽은 결과 행(원래 uid)의 vv를 maxVv(두 쪽), 새 행의 vv는 진 쪽 그대로 쓴다
+ */
+export function syncRange(local, lvv, other, ovv) {
+  if (!other) return KEEP_LOCAL;
+  if (!local) return TAKE_OTHER;
+  const l = effectiveVv(lvv, local.updatedAt);
+  const o = effectiveVv(ovv, other.updatedAt);
+  switch (compareVv(l, o)) {
+    case VV_LOCAL_NEWER: return KEEP_LOCAL;
+    case VV_OTHER_NEWER: return TAKE_OTHER;
+    case VV_EQUAL: return syncLatest(local, other);
+    default: {
+      if (local.deleted !== other.deleted) return local.deleted ? TAKE_OTHER : KEEP_LOCAL;
+      const n = Math.max(local.values.length, other.values.length);
+      let same = true;
+      for (let i = 0; i < n; i++) if (valueAt(local, i) !== valueAt(other, i)) same = false;
+      if (local.deleted || same) return syncLatest(local, other);
+      return syncLatest(local, other) === TAKE_OTHER ? BOTH_OTHER_WINS : BOTH_LOCAL_WINS;
+    }
+  }
+}
+
+/**
+ * 둘 다 남길 때 진 쪽의 새 uid(앱 rangeCopyUid): "<uid>:<MD5 앞 8자리>". MD5는 진 쪽 나머지 칸(null은 "")을 U+0001로
+ * 이은 글의 UTF-8 바이트, 소문자 hex. 모든 기기가 같은 uid를 만들어 사본이 기기마다 따로 생기지 않는다
+ */
+export function rangeCopyUid(uid, values) {
+  const text = values.map((v) => (v == null ? '' : String(v))).join('\u0001');
+  return `${uid}:${md5(new TextEncoder().encode(text)).slice(0, 8)}`;
 }

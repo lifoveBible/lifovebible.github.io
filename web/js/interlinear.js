@@ -755,6 +755,7 @@ export function createInterlinear(ctx) {
   // 절을 길게 누르면 그 절의 메모(앱 WordFlowView의 길게 누르기). 터치·마우스 모두, 움직이면 취소
   $verses.addEventListener('pointerdown', (e) => {
     if (!il.on || e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.rm-box')) return; // 여러 절 메모 상자는 상자 일만(app.js onRangeBoxClick)
     const verse = verseOfTarget(e.target);
     if (!verse) return;
     pressed = false;

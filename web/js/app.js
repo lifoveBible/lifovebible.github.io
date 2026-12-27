@@ -60,7 +60,13 @@ import {
   memosOfChapter, saveMemo, savePickedMemo, deleteMemo, allMemos, clearMemos,
   allMemoBooks, addMemoBook, updateMemoBook, setMemoBookOrder, deleteMemoBook, onDbNotice, allUserData,
   putUserRows, replaceUserRows, allVerSettings, saveVerOrder,
+  rangeMemosOfBook, allRangeMemos, saveRangeMemo, deleteRangeMemo, clearRangeMemos, deleteMemos,
 } from './userStore.js';
+import {
+  rangesInChapter, rangesCovering, rangesStartingAt, rangeList, linkedNotes, linkBookOf, shownTitle as rangeShownTitle,
+  autoTitle as rangeAutoTitle, rangeLabel, dateLabel as rangeDateLabel, newRange, validRange, normalizeRange, localWhen, gatherText,
+  appendText, extendTo, earliest, hasGaps, memoSnippet, startsAt as rangeStartsAt,
+} from './rangeMemo.js';
 import { buildBackup, backupName, openBackup, readBackup, planMerge, planReplace } from './appBackup.js';
 import { resolveMemo, PICK_LOCAL, PICK_OTHER, PICK_BOTH } from './mergeRules.js';
 import { backupReminder, DAY, SNOOZE_DAYS } from './backupReminder.js';
@@ -232,7 +238,7 @@ function showRefName() {
 const il = createInterlinear({
   S, lang, NAMES, prefs, savePrefs, $verses, $main, $ref, $chapterBtn, $verseBtn, $picker, $pickerTitle, $pickerBody, $pickerBack,
   setStatus, label, showToast, clearSelection, fitRef, fitLongBookNames, firstVisible, scrollToTop, updateVerseBtn, viewArea,
-  openMemo, memoMode: () => memoMode, placeVerseAbove, screenRoom, moveTo,
+  openMemo: (v) => (memoMode ? openMemo(v) : openMemoOrChoose(v)), memoMode: () => memoMode, placeVerseAbove, screenRoom, moveTo,
   closeCommentary: () => cmt.close(), // 원문분해 팝업과 주석 팝업은 같은 자리라 한 번에 하나
   infoButton: (name, key) => dataInfoButton(name, key), // 받기 창 원문분해·기타 탭 항목의 ⓘ
   commentaryAvailable: () => cmt.available(), // 원문분해 팝업의 [주석] 단추(주석 팝업 '원문' 탭에서 돌아오는 길)
@@ -1137,6 +1143,7 @@ async function render() {
   shown = { rows: [], names: [], codes: [] };
   marks = new Map();
   memos = new Map();
+  rangeMemos = [];
   const name = NAMES[pos.book];
   $ref.textContent = name;
   $chapterBtn.textContent = pos.chapter; // 앱처럼 숫자만("장"을 붙이면 폰 폭에서 책 이름 칸이 좁아진다)
@@ -1578,6 +1585,11 @@ $('selShare').hidden = typeof navigator.share !== 'function'; // PC 파이어폭
 $verses.addEventListener('click', (e) => {
   // 끌어서 글자를 고른 뒤 손을 뗀 것이면 절 고르기가 아니다
   if (!window.getSelection()?.isCollapsed) return;
+  const rb = e.target.closest('.rm-box');
+  if (rb) { // 여러 절 메모 상자: 절을 고르지 않고 상자 일만
+    onRangeBoxClick(e, rb);
+    return;
+  }
   if (il.on) { // 원문분해: 단어 → 사전, 절 번호·메모 → 메모
     il.onClick(e);
     return;
@@ -1585,8 +1597,8 @@ $verses.addEventListener('click', (e) => {
   const li = e.target.closest('#verses > li');
   if (!li) return;
   const verse = Number(li.id.slice(1));
-  if (e.target.closest('.memo-mark')) { // 숨긴 메모의 연필: 고르지 않고 입력판(앱 메모 아이콘)
-    openMemo(verse);
+  if (e.target.closest('.memo-mark')) { // 숨긴 메모의 연필: 고르지 않고 입력판(여러 절 메모가 걸쳐 있으면 고르는 창)
+    openMemoOrChoose(verse);
     return;
   }
   if (memoMode) {
@@ -1615,6 +1627,8 @@ function updateSelBar() {
   $('selHl').hidden = !can.add;
   $('selHlOff').hidden = !can.remove;
   $('selMemo').hidden = n !== 1; // 메모는 한 절에 하나라 한 절만 골랐을 때
+  $('selRange').hidden = n < 2; // 여러 절 메모는 둘 이상
+  $('selGather').hidden = selectedMemoVerses().length < 2; // 메모 모으기는 고른 절에 한 절 메모가 둘 이상일 때
   $('selIl').hidden = n !== 1 || !il.hasTexts(); // 원문분해 팝업도 한 절, 받아 둔 원문이 있을 때만
   $('selCmt').hidden = n !== 1 || !cmt.available(); // 주석도 한 절, 켠 주석이 있을 때만(앱 절 메뉴 '주석 보기')
   // 절 수 글("2절 선택")은 줄이지 않는다. 예전에는 안 들어가면 숫자만 남겼는데(스페인어 "1 versículo"가 "1.."로 잘려서),
@@ -1806,6 +1820,9 @@ new ResizeObserver(([e]) => {
 // 입력 방식(저장하면 다음 절로 등)은 메모책마다(앱 MemoInput, 메모책 설정). 입력판 제목 줄 아이콘으로 둘을 바로 바꾼다
 const $memoPanel = $('memoPanel'), $memoText = $('memoText'), $memoAsk = $('memoAsk');
 let memos = new Map(); // 지금 장의 메모: 절 번호 → 글(memo.memoMap)
+let rangeMemos = []; // 지금 장에 걸친 여러 절 메모(rangeMemo.rangesInChapter, 메모책과 상관없이 모두)
+let rangeLinks = new Map(); // 여러 절 메모 uid → 연동한 절 메모 [{chapter, verse, text}]
+let rangeLinksEditable = new Set(); // 연동한 절 메모를 여기서 고칠 수 있는 것(연동할 메모책이 지금 메모책)
 let memosSeq = 0; // 늦게 끝난 옛 장의 메모 읽기를 버리려고
 // 입력판이 가리키는 절 {book, chapter, verse, original(읽어 온 글), exists, ver}. 닫혀 있으면 null.
 // 열어 둔 채 다른 장으로 가도 그 절을 그대로 가리킨다(제목에 위치가 보인다. 앱도 저장은 처음 절에 한다)
@@ -1874,14 +1891,20 @@ async function loadMemos() {
   const seq = ++memosSeq;
   const at = { book: mpos().book, chapter: mpos().chapter };
   let map = new Map();
+  let ranges = { list: [], links: new Map(), editable: new Set() };
   try {
     await (memoBooksReady || refreshMemoBooks());
-    map = memoMap(await memosOfChapter(at.book, at.chapter), memoBook);
+    const rows = await memosOfChapter(at.book, at.chapter);
+    map = memoMap(rows, memoBook);
+    ranges = await loadRangeMemos(at, rows);
   } catch (e) {
     console.warn('memos unavailable', e);
   }
   if (seq !== memosSeq || at.book !== mpos().book || at.chapter !== mpos().chapter) return;
   memos = map;
+  rangeMemos = ranges.list;
+  rangeLinks = ranges.links;
+  rangeLinksEditable = ranges.editable;
   paintMemos();
   memoWaiters = memoWaiters.filter((w) => {
     if (w.book !== at.book || w.chapter !== at.chapter) return true;
@@ -1908,18 +1931,25 @@ function waitMemos(book, chapter) {
  */
 function paintMemos() {
   const shownMode = memoShown();
+  const chapter = mpos().chapter;
   for (const li of $verses.children) {
     li.querySelector(':scope > .memo')?.remove();
+    li.querySelectorAll(':scope > .rm-box').forEach((x) => x.remove());
     li.querySelector('.memo-mark')?.remove();
     // 원문분해 줄은 원문 절 번호가 id이고 메모가 붙는 KJV 절 번호는 data-mv에 있다(없으면 ''→0)
     const verse = li.dataset.mv !== undefined ? Number(li.dataset.mv) : Number(li.id.slice(1));
     const text = memos.get(verse);
-    if (text == null) continue;
+    // 여러 절 메모는 첫 절에 붙는다(한 절 메모 뒤, 날짜가 최근인 것이 위. 앱 bindRanges)
+    const ranges = verse > 0 ? rangesStartingAt(rangeMemos, chapter, verse) : [];
+    if (text == null && !ranges.length) continue;
     if (shownMode) {
-      const m = document.createElement('div');
-      m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
-      m.textContent = text; // 사용자 글도 textContent로만
-      li.append(m);
+      if (text != null) {
+        const m = document.createElement('div');
+        m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
+        m.textContent = text; // 사용자 글도 textContent로만
+        li.append(m);
+      }
+      li.append(...ranges.map(rangeBox));
     } else if (!il.on && prefs.memoMarkHidden !== false) { // 원문분해 줄은 단어 열이 길어 연필 한 줄도 자리를 차지하므로 숨기면 연필도 없다(앱과 같다)
       const mark = document.createElement('button');
       mark.type = 'button';
@@ -1997,6 +2027,7 @@ function bindMemoPanel() {
   showMemoOptions();
   $memoText.value = original;
   $('memoDel').hidden = !memoAt.exists; // 지울 메모가 있을 때만
+  $('memoToRange').hidden = memoAt.exists; // 메모가 없는 절만(앱 MemoPanel: 새 메모일 때)
   $memoPanel.hidden = false;
   $memoText.focus();
   $memoText.setSelectionRange(original.length, original.length); // 이어 쓰기 쉽게 커서를 끝으로
@@ -2228,7 +2259,7 @@ $('selMemo').addEventListener('click', () => {
   const verse = [...selected][0];
   if (!verse) return;
   clearSelection(); // 고름 표시가 남으면 입력판 위의 절이 가려 보인다
-  openMemo(verse);
+  openMemoOrChoose(verse);
 });
 $('memoSave').addEventListener('click', saveAndGoOn);
 $('memoClose').addEventListener('click', () => closeMemoOrAsk());
@@ -2344,6 +2375,464 @@ if (window.visualViewport) {
   vv.addEventListener('resize', fitKeyboard);
   vv.addEventListener('scroll', fitKeyboard);
 }
+
+// ---- 여러 절 메모(앱 range_memo, 2026-12-27, 앱 저장소 docs/multi-verse-memo.md) ----
+// 여러 절에 메모 하나. 메모책에 속하지 않아 지금 메모책과 상관없이 늘 보인다(memo_book은 연동할 메모책일 뿐). 첫 절에 접힌 상자로
+// 붙고(제목 한 줄, 누르면 펼침, 펼친 것은 이 기기에 기억 prefs.rangeOpen), 메모를 숨기면 상자도 숨는다. 계산은 rangeMemo.js
+
+/** 자동 제목·날짜 글의 꼴(언어마다) */
+const rangeFmt = () => ({ date: S.rmDate, weekdays: S.rmWeekdays, periods: S.rmPeriods });
+/** 화면에 보일 제목(적은 제목, 비었으면 날짜·때·범위) */
+const rangeTitle = (r) => rangeShownTitle(r, rangeFmt(), NAMES[r.book_id]);
+
+/**
+ * 이 장의 여러 절 메모와 연동한 것의 절 메모(앱 loadRangeMemos). 절 메모는 그 여러 절 메모의 연동할 메모책(지워졌으면
+ * 기본 메모책) 것이고, 다른 장에 걸친 범위는 그 장 메모도 읽는다. chapterRows: 이미 읽은 이 장의 메모 행
+ */
+async function loadRangeMemos(at, chapterRows) {
+  const list = rangesInChapter(await rangeMemosOfBook(at.book), at.book, at.chapter);
+  const links = new Map(), editable = new Set();
+  const aliveBooks = new Set(memoBooks.map((b) => b.uid));
+  const byChapter = new Map([[at.chapter, chapterRows]]);
+  for (const r of list) {
+    if (!r.link_verses) continue;
+    if (linkBookOf(r, aliveBooks) === memoBook) editable.add(r.uid); // 연동한 절 메모는 그 메모책을 보고 있을 때만 여기서 고친다
+    const rows = [];
+    for (let ch = r.chapter_no; ch <= r.chapter_to; ch++) {
+      if (!byChapter.has(ch)) byChapter.set(ch, await memosOfChapter(at.book, ch));
+      rows.push(...byChapter.get(ch));
+    }
+    links.set(r.uid, linkedNotes(r, rows, aliveBooks));
+  }
+  return { list, links, editable };
+}
+
+const rangeOpenSet = () => new Set(Array.isArray(prefs.rangeOpen) ? prefs.rangeOpen : []);
+
+/** 상자 접고 펴기. 기기 설정에만 두고 동기화하지 않는다(JC 2026-12-27: 기기마다 화면이 달라서) */
+function toggleRangeOpen(uid) {
+  const set = rangeOpenSet();
+  if (!set.delete(uid)) set.add(uid);
+  prefs.rangeOpen = [...set];
+  savePrefs();
+  paintMemos();
+}
+
+/** 여러 절 메모 그림(앱 ic_memo_range: 여러 줄을 묶는 꺾쇠 + 작은 연필). 글자색으로 칠한다 */
+function rangeIcon() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('rm-icon');
+  for (const d of ['M3 4h4.5v2H5v12h2.5v2H3z', 'M9.5 5h11.5v2H9.5zM9.5 10h11.5v2H9.5zM9.5 15h4.5v2H9.5z']) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    svg.append(p);
+  }
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', 'translate(12.4 11.9) scale(0.48)');
+  const pen = document.createElementNS(NS, 'path');
+  pen.setAttribute('d', 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z');
+  g.append(pen);
+  svg.append(g);
+  return svg;
+}
+
+/**
+ * 본문 사이 상자(앱 bindRanges): 주석 상자와 같은 틀 + 메모 색 왼쪽 띠. 접으면 제목 한 줄, 펼치면 ✏️(메모 창), 자기 글,
+ * 연동이면 범위 안 절 메모(이 장 것은 누르면 그 절 메모 입력판). 글은 고를 수 있다(복사)
+ */
+function rangeBox(r) {
+  const open = rangeOpenSet().has(r.uid);
+  const box = document.createElement('div');
+  box.className = open ? 'rm-box open' : 'rm-box';
+  box.dataset.uid = r.uid;
+  const head = document.createElement('div');
+  head.className = 'rm-head';
+  head.setAttribute('role', 'button');
+  head.tabIndex = 0;
+  head.setAttribute('aria-expanded', String(open));
+  const title = document.createElement('span');
+  title.className = 'rm-title';
+  title.textContent = rangeTitle(r);
+  const arrow = document.createElement('span');
+  arrow.className = 'rm-arrow';
+  arrow.textContent = open ? '▾' : '▸';
+  head.append(rangeIcon(), title, arrow);
+  if (open) {
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'rm-edit icon';
+    edit.append(pencilIcon());
+    label(edit, S.rmMenu);
+    head.append(edit);
+  }
+  box.append(head);
+  if (!open) return box;
+  if ((r.memo ?? '').trim()) {
+    const t = document.createElement('div');
+    t.className = 'rm-text';
+    t.textContent = r.memo;
+    box.append(t);
+  }
+  const notes = rangeLinks.get(r.uid);
+  if (r.link_verses && notes?.length) {
+    const div = document.createElement('div');
+    div.className = 'rm-divider';
+    div.textContent = S.rmLinkedDivider;
+    box.append(div);
+    const many = r.chapter_no !== r.chapter_to;
+    const chapter = mpos().chapter;
+    for (const n of notes) {
+      const line = document.createElement('div');
+      line.className = 'rm-note';
+      line.textContent = `${many ? `${n.chapter}:${n.verse}` : n.verse}  ${n.text.trim()}`;
+      if (n.chapter === chapter && rangeLinksEditable.has(r.uid)) {
+        line.classList.add('editable');
+        line.dataset.verse = n.verse;
+      }
+      box.append(line);
+    }
+  }
+  return box;
+}
+
+/** 상자 안을 누른 것(본문 click에서 먼저 받는다: 절 고르기가 되지 않게) */
+function onRangeBoxClick(e, box) {
+  const r = rangeMemos.find((x) => x.uid === box.dataset.uid);
+  if (!r) return;
+  if (e.target.closest('.rm-edit')) {
+    openRangeEditor(r);
+    return;
+  }
+  const note = e.target.closest('.rm-note.editable');
+  if (note) {
+    openMemo(Number(note.dataset.verse));
+    return;
+  }
+  if (e.target.closest('.rm-head')) toggleRangeOpen(r.uid);
+}
+$verses.addEventListener('keydown', (e) => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.classList?.contains('rm-head')) return;
+  e.preventDefault();
+  const box = e.target.closest('.rm-box');
+  if (box) toggleRangeOpen(box.dataset.uid);
+});
+
+/** 고르는 창(앱 choiceTitle + setItems): 제목, 작은 안내, 누를 수 있는 줄들. 줄을 누르면 창을 닫고 그 일 */
+function showChoices(title, hint, items) {
+  const body = document.createElement('div');
+  body.className = 'rm-choices';
+  if (hint) {
+    const h = document.createElement('p');
+    h.className = 'rm-hint';
+    h.textContent = hint;
+    body.append(h);
+  }
+  for (const it of items) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rm-choice';
+    const [main, sub] = it.text.split('\n');
+    const m = document.createElement('span');
+    m.className = 'rm-choice-main';
+    m.textContent = main;
+    b.append(m);
+    if (sub) {
+      const x = document.createElement('span');
+      x.className = 'rm-choice-sub';
+      x.textContent = sub;
+      b.append(x);
+    }
+    b.addEventListener('click', () => {
+      il.closeBox();
+      it.run();
+    });
+    body.append(b);
+  }
+  il.openBox({ title, body });
+}
+
+/** 확인 창(글 하나와 [ok]/[취소]) */
+function askBox(title, text, okText, onOk, cancelText) {
+  const p = document.createElement('p');
+  p.className = 'rm-ask';
+  p.textContent = text;
+  il.openBox({ title, body: p, okText, onOk, cancelText });
+}
+
+const firstLine = (s, max) => {
+  const t = s.trim().split('\n')[0];
+  return t.length > max ? t.slice(0, max) + '…' : t;
+};
+
+/**
+ * 연필·절 동작 바 '메모': 그 절을 포함하는 여러 절 메모가 있으면 고르는 창(이 절 메모, 여러 절 메모들, 새 여러 절 메모),
+ * 없으면 예전처럼 이 절 메모 입력판(앱 openMemoOrChoose). 하나뿐이어도 고르는 창: 바로 열면 그 절의 한 절 메모를 쓸 길이 없어서
+ */
+function openMemoOrChoose(verse) {
+  const at = mpos();
+  const ranges = rangesCovering(rangeMemos, at.chapter, verse);
+  if (!ranges.length) {
+    openMemo(verse);
+    return;
+  }
+  const own = memos.get(verse);
+  showChoices(S.rmChooserTitle(S.verseRef(NAMES[at.book], at.chapter, verse)), null, [
+    // 앱은 한 줄에 공백으로 잇지만 HTML은 공백이 줄어들어 미리보기를 둘째 줄로 둔다
+    { text: own != null ? `${S.rmThisVerse}\n${firstLine(own, 40)}` : S.rmAddVerse, run: () => openMemo(verse) },
+    // 제목을 직접 쓴 것은 범위가 안 보이므로 둘째 줄에 범위
+    ...ranges.map((r) => ({ text: (r.title ?? '').trim() ? `${rangeTitle(r)}\n${rangeLabel(r)}` : rangeTitle(r), run: () => openRangeEditor(r) })),
+    { text: S.rmAddRange, run: () => openRangeMemoAt(verse) },
+  ]);
+}
+
+/** 그 절에서 시작하고 끝나는 새 여러 절 메모(창에서 끝을 고친다. 입력판 [여러 절 메모로], 고르는 창 [＋ 여러 절 메모 쓰기]) */
+function openRangeMemoAt(verse) {
+  const at = mpos();
+  if (verse < 1) return;
+  openRangeEditor(newRange(memoBook, at.book, at.chapter, verse, at.chapter, verse));
+}
+
+/** 고른 절(둘 이상)로 새 여러 절 메모. 띄엄띄엄 고르면(3, 7, 12절) 처음~끝 범위로 쓸지 먼저 묻는다(앱 rangeMemoFromSelection) */
+function rangeMemoFromSelection() {
+  const vs = [...selected].sort((a, b) => a - b);
+  if (vs.length < 2) {
+    showToast(S.rmPickFirst);
+    return;
+  }
+  const at = { book: pos.book, chapter: pos.chapter };
+  const lo = vs[0], hi = vs[vs.length - 1];
+  const go = () => {
+    clearSelection(); // 고른 절은 범위로 넘어갔다
+    openRangeEditor(newRange(memoBook, at.book, at.chapter, lo, at.chapter, hi));
+  };
+  if (hasGaps(vs)) askBox(S.rmMenu, S.rmGapConfirm(`${S.verseRef(NAMES[at.book], at.chapter, lo)}–${hi}`), S.rmGapOk, go);
+  else go();
+}
+
+/** 고른 절 가운데 한 절 메모(지금 메모책)가 있는 것, 절 차례 */
+const selectedMemoVerses = () => [...selected].filter((v) => (memos.get(v) ?? '').trim()).sort((a, b) => a - b);
+
+/**
+ * 메모 모으기(앱 gatherMemos): 고른 절의 한 절 메모(지금 메모책)를 복사해서 새 여러 절 메모로(저장하면 원래 메모를 지울지 묻는다) /
+ * 연동해서 새 여러 절 메모로(글은 비우고 link_verses) / 이 절들에 걸친 여러 절 메모에 복사해서 이어 붙이기(범위가 모자라면 넓힘).
+ * 날짜·시간은 원래 메모 가운데 가장 먼저 고친 때
+ */
+async function gatherMemos() {
+  const vs = selectedMemoVerses();
+  if (vs.length < 2) {
+    showToast(S.rmGatherPickFirst);
+    return;
+  }
+  const book = memoBook, at = { book: pos.book, chapter: pos.chapter };
+  let rows = [];
+  try {
+    rows = await memosOfChapter(at.book, at.chapter);
+  } catch (e) {
+    console.warn(e);
+    showToast(S.memoFailed);
+    return;
+  }
+  const seen = new Set();
+  const notes = rows.filter((r) => !r.deleted && r.memo_book === book && vs.includes(r.verse_no) && (r.memo ?? '').trim()
+    && !seen.has(r.verse_no) && seen.add(r.verse_no))
+    .map((r) => ({ chapter: r.chapter_no, verse: r.verse_no, text: r.memo, updated_at: r.updated_at || 0 }));
+  if (notes.length < 2) return;
+  const lo = vs[0], hi = vs[vs.length - 1];
+  const text = gatherText(notes, S.rmVerseLabel, S.rmVerseLabelCh);
+  const first = earliest(notes);
+  const targets = rangeMemos.filter((r) => r.book_id === at.book && vs.some((v) => rangesCovering([r], at.chapter, v).length));
+  const start = (kind, target) => {
+    clearSelection();
+    let m;
+    if (target) {
+      m = extendTo({ ...target, memo: appendText(target.memo, text) }, at.chapter, lo, hi);
+    } else {
+      m = newRange(book, at.book, at.chapter, lo, at.chapter, hi);
+      if (first > 0) {
+        const w = localWhen(first);
+        m.memo_date = w.date;
+        m.memo_time = w.time;
+      }
+      if (kind === 'copy') m.memo = text;
+      else m.link_verses = 1; // 연동할 메모책은 지금 메모책(newRange)
+    }
+    openRangeEditor(m, (saved) => {
+      if (!saved || kind === 'link') return;
+      askBox(S.rmGather, S.rmDeleteOriginals, S.del, async () => {
+        try {
+          await deleteMemos(book, at.book, at.chapter, vs);
+        } catch (e) {
+          console.warn(e);
+          showToast(S.memoFailed);
+        }
+        loadMemos();
+      }, S.rmKeepOriginals);
+    });
+  };
+  showChoices(S.rmGatherTitle(notes.length), S.rmGatherHint, [
+    { text: S.rmGatherCopy, run: () => start('copy') },
+    { text: S.rmGatherLink, run: () => start('link') },
+    ...targets.map((r) => ({ text: S.rmGatherAppend(rangeTitle(r)), run: () => start('append', r) })),
+  ]);
+}
+
+// 여러 절 메모 창(앱 RangeMemoEditor): 범위(시작·끝 장절, 고칠 수 있음), 제목(비우면 자동 제목이 회색 안내로), 날짜·시간
+// (브라우저 고르기, 요일 표시, 시간은 ✕로 비움), 글, 범위 안 절 메모 함께 보기, 연동할 메모책(켜고 메모책이 둘 이상일 때만), 지우기.
+// 입력판(아래에 붙는 한 절 메모)이 아니라 창으로 연다: 칸이 많고 긴 설교 메모를 쓰는 곳이라서(앱과 같다)
+const $rmBox = $('rmBox');
+let rmEdit = null; // { m(열 때의 행), isNew, done }
+$('rmRangeLabel').textContent = S.rmRange;
+$('rmTitleLabel').textContent = S.rmTitleHint;
+$('rmMemo').placeholder = S.rmMemoHint;
+label($('rmMemo'), S.rmMemoHint);
+$('rmLinkLabel').textContent = S.rmLink;
+$('rmLinkBookLabel').textContent = S.rmLinkBook('\u0000').split('\u0000')[0].trim(); // "연동할 메모책:" (뒤의 이름·▾는 고르기 상자가)
+label($('rmTimeClear'), S.rmNoTime);
+$('rmDelete').textContent = S.del;
+$('rmCancel').textContent = S.cancel;
+$('rmSave').textContent = S.save;
+label($('rmClose'), S.close);
+for (const id of ['rmCh1', 'rmV1', 'rmCh2', 'rmV2']) label($(id), S.rmRange);
+
+/** 창의 범위 칸을 읽은 행(숫자가 아닌 칸은 NaN) */
+function rmFields() {
+  const n = (id) => Number.parseInt($(id).value, 10);
+  return {
+    ...rmEdit.m,
+    chapter_no: n('rmCh1'), verse_no: n('rmV1'), chapter_to: n('rmCh2'), verse_to: n('rmV2'),
+    title: $('rmTitleIn').value, memo_date: $('rmDate').value, memo_time: $('rmTime').value, memo: $('rmMemo').value,
+    link_verses: $('rmLinkIn').checked ? 1 : 0,
+    memo_book: $('rmLinkBook').value || rmEdit.m.memo_book,
+  };
+}
+
+/** 제목 안내(자동 제목)·요일·시간 ✕·연동할 메모책을 지금 칸에 맞춘다 */
+function rmRefresh() {
+  if (!rmEdit) return;
+  const f = rmFields();
+  const ok = [f.chapter_no, f.verse_no, f.chapter_to, f.verse_to].every(Number.isInteger);
+  $('rmTitleIn').placeholder = rangeAutoTitle(ok ? normalizeRange(f) : rmEdit.m, rangeFmt(), NAMES[f.book_id]);
+  const d = rangeDateLabel(f.memo_date, rangeFmt());
+  $('rmWeekday').textContent = d && d !== f.memo_date ? d : '';
+  $('rmTimeClear').hidden = !f.memo_time;
+  $('rmLinkBookRow').hidden = !f.link_verses || memoBooks.length < 2;
+}
+
+function rmNote(text) {
+  $('rmNote').textContent = text;
+  $('rmNote').hidden = !text;
+}
+
+/** 창을 연다. uid가 없으면 새 메모. 저장하면 done(true), 지우면 done(false). 취소하면 부르지 않는다 */
+function openRangeEditor(m, done) {
+  if (memoAt) { // 쓰던 한 절 메모부터 정리(입력판과 창이 같이 떠 있지 않게)
+    closeMemoOrAsk(() => openRangeEditor(m, done));
+    return;
+  }
+  rmEdit = { m: { ...m }, isNew: !m.uid, done: done || null };
+  $('rmTitle').textContent = rmEdit.isNew ? S.rmMenu : rangeTitle(m);
+  $('rmBook').textContent = NAMES[m.book_id] || '';
+  $('rmCh1').value = m.chapter_no;
+  $('rmV1').value = m.verse_no;
+  $('rmCh2').value = m.chapter_to;
+  $('rmV2').value = m.verse_to;
+  $('rmTitleIn').value = m.title || '';
+  $('rmDate').value = m.memo_date || '';
+  $('rmTime').value = m.memo_time || '';
+  $('rmMemo').value = m.memo || '';
+  $('rmLinkIn').checked = !!m.link_verses;
+  // 연동할 메모책: 그 메모책이 지워졌으면 기본 메모책으로 보인다(앱 showLinkBook)
+  const alive = new Set(memoBooks.map((b) => b.uid));
+  $('rmLinkBook').replaceChildren(...memoBooks.map((b) => option(b.uid, memoBookTitle(b.uid))));
+  $('rmLinkBook').value = linkBookOf(m, alive);
+  $('rmDelete').hidden = rmEdit.isNew;
+  rmNote('');
+  rmRefresh();
+  $rmBox.showModal();
+  (rmEdit.isNew && !m.memo ? $('rmTitleIn') : $('rmMemo')).focus();
+}
+
+for (const id of ['rmCh1', 'rmV1', 'rmCh2', 'rmV2', 'rmDate', 'rmTime', 'rmLinkIn']) {
+  $(id).addEventListener('input', rmRefresh);
+  $(id).addEventListener('change', rmRefresh);
+}
+$('rmTimeClear').addEventListener('click', () => {
+  $('rmTime').value = '';
+  rmRefresh();
+});
+
+async function saveRangeEditor() {
+  const e = rmEdit;
+  if (!e) return;
+  const f = rmFields();
+  const chapters = CHAPTERS[f.book_id] || 150;
+  if (!validRange(f, chapters)) {
+    rmNote(S.rmBadRange);
+    return;
+  }
+  // 새 것인데 아무것도 쓰지 않았으면 만들지 않는다(앱과 같다)
+  if (e.isNew && !f.title.trim() && !f.memo.trim() && !f.link_verses) {
+    closeRangeEditor();
+    return;
+  }
+  try {
+    await saveRangeMemo(f); // 그 사이 다른 곳(다른 탭·동기화)에서 지웠으면 쓰지 않는다
+  } catch (err) {
+    console.warn(err);
+    rmNote(S.memoFailed);
+    return;
+  }
+  closeRangeEditor();
+  await loadMemos();
+  e.done?.(true);
+}
+
+async function deleteRangeEditor() {
+  const e = rmEdit;
+  if (!e || e.isNew || !confirm(S.rmDeleteConfirm)) return;
+  try {
+    await deleteRangeMemo(e.m.uid);
+  } catch (err) {
+    console.warn(err);
+    rmNote(S.memoFailed);
+    return;
+  }
+  closeRangeEditor();
+  await loadMemos();
+  e.done?.(false);
+}
+
+function closeRangeEditor() {
+  rmEdit = null;
+  if ($rmBox.open) $rmBox.close();
+}
+$('rmSave').addEventListener('click', saveRangeEditor);
+$('rmDelete').addEventListener('click', deleteRangeEditor);
+$('rmCancel').addEventListener('click', closeRangeEditor);
+$('rmClose').addEventListener('click', closeRangeEditor);
+$rmBox.addEventListener('close', () => { rmEdit = null; });
+// PC: Ctrl+Enter로 저장(입력판과 같게). 창 밖을 눌러도 닫지 않는다: 긴 글을 쓰다 잘못 눌러 잃지 않게
+$rmBox.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    saveRangeEditor();
+  }
+});
+
+$('selRange').textContent = S.rmMenu;
+$('selGather').textContent = S.rmGather;
+$('selRange').addEventListener('click', rangeMemoFromSelection);
+$('selGather').addEventListener('click', gatherMemos);
+$('memoToRange').textContent = S.rmToRange;
+// 이 절 메모 입력판의 [여러 절 메모로](메모가 없을 때만): 입력판을 닫고 이 절에서 시작하는 여러 절 메모 창
+$('memoToRange').addEventListener('click', () => {
+  const a = memoAt;
+  if (!a) return;
+  closeMemoOrAsk(() => openRangeEditor(newRange(a.memoBook, a.book, a.chapter, a.verse, a.chapter, a.verse)));
+});
 
 /** 위치를 바꾼다. 주소 뒤 #책:장을 바꾸면 hashchange에서 그린다(뒤로 가기가 되게) */
 function go(newPos) {
@@ -3358,6 +3847,8 @@ let mlShown = []; // 검색으로 걸러진 것
 let mlWords = [];
 let mlDrawn = 0;
 let mlBook = DEFAULT_MEMO_BOOK; // 목록에 보이는 메모책(지우기·전체삭제는 여기에)
+// '여러 절 메모'를 보는 중인가. 메모책과 따로 고르는 고정 항목이고 다음에 열 때도 그대로(앱 memolist_range_mode)
+let mlRange = prefs.mlRange === true;
 $('menuMemoList').textContent = S.myMemos;
 label($('mlClose'), S.close);
 $mlSearch.placeholder = S.mlSearchHint;
@@ -3374,7 +3865,9 @@ function mlNote(text, error = false) {
 }
 
 const mlPlace = (it) => S.verseRef(NAMES[it.book], it.chapter, it.verse);
-const mlRef = (it) => (it.ver ? `${mlPlace(it)} · ${verName(it.ver)}` : mlPlace(it));
+const mlRef = (it) => it.ref ?? (it.ver ? `${mlPlace(it)} · ${verName(it.ver)}` : mlPlace(it));
+/** 지우기 묻는 말 등에 쓰는 이름. 여러 절 메모는 제목 */
+const mlName = (it) => it.ref ?? mlPlace(it);
 
 function openMemoList() {
   // 입력판에 쓰던 메모가 있으면 먼저 정리한다(목록에서 지운 메모를 입력판이 되살리지 않게)
@@ -3402,26 +3895,40 @@ function openMemoList() {
 function showMlTitle() {
   const many = memoBooks.length > 1;
   const t = $('mlTitle');
-  t.textContent = many ? `${memoBookTitle(memoBook)} ▾` : S.myMemoList;
-  t.disabled = !many;
-  t.title = many ? S.memoBookPick : '';
+  // '여러 절 메모'는 메모책이 하나여도 고를 수 있어 제목은 늘 누를 수 있다(앱 MemoList.updateHeader)
+  t.textContent = `${mlRange ? S.rmListName : many ? memoBookTitle(memoBook) : S.myMemoList} ▾`;
+  t.disabled = false;
+  t.title = S.memoBookPick;
+}
+
+/**
+ * 여러 절 메모 목록의 한 줄. 참조 자리에 보이는 제목, 직접 쓴 제목이면 뒤에 "· 책 범위"(앱 loadRanges).
+ * 누르면 첫 절로 간다
+ */
+function rangeListItem(r) {
+  const own = (r.title ?? '').trim() !== '';
+  return {
+    range: r, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no, text: r.memo ?? '', ver: null,
+    ref: own ? `${rangeTitle(r)} · ${NAMES[r.book_id]} ${rangeLabel(r)}` : rangeTitle(r),
+  };
 }
 
 async function drawMemoList() {
   const order = $mlOrder.value;
   await (memoBooksReady || refreshMemoBooks());
   const book = memoBook;
+  const range = mlRange;
   let rows = [];
   try {
-    rows = await allMemos();
+    rows = range ? await allRangeMemos() : await allMemos();
   } catch (e) {
     console.warn('memos unavailable', e);
     mlNote(S.memoLoadFailed, true);
   }
-  if ($mlOrder.value !== order || memoBook !== book) return; // 그 사이 정렬이나 메모책을 바꿨다
+  if ($mlOrder.value !== order || memoBook !== book || mlRange !== range) return; // 그 사이 정렬이나 메모책을 바꿨다
   mlBook = book;
   showMlTitle();
-  mlAll = memoList(rows, order, book);
+  mlAll = range ? rangeList(rows, order).map(rangeListItem) : memoList(rows, order, book);
   $('mlSend').disabled = !mlAll.length; // 앱도 없으면 보내기 메뉴를 숨긴다
   $('mlDeleteAll').disabled = !mlAll.length;
   filterMemoList();
@@ -3489,6 +3996,11 @@ function mlItem(it) {
   markedText(body, it.text, mlWords);
   btn.append(ref, body);
   btn.addEventListener('click', () => {
+    if (it.range) { // 여러 절 메모는 첫 절로(쓴 역본이 따로 없다)
+      $mlBox.close();
+      jumpTo({ book: it.book, chapter: it.chapter }, it.verse);
+      return;
+    }
     // 앱처럼 메모를 쓴 역본으로 간다. 그 역본이 없어졌으면 지금 보던 역본에서 그 절로(메모는 절에 붙은 것이라)
     showVersionOf(it.ver);
     $mlBox.close();
@@ -3498,12 +4010,13 @@ function mlItem(it) {
   del.type = 'button';
   del.className = 'icon del';
   del.textContent = '🗑';
-  label(del, S.mlDelete(mlPlace(it)));
+  label(del, S.mlDelete(mlName(it)));
   del.addEventListener('click', async () => {
     // 앱은 꾹 눌러 지우는 메뉴가 있지만 동작하지 않는다. 웹은 형광펜 목록처럼 단추로, 잘못 누르기 쉬워서 묻는다
-    if (!confirm(S.mlDeleteConfirm(mlPlace(it)))) return;
+    if (!confirm(S.mlDeleteConfirm(mlName(it)))) return;
     try {
-      await deleteMemo(it.book, it.chapter, it.verse, mlBook);
+      if (it.range) await deleteRangeMemo(it.range.uid);
+      else await deleteMemo(it.book, it.chapter, it.verse, mlBook);
     } catch (e) {
       console.warn(e);
       mlNote(S.memoFailed, true);
@@ -3552,12 +4065,14 @@ $mlBox.addEventListener('cancel', (e) => {
   filterMemoList();
 });
 $('mlSend').addEventListener('click', () => {
-  if (mlAll.length) sendListText(memosText(mlAll, mlPlace), mlNote, S.mlCopiedAll);
+  if (mlAll.length) sendListText(memosText(mlAll, mlName), mlNote, S.mlCopiedAll);
 });
 $('mlDeleteAll').addEventListener('click', async () => {
-  if (!mlAll.length || !confirm(S.mlDeleteAllConfirm)) return;
+  if (!mlAll.length || !confirm(mlRange ? S.rmDeleteAllConfirm : S.mlDeleteAllConfirm)) return;
   try {
-    await clearMemos(mlBook); // 지금 메모책만(앱 deleteAllMemo(memoBook))
+    // '여러 절 메모'를 보는 중이면 여러 절 메모만, 아니면 지금 메모책만(앱 deleteAllRangeMemos / deleteAllMemo(memoBook))
+    if (mlRange) await clearRangeMemos();
+    else await clearMemos(mlBook);
   } catch (e) {
     console.warn(e);
     mlNote(S.memoFailed, true);
@@ -3571,10 +4086,20 @@ $('mlClose').addEventListener('click', () => $mlBox.close());
 $mlBox.addEventListener('click', (e) => { if (e.target === $mlBox) $mlBox.close(); });
 
 // 목록 제목을 눌러 메모책 바꾸기(앱 MemoList: MemoBookList.pick(this, this::fillList))
+// 메모책들 뒤에 '여러 절 메모' 고정 항목(앱 MemoBookList.pick의 extraName)
+function setMlRange(on) {
+  mlRange = on;
+  prefs.mlRange = on;
+  savePrefs();
+}
 $('mlTitle').addEventListener('click', () => pickMemoBook(() => {
+  setMlRange(false);
   drawMemoList();
   loadMemos();
-}));
+}, { name: S.rmListName, checked: mlRange, onExtra: () => {
+  setMlRange(true);
+  drawMemoList();
+} }));
 
 // ---- 메모책 ----
 // 앱 MemoBookList(7.6.0). 고르기(입력판·나의메모목록 제목)와 관리(추가, 이름 고치기, 순서, 삭제).
@@ -3601,28 +4126,48 @@ function mbNote(text, error = false) {
   note.hidden = !text;
 }
 
-/** 메모책 고르기(앱 MemoBookList.pick). 다른 것을 고르면 지금 메모책을 바꾸고 onPicked. 같은 것이면 닫기만 */
-function pickMemoBook(onPicked) {
+/**
+ * 메모책 고르기(앱 MemoBookList.pick). 다른 것을 고르면 지금 메모책을 바꾸고 onPicked. 같은 것이면 닫기만.
+ * extra {name, checked, onExtra}가 있으면 메모책들 뒤에 고정 항목 하나(나의메모목록의 '여러 절 메모').
+ * 메모책이 아니라 고르면 onExtra만, 그 항목이 골라져 있을 때는 지금 메모책을 다시 골라도 onPicked
+ */
+function pickMemoBook(onPicked, extra = null) {
   mbPicked = onPicked;
-  $('mbPickList').replaceChildren(...memoBooks.map((b) => {
+  const rows = memoBooks.map((b) => {
     const l = document.createElement('label');
     l.className = 'check';
     const r = document.createElement('input');
     r.type = 'radio';
     r.name = 'mbPick';
-    r.checked = b.uid === memoBook;
+    r.checked = !extra?.checked && b.uid === memoBook;
     // change는 이미 고른 것을 다시 누르면 오지 않아서 click으로(그때도 닫히게)
     r.addEventListener('click', () => {
       const f = mbPicked;
       mbPicked = null;
       $mbPick.close();
-      if (b.uid === memoBook) return;
-      setMemoBook(b.uid);
+      if (b.uid === memoBook && !extra?.checked) return;
+      if (b.uid !== memoBook) setMemoBook(b.uid);
       f?.();
     });
     l.append(r, memoBookTitle(b.uid));
     return l;
-  }));
+  });
+  if (extra) {
+    const l = document.createElement('label');
+    l.className = 'check';
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'mbPick';
+    r.checked = !!extra.checked;
+    r.addEventListener('click', () => {
+      mbPicked = null;
+      $mbPick.close();
+      if (!extra.checked) extra.onExtra();
+    });
+    l.append(r, extra.name);
+    rows.push(l);
+  }
+  $('mbPickList').replaceChildren(...rows);
   $mbPick.showModal();
   $mbPick.querySelector('input:checked')?.focus();
 }
@@ -4796,8 +5341,9 @@ async function runRestore(file, merge) {
 
 /** 합친 결과 요약(앱 mergeSummary). 가져온 수는 백업 쪽으로 넣거나 바꾼 행(지운 표시 포함) */
 function mergeSummary({ counts: c, conflicts }) {
-  let s = c.underlines + c.memos + c.readChecks + c.bookmarks === 0
-    ? S.mergeNothing : S.mergeDone(c.underlines, c.memos, c.readChecks, c.bookmarks);
+  const memos = c.memos + (c.rangeMemos || 0); // 여러 절 메모도 메모 수에(앱 Settings와 같게, 문구를 늘리지 않음)
+  let s = c.underlines + memos + c.readChecks + c.bookmarks === 0
+    ? S.mergeNothing : S.mergeDone(c.underlines, memos, c.readChecks, c.bookmarks);
   if (conflicts.length) s += '\n\n' + S.mergeConflicts(conflicts.length);
   return s;
 }
@@ -6792,19 +7338,51 @@ async function runSearch() {
 
 const SKIP_BIBLE = Symbol('skip bible'); // 성경을 끈 검색: 성경 찾기만 건너뛴다
 
-/** 지금 메모책에서 범위 안의 책에 든, 검색어가 맞는 메모({kind:'memo', book, chapter, verse, text}) */
+/**
+ * 범위 안의 책에 든, 검색어가 맞는 메모({kind:'memo', book, chapter, verse, text}). 한 절 메모는 지금 메모책에서,
+ * 여러 절 메모는 메모책과 상관없이 모두 제목과 글에서 찾고 줄은 첫 절에(앱 SearchView, range: true와 head=보이는 제목)
+ */
 async function searchMemos(books, q) {
   await (memoBooksReady || refreshMemoBooks());
-  let rows = [];
+  let rows = [], ranges = [];
   try {
     rows = await allMemos();
+    ranges = await allRangeMemos();
   } catch (e) {
     console.warn('memos unavailable', e);
-    return [];
   }
   const inRange = new Set(books);
-  return memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(m.text, q))
+  const out = memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(m.text, q))
     .map((m) => ({ kind: 'memo', book: m.book, chapter: m.chapter, verse: m.verse, text: m.text.trim() }));
+  for (const r of rangeList(ranges, 'book')) {
+    if (!inRange.has(r.book_id)) continue;
+    const title = rangeTitle(r);
+    if (!textMatches(r.memo ? `${title}\n${r.memo}` : title, q)) continue;
+    // 직접 쓴 제목이면 범위가 안 보이므로 뒤에 (범위)
+    const head = (r.title ?? '').trim() ? `${title} (${rangeLabel(r)})` : title;
+    out.push({ kind: 'memo', range: r, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no, head, text: (r.memo ?? '').trim() });
+  }
+  return out;
+}
+
+/**
+ * 메모 줄을 눌렀을 때: 그 자리로 가지 않고 창에 메모 전체(검색어 칠함), '그 절로 가기'(앱 showMemoHit. JC 2026-12-27:
+ * 어차피 메모 내용을 보려고 누른다). 글은 골라서 기기의 복사·공유를 쓸 수 있게 둔다
+ */
+function showMemoHit(r, words) {
+  const body = document.createElement('div');
+  body.className = 'search-memo-text';
+  markedText(body, r.range ? r.head + (r.text ? `\n\n${r.text}` : '') : r.text, words);
+  il.openBox({
+    title: `${NAMES[r.book]} ${r.range ? `${rangeLabel(r.range)} · ${S.rmListName}` : `${r.chapter}:${r.verse} · ${S.searchRowMemo}`}`,
+    body,
+    okText: S.cmtGoVerse,
+    cancelText: S.close,
+    onOk: () => {
+      $search.close();
+      jumpTo({ book: r.book, chapter: r.chapter }, r.verse);
+    },
+  });
 }
 
 /** 찾은 주석 줄의 자리 이름: "창세기 3:16", "창세기 3 장 개요", "창세기 책 해설" */
@@ -6882,7 +7460,10 @@ function resultItem(r, words, versemap, cmtName) {
   return li;
 }
 
-/** 메모·주석 줄: 머리는 '창세기 1:1 · 메모'(굵게), 주석이면 '· 주석 · 이름'(앱 SearchAdapter), 글은 메모 전체·주석은 검색어 앞뒤만 */
+/**
+ * 메모·주석 줄: 머리는 '창세기 1:1 · 메모'(굵게), 여러 절 메모면 '· 여러 절 메모', 주석이면 '· 주석 · 이름'(앱 SearchAdapter).
+ * 글은 검색어 앞뒤만 …으로(메모 20자, 주석 60자. 여러 절 메모는 제목 · 글 앞뒤). 메모 전체는 눌러서 창으로
+ */
 function extraItem(r, words, cmtName) {
   const li = document.createElement('li');
   li.className = r.kind === 'memo' ? 'memo-row' : 'cmt-row';
@@ -6893,21 +7474,20 @@ function extraItem(r, words, cmtName) {
   const tag = document.createElement('span');
   tag.className = 'stag';
   if (r.kind === 'memo') {
-    tag.textContent = S.searchRowMemo;
+    tag.textContent = r.range ? S.rmListName : S.searchRowMemo;
     ref.append(NAMES[r.book] + ' ' + r.chapter + ':' + r.verse + ' · ', tag);
   } else {
     tag.textContent = S.searchRowCmt;
     ref.append(cmtPlace(r) + ' · ', tag, ' · ' + cmtName);
   }
-  const text = r.kind === 'memo' ? r.text : snippet(r.text, words[0], 60);
+  let text;
+  if (r.kind !== 'memo') text = snippet(r.text, words[0], 60);
+  else if (r.range) text = r.head + (r.text ? ' · ' + memoSnippet(r.text, words[0]) : ''); // 검색어가 제목에만 있으면 글은 앞부분
+  else text = memoSnippet(r.text, words[0]);
   btn.append(ref, ' ', markedSpan(text, words));
   btn.addEventListener('click', () => {
-    if (r.kind === 'cmt') {
-      showCmtHit(r, words, cmtName);
-      return;
-    }
-    $search.close();
-    jumpTo({ book: r.book, chapter: r.chapter }, r.verse);
+    if (r.kind === 'cmt') showCmtHit(r, words, cmtName);
+    else showMemoHit(r, words);
   });
   li.append(btn);
   return li;

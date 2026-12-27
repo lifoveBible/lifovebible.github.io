@@ -13,18 +13,20 @@ import { deviceId } from './syncStore.js';
 import { newDeviceId } from './drive.js';
 import { foldVerCase } from './syncMerge.js';
 import { planVerOrder } from './verOrder.js';
+import { rangeRow, deletedRangeRow } from './rangeMemo.js';
 import {
   defaultMemoBookRow, newMemoBookRow, renamedMemoBookRow, reorderedMemoBooks, memoBookList, newUid, optionsMemoBookRow,
 } from './memoBook.js';
 
 const DB_NAME = 'lifove-data';
-const DB_VERSION = 7; // 1: 읽음 표시, 2: 형광펜, 3: 책갈피, 4: 메모, 5: 메모책, 6: 역본 설정(동기화), 7: 역본 코드 소문자로
+const DB_VERSION = 8; // 1: 읽음 표시, 2: 형광펜, 3: 책갈피, 4: 메모, 5: 메모책, 6: 역본 설정(동기화), 7: 역본 코드 소문자로, 8: 여러 절 메모
 const READ_CHECK = 'my_read_check';
 const UNDERLINE = 'my_underline';
 const BOOKMARK = 'my_bookmark';
 const MEMO = 'my_memo';
 const MEMO_BOOK = 'memo_book';
 const VER_SETTING = 'ver_setting';
+const RANGE_MEMO = 'range_memo';
 
 let dbPromise = null;
 let notice = () => {}; // 화면에 알릴 것(onDbNotice)
@@ -75,6 +77,11 @@ function openDb() {
           // 키는 앱 ver_setting의 내용 키(sync-format 3절: ver). 웹은 역본 순서·색을 아직 고치지 않고,
           // 다른 기기에서 받은 목록을 그대로 두었다가 다시 올린다(sync-format 5a·6절 (가))
           db.createObjectStore(VER_SETTING, { keyPath: 'ver' });
+        }
+        if (e.oldVersion < 8) {
+          // 여러 절 메모(앱 range_memo, DB 15·16). 키는 앱 uid(같은 범위에 여러 개). 장을 그릴 때 그 책의 것을 읽으려고 책 색인
+          // (장을 넘는 범위가 있어 장 색인으로는 못 찾는다. 한 책의 여러 절 메모는 많지 않다)
+          db.createObjectStore(RANGE_MEMO, { keyPath: 'uid' }).createIndex('book', 'book_id');
         }
         if (e.oldVersion >= 1 && e.oldVersion < 7) {
           // 역본 코드는 대소문자 무시, 웹 철자는 소문자(sync-format 3절, 2026-11-30). 그 전에 동기화·앱 백업으로 받은
@@ -492,10 +499,98 @@ export async function deleteMemoBook(uid) {
   });
 }
 
+/**
+ * 메모책·장의 그 절들(KJV)의 한 절 메모를 지운 표시로(메모 모으기 뒤 '원래 절 메모 지우기', 앱 deleteMemos)
+ */
+export async function deleteMemos(memoBook, book, chapter, verses) {
+  const dev = await memoDevice();
+  const now = Date.now();
+  return run('readwrite', (s) => {
+    for (const v of verses) {
+      const req = s.get([memoBook, book, chapter, v]);
+      req.onsuccess = () => {
+        const row = deletedMemoRow(req.result, now, dev);
+        if (row) s.put(row);
+      };
+    }
+  }, MEMO);
+}
+
+// ---- 여러 절 메모(앱 range_memo) ----
+// 메모책에 속하지 않는다: 메모책을 지워도 그대로(deleteMemoBook은 건드리지 않는다)
+
+/** 한 책의 여러 절 메모 행(지운 것 포함. 거르기·정렬은 rangeMemo.rangesInChapter) */
+export function rangeMemosOfBook(book) {
+  return run('readonly', (s) => {
+    const req = s.index('book').getAll(book);
+    return () => req.result;
+  }, RANGE_MEMO);
+}
+
+/** 모든 여러 절 메모 행(지운 것 포함) */
+export function allRangeMemos() {
+  return run('readonly', (s) => {
+    const req = s.getAll();
+    return () => req.result;
+  }, RANGE_MEMO);
+}
+
+/**
+ * 여러 절 메모를 저장한다(앱 createRangeMemo·updateRangeMemo). fields.uid가 없으면 새로 만든다. 지운 것은 고치지 않는다.
+ * uid를 돌려준다(고칠 것이 지워져 있었으면 null)
+ */
+export async function saveRangeMemo(fields) {
+  const dev = await memoDevice();
+  const now = Date.now();
+  const uid = fields.uid || newUid();
+  let out = uid;
+  return run('readwrite', (s) => {
+    const req = s.get(uid);
+    req.onsuccess = () => {
+      const prev = req.result;
+      if (fields.uid && (!prev || prev.deleted)) {
+        out = null;
+        return;
+      }
+      s.put(rangeRow(prev && !prev.deleted ? prev : null, fields, uid, now, dev));
+    };
+    return () => out;
+  }, RANGE_MEMO);
+}
+
+/** 여러 절 메모 하나를 지운다(지운 표시만) */
+export async function deleteRangeMemo(uid) {
+  const dev = await memoDevice();
+  const now = Date.now();
+  return run('readwrite', (s) => {
+    const req = s.get(uid);
+    req.onsuccess = () => {
+      const row = deletedRangeRow(req.result, now, dev);
+      if (row) s.put(row);
+    };
+  }, RANGE_MEMO);
+}
+
+/** 여러 절 메모를 모두 지운다(나의메모목록 '여러 절 메모'의 전체 삭제, 앱 deleteAllRangeMemos) */
+export async function clearRangeMemos() {
+  const dev = await memoDevice();
+  const now = Date.now();
+  return run('readwrite', (s) => {
+    const req = s.openCursor();
+    req.onsuccess = () => {
+      const c = req.result;
+      if (!c) return;
+      const row = deletedRangeRow(c.value, now, dev);
+      if (row) c.update(row);
+      c.continue();
+    };
+  }, RANGE_MEMO);
+}
+
 // ---- 백업(6단계) ----
 
 /** 백업에 넣는 저장소(= 앱 표) */
-export const BACKUP_STORES = [UNDERLINE, MEMO_BOOK, MEMO, READ_CHECK, BOOKMARK];
+export const BACKUP_STORES = [UNDERLINE, MEMO_BOOK, MEMO, RANGE_MEMO, READ_CHECK, BOOKMARK];
 
 /** 백업할 모든 행(지운 것 포함), 저장소 이름 → 행들. 한 거래로 읽어 표 사이가 어긋나지 않게 */
 export function allUserData() {
@@ -515,7 +610,7 @@ export function putUserRows(puts) {
   });
 }
 
-/** 백업으로 바꾸기(appBackup.planReplace의 rows): 다섯 저장소를 비우고 넣는다. 한 거래라 실패하면 지금 데이터 그대로 */
+/** 백업으로 바꾸기(appBackup.planReplace의 rows): 백업 저장소를 비우고 넣는다. 한 거래라 실패하면 지금 데이터 그대로 */
 export function replaceUserRows(rows) {
   return runAll('readwrite', BACKUP_STORES, (tx) => {
     for (const name of BACKUP_STORES) {

@@ -8,7 +8,7 @@
 // 글은 우리가 쓰는 고정 글이라 innerHTML로 넣는다. 끼워 넣는 S 문구만 esc로 감싼다.
 
 /** 이번 판 안내의 번호. 바뀌면 전부터 쓰던 사람에게 한 번 띄운다. 같은 날 두 번 배포하면 '2026-12-19b'처럼 */
-export const RELEASE_ID = '2026-12-23';
+export const RELEASE_ID = '2026-12-27';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const b = (t) => `<b>${esc(t)}</b>`;
@@ -27,9 +27,11 @@ ${installed ? '' : `<p>이 웹 앱은 휴대폰·태블릿·PC에 ${b('설치')}
     notes: (S) => `
 <p>웹 앱이 새 버전으로 바뀌었습니다.</p>
 <ul>
-<li>${b(S.rubySize)}: 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문을 받아 두면 글자 위에 병음, 후리가나, 한자 독음이 나옵니다. 함께 읽을 성경과 여러 단 보기에서도 나옵니다. 크기는 ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}에서 고르고(끔, 50~80%), ${b(S.quickMenu)}에 단추를 두면 바로 바꿀 수 있습니다.</li>
-<li>${b(S.search)}: 검색 창에 ${b(S.searchKinds[0])}·${b(S.searchKinds[1])}·${b(S.searchKinds[2])} 체크를 두었습니다. 메모와 주석을 켜면 검색어가 든 메모와 주석이 성경 결과 사이에 장·절 차례로 들어갑니다. 주석은 고른 주석 하나에서 지금 보는 책만 찾습니다. 성경을 끄면 메모와 주석만 찾습니다.</li>
-<li>데이터 받기 창에서 내 화면 언어와 브라우저에 설정한 다른 언어, 그리고 영어 성경이 먼저 나옵니다. 성경 탭의 병음·후리가나 성경에도 ⓘ 설명이 생겼습니다.</li>
+<li>${b(S.rmMenu)}: 이어진 여러 절에 제목·날짜·시간을 단 메모 하나를 쓸 수 있습니다. 절을 둘 이상 고르면 책·장 바 옆에 나오는 ${b(S.rmMenu)}를 누르세요. 메모는 범위의 첫 절에 접힌 상자로 나오고, 누르면 펼쳐집니다. 메모 창에서 ${b(S.rmLink)}를 켜면 범위 안 절마다 써 둔 메모가 상자 안에 함께 나옵니다. 자세한 사용법은 ☰ → ${b(S.help)} → FAQ의 '여러 절 메모는 어떻게 쓰나요?'를 보세요.</li>
+<li>${b(S.rmGather)}: 메모가 있는 절을 둘 이상 고르면 ${b(S.rmGather)}가 함께 나옵니다. 그 메모들을 복사하거나 연동해서 여러 절 메모 하나로 모으거나, 이미 있는 여러 절 메모에 이어 붙일 수 있습니다.</li>
+<li>${b(S.myMemos)}의 제목을 눌러 ${b(S.rmListName)}를 고르면 여러 절 메모만 모아 볼 수 있습니다. 여러 절 메모는 어느 메모책을 고르든 늘 보입니다.</li>
+<li>${b(S.search)}에서 ${b(S.searchKinds[1])}를 켜면 여러 절 메모도 찾습니다. 메모 결과는 찾은 낱말 둘레만 짧게 보이고, 누르면 그 자리로 가지 않고 창에 메모 전체가 뜹니다. 창에서 ${b(S.cmtGoVerse)}로 그 절에 갈 수 있고, 글을 골라 복사할 수 있습니다.</li>
+<li>여러 절 메모는 구글 드라이브 동기화와 백업·복원에도 들어가, 안드로이드 앱(8.2.1 이상)과 서로 오갑니다.</li>
 </ul>`,
     permission: `
 <h3>성서공회 새번역과 개역개정 성경 사용 허가를 받았습니다.</h3>
@@ -43,9 +45,11 @@ ${installed ? '' : `<p>You can ${b('install')} this web app on your phone, table
     notes: (S) => `
 <p>The web app has been updated to a new version.</p>
 <ul>
-<li>${b(S.rubySize)}: if you have downloaded 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, pinyin, furigana and hanja readings appear above the characters, also in parallel Bibles and in the multi-column view. Choose the size under ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (off, 50–80%), or put a button in the ${b(S.quickMenu)} to change it right away.</li>
-<li>${b(S.search)}: the search window now has ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} and ${b(S.searchKinds[2])} checkboxes. With memos and commentary on, memos and commentary that contain the search words are placed among the Bible results in chapter and verse order. Commentary is searched in the one chosen commentary, in the book you are reading only. With the Bible off, only memos and commentary are searched.</li>
-<li>The data download window now lists Bibles in your screen language, the other languages set in your browser and English first. Pinyin and furigana Bibles on the Bible tab now have an ⓘ description too.</li>
+<li>${b(S.rmMenu)}: you can write one memo, with a title, date and time, for a run of consecutive verses. Select two or more verses and tap ${b(S.rmMenu)}, which appears next to the book and chapter bar. The memo appears as a folded box at the first verse of the range; tap it to open it. Turn on ${b(S.rmLink)} in the memo window to show, inside the box, the memos you wrote on each verse of the range. For details, see ☰ → ${b(S.help)} → FAQ: 'How do I use multi-verse memos?'</li>
+<li>${b(S.rmGather)}: when you select two or more verses that have memos, ${b(S.rmGather)} appears too. Copy or link those memos into one multi-verse memo, or add them to an existing one.</li>
+<li>Tap the title of ${b(S.myMemos)} and choose ${b(S.rmListName)} to see only multi-verse memos. Multi-verse memos always show whatever memo book you choose.</li>
+<li>With ${b(S.searchKinds[1])} on in ${b(S.search)}, multi-verse memos are searched too. Memo results show only the text around the word you searched for. Tapping one no longer jumps to the verse; it opens the whole memo in a window, where ${b(S.cmtGoVerse)} takes you to the verse and you can select and copy the text.</li>
+<li>Multi-verse memos are included in Google Drive sync and in backup and restore, so they go back and forth with the Android app (8.2.1 or later).</li>
 </ul>`,
     permission: `
 <h3>Permission from the Korean Bible Society</h3>
@@ -59,9 +63,11 @@ ${installed ? '' : `<p>このウェブアプリはスマートフォン・タブ
     notes: (S) => `
 <p>ウェブアプリが新しいバージョンになりました。</p>
 <ul>
-<li>${b(S.rubySize)}：和合本简体拼音, 口語訳(ふりがな), 개역한글국한문をダウンロードしていると、文字の上にピンイン、ふりがな、漢字の読みが表示されます。一緒に読む聖書や複数列表示でも表示されます。大きさは${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}で選び(オフ、50〜80%)、${b(S.quickMenu)}にボタンを置くとすぐに切り替えられます。</li>
-<li>${b(S.search)}：検索画面に${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}のチェックを置きました。メモと注解をオンにすると、検索語を含むメモと注解が聖書の結果の間に章・節の順に入ります。注解は選んだ注解一つの、今読んでいる書だけを検索します。聖書をオフにするとメモと注解だけを検索します。</li>
-<li>データのダウンロード画面で、画面の言語とブラウザに設定した他の言語、そして英語の聖書が先に表示されます。聖書タブのピンイン・ふりがな聖書にもⓘの説明が付きました。</li>
+<li>${b(S.rmMenu)}：続いた複数の節に、タイトル・日付・時刻をつけたメモを1つ書けます。節を2つ以上選ぶと書名・章のバーの横に出る ${b(S.rmMenu)} を押してください。メモは範囲の最初の節に折りたたんだ枠で出て、押すと開きます。メモのウィンドウで ${b(S.rmLink)} をオンにすると、範囲内の節ごとに書いたメモが枠の中に一緒に出ます。詳しい使い方は ☰ → ${b(S.help)} → FAQ の「複数節メモはどう使いますか？」をご覧ください。</li>
+<li>${b(S.rmGather)}：メモのある節を2つ以上選ぶと ${b(S.rmGather)} も出ます。そのメモをコピーまたは連動して1つの複数節メモにまとめたり、既にある複数節メモに追加したりできます。</li>
+<li>${b(S.myMemos)} のタイトルを押して ${b(S.rmListName)} を選ぶと、複数節メモだけを見られます。複数節メモはどのメモ帳を選んでも常に表示されます。</li>
+<li>${b(S.search)} で ${b(S.searchKinds[1])} をオンにすると複数節メモも検索します。メモの結果は検索した語のまわりだけを短く表示し、押してもその節へは移動せず、メモ全体がウィンドウで開きます。ウィンドウの ${b(S.cmtGoVerse)} でその節へ行け、文字を選んでコピーできます。</li>
+<li>複数節メモはGoogleドライブ同期とバックアップ・復元にも含まれ、Androidアプリ（8.2.1以上）と行き来します。</li>
 </ul>`,
     permission: `
 <h3>韓国聖書公会の使用許可</h3>
@@ -75,9 +81,11 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
     notes: (S) => `
 <p>網頁應用程式已更新為新版本。</p>
 <ul>
-<li>${b(S.rubySize)}：下載了和合本简体拼音, 口語訳(ふりがな), 개역한글국한문後，文字上方會顯示拼音、假名注音、漢字讀音。在一同閱讀的聖經和多欄檢視中也會顯示。大小可在${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}中選擇(關閉、50～80%)，把按鈕放在${b(S.quickMenu)}中即可立即切換。</li>
-<li>${b(S.search)}：搜尋視窗中加入了${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}勾選。開啟備忘和註釋後，含有搜尋字詞的備忘和註釋會依章節順序插入聖經結果之間。註釋只在所選的一部註釋中搜尋目前閱讀的書卷。關閉聖經則只搜尋備忘和註釋。</li>
-<li>資料下載視窗會先列出畫面語言、瀏覽器中設定的其他語言以及英文的聖經。聖經分頁中的拼音・假名注音聖經也有ⓘ說明了。</li>
+<li>${b(S.rmMenu)}：可以為連續的幾節寫一則附有標題、日期與時間的備忘。選擇兩節以上後，按書卷・章列旁出現的${b(S.rmMenu)}。備忘會以收合的方框出現在範圍的第一節，按一下就展開。在備忘視窗中開啟${b(S.rmLink)}，範圍內每一節寫的備忘會一起出現在方框裡。詳細用法請看 ☰ → ${b(S.help)} → FAQ 的「多節備忘怎麼用？」。</li>
+<li>${b(S.rmGather)}：選擇兩節以上有備忘的經節時，也會出現${b(S.rmGather)}。可以把那些備忘複製或連動彙整成一則多節備忘，或接續到已有的多節備忘。</li>
+<li>按${b(S.myMemos)}的標題並選擇${b(S.rmListName)}，就能只看多節備忘。不論選擇哪本備忘冊，多節備忘都會一直顯示。</li>
+<li>在${b(S.search)}中開啟${b(S.searchKinds[1])}，也會搜尋多節備忘。備忘結果只顯示搜尋字詞前後的一小段，按一下不再前往該經節，而是在視窗中顯示整則備忘。在視窗中按${b(S.cmtGoVerse)}可前往該節，也能選取文字複製。</li>
+<li>多節備忘也包含在 Google 雲端硬碟同步與備份・還原中，可與 Android 應用程式（8.2.1 以上）互通。</li>
 </ul>`,
     permission: `
 <h3>韓國聖經公會的使用許可</h3>
@@ -89,11 +97,13 @@ ${installed ? '' : `<p>這個網頁應用程式可以${b('安裝')}在手機、�
 ${installed ? '' : `<p>这个网页应用程序可以${b('安装')}在手机、平板或电脑上使用。安装后，它会像独立的应用程序一样打开，没有浏览器的网址列，已下载的圣经没有网络也能阅读。在 iPhone、iPad 上，浏览器与安装后的应用程序各有自己的储存空间，请先安装后再开始使用。安装方法请见 ☰ → ${b(S.help)} → ${b('安装')}。</p>`}
 <p>详细的使用方法，请按画面上的 ☰ 选单按钮并查看${b(S.help)}。</p>`,
     notes: (S) => `
-<p>网页应用程序已更新为新版本。</p>
+<p>网页应用程式已更新为新版本。</p>
 <ul>
-<li>${b(S.rubySize)}：下载了和合本简体拼音, 口語訳(ふりがな), 개역한글국한문后，文字上方会显示拼音、假名注音、汉字读音。在一同阅读的圣经和多栏检视中也会显示。大小可在${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)}中选择(关闭、50～80%)，把按钮放在${b(S.quickMenu)}中即可立即切换。</li>
-<li>${b(S.search)}：搜寻视窗中加入了${b(S.searchKinds[0])}・${b(S.searchKinds[1])}・${b(S.searchKinds[2])}勾选。开启备忘和注释后，含有搜寻字词的备忘和注释会依章节顺序插入圣经结果之间。注释只在所选的一部注释中搜寻目前阅读的书卷。关闭圣经则只搜寻备忘和注释。</li>
-<li>资料下载视窗会先列出画面语言、浏览器中设定的其他语言以及英文的圣经。圣经分页中的拼音・假名注音圣经也有ⓘ说明了。</li>
+<li>${b(S.rmMenu)}：可以为连续的几节写一则附有标题、日期与时间的备忘。选择两节以上后，按书卷・章列旁出现的${b(S.rmMenu)}。备忘会以收合的方框出现在范围的第一节，按一下就展开。在备忘视窗中开启${b(S.rmLink)}，范围内每一节写的备忘会一起出现在方框里。详细用法请看 ☰ → ${b(S.help)} → FAQ 的「多节备忘怎么用？」。</li>
+<li>${b(S.rmGather)}：选择两节以上有备忘的经节时，也会出现${b(S.rmGather)}。可以把那些备忘复制或连动汇整成一则多节备忘，或接续到已有的多节备忘。</li>
+<li>按${b(S.myMemos)}的标题并选择${b(S.rmListName)}，就能只看多节备忘。不论选择哪本备忘册，多节备忘都会一直显示。</li>
+<li>在${b(S.search)}中开启${b(S.searchKinds[1])}，也会搜寻多节备忘。备忘结果只显示搜寻字词前后的一小段，按一下不再前往该经节，而是在视窗中显示整则备忘。在视窗中按${b(S.cmtGoVerse)}可前往该节，也能选取文字复制。</li>
+<li>多节备忘也包含在 Google 云端硬碟同步与备份・还原中，可与 Android 应用程式（8.2.1 以上）互通。</li>
 </ul>`,
     permission: `
 <h3>韩国圣经公会的使用许可</h3>
@@ -107,9 +117,11 @@ ${installed ? '' : `<p>Puede ${b('instalar')} esta aplicación web en su teléfo
     notes: (S) => `
 <p>La aplicación web se ha actualizado a una nueva versión.</p>
 <ul>
-<li>${b(S.rubySize)}: si descargó 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, aparecen sobre los caracteres el pinyin, los furigana y la lectura de los hanja, también en las Biblias paralelas y en la vista de varias columnas. Elija el tamaño en ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (desactivado, 50–80%) o ponga un botón en el ${b(S.quickMenu)} para cambiarlo al instante.</li>
-<li>${b(S.search)}: la ventana de búsqueda tiene ahora las casillas ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} y ${b(S.searchKinds[2])}. Con notas y comentario activados, las notas y los comentarios que contienen las palabras buscadas se colocan entre los resultados de la Biblia por capítulo y versículo. El comentario se busca en el comentario elegido y solo en el libro que está leyendo. Con la Biblia desactivada, solo se buscan notas y comentario.</li>
-<li>La ventana de descarga de datos muestra primero las Biblias en el idioma de la pantalla, en los demás idiomas configurados en el navegador y en inglés. Las Biblias con pinyin y furigana de la pestaña Biblia también tienen ahora una descripción ⓘ.</li>
+<li>${b(S.rmMenu)}: puede escribir una sola nota, con título, fecha y hora, para una serie de versículos seguidos. Elija dos o más versículos y toque ${b(S.rmMenu)}, que aparece junto a la barra de libro y capítulo. La nota aparece como un recuadro cerrado en el primer versículo del rango; tóquelo para abrirlo. Active ${b(S.rmLink)} en la ventana de la nota para ver, dentro del recuadro, las notas que escribió en cada versículo del rango. Para más detalles, vea ☰ → ${b(S.help)} → FAQ: «¿Cómo uso las notas de varios versículos?».</li>
+<li>${b(S.rmGather)}: al elegir dos o más versículos con notas, también aparece ${b(S.rmGather)}. Copie o vincule esas notas en una sola nota de varios versículos, o añádalas a una que ya existe.</li>
+<li>Toque el título de ${b(S.myMemos)} y elija ${b(S.rmListName)} para ver solo las notas de varios versículos. Estas notas se muestran siempre, sea cual sea el cuaderno elegido.</li>
+<li>Con ${b(S.searchKinds[1])} activado en ${b(S.search)}, también se buscan las notas de varios versículos. Los resultados de notas muestran solo el texto alrededor de la palabra buscada. Al tocar uno, ya no se va al versículo: la nota completa se abre en una ventana, donde ${b(S.cmtGoVerse)} lleva al versículo y se puede seleccionar y copiar el texto.</li>
+<li>Las notas de varios versículos entran en la sincronización con Google Drive y en la copia de seguridad y restauración, así que van y vienen con la app Android (8.2.1 o posterior).</li>
 </ul>`,
     permission: `
 <h3>Permiso de la Sociedad Bíblica de Corea</h3>
@@ -123,9 +135,11 @@ ${installed ? '' : `<p>Você pode ${b('instalar')} este aplicativo web no celula
     notes: (S) => `
 <p>O aplicativo web foi atualizado para uma nova versão.</p>
 <ul>
-<li>${b(S.rubySize)}: se você baixou 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, o pinyin, os furigana e a leitura dos hanja aparecem sobre os caracteres, também nas Bíblias paralelas e na visualização em várias colunas. Escolha o tamanho em ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (desativado, 50–80%) ou coloque um botão no ${b(S.quickMenu)} para mudar na hora.</li>
-<li>${b(S.search)}: a janela de busca agora tem as caixas ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} e ${b(S.searchKinds[2])}. Com notas e comentário ativados, as notas e os comentários que contêm as palavras buscadas entram entre os resultados da Bíblia na ordem de capítulo e versículo. O comentário é buscado no comentário escolhido, apenas no livro que você está lendo. Com a Bíblia desativada, só notas e comentário são buscados.</li>
-<li>A janela de download de dados mostra primeiro as Bíblias no idioma da tela, nos outros idiomas definidos no navegador e em inglês. As Bíblias com pinyin e furigana da aba Bíblia agora também têm uma descrição ⓘ.</li>
+<li>${b(S.rmMenu)}: você pode escrever uma única nota, com título, data e hora, para uma sequência de versículos seguidos. Escolha dois ou mais versículos e toque em ${b(S.rmMenu)}, que aparece ao lado da barra de livro e capítulo. A nota aparece como uma caixa fechada no primeiro versículo do intervalo; toque nela para abri-la. Ative ${b(S.rmLink)} na janela da nota para ver, dentro da caixa, as notas que você escreveu em cada versículo do intervalo. Para mais detalhes, veja ☰ → ${b(S.help)} → FAQ: "Como uso as notas de vários versículos?".</li>
+<li>${b(S.rmGather)}: ao escolher dois ou mais versículos com notas, ${b(S.rmGather)} também aparece. Copie ou vincule essas notas numa só nota de vários versículos, ou acrescente-as a uma que já existe.</li>
+<li>Toque no título de ${b(S.myMemos)} e escolha ${b(S.rmListName)} para ver só as notas de vários versículos. Elas aparecem sempre, qualquer que seja o caderno escolhido.</li>
+<li>Com ${b(S.searchKinds[1])} ativado em ${b(S.search)}, as notas de vários versículos também são pesquisadas. Os resultados de notas mostram só o texto em volta da palavra procurada. Ao tocar num deles, o app não vai mais para o versículo: a nota inteira abre numa janela, onde ${b(S.cmtGoVerse)} leva ao versículo e dá para selecionar e copiar o texto.</li>
+<li>As notas de vários versículos entram na sincronização com o Google Drive e no backup e restauração, e vão e vêm com o app Android (8.2.1 ou posterior).</li>
 </ul>`,
     permission: `
 <h3>Permissão da Sociedade Bíblica da Coreia</h3>
@@ -139,9 +153,11 @@ ${installed ? '' : `<p>Vous pouvez ${b('installer')} cette application web sur v
     notes: (S) => `
 <p>L’application web a été mise à jour vers une nouvelle version.</p>
 <ul>
-<li>${b(S.rubySize)} : si vous avez téléchargé 和合本简体拼音, 口語訳(ふりがな), 개역한글국한문, le pinyin, les furigana et la lecture des hanja s’affichent au-dessus des caractères, aussi dans les Bibles parallèles et la vue en plusieurs colonnes. Choisissez la taille dans ${b(S.settingsMenu)} &gt; ${b(S.prefThemeText)} &gt; ${b(S.rubySize)} (désactivé, 50–80 %) ou placez un bouton dans le ${b(S.quickMenu)} pour la changer aussitôt.</li>
-<li>${b(S.search)} : la fenêtre de recherche a maintenant les cases ${b(S.searchKinds[0])}, ${b(S.searchKinds[1])} et ${b(S.searchKinds[2])}. Avec les notes et le commentaire activés, les notes et commentaires qui contiennent les mots cherchés s’insèrent parmi les résultats de la Bible dans l’ordre des chapitres et versets. Le commentaire est cherché dans le commentaire choisi, uniquement dans le livre que vous lisez. Si la Bible est désactivée, seuls les notes et le commentaire sont cherchés.</li>
-<li>La fenêtre de téléchargement des données affiche d’abord les Bibles dans la langue de l’écran, dans les autres langues réglées dans le navigateur et en anglais. Les Bibles avec pinyin et furigana de l’onglet Bible ont aussi une description ⓘ.</li>
+<li>${b(S.rmMenu)} : vous pouvez écrire une seule note, avec un titre, une date et une heure, pour une suite de versets qui se suivent. Choisissez au moins deux versets et touchez ${b(S.rmMenu)}, qui apparaît à côté de la barre du livre et du chapitre. La note apparaît comme un encadré replié au premier verset de la plage ; touchez-le pour l’ouvrir. Activez ${b(S.rmLink)} dans la fenêtre de la note pour voir, dans l’encadré, les notes que vous avez écrites sur chaque verset de la plage. Pour les détails, voyez ☰ → ${b(S.help)} → FAQ : « Comment utiliser les notes sur plusieurs versets ? ».</li>
+<li>${b(S.rmGather)} : quand vous choisissez au moins deux versets qui ont des notes, ${b(S.rmGather)} apparaît aussi. Copiez ou liez ces notes dans une seule note sur plusieurs versets, ou ajoutez-les à une note qui existe déjà.</li>
+<li>Touchez le titre de ${b(S.myMemos)} et choisissez ${b(S.rmListName)} pour ne voir que ces notes. Elles s’affichent toujours, quel que soit le carnet choisi.</li>
+<li>Avec ${b(S.searchKinds[1])} activé dans ${b(S.search)}, les notes sur plusieurs versets sont aussi recherchées. Les résultats de notes ne montrent que le texte autour du mot cherché. En touchant un résultat, l’app ne va plus au verset : la note entière s’ouvre dans une fenêtre, où ${b(S.cmtGoVerse)} mène au verset et où vous pouvez sélectionner et copier le texte.</li>
+<li>Les notes sur plusieurs versets sont comprises dans la synchronisation Google Drive et dans la sauvegarde et la restauration : elles passent de l’application Android (8.2.1 ou plus récente) au web et inversement.</li>
 </ul>`,
     permission: `
 <h3>Autorisation de la Société biblique de Corée</h3>

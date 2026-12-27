@@ -448,6 +448,40 @@ const STRINGS = {
     memo: '메모',
     memoVerse: '선택한 절 메모', // menu_memo(꾹 누른 절 메모)를 웹에 맞게
     memoOpen: (ref) => `${ref} 메모 보기`,
+    rmMenu: '여러 절 메모', // menu_range_memo
+    rmToRange: '여러 절 메모로', // range_memo_to_range
+    rmChooserTitle: (ref) => `${ref} 메모`, // range_memo_chooser_title
+    rmThisVerse: '이 절 메모', // range_memo_this_verse
+    rmAddVerse: '＋ 이 절 메모 쓰기', // range_memo_add_verse
+    rmAddRange: '＋ 여러 절 메모 쓰기', // range_memo_add_range
+    rmRange: '범위', // range_memo_range
+    rmTitleHint: '제목(비우면 날짜와 범위로)', // range_memo_title_hint
+    rmNoTime: '시간 없음', // range_memo_no_time
+    rmMemoHint: '메모', // range_memo_memo_hint
+    rmLink: '범위 안 절 메모 함께 보기', // range_memo_link
+    rmLinkedDivider: '── 절 메모 ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `연동할 메모책: ${name} ▾`, // range_memo_link_book
+    rmListName: '여러 절 메모', // range_memo_list_name
+    rmDeleteAllConfirm: '여러 절 메모를 모두 지울까요?', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `고른 절이 떨어져 있습니다. ${range} 범위로 쓸까요?`, // range_memo_gap_confirm
+    rmGapOk: '범위로 쓰기', // range_memo_gap_ok
+    rmGather: '메모 모으기', // menu_gather_memo
+    rmGatherTitle: (n) => `절 메모 ${n}개 모으기`, // range_memo_gather_title
+    rmGatherHint: '모을 방식을 고르세요', // range_memo_gather_hint
+    rmGatherCopy: '복사해서 모으기\n원래 메모와 따로 고칩니다', // range_memo_gather_copy
+    rmGatherLink: '연동해서 모으기\n원래 메모를 고치면 함께 바뀝니다', // range_memo_gather_link
+    rmGatherAppend: (title) => `“${title}”에 복사해서 이어 붙이기`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[${v}절]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: '원래 절 메모를 지울까요?', // range_memo_delete_originals
+    rmKeepOriginals: '그대로 두기', // range_memo_keep_originals
+    rmBadRange: '범위를 확인해 주세요.', // range_memo_bad_range
+    rmDeleteConfirm: '이 여러 절 메모를 지울까요?', // range_memo_delete_confirm
+    rmPickFirst: '여러 절 메모를 쓸 절을 둘 이상 먼저 고르세요.', // range_memo_pick_first
+    rmGatherPickFirst: '메모가 있는 절을 둘 이상 먼저 고르세요.', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmWeekdays: ['주일', '월', '화', '수', '목', '금', '토'], // range_memo_weekdays
+    rmPeriods: ['새벽', '오전', '오후', '저녁'], // range_memo_periods
     save: '저장', // alert_dialog_save
     del: '삭제', // alert_dialog_del
     memoSaveChanges: '바뀐 메모를 저장할까요?', // memo_save_changes
@@ -1035,6 +1069,40 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     memo: 'Memo',
     memoVerse: 'Write/show a memo', // menu_memo
     memoOpen: (ref) => `Show the memo on ${ref}`,
+    rmMenu: 'Multi-verse memo', // menu_range_memo
+    rmToRange: 'Multi-verse', // range_memo_to_range
+    rmChooserTitle: (ref) => `${ref} memos`, // range_memo_chooser_title
+    rmThisVerse: 'This verse memo', // range_memo_this_verse
+    rmAddVerse: '+ Write a memo for this verse', // range_memo_add_verse
+    rmAddRange: '+ Write a multi-verse memo', // range_memo_add_range
+    rmRange: 'Range', // range_memo_range
+    rmTitleHint: 'Title (empty: date and range)', // range_memo_title_hint
+    rmNoTime: 'No time', // range_memo_no_time
+    rmMemoHint: 'Memo', // range_memo_memo_hint
+    rmLink: 'Also show the verse memos in the range', // range_memo_link
+    rmLinkedDivider: '── Verse memos ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `Memo book to show: ${name} ▾`, // range_memo_link_book
+    rmListName: 'Multi-verse memos', // range_memo_list_name
+    rmDeleteAllConfirm: 'Delete all multi-verse memos?', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `The selected verses are not next to each other. Write one memo for the whole range ${range}?`, // range_memo_gap_confirm
+    rmGapOk: 'Use the range', // range_memo_gap_ok
+    rmGather: 'Gather memos', // menu_gather_memo
+    rmGatherTitle: (n) => `Gather ${n} verse memos`, // range_memo_gather_title
+    rmGatherHint: 'Choose how to gather them', // range_memo_gather_hint
+    rmGatherCopy: 'Copy into a new memo\nYou edit it apart from the original memos', // range_memo_gather_copy
+    rmGatherLink: 'Link into a new memo\nChanges to the original memos show up here', // range_memo_gather_link
+    rmGatherAppend: (title) => `Copy and add to “${title}”`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[v. ${v}]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: 'Delete the original verse memos?', // range_memo_delete_originals
+    rmKeepOriginals: 'Keep them', // range_memo_keep_originals
+    rmBadRange: 'Please check the range.', // range_memo_bad_range
+    rmDeleteConfirm: 'Delete this multi-verse memo?', // range_memo_delete_confirm
+    rmPickFirst: 'Select two or more verses first, then write a multi-verse memo.', // range_memo_pick_first
+    rmGatherPickFirst: 'Select two or more verses that have memos first.', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')} (${w})`, // range_memo_date_format
+    rmWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], // range_memo_weekdays
+    rmPeriods: ['Dawn', 'Morning', 'Afternoon', 'Evening'], // range_memo_periods
     save: 'Save', // alert_dialog_save
     del: 'Delete', // alert_dialog_del
     memoSaveChanges: 'Save your changes to this memo?', // memo_save_changes
@@ -1621,6 +1689,40 @@ ${names}`,
     memo: 'メモ',
     memoVerse: 'メモを書く/見る', // menu_memo
     memoOpen: (ref) => `${ref}のメモを見る`,
+    rmMenu: '複数節メモ', // menu_range_memo
+    rmToRange: '複数節メモに', // range_memo_to_range
+    rmChooserTitle: (ref) => `${ref} のメモ`, // range_memo_chooser_title
+    rmThisVerse: 'この節のメモ', // range_memo_this_verse
+    rmAddVerse: '＋ この節のメモを書く', // range_memo_add_verse
+    rmAddRange: '＋ 複数節メモを書く', // range_memo_add_range
+    rmRange: '範囲', // range_memo_range
+    rmTitleHint: 'タイトル（空欄なら日付と範囲）', // range_memo_title_hint
+    rmNoTime: '時刻なし', // range_memo_no_time
+    rmMemoHint: 'メモ', // range_memo_memo_hint
+    rmLink: '範囲内の節メモも表示', // range_memo_link
+    rmLinkedDivider: '── 節メモ ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `連動するメモ帳: ${name} ▾`, // range_memo_link_book
+    rmListName: '複数節メモ', // range_memo_list_name
+    rmDeleteAllConfirm: '複数節メモをすべて削除しますか？', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `選んだ節が離れています。${range} の範囲で書きますか？`, // range_memo_gap_confirm
+    rmGapOk: '範囲で書く', // range_memo_gap_ok
+    rmGather: 'メモをまとめる', // menu_gather_memo
+    rmGatherTitle: (n) => `節メモ ${n} 件をまとめる`, // range_memo_gather_title
+    rmGatherHint: 'まとめ方を選んでください', // range_memo_gather_hint
+    rmGatherCopy: 'コピーしてまとめる\n元のメモとは別に編集します', // range_memo_gather_copy
+    rmGatherLink: '連動してまとめる\n元のメモを編集すると一緒に変わります', // range_memo_gather_link
+    rmGatherAppend: (title) => `「${title}」にコピーして追加`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[${v}節]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: '元の節メモを削除しますか？', // range_memo_delete_originals
+    rmKeepOriginals: 'そのまま残す', // range_memo_keep_originals
+    rmBadRange: '範囲を確認してください。', // range_memo_bad_range
+    rmDeleteConfirm: 'この複数節メモを削除しますか？', // range_memo_delete_confirm
+    rmPickFirst: '複数節メモを書く節を、先に2つ以上選んでください。', // range_memo_pick_first
+    rmGatherPickFirst: 'メモのある節を、先に2つ以上選んでください。', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmWeekdays: ['日', '月', '火', '水', '木', '金', '土'], // range_memo_weekdays
+    rmPeriods: ['早朝', '午前', '午後', '夜'], // range_memo_periods
     save: '保存', // alert_dialog_save
     del: '削除', // alert_dialog_del
     memoSaveChanges: '変更したメモを保存しますか?', // memo_save_changes
@@ -2209,6 +2311,40 @@ ${names}`,
     memo: '備忘',
     memoVerse: '新增備忘', // menu_memo
     memoOpen: (ref) => `查看 ${ref} 的備忘`,
+    rmMenu: '多節備忘', // menu_range_memo
+    rmToRange: '改為多節備忘', // range_memo_to_range
+    rmChooserTitle: (ref) => `${ref} 的備忘`, // range_memo_chooser_title
+    rmThisVerse: '本節備忘', // range_memo_this_verse
+    rmAddVerse: '＋ 寫本節備忘', // range_memo_add_verse
+    rmAddRange: '＋ 寫多節備忘', // range_memo_add_range
+    rmRange: '範圍', // range_memo_range
+    rmTitleHint: '標題（留空則用日期與範圍）', // range_memo_title_hint
+    rmNoTime: '無時間', // range_memo_no_time
+    rmMemoHint: '備忘', // range_memo_memo_hint
+    rmLink: '一併顯示範圍內的節備忘', // range_memo_link
+    rmLinkedDivider: '── 節備忘 ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `連動的備忘冊：${name} ▾`, // range_memo_link_book
+    rmListName: '多節備忘', // range_memo_list_name
+    rmDeleteAllConfirm: '要刪除所有多節備忘嗎？', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `所選的節不相連。要以 ${range} 的範圍來寫嗎？`, // range_memo_gap_confirm
+    rmGapOk: '以範圍來寫', // range_memo_gap_ok
+    rmGather: '彙整備忘', // menu_gather_memo
+    rmGatherTitle: (n) => `彙整 ${n} 則節備忘`, // range_memo_gather_title
+    rmGatherHint: '請選擇彙整方式', // range_memo_gather_hint
+    rmGatherCopy: '複製後彙整\n與原備忘分開編輯', // range_memo_gather_copy
+    rmGatherLink: '連動彙整\n修改原備忘時會一起變更', // range_memo_gather_link
+    rmGatherAppend: (title) => `複製並接續到「${title}」`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[第${v}節]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: '要刪除原本的節備忘嗎？', // range_memo_delete_originals
+    rmKeepOriginals: '保留', // range_memo_keep_originals
+    rmBadRange: '請確認範圍。', // range_memo_bad_range
+    rmDeleteConfirm: '要刪除這則多節備忘嗎？', // range_memo_delete_confirm
+    rmPickFirst: '請先選擇兩節以上，再寫多節備忘。', // range_memo_pick_first
+    rmGatherPickFirst: '請先選擇兩節以上有備忘的節。', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmWeekdays: ['日', '一', '二', '三', '四', '五', '六'], // range_memo_weekdays
+    rmPeriods: ['清晨', '上午', '下午', '晚上'], // range_memo_periods
     save: '儲存', // alert_dialog_save
     del: '刪除', // alert_dialog_del
     memoSaveChanges: '要儲存備忘的修改嗎？', // memo_save_changes
@@ -2797,6 +2933,40 @@ ${names}`,
     memo: '备忘',
     memoVerse: '新增备忘', // menu_memo
     memoOpen: (ref) => `查看 ${ref} 的备忘`,
+    rmMenu: '多节备忘', // menu_range_memo
+    rmToRange: '改为多节备忘', // range_memo_to_range
+    rmChooserTitle: (ref) => `${ref} 的备忘`, // range_memo_chooser_title
+    rmThisVerse: '本节备忘', // range_memo_this_verse
+    rmAddVerse: '＋ 写本节备忘', // range_memo_add_verse
+    rmAddRange: '＋ 写多节备忘', // range_memo_add_range
+    rmRange: '范围', // range_memo_range
+    rmTitleHint: '标题（留空则用日期与范围）', // range_memo_title_hint
+    rmNoTime: '无时间', // range_memo_no_time
+    rmMemoHint: '备忘', // range_memo_memo_hint
+    rmLink: '一并显示范围内的节备忘', // range_memo_link
+    rmLinkedDivider: '── 节备忘 ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `连动的备忘册：${name} ▾`, // range_memo_link_book
+    rmListName: '多节备忘', // range_memo_list_name
+    rmDeleteAllConfirm: '要删除所有多节备忘吗？', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `所选的节不相连。要以 ${range} 的范围来写吗？`, // range_memo_gap_confirm
+    rmGapOk: '以范围来写', // range_memo_gap_ok
+    rmGather: '汇整备忘', // menu_gather_memo
+    rmGatherTitle: (n) => `汇整 ${n} 则节备忘`, // range_memo_gather_title
+    rmGatherHint: '请选择汇整方式', // range_memo_gather_hint
+    rmGatherCopy: '复制后汇整\n与原备忘分开编辑', // range_memo_gather_copy
+    rmGatherLink: '连动汇整\n修改原备忘时会一起变更', // range_memo_gather_link
+    rmGatherAppend: (title) => `复制并接续到「${title}」`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[第${v}节]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: '要删除原本的节备忘吗？', // range_memo_delete_originals
+    rmKeepOriginals: '保留', // range_memo_keep_originals
+    rmBadRange: '请确认范围。', // range_memo_bad_range
+    rmDeleteConfirm: '要删除这则多节备忘吗？', // range_memo_delete_confirm
+    rmPickFirst: '请先选择两节以上，再写多节备忘。', // range_memo_pick_first
+    rmGatherPickFirst: '请先选择两节以上有备忘的节。', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmWeekdays: ['日', '一', '二', '三', '四', '五', '六'], // range_memo_weekdays
+    rmPeriods: ['清晨', '上午', '下午', '晚上'], // range_memo_periods
     save: '储存', // alert_dialog_save
     del: '删除', // alert_dialog_del
     memoSaveChanges: '要储存备忘的修改吗？', // memo_save_changes
@@ -3384,6 +3554,40 @@ ${names}`,
     memo: 'Nota',
     memoVerse: 'Escribir/ver nota', // menu_memo
     memoOpen: (ref) => `Ver la nota de ${ref}`,
+    rmMenu: 'Nota de varios versículos', // menu_range_memo
+    rmToRange: 'Varios versículos', // range_memo_to_range
+    rmChooserTitle: (ref) => `Notas de ${ref}`, // range_memo_chooser_title
+    rmThisVerse: 'Nota de este versículo', // range_memo_this_verse
+    rmAddVerse: '+ Escribir nota de este versículo', // range_memo_add_verse
+    rmAddRange: '+ Escribir nota de varios versículos', // range_memo_add_range
+    rmRange: 'Rango', // range_memo_range
+    rmTitleHint: 'Título (vacío: fecha y rango)', // range_memo_title_hint
+    rmNoTime: 'Sin hora', // range_memo_no_time
+    rmMemoHint: 'Nota', // range_memo_memo_hint
+    rmLink: 'Mostrar también las notas de los versículos del rango', // range_memo_link
+    rmLinkedDivider: '── Notas de versículos ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `Cuaderno que mostrar: ${name} ▾`, // range_memo_link_book
+    rmListName: 'Notas de varios versículos', // range_memo_list_name
+    rmDeleteAllConfirm: '¿Borrar todas las notas de varios versículos?', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `Los versículos elegidos no están seguidos. ¿Escribir una nota para todo el rango ${range}?`, // range_memo_gap_confirm
+    rmGapOk: 'Usar el rango', // range_memo_gap_ok
+    rmGather: 'Juntar notas', // menu_gather_memo
+    rmGatherTitle: (n) => `Juntar ${n} notas de versículos`, // range_memo_gather_title
+    rmGatherHint: 'Elige cómo juntarlas', // range_memo_gather_hint
+    rmGatherCopy: 'Copiar en una nota nueva\nLa editas aparte de las notas originales', // range_memo_gather_copy
+    rmGatherLink: 'Vincular en una nota nueva\nLos cambios en las notas originales se ven aquí', // range_memo_gather_link
+    rmGatherAppend: (title) => `Copiar y añadir a “${title}”`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[v. ${v}]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: '¿Borrar las notas originales de los versículos?', // range_memo_delete_originals
+    rmKeepOriginals: 'Conservarlas', // range_memo_keep_originals
+    rmBadRange: 'Revisa el rango.', // range_memo_bad_range
+    rmDeleteConfirm: '¿Borrar esta nota de varios versículos?', // range_memo_delete_confirm
+    rmPickFirst: 'Elige primero dos o más versículos para la nota de varios versículos.', // range_memo_pick_first
+    rmGatherPickFirst: 'Elige primero dos o más versículos que tengan notas.', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmWeekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], // range_memo_weekdays
+    rmPeriods: ['Madrugada', 'Mañana', 'Tarde', 'Noche'], // range_memo_periods
     save: 'Guardar', // alert_dialog_save
     del: 'Eliminar', // alert_dialog_del
     memoSaveChanges: '¿Guardar los cambios de esta nota?', // memo_save_changes
@@ -3971,6 +4175,40 @@ ${names}`,
     memo: 'Nota',
     memoVerse: 'Escrever/ver nota', // menu_memo
     memoOpen: (ref) => `Ver a nota de ${ref}`,
+    rmMenu: 'Nota de vários versículos', // menu_range_memo
+    rmToRange: 'Vários versículos', // range_memo_to_range
+    rmChooserTitle: (ref) => `Notas de ${ref}`, // range_memo_chooser_title
+    rmThisVerse: 'Nota deste versículo', // range_memo_this_verse
+    rmAddVerse: '+ Escrever nota deste versículo', // range_memo_add_verse
+    rmAddRange: '+ Escrever nota de vários versículos', // range_memo_add_range
+    rmRange: 'Intervalo', // range_memo_range
+    rmTitleHint: 'Título (vazio: data e intervalo)', // range_memo_title_hint
+    rmNoTime: 'Sem hora', // range_memo_no_time
+    rmMemoHint: 'Nota', // range_memo_memo_hint
+    rmLink: 'Mostrar também as notas dos versículos do intervalo', // range_memo_link
+    rmLinkedDivider: '── Notas dos versículos ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `Caderno a mostrar: ${name} ▾`, // range_memo_link_book
+    rmListName: 'Notas de vários versículos', // range_memo_list_name
+    rmDeleteAllConfirm: 'Apagar todas as notas de vários versículos?', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `Os versículos escolhidos não estão seguidos. Escrever uma nota para todo o intervalo ${range}?`, // range_memo_gap_confirm
+    rmGapOk: 'Usar o intervalo', // range_memo_gap_ok
+    rmGather: 'Juntar notas', // menu_gather_memo
+    rmGatherTitle: (n) => `Juntar ${n} notas de versículos`, // range_memo_gather_title
+    rmGatherHint: 'Escolha como juntá-las', // range_memo_gather_hint
+    rmGatherCopy: 'Copiar numa nota nova\nVocê a edita à parte das notas originais', // range_memo_gather_copy
+    rmGatherLink: 'Vincular numa nota nova\nAs mudanças nas notas originais aparecem aqui', // range_memo_gather_link
+    rmGatherAppend: (title) => `Copiar e acrescentar a “${title}”`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[v. ${v}]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: 'Apagar as notas originais dos versículos?', // range_memo_delete_originals
+    rmKeepOriginals: 'Manter', // range_memo_keep_originals
+    rmBadRange: 'Verifique o intervalo.', // range_memo_bad_range
+    rmDeleteConfirm: 'Apagar esta nota de vários versículos?', // range_memo_delete_confirm
+    rmPickFirst: 'Escolha antes dois ou mais versículos para a nota de vários versículos.', // range_memo_pick_first
+    rmGatherPickFirst: 'Escolha antes dois ou mais versículos que tenham notas.', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmWeekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], // range_memo_weekdays
+    rmPeriods: ['Madrugada', 'Manhã', 'Tarde', 'Noite'], // range_memo_periods
     save: 'Salvar', // alert_dialog_save
     del: 'Excluir', // alert_dialog_del
     memoSaveChanges: 'Salvar as alterações desta nota?', // memo_save_changes
@@ -4559,6 +4797,40 @@ ${names}`,
     memo: 'Note',
     memoVerse: 'Écrire/afficher une note',
     memoOpen: (ref) => `Afficher la note de ${ref}`,
+    rmMenu: 'Note sur plusieurs versets', // menu_range_memo
+    rmToRange: 'Plusieurs versets', // range_memo_to_range
+    rmChooserTitle: (ref) => `Notes de ${ref}`, // range_memo_chooser_title
+    rmThisVerse: 'Note de ce verset', // range_memo_this_verse
+    rmAddVerse: '+ Écrire une note pour ce verset', // range_memo_add_verse
+    rmAddRange: '+ Écrire une note sur plusieurs versets', // range_memo_add_range
+    rmRange: 'Plage', // range_memo_range
+    rmTitleHint: 'Titre (vide : date et plage)', // range_memo_title_hint
+    rmNoTime: 'Sans heure', // range_memo_no_time
+    rmMemoHint: 'Note', // range_memo_memo_hint
+    rmLink: 'Afficher aussi les notes des versets de la plage', // range_memo_link
+    rmLinkedDivider: '── Notes des versets ──', // range_memo_linked_divider
+    rmLinkBook: (name) => `Carnet affiché : ${name} ▾`, // range_memo_link_book
+    rmListName: 'Notes sur plusieurs versets', // range_memo_list_name
+    rmDeleteAllConfirm: 'Supprimer toutes les notes sur plusieurs versets ?', // range_memo_delete_all_confirm
+    rmGapConfirm: (range) => `Les versets choisis ne se suivent pas. Écrire une note pour toute la plage ${range} ?`, // range_memo_gap_confirm
+    rmGapOk: 'Utiliser la plage', // range_memo_gap_ok
+    rmGather: 'Rassembler les notes', // menu_gather_memo
+    rmGatherTitle: (n) => `Rassembler ${n} notes de versets`, // range_memo_gather_title
+    rmGatherHint: 'Choisissez comment les rassembler', // range_memo_gather_hint
+    rmGatherCopy: 'Copier dans une nouvelle note\nVous la modifiez à part des notes d’origine', // range_memo_gather_copy
+    rmGatherLink: 'Lier dans une nouvelle note\nLes changements des notes d’origine s’y affichent', // range_memo_gather_link
+    rmGatherAppend: (title) => `Copier et ajouter à « ${title} »`, // range_memo_gather_append
+    rmVerseLabel: (v) => `[v. ${v}]`, // range_memo_verse_label
+    rmVerseLabelCh: (c, v) => `[${c}:${v}]`, // range_memo_verse_label_chapter
+    rmDeleteOriginals: 'Supprimer les notes d’origine des versets ?', // range_memo_delete_originals
+    rmKeepOriginals: 'Les garder', // range_memo_keep_originals
+    rmBadRange: 'Vérifiez la plage.', // range_memo_bad_range
+    rmDeleteConfirm: 'Supprimer cette note sur plusieurs versets ?', // range_memo_delete_confirm
+    rmPickFirst: 'Choisissez d’abord au moins deux versets pour la note sur plusieurs versets.', // range_memo_pick_first
+    rmGatherPickFirst: 'Choisissez d’abord au moins deux versets qui ont des notes.', // range_memo_gather_pick_first
+    rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmWeekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], // range_memo_weekdays
+    rmPeriods: ['Aube', 'Matin', 'Après-midi', 'Soir'], // range_memo_periods
     save: 'Enregistrer',
     del: 'Supprimer',
     memoSaveChanges: 'Enregistrer les modifications de cette note ?',

@@ -3,14 +3,15 @@
 // 표와 칸은 앱과 똑같이 만든다. 앱의 '데이터 복구'(바꾸기·합치기)가 이 파일을 그대로 열 수 있어야 해서다.
 
 import { NO_TIME, rec, latest, memo as memoChoice, TAKE_OTHER, CONFLICT, effectiveVv, maxVv } from './mergeRules.js';
-import { normalizeVv, verKey } from './syncMerge.js';
+import { normalizeVv, verKey, normalizeRow, mergeRangeRows, keyOf as syncKeyOf } from './syncMerge.js';
 
 /**
  * 앱 BibleDbAdapter.DATABASE_VERSION. 백업 파일의 user_version. 이보다 큰 백업은 'newer'로 열지 않는다.
  * 올릴 때는 앱의 그 버전 CREATE 문과 같은 표·칸을 모두 SCHEMA·TABLES에 넣는다(버전만 올리면 앱 복구가 깨진다).
  * 14(앱 7.7): my_memo.vv(메모 버전 벡터, JSON 글, 빈 글 = 7.7 전 메모). 13은 앱 개발 중에만 있었다(sync_memo_base)
+ * 15·16(앱 8.2, 2026-12-27): 여러 절 메모 표 range_memo(16은 range_book 칸). 14 이하 백업에는 표가 없어 건너뛴다
  */
-export const APP_DB_VERSION = 14;
+export const APP_DB_VERSION = 16;
 
 // 앱 BibleDbAdapter의 create 문 그대로(글자 하나 바꾸지 않음). 위젯·역본 설정 표는 웹에 없지만,
 // 앱이 여는 DB와 모양이 같도록 빈 표로 만든다
@@ -51,6 +52,14 @@ const SCHEMA = [
     + 'continuous_input integer not null default 0, skip_filled integer not null default 0, '
     + 'next_chapter integer not null default 0, enter_saves integer not null default 0, '
     + 'created_at integer not null default 0, updated_at integer not null default 0, deleted integer not null default 0);',
+  'create table if not exists range_memo (_id integer primary key autoincrement, '
+    + "uid text not null unique, memo_book text not null default 'default', "
+    + 'book_id integer not null, chapter_no integer not null, verse_no integer not null, '
+    + 'chapter_to integer not null, verse_to integer not null, '
+    + "title text not null default '', memo_date text not null default '', memo_time text not null default '', "
+    + "memo text not null default '', link_verses integer not null default 0, range_book text not null default '', "
+    + 'created_at integer not null default 0, updated_at integer not null default 0, deleted integer not null default 0, '
+    + "vv text not null default '');",
 ];
 // 앱 DATABASE_INSERT_DEFAULT_MEMO_BOOK. 웹 행을 넣은 뒤에 돌려서, 웹에 기본 메모책 행이 없을 때만 들어간다
 const INSERT_DEFAULT_MEMO_BOOK = "insert or ignore into memo_book (uid, book_order) values ('default', 0)";
@@ -82,6 +91,14 @@ export const TABLES = {
   my_bookmark: {
     keys: ['book_id', 'chapter_no', 'verse_no'],
     cols: { created_at: 0, updated_at: 0, deleted: 0 },
+  },
+  // 여러 절 메모(DB 15·16). 범위 칸은 웹 행에 늘 있다(기본값은 not null을 지키려는 것)
+  range_memo: {
+    keys: ['uid'],
+    cols: {
+      memo_book: 'default', book_id: 0, chapter_no: 1, verse_no: 1, chapter_to: 1, verse_to: 1, title: '', memo_date: '',
+      memo_time: '', memo: '', link_verses: 0, range_book: '', created_at: 0, updated_at: 0, deleted: 0, vv: '',
+    },
   },
 };
 
@@ -155,7 +172,7 @@ export class BackupError extends Error {
 }
 
 // 합치는 차례(앱 mergeFrom과 같게: 메모책이 메모보다 먼저)
-const MERGE_ORDER = ['my_underline', 'memo_book', 'my_memo', 'my_read_check', 'my_bookmark'];
+const MERGE_ORDER = ['my_underline', 'memo_book', 'my_memo', 'range_memo', 'my_read_check', 'my_bookmark'];
 // '같은 내용인가' 비교 칸(앱 MergeTable.value)
 const VALUE_COL = { my_underline: 'type', my_memo: 'memo' };
 // 글자인 키 칸(앱 isTextKey). 나머지 키는 숫자
@@ -218,6 +235,13 @@ export function readBackup(db) {
         row[k] = x == null ? null : TEXT_KEYS.has(k) ? String(x) : Number(x);
       }
       if (t.keys.some((k) => row[k] == null || Number.isNaN(row[k]))) continue; // 키가 빈 깨진 행
+      if (table === 'range_memo') {
+        // 여러 절 메모는 동기화 행 꼴 그대로(합치기도 동기화 규칙이라). 칸이 모자라면 앱 표의 기본값
+        const norm = normalizeRow('range_memo', r);
+        if (!norm) continue;
+        rows.set(norm.uid, { row: norm, rec: rec(norm.updated_at, norm.deleted), rowId: Number(r._rowid_) });
+        continue;
+      }
       for (const c of data) row[c] = r[c];
       // 앱 백업의 역본 코드는 앱 철자(ENGKJV)라 웹 철자(소문자)로. 웹 화면·저장 키가 소문자다(sync-format 3절)
       if (typeof row.ver === 'string') row.ver = verKey(row.ver);
@@ -260,6 +284,18 @@ export function planMerge(local, backup, now = Date.now()) {
     n[table] = 0;
     const theirs = backup[table];
     if (!theirs) continue;
+    if (table === 'range_memo') {
+      // 앱 mergeFrom처럼 동기화와 같은 규칙(uid, vv, 서로 모르는 고침이면 둘 다 남김)
+      const work = new Map();
+      for (const r of local.range_memo || []) {
+        const norm = normalizeRow('range_memo', r);
+        if (norm) work.set(syncKeyOf('range_memo', norm), { ...r, ...norm });
+      }
+      const changed = new Map();
+      n.range_memo = mergeRangeRows(work, [...theirs.rows.values()].map((x) => x.row), changed);
+      puts.range_memo = [...changed.values()];
+      continue;
+    }
     const mine = localMap(table, local[table]);
     for (const [key, o] of theirs.rows) {
       const m = mine.get(key);
@@ -290,7 +326,7 @@ export function planMerge(local, backup, now = Date.now()) {
     conflicts,
     counts: {
       underlines: n.my_underline, memos: n.my_memo, readChecks: n.my_read_check, bookmarks: n.my_bookmark,
-      memoBooks: n.memo_book,
+      memoBooks: n.memo_book, rangeMemos: n.range_memo,
     },
   };
 }
@@ -335,7 +371,7 @@ export function planReplace(local, backup, defaultMemoBook, now = Date.now()) {
     keptBookmarks: kept,
     counts: {
       underlines: alive('my_underline'), memos: alive('my_memo'), readChecks: alive('my_read_check'),
-      bookmarks: alive('my_bookmark'), memoBooks: alive('memo_book'),
+      bookmarks: alive('my_bookmark'), memoBooks: alive('memo_book'), rangeMemos: alive('range_memo'),
     },
   };
 }
@@ -362,7 +398,7 @@ function fill(table, row, now) {
     if (out[c] !== undefined) continue;
     out[c] = c === 'check_datetime' ? localDateTime(new Date(now)) : v;
   }
-  if (table === 'my_memo') out.vv = normalizeVv(out.vv); // 웹 행에는 객체로(바꾸기 복구는 백업의 vv 그대로)
+  if (table === 'my_memo' || table === 'range_memo') out.vv = normalizeVv(out.vv); // 웹 행에는 객체로(바꾸기 복구는 백업의 vv 그대로)
   return out;
 }
 

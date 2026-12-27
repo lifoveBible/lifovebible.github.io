@@ -10,7 +10,7 @@
 
 import {
   KEEP_LOCAL, TAKE_OTHER, CONFLICT, PICK_LOCAL, PICK_OTHER, resolveMemo, syncRec, syncLatest as latestRule, syncMemo,
-  syncVerOrder, effectiveVv, maxVv, stampVv,
+  syncVerOrder, effectiveVv, maxVv, stampVv, syncRange, rangeCopyUid, BOTH_LOCAL_WINS, BOTH_OTHER_WINS,
 } from './mergeRules.js';
 
 /** 이 웹이 아는 파일 판(sync-format의 format) */
@@ -30,12 +30,21 @@ export const SYNC_TABLES = {
   my_read_check: { keys: ['ver', 'book_id', 'chapter_no', 'check_table_id'], rest: ['check_datetime'] },
   ver_setting: { keys: ['ver'], rest: ['ver_order', 'text_color'] },
   my_bookmark: { keys: ['book_id', 'chapter_no', 'verse_no'], rest: ['created_at'] },
+  // 여러 절 메모(앱 DB 15·16, 2026-12-27). memo_book은 연동할 메모책, range_book은 아직 안 쓰는 칸(읽은 값 그대로 다시 쓴다)
+  range_memo: {
+    keys: ['uid'],
+    rest: ['memo_book', 'book_id', 'chapter_no', 'verse_no', 'chapter_to', 'verse_to', 'title', 'memo_date', 'memo_time', 'memo',
+      'link_verses', 'range_book', 'created_at'],
+  },
 };
 /** 합치는 차례. 메모책을 메모보다 먼저(5절: 메모가 가리키는 메모책이 먼저 있어야 해서) */
-export const SYNC_ORDER = ['memo_book', 'my_memo', 'my_underline', 'my_read_check', 'my_bookmark', 'ver_setting'];
+export const SYNC_ORDER = ['memo_book', 'my_memo', 'range_memo', 'my_underline', 'my_read_check', 'my_bookmark', 'ver_setting'];
+/** vv(버전 벡터)가 있는 표 */
+const VV_TABLES = new Set(['my_memo', 'range_memo']);
 
 // 글자 칸. 나머지는 정수 칸. null을 그대로 두는 칸(3절: 기본 메모책 name, check_datetime)
-const TEXT_COLS = new Set(['ver', 'memo_book', 'uid', 'verse_content', 'memo', 'name', 'check_datetime']);
+const TEXT_COLS = new Set(['ver', 'memo_book', 'uid', 'verse_content', 'memo', 'name', 'check_datetime', 'title', 'memo_date',
+  'memo_time', 'range_book']);
 const NULLABLE = new Set(['name', 'check_datetime']);
 
 /**
@@ -105,14 +114,16 @@ export function normalizeRow(table, raw) {
   }
   for (const c of [...t.rest, 'updated_at', 'deleted']) {
     const v = raw[c];
-    if (TEXT_COLS.has(c)) out[c] = v == null ? (NULLABLE.has(c) ? null : '') : c === 'ver' ? verKey(String(v)) : String(v);
+    // range_memo.memo_book이 없으면 기본 메모책(앱 SyncFile의 기본값 "default")
+    if (c === 'memo_book' && v == null) out[c] = DEFAULT_MEMO_BOOK;
+    else if (TEXT_COLS.has(c)) out[c] = v == null ? (NULLABLE.has(c) ? null : '') : c === 'ver' ? verKey(String(v)) : String(v);
     else {
       const n = Number(v);
       out[c] = Number.isFinite(n) ? Math.trunc(n) : 0;
     }
   }
   out.deleted = out.deleted === 1 ? 1 : 0;
-  if (table === 'my_memo') out.vv = normalizeVv(raw.vv);
+  if (VV_TABLES.has(table)) out.vv = normalizeVv(raw.vv);
   return out;
 }
 
@@ -420,6 +431,12 @@ export function planSync(local, files, me) {
     }
     const work = new Map((local[table] || []).map((r) => [keyOf(table, r), r]));
     const changed = new Map();
+    if (table === 'range_memo') {
+      for (const f of files) mergeRangeRows(work, f.tables.range_memo || [], changed);
+      puts[table] = [...changed.values()];
+      taken[table] = changed.size;
+      continue;
+    }
     for (const f of files) {
       for (const o of f.tables[table] || []) {
         const k = keyOf(table, o);
@@ -487,6 +504,47 @@ function askedConflict({ key, local, cands }) {
   const vv = cands.filter((x) => memoText(x.row) === text)
     .reduce((acc, x) => maxVv(acc, effectiveVv(x.row.vv, x.row.updated_at)), {});
   return { key, local, other: { ...best.row, vv }, device: best.device };
+}
+
+/**
+ * 여러 절 메모를 합친다(앱 BibleDbAdapter.mergeRangeMemoRows, sync-format 5절). 동기화와 백업 합치기가 같이 쓴다.
+ * 서로 모르는 고침이면 진 쪽을 새 uid(rangeCopyUid) 행으로 남기는데, 그 행도 받은 행처럼 다시 합친다(같은 새 uid가
+ * 이미 있으면 그 행과 견준다). work(키 → 지금 행)를 고쳐 가며, 쓸 행을 changed(키 → 행)에 넣는다.
+ * 내 것을 그대로 둘 때도 vv에는 다른 쪽 항목을 더한다(updated_at은 그대로, 메모와 같다)
+ * @param theirs 다른 쪽 행들(normalizeRow 한 것)
+ * @returns 다른 쪽(또는 사본)을 넣거나 바꾼 수(vv만 더한 행은 세지 않는다. 앱 결과의 첫 수)
+ */
+export function mergeRangeRows(work, theirs, changed) {
+  const table = 'range_memo';
+  const queue = [...theirs];
+  let taken = 0;
+  while (queue.length) {
+    const o = queue.shift();
+    const k = keyOf(table, o);
+    const m = work.get(k) ?? null;
+    const choice = syncRange(recOf(table, m), m?.vv ?? {}, recOf(table, o), o.vv ?? {});
+    const oEff = effectiveVv(o.vv, o.updated_at);
+    const lEff = m ? effectiveVv(m.vv, m.updated_at) : null;
+    const merged = m ? maxVv(lEff, oEff) : oEff;
+    if (choice === BOTH_LOCAL_WINS) queue.push(rangeCopy(o, oEff));
+    else if (choice === BOTH_OTHER_WINS) queue.push(rangeCopy(m, lEff));
+    if (choice === TAKE_OTHER || choice === BOTH_OTHER_WINS) {
+      const row = { ...(m || {}), ...o, vv: merged };
+      work.set(k, row);
+      changed.set(k, row);
+      taken++;
+    } else if (m && JSON.stringify(sortVv(merged)) !== JSON.stringify(sortVv(m.vv ?? {}))) {
+      const row = { ...m, vv: merged };
+      work.set(k, row);
+      changed.set(k, row);
+    }
+  }
+  return taken;
+}
+
+/** 둘 다 남길 때 진 쪽 행의 사본: 새 uid, vv는 진 쪽 그대로(앱 rangeCopy) */
+function rangeCopy(loser, loserVv) {
+  return { ...loser, uid: rangeCopyUid(loser.uid, recOf('range_memo', loser).values), vv: loserVv };
 }
 
 const sortVv = (vv) => Object.fromEntries(Object.entries(vv).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));

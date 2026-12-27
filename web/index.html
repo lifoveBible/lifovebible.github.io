@@ -71,6 +71,9 @@
     <button id="selHl"></button>
     <button id="selHlOff"></button>
     <button id="selMemo"></button>
+    <!-- 여러 절 메모(둘 이상 고르면), 메모 모으기(고른 절에 한 절 메모가 둘 이상이면). 앱 절 메뉴 range_memo·gather_memo -->
+    <button id="selRange" hidden></button>
+    <button id="selGather" hidden></button>
     <button id="selIl" hidden></button>
     <button id="selCmt" hidden></button>
     <button id="selCopy"></button>
@@ -93,6 +96,7 @@
     <textarea id="memoText" rows="3"></textarea>
     <div class="memo-btns">
       <button id="memoDel"></button>
+      <button id="memoToRange" hidden></button>
       <span class="spacer"></span>
       <button id="memoClose"></button>
       <button id="memoSave" class="primary"></button>
@@ -599,6 +603,41 @@
   <!-- 성경다운로드. 앱의 AddBibleData(받을 역본을 체크해서 한꺼번에 받기)에 해당.
        받은 역본은 "받음"과 지우기(앱은 설정의 데이터 관리에서 지운다) -->
   <!-- 원문분해: 고르기 창(원문·분해 항목·병행 역본). 앱의 AlertDialog에 해당 -->
+  <!-- 여러 절 메모 창(앱 RangeMemoEditor). 범위·제목·날짜·시간·글·연동. 창 밖을 눌러도 닫지 않는다(긴 글을 잃지 않게) -->
+  <dialog id="rmBox">
+    <div class="picker-head">
+      <h2 id="rmTitle"></h2>
+      <button id="rmClose" class="icon">✕</button>
+    </div>
+    <div class="scroll rm-form">
+      <div class="rm-range">
+        <span id="rmRangeLabel"></span> <span id="rmBook"></span>
+        <span class="rm-nums">
+          <input id="rmCh1" type="number" inputmode="numeric" min="1"> : <input id="rmV1" type="number" inputmode="numeric" min="1">
+          – <input id="rmCh2" type="number" inputmode="numeric" min="1"> : <input id="rmV2" type="number" inputmode="numeric" min="1">
+        </span>
+      </div>
+      <label id="rmTitleLabel" for="rmTitleIn" class="rm-label"></label>
+      <input id="rmTitleIn" type="text" autocomplete="off">
+      <div class="rm-when">
+        <input id="rmDate" type="date">
+        <span id="rmWeekday"></span>
+        <input id="rmTime" type="time">
+        <button id="rmTimeClear" type="button" class="icon" hidden>✕</button>
+      </div>
+      <textarea id="rmMemo" rows="8"></textarea>
+      <label class="check"><input type="checkbox" id="rmLinkIn"> <span id="rmLinkLabel"></span></label>
+      <label id="rmLinkBookRow" class="rm-link-book" hidden><span id="rmLinkBookLabel"></span> <select id="rmLinkBook"></select></label>
+    </div>
+    <div class="picker-foot">
+      <p id="rmNote" class="foot-status" role="status" hidden></p>
+      <button id="rmDelete"></button>
+      <span class="spacer"></span>
+      <button id="rmCancel"></button>
+      <button id="rmSave" class="primary"></button>
+    </div>
+  </dialog>
+
   <dialog id="ilBox">
     <div class="picker-head">
       <h2 id="ilBoxTitle"></h2>
