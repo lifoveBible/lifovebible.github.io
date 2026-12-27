@@ -67,6 +67,10 @@ Multi-verse memos do not belong to a memo book, so they always show whatever mem
 - Multi-verse memos are included in Google Drive sync and in backup and restore.
 
 **7. Ideas**
+- **Writing down sermons and meditations with a pen**: on a device with a pen, write by hand directly in the multi-verse memo box and your handwriting turns into text. While listening to a sermon or meditating, write on the passage as you would on paper. Because it is saved as text, you can search and copy it later, and it syncs to your other devices.
+  - Galaxy S Ultra, Galaxy Tab (Android app): turn on **S Pen to text** in Settings > Advanced features > S Pen (the name may differ slightly by device).
+  - iPad (web app): turn on **Scribble** in Settings > Apple Pencil, then open the web app in Safari and write.
+  - Other pen devices (other Android tablets, Android e-ink notebooks such as Boox, Windows pen laptops and so on): turn on the device's handwriting input or Gboard handwriting and write the same way.
 - **Preparing a sermon or Bible study**: write an outline for the whole passage as a multi-verse memo, write detailed notes on each verse as verse memos, and link them to see the outline and the verse notes together.
 - **A meditation journal**: the date and time become the title, so writing down your daily quiet time passage turns into a journal. You can look back through it in the multi-verse memos of My Memos.
 - **Tidying old memos**: use Gather memos to bring memos you wrote on separate verses over the years into one piece of writing.
