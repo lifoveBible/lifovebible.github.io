@@ -21,6 +21,7 @@ import {
   deletionSet, parseOrder, applyOrder, mergeOrder, moveItem, NOT_INSTALLED, INSTALLED, UPDATE,
 } from './llaCatalog.js';
 import { listInstalled, getLlaBuffer, downloadLla, deleteLla, canStoreLla } from './llaStore.js';
+import { batchTag } from './lfaStore.js';
 import { readChapter } from './chapterLines.js';
 import { matchesState, matchesQuery, sizeText, totalSizeText } from './dlFilter.js';
 import { makeDlRow, makeDlList } from './dlRow.js';
@@ -1604,12 +1605,14 @@ export function createInterlinear(ctx) {
     dl.busy = true;
     drawDownload();
     let done = 0, error = null;
+    // 받기 한 번 = 집계 받기 시도 하나(2026-12-27). 첫 파일에만 표시. 실패하면 거기서 멈추므로 다시 붙일 일이 없다
+    const batch = batchTag(0, todo.length, todo.filter((e) => installed.has(e.id)).length);
     for (let i = 0; !error && i < todo.length; i++) {
       $('ilDlStatus').textContent = S.ilDownloading(i + 1, todo.length);
       try {
         await downloadLla(todo[i], (got, total) => {
           $('ilDlStatus').textContent = S.ilDownloading(i + 1, todo.length) + ` · ${Math.floor((got / total) * 100)}%`;
-        }, { update: installed.has(todo[i].id) }); // 받아 둔 층을 다시 받으면 업데이트(집계 web-update)
+        }, { update: installed.has(todo[i].id), batch: i === 0 ? batch : '' }); // 받아 둔 층을 다시 받으면 업데이트(집계 web-update)
         done++;
       } catch (e) {
         error = entryName(todo[i], tag) + ': ' + e.message;

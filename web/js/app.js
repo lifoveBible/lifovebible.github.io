@@ -11,7 +11,7 @@ import {
   nextChapter, prevChapter, parseHash, formatHash,
 } from './books.js';
 import { isDue, signature, shouldNotify, holdLeftMsSeen, contentHash, parseUpdateTimes, entryHoldLeftMs, OLD } from './updateNotice.js';
-import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList, updateNameOf } from './lfaStore.js';
+import { getLfa, cachedUrls, deleteLfa, pruneLfa, canCache, cachedBibleName, cachedBlob, outdatedUrls, parseUpdateList, updateNameOf, batchTag } from './lfaStore.js';
 import { registerServiceWorker } from './pwa.js';
 import { createInterlinear, parseIlHash } from './interlinear.js';
 import { createPickList } from './pickList.js';
@@ -6252,6 +6252,9 @@ async function runDownload() {
   dlResult = '';
   drawDownload();
   let updated = false;
+  // 받기 한 번을 집계 Worker가 받기 시도 하나로 세게, 실제로 받는 첫 파일에 표시를 붙인다(2026-12-27).
+  // 그 파일이 실패하면 다음 파일에 다시 붙인다(끝까지 받은 파일만 세므로 두 번 세지 않는다)
+  let batch = batchTag(todo.length, 0, todo.filter((v) => isCached(v, outdatedSet)).length);
   for (const v of todo) {
     dlRun.now = { name: v.name, got: 0, total: 0 };
     updateDownloadFoot();
@@ -6263,7 +6266,8 @@ async function runDownload() {
         await getLfa(v.url, (got, total) => {
           dlRun.now = { name: v.name, got, total };
           updateDownloadFoot();
-        }, { update });
+        }, { update, batch });
+        batch = '';
         if (update) {
           opened.delete(v.url); // 메모리의 예전 본문을 버린다(다시 그릴 때 새 파일로 연다)
           updated = true;

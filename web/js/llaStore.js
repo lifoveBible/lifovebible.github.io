@@ -7,7 +7,7 @@
 import { readBlobEntry } from './zip.js';
 import { openLayer, openDict, parseMeta, FormatError } from './llaLayer.js';
 import { BASE_URL } from './llaCatalog.js';
-import { updateUrl } from './lfaStore.js';
+import { countUrl } from './lfaStore.js';
 
 const CACHE_NAME = 'lla-v1';
 const MD5_KEY = 'lifove.lla.md5';
@@ -88,13 +88,14 @@ export async function getLlaBuffer(id) {
  * (깨진 파일이 목록에 나타나지 않게. 이미 있는 좋은 파일은 새 파일이 확인될 때까지 건드리지 않는다)
  * @param {object} e catalog 항목
  * @param {(got: number, total: number) => void} [onProgress]
- * @param {{update?: boolean}} [opt] update: 받아 둔 층의 업데이트. 주소 끝에 ?update=1을 붙여 집계 Worker가 web-update로 센다
- *        (역본 lfaStore.updateUrl과 같음). 브라우저 HTTP 캐시도 쓰지 않는다(예전 파일이 나오지 않게)
+ * @param {{update?: boolean, batch?: string}} [opt] update: 받아 둔 층의 업데이트. 주소 끝에 ?update=1을 붙여 집계 Worker가 web-update로 센다
+ *        (역본 lfaStore.updateUrl과 같음). 브라우저 HTTP 캐시도 쓰지 않는다(예전 파일이 나오지 않게).
+ *        batch: 받기 한 번의 첫 파일이면 lfaStore.batchTag 값(받기 시도로 센다)
  */
-export async function downloadLla(e, onProgress, { update = false } = {}) {
+export async function downloadLla(e, onProgress, { update = false, batch = '' } = {}) {
   const cache = await openCache();
   if (!cache) throw new Error('storage unavailable');
-  const res = await fetch(update ? updateUrl(e.url) : e.url, update ? { cache: 'no-store' } : undefined);
+  const res = await fetch(countUrl(e.url, { update, batch }), update ? { cache: 'no-store' } : undefined);
   if (!res.ok) throw new Error(`${e.id}: HTTP ${res.status}`);
   const reader = res.body.getReader();
   const chunks = [];

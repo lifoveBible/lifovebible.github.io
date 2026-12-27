@@ -15,16 +15,17 @@ const MD5_KEY = 'lifove.lfa.md5';
  * .lfa를 보관본에서 꺼내거나, 없으면 받아서 보관한다.
  * @param {string} url
  * @param {(got: number, total: number) => void} [onProgress] 받는 중일 때만 불린다
- * @param {{update?: boolean}} [opt] update: 보관본이 있어도 서버에서 다시 받아 바꾼다(업데이트)
+ * @param {{update?: boolean, batch?: string}} [opt] update: 보관본이 있어도 서버에서 다시 받아 바꾼다(업데이트).
+ *        batch: 받기 한 번의 첫 파일이면 batchTag 값(집계 Worker가 받기 시도로 센다)
  * @returns {Promise<ArrayBuffer>}
  */
-export async function getLfa(url, onProgress, { update = false } = {}) {
+export async function getLfa(url, onProgress, { update = false, batch = '' } = {}) {
   const cache = await openCache();
   if (cache && !update) {
     const hit = await cache.match(url);
     if (hit) return hit.arrayBuffer();
   }
-  const buf = await download(update ? updateUrl(url) : url, onProgress, update);
+  const buf = await download(countUrl(url, { update, batch }), onProgress, update);
   setMd5(url, md5(buf));
   if (cache) {
     try {
@@ -83,9 +84,29 @@ export async function deleteLfa(url) {
  * 브라우저에서 헤더를 붙이면 preflight가 따로 나간다). Worker는 원본에 경로만 넘기므로 받는 파일은 같다
  */
 export function updateUrl(url) {
+  return countUrl(url, { update: true });
+}
+
+/**
+ * 집계 표시를 붙인 받을 주소. update는 ?update=1, batch는 ?batch=<batchTag>(받기 한 번의 첫 파일에만, 2026-12-27).
+ * 둘 다 없으면 주소 그대로(새로 받기는 예전과 같은 주소라 브라우저 캐시와 어긋나지 않는다)
+ * @param {string} url
+ * @param {{update?: boolean, batch?: string}} [opt]
+ */
+export function countUrl(url, { update = false, batch = '' } = {}) {
+  if (!update && !batch) return url;
   const u = new URL(url);
-  u.searchParams.set('update', '1');
+  if (update) u.searchParams.set('update', '1');
+  if (batch) u.searchParams.set('batch', batch);
   return u.href;
+}
+
+/**
+ * 받기 한 번의 표시 값 "역본 수,층 수,그중 업데이트 수"(집계 Worker rules.js parseBatch와 같은 꼴).
+ * 파일마다 세는 다운로드 수와 따로, 받기 화면에서 받기를 누른 횟수를 센다(2026-12-27 JC). 받을 것이 없으면 ''
+ */
+export function batchTag(lfa, lla, upd) {
+  return lfa + lla > 0 ? `${lfa},${lla},${Math.min(upd, lfa + lla)}` : '';
 }
 
 /**
