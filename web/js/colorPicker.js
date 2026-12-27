@@ -5,6 +5,9 @@
 import {
   SWATCHES, hsvToHex, hexToHsv, normalizeStyle, styleText, SIZE_MIN, SIZE_MAX, SIZE_STEP, BOX_MIN, BOX_MAX, BOX_STEP,
 } from './verStyle.js';
+import { openFontPicker } from './fontPicker.js';
+import { fontCss } from './fonts.js';
+import { idLabel } from './fontCatalog.js';
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -23,6 +26,8 @@ const el = (tag, cls, text) => {
  * @param {string} o.fg 본문 글자색 '#rrggbb'
  * @param {string} o.bg 본문 배경색
  * @param {number} o.basePx 크기 100%일 때 글자 크기(px). 미리보기를 실제 화면과 같은 크기로
+ * @param {string} [o.lang] 역본 언어: 글꼴 고르기 창 맨 앞 글꼴(모양 칸이 있을 때 '글꼴' 줄)
+ * @param {string} [o.uiLang] 화면 언어
  * @returns {Promise<{color: string|null, style: object|null}|null>} 확인: 색과 모양, 초기화: 둘 다 null, 취소: null
  */
 export function openColorPicker(o) {
@@ -53,6 +58,7 @@ export function openColorPicker(o) {
     sample.style.fontWeight = style.bold ? 'bold' : '';
     sample.style.fontStyle = style.italic ? 'italic' : '';
     sample.style.fontSize = (o.basePx * style.size) / 100 + 'px';
+    sample.style.fontFamily = fontCss(style.font);
   };
 
   if (style && !o.boxed) {
@@ -79,6 +85,22 @@ export function openColorPicker(o) {
       checks.append(l);
     }
     body.append(checks);
+    // 글꼴(앱 2026-12-27): 누르면 글꼴 고르기 창. 줄에는 지금 글꼴 이름
+    const fontBtn = el('button', 'color-font');
+    fontBtn.type = 'button';
+    const showFont = () => {
+      const label = style.font ? idLabel(style.font, o.uiLang) : S.fontDefault;
+      fontBtn.textContent = `${S.fontLabel}: ${label}`;
+    };
+    showFont();
+    fontBtn.addEventListener('click', async () => {
+      const id = await openFontPicker({ S, lang: o.lang || o.uiLang, current: style.font, uiLang: o.uiLang });
+      if (id == null) return;
+      style.font = id;
+      showFont();
+      showStyle();
+    });
+    body.append(fontBtn);
     const range = (labelOf, min, max, step, key) => {
       const l = el('label', 'color-range');
       const t = el('span', null, labelOf(style[key]));

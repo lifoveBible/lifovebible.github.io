@@ -666,6 +666,7 @@ export function createCommentary(ctx) {
           if (lk.style.bold) body.style.fontWeight = 'bold';
           if (lk.style.italic) body.style.fontStyle = 'italic';
           if (lk.style.size !== 100) body.style.fontSize = lk.style.size + '%';
+          if (lk.font) body.style.fontFamily = lk.font;
           body.append(...formatted(text, locate(text, rows.get(String(n)))));
           // 참조 링크를 누르면 미리 보기만(절 고르기로 넘기지 않는다)
           body.addEventListener('click', (e) => { if (e.target.closest('a')) e.stopPropagation(); });

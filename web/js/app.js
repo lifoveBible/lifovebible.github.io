@@ -23,6 +23,9 @@ import {
   WHENS as NAME_WHENS, WHERES as NAME_WHERES,
 } from './parallelNames.js';
 import { openColorPicker } from './colorPicker.js';
+import { fontCss } from './fonts.js';
+import { openFontPicker } from './fontPicker.js';
+import { idLabel } from './fontCatalog.js';
 import { createCommentary } from './commentaryView.js';
 import { detectPlatform, isStandalone } from './platform.js';
 import {
@@ -255,6 +258,7 @@ const il = createInterlinear({
   lineLook: (key) => ({
     color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
     style: verStyleOf(prefs.verStyle, key),
+    font: fontCss(verStyleOf(prefs.verStyle, key).font), // CSS font-family('' = 기본)
   }),
   /** 줄 이름 표에 쓸 이름: 짧은 이름(색 점 창)이 있으면 그것 */
   shortNameOf: (key) => verStyleOf(prefs.verStyle, key).shortName,
@@ -1348,6 +1352,7 @@ function colorVerses(root = $verses, codes = shown.codes) {
     node.style.fontWeight = st.bold ? 'bold' : '';
     node.style.fontStyle = st.italic ? 'italic' : '';
     node.style.fontSize = st.size === 100 ? '' : st.size + '%';
+    node.style.fontFamily = fontCss(st.font); // 역본별 글꼴(앱 VerFont 2026-12-27)
   };
   if (colors.length === 1) {
     for (const li of root.children) {
@@ -1371,6 +1376,13 @@ function verIndex(cell, n) {
   return vi != null ? Number(vi) : n;
 }
 
+/** 역본(또는 원문분해 본문) 언어: 글꼴 고르기 창 맨 앞 글꼴 묶음. 목록 항목에 없으면(원문분해 창의 목록) 찾아본다 */
+const verLangOf = (item) => item.lang || (isLla(item.key) ? il.readingTexts().find((t) => t.key === item.key)?.lang
+  : versionList.find((v) => v.code === item.key)?.lang) || '';
+
+/** 메모책 글꼴(앱 VerFont.memoKey, 2026-12-27 JC): 기기 설정 prefs.memoFonts {메모책 uid: 저장 값}. CSS font-family('' = 기본) */
+const memoFontCss = (uid) => fontCss(prefs.memoFonts?.[uid || DEFAULT_MEMO_BOOK] || '');
+
 /** 색 점의 색(정한 색 그대로, 정하지 않았으면 빈 글 = 본문 글자색) */
 const verDotColor = (key) => verOrderOf(verOrder, key)?.color || '';
 
@@ -1386,6 +1398,7 @@ async function pickVerColor(item) {
   const res = await openColorPicker({
     S, sample: item.name, current, style: verStyleOf(prefs.verStyle, key), boxed: !!item.comment || isLla(key),
     fg, bg, basePx: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--verse-size')) || 18,
+    lang: verLangOf(item) || lang, uiLang: lang, // 글꼴 고르기 창 맨 앞: 역본 언어(모르면 화면 언어)
   });
   if (!res) return false;
   // 초기화면 색도 지운다(null). 정한 색이 없던 역본은 확인만 눌러도 본문 글자색이 박히지 않게 색을 그대로 둔다
@@ -1947,6 +1960,7 @@ function paintMemos() {
         const m = document.createElement('div');
         m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
         m.textContent = text; // 사용자 글도 textContent로만
+        m.style.fontFamily = memoFontCss(memoBook);
         li.append(m);
       }
       li.append(...ranges.map(rangeBox));
@@ -2026,6 +2040,7 @@ function bindMemoPanel() {
   showMemoTitle();
   showMemoOptions();
   $memoText.value = original;
+  $memoText.style.fontFamily = memoFontCss(memoAt.memoBook);
   $('memoDel').hidden = !memoAt.exists; // 지울 메모가 있을 때만
   $('memoToRange').hidden = memoAt.exists; // 메모가 없는 절만(앱 MemoPanel: 새 메모일 때)
   $memoPanel.hidden = false;
@@ -2448,6 +2463,7 @@ function rangeBox(r) {
   const box = document.createElement('div');
   box.className = open ? 'rm-box open' : 'rm-box';
   box.dataset.uid = r.uid;
+  box.style.fontFamily = memoFontCss(r.memo_book); // 연동할 메모책의 글꼴(앱과 같다)
   const head = document.createElement('div');
   head.className = 'rm-head';
   head.setAttribute('role', 'button');
@@ -3990,6 +4006,7 @@ function mlEdit(it) {
   }
   const ta = document.createElement('textarea');
   ta.className = 'ml-edit';
+  ta.style.fontFamily = mlFont(it);
   ta.rows = 6;
   ta.value = it.text;
   il.openBox({
@@ -4013,6 +4030,9 @@ function mlEdit(it) {
   });
 }
 
+/** 목록 메모의 글꼴: 한 절 메모는 보는 메모책, 여러 절 메모는 연동할 메모책 */
+const mlFont = (it) => memoFontCss(it.range ? it.range.memo_book : mlBook);
+
 /** 목록의 메모 자리로(예전에는 줄을 누르면 바로 이렇게 갔다) */
 function mlGo(it) {
   // 앱처럼 메모를 쓴 역본으로 간다. 그 역본이 없어졌으면 지금 보던 역본에서 그 절로(메모는 절에 붙은 것이라).
@@ -4033,12 +4053,14 @@ function mlItem(it) {
   markedText(ref, mlRef(it), mlWords);
   const body = document.createElement('span');
   body.className = 'mtext';
+  body.style.fontFamily = mlFont(it);
   markedText(body, it.text, mlWords);
   btn.append(ref, body);
   // 누르면 바로 가지 않고 창에 메모 전체(JC 2026-12-27: 검색 결과처럼, 앱 MemoList와 같게). 글은 골라 복사, '그 절로 가기'
   btn.addEventListener('click', () => {
     const text = document.createElement('div');
     text.className = 'search-memo-text';
+    text.style.fontFamily = mlFont(it);
     markedText(text, it.text, mlWords);
     il.openBox({
       title: mlRef(it),
@@ -4355,6 +4377,8 @@ function openMemoBookEdit(row, count) {
   const opts = memoBookOptions(row);
   mbOptInputs.forEach((input, i) => { input.checked = opts[MEMO_OPTIONS[i][0]]; });
   showMbOpts();
+  mbFont = row ? prefs.memoFonts?.[row.uid] || '' : '';
+  showMbFont();
   updateMbSave();
   $mbEdit.showModal();
   $mbName.focus();
@@ -4383,6 +4407,30 @@ function showMbOpts() {
   });
 }
 
+// 메모책 글꼴(앱 2026-12-27): 이 기기에만(prefs.memoFonts, 앱도 동기화하지 않음). 저장 단추를 눌러야 저장
+let mbFont = '';
+function showMbFont() {
+  $('mbFont').textContent = `${S.fontLabel}: ${mbFont ? idLabel(mbFont, lang) : S.fontDefault}`;
+  $('mbFont').style.fontFamily = fontCss(mbFont);
+}
+$('mbFont').addEventListener('click', async () => {
+  // 메모는 화면 언어로 쓸 테니 맨 앞은 화면 언어 글꼴(앱과 같다)
+  const id = await openFontPicker({ S, lang, current: mbFont, uiLang: lang });
+  if (id == null) return;
+  mbFont = id;
+  showMbFont();
+});
+
+/** 메모책 글꼴 저장(기본이면 칸을 뺀다) */
+function saveMemoFont(uid, id) {
+  const m = { ...(prefs.memoFonts || {}) };
+  if (id) m[uid] = id;
+  else delete m[uid];
+  if (Object.keys(m).length) prefs.memoFonts = m;
+  else delete prefs.memoFonts;
+  savePrefs();
+}
+
 /** 고치기 창의 체크 → { continuous, skipFilled, nextChapter, enterSaves } */
 const mbOptValues = () => Object.fromEntries(MEMO_OPTIONS.map(([k], i) => [k, mbOptInputs[i].checked]));
 
@@ -4402,8 +4450,10 @@ $('mbEditForm').addEventListener('submit', async (e) => {
   const opts = mbOptValues();
   $mbEdit.close();
   try {
+    const font = mbFont;
     if (ed.row) await updateMemoBook(ed.row.uid, name, opts);
-    else await addMemoBook(name, opts);
+    const uid = ed.row ? ed.row.uid : await addMemoBook(name, opts);
+    saveMemoFont(uid, font);
   } catch (err) {
     console.warn(err);
     mbNote(S.memoBookFailed, true);
@@ -6170,7 +6220,7 @@ function drawVerList() {
   // 함께 읽을 성경 창과 같은 목록(✓·이름·색 점·≡ 손잡이)에서 하나만(앱 pickText의 PickList single, 2026-12-23 JC).
   // 예전에는 라디오 목록이라 순서를 바꾸거나 색·글자 모양을 정할 수 없었고, 역본 순서가 없으면 언어별로 묶었다.
   // 주석은 읽을 성경이 될 수 없다(앱 통합 보기 '읽을 성경 선택'과 같다, 2026-12-19 JC). 주석은 함께 읽을 성경 창에서만
-  const items = bibles.map((v) => ({ key: v.code, name: v.name }));
+  const items = bibles.map((v) => ({ key: v.code, name: v.name, lang: v.lang }));
   const checked = new Set(draft);
   const one = createPickList({
     items, checked, single: true, mainName: '', foot: [], scroller: $('verBody'), S, label,
@@ -6208,6 +6258,7 @@ let shownCmtKey = '';
 const ctxLook = (key) => ({
   color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
   style: verStyleOf(prefs.verStyle, key),
+  font: fontCss(verStyleOf(prefs.verStyle, key).font),
 });
 
 /**
@@ -6241,11 +6292,11 @@ function drawPickList(bibles, commentaries) {
   const main = prefs.versions[0];
   const not = (v) => v.code !== main?.code;
   // 받아 둔 원문분해 본문도 역본 순서 한 목록에(앱 통합 보기와 같게 `* 이름`, 각주. 2026-12-19 JC). 고르면 절 아래 낱말 분해 상자
-  const vs = [...bibles.filter(not).map((v) => ({ key: v.code, name: v.name })), ...il.readingTexts()];
+  const vs = [...bibles.filter(not).map((v) => ({ key: v.code, name: v.name, lang: v.lang })), ...il.readingTexts()];
   const at = new Map(vs.map((v) => [v.key, v]));
   const items = [
     ...orderVersions(vs.map((v) => v.key), verOrder).map((k) => at.get(k)),
-    ...commentaries.filter(not).map((v) => ({ key: v.code, name: v.name, comment: true })),
+    ...commentaries.filter(not).map((v) => ({ key: v.code, name: v.name, comment: true, lang: v.lang })),
   ];
   // 다시 그려도(받기 뒤 등) 고르던 것은 그대로
   const checked = pp?.checked ?? new Set([...prefs.versions.slice(1).map((v) => v.code), ...readLla()]);
@@ -7402,14 +7453,14 @@ async function searchMemos(books, q) {
   }
   const inRange = new Set(books);
   const out = memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(m.text, q))
-    .map((m) => ({ kind: 'memo', book: m.book, chapter: m.chapter, verse: m.verse, text: m.text.trim() }));
+    .map((m) => ({ kind: 'memo', book: m.book, chapter: m.chapter, verse: m.verse, text: m.text.trim(), font: memoFontCss(memoBook) }));
   for (const r of rangeList(ranges, 'book')) {
     if (!inRange.has(r.book_id)) continue;
     const title = rangeTitle(r);
     if (!textMatches(r.memo ? `${title}\n${r.memo}` : title, q)) continue;
     // 직접 쓴 제목이면 범위가 안 보이므로 뒤에 (범위)
     const head = (r.title ?? '').trim() ? `${title} (${rangeLabel(r)})` : title;
-    out.push({ kind: 'memo', range: r, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no, head, text: (r.memo ?? '').trim() });
+    out.push({ kind: 'memo', range: r, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no, head, text: (r.memo ?? '').trim(), font: memoFontCss(r.memo_book) });
   }
   return out;
 }
@@ -7421,6 +7472,7 @@ async function searchMemos(books, q) {
 function showMemoHit(r, words) {
   const body = document.createElement('div');
   body.className = 'search-memo-text';
+  body.style.fontFamily = r.font || '';
   markedText(body, r.range ? r.head + (r.text ? `\n\n${r.text}` : '') : r.text, words);
   il.openBox({
     title: `${NAMES[r.book]} ${r.range ? `${rangeLabel(r.range)} · ${S.rmListName}` : `${r.chapter}:${r.verse} · ${S.searchRowMemo}`}`,
@@ -7533,7 +7585,9 @@ function extraItem(r, words, cmtName) {
   if (r.kind !== 'memo') text = snippet(r.text, words[0], 60);
   else if (r.range) text = r.head + (r.text ? ' · ' + memoSnippet(r.text, words[0]) : ''); // 검색어가 제목에만 있으면 글은 앞부분
   else text = memoSnippet(r.text, words[0]);
-  btn.append(ref, ' ', markedSpan(text, words));
+  const span = markedSpan(text, words);
+  if (r.font) span.style.fontFamily = r.font; // 메모책 글꼴(머리 '창세기 1:1 · 메모'는 그대로)
+  btn.append(ref, ' ', span);
   btn.addEventListener('click', () => {
     if (r.kind === 'cmt') showCmtHit(r, words, cmtName);
     else showMemoHit(r, words);

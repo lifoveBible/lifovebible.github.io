@@ -334,12 +334,13 @@
     </div>
   </dialog>
 
-  <!-- 메모책 추가·고치기. 앱 MemoBookList.showEditDialog(이름과 입력 방식 4가지) -->
+  <!-- 메모책 추가·고치기. 앱 MemoBookList.showEditDialog(이름과 입력 방식 4가지, 글꼴) -->
   <dialog id="mbEdit" class="ask">
     <form id="mbEditForm" method="dialog">
       <h2 id="mbEditTitle" class="ask-title"></h2>
       <input id="mbName" type="text" autocomplete="off" enterkeyhint="done" maxlength="100">
       <div id="mbOpts" class="mb-opts"></div>
+      <button id="mbFont" type="button" class="color-font"></button>
       <div class="ask-btns">
         <button id="mbEditDel" type="button"></button>
         <span class="spacer"></span>

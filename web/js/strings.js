@@ -126,6 +126,19 @@ const STRINGS = {
     styleItalic: '기울임', // text_style_italic
     styleSize: (n) => `크기 ${n}%`, // text_style_size
     styleBox: (n) => `상자 최대 높이 ${n}%`, // text_style_box_height
+    fontDefault: '기본 (기기 글꼴)', // text_style_font_default(웹은 기기)
+    fontLabel: '글꼴', // text_style_font
+    fontTitle: '글꼴 고르기', // text_font_title
+    fontImport: '파일에서 불러오기 (.ttf, .otf)', // text_font_import
+    fontImportFailed: '글꼴 파일이 아니거나 읽을 수 없습니다.', // text_font_import_failed
+    fontDeleteConfirm: (name) => `${name} 글꼴 파일을 이 기기에서 지울까요? 이 글꼴을 쓰던 성경은 기본 글꼴로 보입니다.`, // text_font_delete_confirm
+    fontKindSerif: '명조·바탕', // text_font_kind_serif
+    fontKindSans: '고딕', // text_font_kind_sans
+    fontKindHand: '손글씨', // text_font_kind_hand
+    fontGroupLatin: '라틴 문자 (영어·유럽 언어 등)', // text_font_group_latin
+    fontGroupCyrillic: '키릴 문자 (러시아어 등)', // text_font_group_cyrillic
+    fontOther: '다른 언어 글꼴', // text_font_other_languages
+    fontShowOther: '다른 언어 글꼴 보기', // text_font_show_other_languages
     parNames: '함께 읽을 성경 이름', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '이름 위치', // text_pref_parallel_names_pos
     parNamesHelp: '본문 화면과 원문분해보기에서 읽을 성경과 함께 읽을 성경 줄마다 어느 역본인지 이름을 보여 줍니다. 함께 읽을 성경이 있을 때만 보입니다.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -748,6 +761,19 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     styleItalic: 'Italic', // text_style_italic
     styleSize: (n) => `Size ${n}%`, // text_style_size
     styleBox: (n) => `Max box height ${n}%`, // text_style_box_height
+    fontDefault: 'Default (device font)', // text_style_font_default(웹은 기기)
+    fontLabel: 'Font', // text_style_font
+    fontTitle: 'Choose a font', // text_font_title
+    fontImport: 'Load from file (.ttf, .otf)', // text_font_import
+    fontImportFailed: 'This is not a font file or it cannot be read.', // text_font_import_failed
+    fontDeleteConfirm: (name) => `Delete the ${name} font file from this device? Bibles using it will go back to the default font.`, // text_font_delete_confirm
+    fontKindSerif: 'Serif', // text_font_kind_serif
+    fontKindSans: 'Sans-serif', // text_font_kind_sans
+    fontKindHand: 'Handwriting', // text_font_kind_hand
+    fontGroupLatin: 'Latin script (English, European languages, etc.)', // text_font_group_latin
+    fontGroupCyrillic: 'Cyrillic script (Russian, etc.)', // text_font_group_cyrillic
+    fontOther: 'Fonts for other languages', // text_font_other_languages
+    fontShowOther: 'Show fonts for other languages', // text_font_show_other_languages
     parNames: 'Names of parallel Bibles', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Name position', // text_pref_parallel_names_pos
     parNamesHelp: 'In the reading screen and Interlinear, show which translation each line is, for the main Bible and the parallel Bibles. Shown only when a parallel Bible is open.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -1369,6 +1395,19 @@ ${names}`,
     styleItalic: '斜体', // text_style_italic
     styleSize: (n) => `大きさ ${n}%`, // text_style_size
     styleBox: (n) => `枠の最大の高さ ${n}%`, // text_style_box_height
+    fontDefault: '標準（端末のフォント）', // text_style_font_default(웹은 기기)
+    fontLabel: 'フォント', // text_style_font
+    fontTitle: 'フォントを選ぶ', // text_font_title
+    fontImport: 'ファイルから読み込む（.ttf, .otf）', // text_font_import
+    fontImportFailed: 'フォントファイルではないか、読み込めません。', // text_font_import_failed
+    fontDeleteConfirm: (name) => `${name} のフォントファイルをこの端末から削除しますか？このフォントを使っている聖書は標準フォントに戻ります。`, // text_font_delete_confirm
+    fontKindSerif: '明朝', // text_font_kind_serif
+    fontKindSans: 'ゴシック', // text_font_kind_sans
+    fontKindHand: '手書き', // text_font_kind_hand
+    fontGroupLatin: 'ラテン文字（英語・ヨーロッパの言語など）', // text_font_group_latin
+    fontGroupCyrillic: 'キリル文字（ロシア語など）', // text_font_group_cyrillic
+    fontOther: 'ほかの言語のフォント', // text_font_other_languages
+    fontShowOther: 'ほかの言語のフォントを表示', // text_font_show_other_languages
     parNames: '併記する聖書の名前', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名前の位置', // text_pref_parallel_names_pos
     parNamesHelp: '本文画面と原語分解で、読む聖書と併記する聖書の各行がどの訳かを名前で示します。併記する聖書があるときだけ表示します。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -1992,6 +2031,19 @@ ${names}`,
     styleItalic: '斜體', // text_style_italic
     styleSize: (n) => `大小 ${n}%`, // text_style_size
     styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
+    fontDefault: '預設（裝置字型）', // text_style_font_default(웹은 기기)
+    fontLabel: '字型', // text_style_font
+    fontTitle: '選擇字型', // text_font_title
+    fontImport: '從檔案載入（.ttf, .otf）', // text_font_import
+    fontImportFailed: '不是字型檔或無法讀取。', // text_font_import_failed
+    fontDeleteConfirm: (name) => `要從此裝置刪除 ${name} 字型檔嗎？使用此字型的聖經將改回預設字型。`, // text_font_delete_confirm
+    fontKindSerif: '明體', // text_font_kind_serif
+    fontKindSans: '黑體', // text_font_kind_sans
+    fontKindHand: '手寫', // text_font_kind_hand
+    fontGroupLatin: '拉丁字母（英語、歐洲語言等）', // text_font_group_latin
+    fontGroupCyrillic: '西里爾字母（俄語等）', // text_font_group_cyrillic
+    fontOther: '其他語言的字型', // text_font_other_languages
+    fontShowOther: '顯示其他語言的字型', // text_font_show_other_languages
     parNames: '並列聖經名稱', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名稱位置', // text_pref_parallel_names_pos
     parNamesHelp: '在經文畫面與原文分解中，於閱讀的聖經與每行並列聖經前顯示是哪個譯本。只在有並列聖經時顯示。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -2615,6 +2667,19 @@ ${names}`,
     styleItalic: '斜体', // text_style_italic
     styleSize: (n) => `大小 ${n}%`, // text_style_size
     styleBox: (n) => `方框最大高度 ${n}%`, // text_style_box_height
+    fontDefault: '预设（装置字型）', // text_style_font_default(웹은 기기)
+    fontLabel: '字型', // text_style_font
+    fontTitle: '选择字型', // text_font_title
+    fontImport: '从档案载入（.ttf, .otf）', // text_font_import
+    fontImportFailed: '不是字型档或无法读取。', // text_font_import_failed
+    fontDeleteConfirm: (name) => `要从此装置删除 ${name} 字型档吗？使用此字型的圣经将改回预设字型。`, // text_font_delete_confirm
+    fontKindSerif: '明体', // text_font_kind_serif
+    fontKindSans: '黑体', // text_font_kind_sans
+    fontKindHand: '手写', // text_font_kind_hand
+    fontGroupLatin: '拉丁字母（英语、欧洲语言等）', // text_font_group_latin
+    fontGroupCyrillic: '西里尔字母（俄语等）', // text_font_group_cyrillic
+    fontOther: '其他语言的字型', // text_font_other_languages
+    fontShowOther: '显示其他语言的字型', // text_font_show_other_languages
     parNames: '并列圣经名称', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: '名称位置', // text_pref_parallel_names_pos
     parNamesHelp: '在经文画面与原文分解中，于阅读的圣经与每行并列圣经前显示是哪个译本。只在有并列圣经时显示。', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -3237,6 +3302,19 @@ ${names}`,
     styleItalic: 'Cursiva', // text_style_italic
     styleSize: (n) => `Tamaño ${n}%`, // text_style_size
     styleBox: (n) => `Altura máxima del cuadro ${n}%`, // text_style_box_height
+    fontDefault: 'Predeterminada (fuente del dispositivo)', // text_style_font_default(웹은 기기)
+    fontLabel: 'Fuente', // text_style_font
+    fontTitle: 'Elegir fuente', // text_font_title
+    fontImport: 'Cargar desde archivo (.ttf, .otf)', // text_font_import
+    fontImportFailed: 'No es un archivo de fuente o no se puede leer.', // text_font_import_failed
+    fontDeleteConfirm: (name) => `¿Eliminar el archivo de la fuente ${name} de este dispositivo? Las Biblias que la usan volverán a la fuente predeterminada.`, // text_font_delete_confirm
+    fontKindSerif: 'Con serifa', // text_font_kind_serif
+    fontKindSans: 'Sin serifa', // text_font_kind_sans
+    fontKindHand: 'Manuscrita', // text_font_kind_hand
+    fontGroupLatin: 'Alfabeto latino (inglés, idiomas europeos, etc.)', // text_font_group_latin
+    fontGroupCyrillic: 'Alfabeto cirílico (ruso, etc.)', // text_font_group_cyrillic
+    fontOther: 'Fuentes de otros idiomas', // text_font_other_languages
+    fontShowOther: 'Mostrar fuentes de otros idiomas', // text_font_show_other_languages
     parNames: 'Nombres de las Biblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Posición del nombre', // text_pref_parallel_names_pos
     parNamesHelp: 'En la pantalla de lectura y en la vista interlineal, muestra a qué versión pertenece cada línea, de la Biblia principal y de las Biblias paralelas. Solo aparece cuando hay una Biblia paralela abierta.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -3859,6 +3937,19 @@ ${names}`,
     styleItalic: 'Itálico', // text_style_italic
     styleSize: (n) => `Tamanho ${n}%`, // text_style_size
     styleBox: (n) => `Altura máxima da caixa ${n}%`, // text_style_box_height
+    fontDefault: 'Padrão (fonte do dispositivo)', // text_style_font_default(웹은 기기)
+    fontLabel: 'Fonte', // text_style_font
+    fontTitle: 'Escolher fonte', // text_font_title
+    fontImport: 'Carregar de arquivo (.ttf, .otf)', // text_font_import
+    fontImportFailed: 'Não é um arquivo de fonte ou não pode ser lido.', // text_font_import_failed
+    fontDeleteConfirm: (name) => `Excluir o arquivo da fonte ${name} deste aparelho? As Bíblias que a usam voltarão à fonte padrão.`, // text_font_delete_confirm
+    fontKindSerif: 'Serifada', // text_font_kind_serif
+    fontKindSans: 'Sem serifa', // text_font_kind_sans
+    fontKindHand: 'Manuscrita', // text_font_kind_hand
+    fontGroupLatin: 'Alfabeto latino (inglês, línguas europeias etc.)', // text_font_group_latin
+    fontGroupCyrillic: 'Alfabeto cirílico (russo etc.)', // text_font_group_cyrillic
+    fontOther: 'Fontes de outros idiomas', // text_font_other_languages
+    fontShowOther: 'Mostrar fontes de outros idiomas', // text_font_show_other_languages
     parNames: 'Nomes das Bíblias paralelas', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Posição do nome', // text_pref_parallel_names_pos
     parNamesHelp: 'Na tela de leitura e na visão interlinear, mostra a que tradução pertence cada linha, da Bíblia principal e das Bíblias paralelas. Aparece só quando há uma Bíblia paralela aberta.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)
@@ -4482,6 +4573,19 @@ ${names}`,
     styleItalic: 'Italique', // text_style_italic
     styleSize: (n) => `Taille ${n} %`, // text_style_size
     styleBox: (n) => `Hauteur max. du cadre ${n} %`, // text_style_box_height
+    fontDefault: 'Par défaut (police de l’appareil)', // text_style_font_default(웹은 기기)
+    fontLabel: 'Police', // text_style_font
+    fontTitle: 'Choisir une police', // text_font_title
+    fontImport: 'Charger depuis un fichier (.ttf, .otf)', // text_font_import
+    fontImportFailed: 'Ce n\'est pas un fichier de police ou il est illisible.', // text_font_import_failed
+    fontDeleteConfirm: (name) => `Supprimer le fichier de la police ${name} de cet appareil ? Les Bibles qui l'utilisent reviendront à la police par défaut.`, // text_font_delete_confirm
+    fontKindSerif: 'Avec empattement', // text_font_kind_serif
+    fontKindSans: 'Sans empattement', // text_font_kind_sans
+    fontKindHand: 'Manuscrite', // text_font_kind_hand
+    fontGroupLatin: 'Alphabet latin (anglais, langues européennes, etc.)', // text_font_group_latin
+    fontGroupCyrillic: 'Alphabet cyrillique (russe, etc.)', // text_font_group_cyrillic
+    fontOther: 'Polices d\'autres langues', // text_font_other_languages
+    fontShowOther: 'Afficher les polices d\'autres langues', // text_font_show_other_languages
     parNames: 'Noms des Bibles parallèles', // text_pref_parallel_names(앱 parallel_names_preference)
     parNamesPos: 'Position du nom', // text_pref_parallel_names_pos
     parNamesHelp: 'Dans l’écran de lecture et la vue interlinéaire, indique à quelle version appartient chaque ligne, de la Bible principale et des Bibles parallèles. Affiché seulement quand une Bible parallèle est ouverte.', // text_pref_parallel_names_summary('통합 보기' 자리를 본문 화면과 원문분해보기로, 2026-12-21 역본명 보이기를 대신함)

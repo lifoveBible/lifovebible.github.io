@@ -527,6 +527,7 @@ export function createInterlinear(ctx) {
           if (look.style.bold) span.style.fontWeight = 'bold';
           if (look.style.italic) span.style.fontStyle = 'italic';
           if (look.style.size !== 100) span.style.fontSize = look.style.size + '%';
+          if (look.font) span.style.fontFamily = look.font;
           line.append(span);
           box.append(line);
         }
@@ -1090,7 +1091,7 @@ export function createInterlinear(ctx) {
   // ---- 본문 화면의 원문분해 상자(앱 통합 보기 WordCol·WordBox, 2026-12-19 JC: 웹도 함께 읽을 성경에 원문을) ----
 
   /** 본문 화면 함께 읽을 성경 창에 넣을 받아 둔 원문분해 본문 [{key: 'lla:<id>', name}] */
-  const readingTexts = () => textMetas(metas).map((m) => ({ key: LLA + m.id, name: displayName(m, tag) }));
+  const readingTexts = () => textMetas(metas).map((m) => ({ key: LLA + m.id, name: displayName(m, tag), lang: langAttr(m) }));
 
   /** 고른 목록에 있는 원문분해 본문들의 각주(`* 원문분해` 등, pickParallel과 같다) */
   const footFor = (keys) => footKinds(keys.filter(isLla).map((k) => textMetas(metas).find((m) => LLA + m.id === k)).filter(Boolean),
@@ -1150,6 +1151,7 @@ export function createInterlinear(ctx) {
         if (look.style.bold) box.style.fontWeight = 'bold';
         if (look.style.italic) box.style.fontStyle = 'italic';
         if (look.style.size !== 100) box.style.fontSize = look.style.size + '%';
+        if (look.font) box.style.fontFamily = look.font;
         const label = refs.length === 1 && refs[0][0] === chapter && refs[0][1] === v ? '' : refLabel(refs);
         if (!layers.length) {
           const line = el('div', 'il-wtext', words.map((w) => w.text).join(' '));

@@ -54,6 +54,10 @@
 html { color-scheme: light dark; }
 html.ui-dark { color-scheme: dark; } /* 스크롤바·색 고르기·체크 같은 브라우저 부품도 */
 html.ui-light { color-scheme: light; }
+:root {
+  /* 기본 글꼴 차례. 역본·메모책 글꼴(fonts.js)은 '"그 글꼴", var(--base-font)'로 앞에 붙여, 그 글꼴에 없는 글자는 여기로 */
+  --base-font: "Lifove Hebrew", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
 body {
   margin: 0;
   /* 책·장 바를 아래에 둘 때 내용이 짧아도 바가 화면 맨 아래에 붙게 */
@@ -62,7 +66,7 @@ body {
   min-height: 100dvh;
   background: var(--page-bg);
   color: var(--fg);
-  font-family: "Lifove Hebrew", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--base-font);
   line-height: 1.7;
 }
 button, select { font: inherit; color: inherit; }
@@ -1386,6 +1390,21 @@ html.il-mode :is(.read-check, #ttsBtn, #ttsBar) { display: none; }
 .il-grammar { color: var(--muted); }
 /* ---- 역본 색·글자 모양 창(js/colorPicker.js, 앱 ColorPickerDialog) ---- */
 dialog.color-dlg { width: min(420px, calc(100vw - 16px)); }
+/* ---- 글꼴 고르기 창(js/fontPicker.js, 앱 FontPicker) ---- */
+.font-body { padding: 4px 8px 12px; }
+.font-body:focus { outline: none; }
+.font-row {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 12px; box-sizing: border-box;
+  border: 0; background: none; color: inherit; text-align: start; font-size: 1.05rem; cursor: pointer;
+}
+.font-row:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.font-row.on { font-weight: bold; }
+.font-name { flex: 1; }
+.font-head { margin: 0.9em 12px 0.2em; font-size: 0.85rem; color: var(--muted); }
+.font-user { display: flex; align-items: center; }
+.font-user .font-row { flex: 1; }
+.font-more { color: var(--accent); }
+.color-font { display: block; width: 100%; margin-top: 8px; text-align: start; }
 .color-body { padding: 8px 16px 12px; }
 .color-body:focus { outline: none; } /* 열 때 스크롤 영역이 자동 초점을 받아 둘레에 초점 테두리가 생겼다 */
 /* ---- 함께 읽을 성경 이름 창(js/parallelNames.js openNamesDialog, 앱 pickNames) ---- */

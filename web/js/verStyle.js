@@ -6,7 +6,7 @@ export const SIZE_MIN = 70, SIZE_MAX = 150, SIZE_STEP = 5, SIZE_DEFAULT = 100;
 /** 상자 최대 높이(본문 높이의 %): 함께 읽을 원문분해·주석을 상자로 보일 때. 10~40, 기본 20 */
 export const BOX_MIN = 10, BOX_MAX = 40, BOX_STEP = 1, BOX_DEFAULT = 20;
 
-export const DEFAULT_STYLE = Object.freeze({ bold: false, italic: false, size: SIZE_DEFAULT, box: BOX_DEFAULT, shortName: '' });
+export const DEFAULT_STYLE = Object.freeze({ bold: false, italic: false, size: SIZE_DEFAULT, box: BOX_DEFAULT, shortName: '', font: '' });
 
 const clamp = (n, lo, hi, step, def) => {
   const v = Number(n);
@@ -23,6 +23,8 @@ export function normalizeStyle(raw) {
     size: clamp(r.size, SIZE_MIN, SIZE_MAX, SIZE_STEP, SIZE_DEFAULT),
     box: clamp(r.box, BOX_MIN, BOX_MAX, BOX_STEP, BOX_DEFAULT),
     shortName: typeof r.shortName === 'string' ? r.shortName : '',
+    // 글꼴: 'gf:<구글 글꼴 이름>' | 'file:<불러온 파일>' | ''(기본). fontCatalog.js
+    font: typeof r.font === 'string' ? r.font : '',
   };
 }
 
@@ -36,7 +38,7 @@ export function styleOf(map, key) {
 /** 기본과 같은가(짧은 이름은 앞뒤 빈칸을 빼고) */
 export function isDefaultStyle(s) {
   const n = normalizeStyle(s);
-  return !n.bold && !n.italic && n.size === SIZE_DEFAULT && n.box === BOX_DEFAULT && !n.shortName.trim();
+  return !n.bold && !n.italic && n.size === SIZE_DEFAULT && n.box === BOX_DEFAULT && !n.shortName.trim() && !n.font;
 }
 
 /** 모양을 저장한 새 맵. style이 null이거나 기본이면 그 키를 뺀다(앱 VerStyle.save(null) = 기본) */
@@ -47,6 +49,7 @@ export function withStyle(map, key, style) {
   else {
     const n = normalizeStyle(style);
     out[k] = { ...n, shortName: n.shortName.trim() };
+    if (!n.font) delete out[k].font; // 글꼴 칸은 정했을 때만(예전 저장 값과 같은 모양)
   }
   return out;
 }
@@ -59,7 +62,7 @@ export function shownName(map, key, name) {
 /** 바뀜을 견주려는 글(앱 styleText) */
 export function styleText(s) {
   const n = normalizeStyle(s);
-  return [n.bold, n.italic, n.size, n.box, n.shortName.trim()].join(',');
+  return [n.bold, n.italic, n.size, n.box, n.shortName.trim(), n.font].join(',');
 }
 
 // ---- 색 ----
