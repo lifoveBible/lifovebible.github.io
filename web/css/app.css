@@ -328,6 +328,8 @@ ul.hl-list { list-style: none; margin: 0; padding: 0 0 8px; word-break: keep-all
 .hl-list .go:hover { background: var(--bar); }
 .hl-list .sref { display: block; color: var(--accent); font-weight: 600; font-size: 0.85em; }
 .hl-list .del { flex: none; margin: 6px 0 0 4px; border: 0; background: none; color: var(--muted); }
+/* 나의메모목록 ✏(고치기) 창의 글 칸 */
+textarea.ml-edit { width: 100%; box-sizing: border-box; min-height: 8em; font: inherit; }
 
 /* ---- 대조 보기 ----
    앱의 2단 보기(VerseList)는 역본을 둘씩 한 줄에 놓는다(1·2, 3·4 …). 1단(VerseListOneColumn)은 위아래로.

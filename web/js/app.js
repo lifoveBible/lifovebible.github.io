@@ -3982,6 +3982,46 @@ function markedText(el, text, words) {
   }
 }
 
+/** 목록의 메모를 고친다: 여러 절 메모는 본문과 같은 창, 한 절 메모는 글 칸 하나(비우고 저장하면 지움) */
+function mlEdit(it) {
+  if (it.range) {
+    openRangeEditor(it.range, () => drawMemoList());
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.className = 'ml-edit';
+  ta.rows = 6;
+  ta.value = it.text;
+  il.openBox({
+    title: mlRef(it),
+    body: ta,
+    okText: S.save,
+    cancelText: S.cancel,
+    onOk: async () => {
+      const text = ta.value;
+      try {
+        if (!text.trim()) await deleteMemo(it.book, it.chapter, it.verse, mlBook);
+        else await saveMemo(it.book, it.chapter, it.verse, text, it.ver, mlBook);
+      } catch (e) {
+        console.warn(e);
+        mlNote(S.memoFailed, true);
+        return;
+      }
+      await loadMemos();   // 본문에 보이는 메모도
+      await drawMemoList();
+    },
+  });
+}
+
+/** 목록의 메모 자리로(예전에는 줄을 누르면 바로 이렇게 갔다) */
+function mlGo(it) {
+  // 앱처럼 메모를 쓴 역본으로 간다. 그 역본이 없어졌으면 지금 보던 역본에서 그 절로(메모는 절에 붙은 것이라).
+  // 여러 절 메모는 쓴 역본이 따로 없어 첫 절로
+  if (!it.range) showVersionOf(it.ver);
+  $mlBox.close();
+  jumpTo({ book: it.book, chapter: it.chapter }, it.verse);
+}
+
 /** 한 줄: 참조 · 역본, 아래 메모(3줄까지, 앱 MEMO_MAX_LINES). 오른쪽 🗑 */
 function mlItem(it) {
   const li = document.createElement('li');
@@ -3995,17 +4035,26 @@ function mlItem(it) {
   body.className = 'mtext';
   markedText(body, it.text, mlWords);
   btn.append(ref, body);
+  // 누르면 바로 가지 않고 창에 메모 전체(JC 2026-12-27: 검색 결과처럼, 앱 MemoList와 같게). 글은 골라 복사, '그 절로 가기'
   btn.addEventListener('click', () => {
-    if (it.range) { // 여러 절 메모는 첫 절로(쓴 역본이 따로 없다)
-      $mlBox.close();
-      jumpTo({ book: it.book, chapter: it.chapter }, it.verse);
-      return;
-    }
-    // 앱처럼 메모를 쓴 역본으로 간다. 그 역본이 없어졌으면 지금 보던 역본에서 그 절로(메모는 절에 붙은 것이라)
-    showVersionOf(it.ver);
-    $mlBox.close();
-    jumpTo({ book: it.book, chapter: it.chapter }, it.verse);
+    const text = document.createElement('div');
+    text.className = 'search-memo-text';
+    markedText(text, it.text, mlWords);
+    il.openBox({
+      title: mlRef(it),
+      body: text,
+      okText: S.cmtGoVerse,
+      cancelText: S.close,
+      onOk: () => mlGo(it),
+    });
   });
+  // ✏: 그 자리에서 고치기(JC 2026-12-27. 앱은 꾹 누르기, 웹은 꾹 누르기가 글자 고르기와 겹쳐 단추로)
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.className = 'icon del';
+  edit.textContent = '✏\uFE0E';
+  label(edit, S.mlEdit(mlName(it)));
+  edit.addEventListener('click', () => mlEdit(it));
   const del = document.createElement('button');
   del.type = 'button';
   del.className = 'icon del';
@@ -4034,7 +4083,7 @@ function mlItem(it) {
     $('mlDeleteAll').disabled = !mlAll.length;
     loadMemos(); // 지금 장에 있던 것이면 본문에서도 지운다
   });
-  li.append(btn, del);
+  li.append(btn, edit, del);
   return li;
 }
 

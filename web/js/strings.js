@@ -506,6 +506,7 @@ const STRINGS = {
     mlDeleteAllConfirm: '정말로 전체 메모를 삭제 하시겠습니까?', // text_ask_to_delete_all_my_memos
     mlDeletedAll: '모든 메모를 삭제 하였습니다.', // text_deleted_all_my_memo
     mlDelete: (ref) => `${ref} 메모 지우기`,
+    mlEdit: (ref) => `${ref} 메모 고치기`,
     mlDeleteConfirm: (ref) => `${ref}의 메모를 지울까요?`,
     memoBooks: '메모책', // text_memo_books
     memoBooksHint: '메모책을 추가하거나 이름·순서·입력 방식을 바꿉니다', // text_memo_books_summary
@@ -1127,6 +1128,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     mlDeleteAllConfirm: 'Do you really want to delete all your memos?', // text_ask_to_delete_all_my_memos
     mlDeletedAll: 'Deleted all my memos!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Delete the memo on ${ref}`,
+    mlEdit: (ref) => `Edit the memo on ${ref}`,
     mlDeleteConfirm: (ref) => `Delete the memo on ${ref}?`,
     memoBooks: 'Memo books', // text_memo_books
     memoBooksHint: 'Add memo books, or change their names, order and how you write in them', // text_memo_books_summary
@@ -1747,6 +1749,7 @@ ${names}`,
     mlDeleteAllConfirm: '本当にメモをすべて削除しますか?', // text_ask_to_delete_all_my_memos
     mlDeletedAll: 'メモをすべて削除しました。', // text_deleted_all_my_memo
     mlDelete: (ref) => `${ref}のメモを削除`,
+    mlEdit: (ref) => `${ref}のメモを編集`,
     mlDeleteConfirm: (ref) => `${ref}のメモを削除しますか?`,
     memoBooks: 'メモ帳', // text_memo_books
     memoBooksHint: 'メモ帳の追加、名前・順番・入力方法の変更', // text_memo_books_summary
@@ -2369,6 +2372,7 @@ ${names}`,
     mlDeleteAllConfirm: '你真的要刪除你所有的備忘？', // text_ask_to_delete_all_my_memos
     mlDeletedAll: '已刪除所有我的備忘！', // text_deleted_all_my_memo
     mlDelete: (ref) => `刪除 ${ref} 的備忘`,
+    mlEdit: (ref) => `修改 ${ref} 的備忘`,
     mlDeleteConfirm: (ref) => `要刪除 ${ref} 的備忘嗎？`,
     memoBooks: '備忘冊', // text_memo_books
     memoBooksHint: '新增備忘冊，或變更名稱、順序與輸入方式', // text_memo_books_summary
@@ -2991,6 +2995,7 @@ ${names}`,
     mlDeleteAllConfirm: '你真的要删除你所有的备忘？', // text_ask_to_delete_all_my_memos
     mlDeletedAll: '已删除所有我的备忘！', // text_deleted_all_my_memo
     mlDelete: (ref) => `删除 ${ref} 的备忘`,
+    mlEdit: (ref) => `修改 ${ref} 的备忘`,
     mlDeleteConfirm: (ref) => `要删除 ${ref} 的备忘吗？`,
     memoBooks: '备忘册', // text_memo_books
     memoBooksHint: '新增备忘册，或变更名称、顺序与输入方式', // text_memo_books_summary
@@ -3612,6 +3617,7 @@ ${names}`,
     mlDeleteAllConfirm: '¿Seguro que quieres eliminar todas tus notas?', // text_ask_to_delete_all_my_memos
     mlDeletedAll: '¡Se eliminaron todas las notas!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Eliminar la nota de ${ref}`,
+    mlEdit: (ref) => `Editar la nota de ${ref}`,
     mlDeleteConfirm: (ref) => `¿Eliminar la nota de ${ref}?`,
     memoBooks: 'Cuadernos de notas', // text_memo_books
     memoBooksHint: 'Añade cuadernos de notas o cambia su nombre, su orden y la forma de escribir', // text_memo_books_summary
@@ -4233,6 +4239,7 @@ ${names}`,
     mlDeleteAllConfirm: 'Deseja mesmo excluir todas as suas notas?', // text_ask_to_delete_all_my_memos
     mlDeletedAll: 'Todas as notas foram excluídas!', // text_deleted_all_my_memo
     mlDelete: (ref) => `Excluir a nota de ${ref}`,
+    mlEdit: (ref) => `Editar a nota de ${ref}`,
     mlDeleteConfirm: (ref) => `Excluir a nota de ${ref}?`,
     memoBooks: 'Cadernos de notas', // text_memo_books
     memoBooksHint: 'Adicione cadernos de notas ou mude o nome, a ordem e o modo de escrever', // text_memo_books_summary
@@ -4855,6 +4862,7 @@ ${names}`,
     mlDeleteAllConfirm: 'Voulez-vous vraiment supprimer toutes vos notes ?',
     mlDeletedAll: 'Toutes vos notes ont été supprimées !',
     mlDelete: (ref) => `Supprimer la note de ${ref}`,
+    mlEdit: (ref) => `Modifier la note de ${ref}`,
     mlDeleteConfirm: (ref) => `Supprimer la note de ${ref} ?`,
     memoBooks: 'Carnets de notes',
     memoBooksHint: "Ajoutez des carnets, ou changez leur nom, leur ordre et la façon d'y écrire",
