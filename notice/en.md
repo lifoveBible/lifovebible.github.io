@@ -1,19 +1,14 @@
-<!-- 2026-12-27 8.2.1 -->
+<!-- 2026-12-27 8.2.2 -->
 
-## Version 8.2.1 has been released! Please update from the Play Store.
+## Version 8.2.2 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- Added **multi-verse memos** to Unified view. You can write one memo, with a title, date and time, for a run of consecutive verses. For details, see Help > FAQ: **How do I use multi-verse memos?**
-- Tap verses to select a run of consecutive verses, then long-press a verse and choose **Multi-verse memo**. The memo appears as a folded box at the first verse of the range; tap it to open it.
-- Turn on **Also show the verse memos in the range** in a multi-verse memo to show, inside its box, the memos you wrote on each verse of the range.
-- Added **Gather memos** to the menu you get by long-pressing a verse. Select several verses that have memos to copy or link them into one multi-verse memo, or add them to an existing multi-verse memo.
-- **Multi-verse memo** and **Gather memos** are also available in the quick menu (turn them on in Quick menu settings).
-- Choose **Multi-verse memos** from the ▾ at the top of My Memos to see only multi-verse memos. With **Memos** on in Search, multi-verse memos are searched too.
-- Memo results in Search now show only the text around the word you searched for. Tapping one no longer jumps to the verse; it opens the whole memo in a window. Use **Go to this verse** there to go to the verse, and long-press the text to select and copy it (commentary results work the same way).
-- Multi-verse memos always show whatever memo book you choose, and they are included in Google Drive sync and in backup and restore.
-- Single-verse memos and multi-verse memos now have different icons in menus and in the text.
-- Multi-verse memos and Gather memos are also available in the web app, and sync carries them between the web app and the Android app.
+- You can now set a **font** for each Bible. In Unified view, tap the color dot next to a Bible's name to open **Set Translation Text Color**, then tap **Font** to see representative fonts for that Bible's language (19 serif, sans-serif and handwriting fonts for English). A font is downloaded once when you pick it, and Unified view then shows that Bible in it.
+- You can also add your own font file (.ttf, .otf) with **Load from file**. Long-press a downloaded or loaded font in the list to delete it.
+- You can set a **font for each memo book** too. In **Manage memo books**, tap a memo book and choose **Font**; memos in Unified view, the memo input panel, My Memos and search results then use it. Multi-verse memos follow the font of their linked memo book.
+- Tapping a memo in My Memos opens the whole memo in a window. Use **Go to this verse** to go to the verse, or long-press a memo to edit it right there.
+- When you select several verses in Unified view and copy or send them, the book name and chapter appear only on the first verse; the following verses show just their verse numbers.
 
 ## 196 Bibles in many languages have been added.
 
