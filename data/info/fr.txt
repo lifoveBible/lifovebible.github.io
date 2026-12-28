@@ -1,0 +1,2 @@
+# 데이터 설명(앱 받기 화면의 ⓘ). 화면 언어 파일: 없는 항목은 en.txt로. 형식: 앱 docs/sync-format.md 6h
+jpnnew	Bible japonaise Nouvelle Version Révisée (新改訳). Dernière mise à jour (disponible depuis le 2026-12-28 à 20 h 17, heure de Corée) : les marques de voyelle longue (ー) et les points médians (・) étaient enregistrés sous forme de caractères ressemblants (－, ․), si bien que des mots comme モーセ, オリーブ ou イエス・キリスト restaient introuvables à la recherche ; corrigé à environ 2 200 endroits, suite au signalement d’un utilisateur.

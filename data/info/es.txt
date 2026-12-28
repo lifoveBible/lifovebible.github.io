@@ -1,0 +1,2 @@
+# 데이터 설명(앱 받기 화면의 ⓘ). 화면 언어 파일: 없는 항목은 en.txt로. 형식: 앱 docs/sync-format.md 6h
+jpnnew	Biblia japonesa Nueva Versión Revisada (新改訳). Última actualización (disponible desde el 2026-12-28 20:17, hora de Corea): las marcas de vocal larga (ー) y los puntos medios (・) estaban guardados como caracteres parecidos (－, ․), por lo que palabras como モーセ, オリーブ o イエス・キリスト no aparecían en la búsqueda; corregido en unos 2.200 lugares, gracias al aviso de un usuario.
