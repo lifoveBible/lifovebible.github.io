@@ -1,8 +1,18 @@
-<!-- 2026-12-27 8.2.2 -->
+<!-- 2026-12-30 8.2.3 -->
 
-## Version 8.2.2 has been released! Please update from the Play Store.
+## Version 8.2.3 has been released! Please update from the Play Store.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
+
+- Memos can now be styled. The **B** and **I** buttons in the memo input panel's title bar add bold and italics, and a line that starts with # (heading), - (list), 1. (numbered list) or > (quote) **followed by a space** shows that way ("# Today's verse" is a heading, "#Today's verse" stays plain text). This follows Markdown (.md) notation. For details, see **How do I style memos?** in Help > Usage.
+- Text with bold or italics copied from another app (an AI app, a web browser and so on) keeps its styling when pasted into a memo. Text with Markdown marks, such as bold wrapped in asterisks, becomes styled too.
+- Copying text from commentaries in Unified view, the commentary popup, search result windows or My Memos windows now copies bold and italics too.
+- The **Multi-verse** button in the memo input panel is now an icon.
+- Quick menu buttons you checked now stay on the bar, dimmed, even when they can't be used yet (for example with only one Bible, or no parallel Bibles chosen). Tap one to see what it needs.
+- Quick menu settings are saved on every change, so your checks stay even if the window closes when a tablet rotates (Cancel restores the earlier settings).
+- **One column** is now available on tablets too, in the quick menu and the parallel Bibles window. Portrait and landscape are remembered separately.
+
+**Changes in 8.2.2**
 
 - You can now set a **font** for each Bible. In Unified view, tap the color dot next to a Bible's name to open **Set Translation Text Color**, then tap **Font** to see representative fonts for that Bible's language (19 serif, sans-serif and handwriting fonts for English). A font is downloaded once when you pick it, and Unified view then shows that Bible in it.
 - You can also add your own font file (.ttf, .otf) with **Load from file**. Long-press a downloaded or loaded font in the list to delete it.
