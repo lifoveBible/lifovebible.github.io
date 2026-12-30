@@ -93,6 +93,33 @@
 </ul>
 <p class="hint">La voix vient de votre appareil&nbsp;: elle diffère d'un appareil à l'autre, et une langue sans voix installée ne peut pas être lue. L'écran reste allumé pendant la lecture, mais elle peut s'arrêter si vous changez d'application ou éteignez l'écran.</p>
 
+<h3 id="helpMemoStyle">Mettre en forme les notes</h3>
+<p>Les notes se mettent en forme avec Markdown (la notation des documents .md). Les marques sont enregistrées telles quelles et ne deviennent une mise en forme qu’à l’affichage. Les règles sont les mêmes que dans l’app Android (8.2.3 ou plus).</p>
+<div class="memo-ex">
+  <div class="memo-cap">Si vous écrivez</div>
+  <pre class="memo-raw"># Verset du jour
+**Au commencement**, Dieu *créa* les cieux et la terre
+- Sujets de reconnaissance
+1. Premier
+&gt; Que la lumière soit</pre>
+  <div class="memo-cap">Cela s’affiche ainsi</div>
+  <div class="memo-out"></div>
+</div>
+<ul>
+  <li><b>Gras et italique</b> : touchez le bouton <b>B</b> ou <b>I</b> du panneau de saisie. Avec du texte sélectionné, c’est lui qui est mis en forme ; sans sélection, c’est le texte que vous tapez ensuite ; touchez à nouveau pour l’enlever. La fenêtre des notes sur plusieurs versets et la zone de modification de Mes notes ont aussi les boutons. Les astérisques de l’exemple sont les marques enregistrées par les boutons ; ceux que vous tapez vous-même restent des astérisques.</li>
+  <li><b>Forme des lignes</b> : écrivez une marque tout au début de la ligne et <b>mettez toujours une espace après la marque</b>. Sans l’espace, la marque reste du texte (ainsi, des étiquettes comme #merci ne deviennent pas des titres).
+  <ul>
+    <li># + espace : grand titre (## moyen, ### petit). Ex. : « # Verset du jour » est un titre, « #Verset du jour » reste du texte</li>
+    <li>- + espace : liste à puces (affichée avec •)</li>
+    <li>1. + espace : liste numérotée (numéros tels que tapés)</li>
+    <li>&gt; + espace : citation</li>
+    <li>Ligne de --- seulement : ligne horizontale</li>
+  </ul></li>
+  <li>Dans les listes, les longues lignes restent en retrait après le numéro ou la puce, et chaque fois deux espaces en début de ligne décalent d’un niveau (jusqu’à trois).</li>
+  <li><b>Coller</b> : si vous copiez depuis une autre app ou une page web un texte avec du gras, de l’italique, des titres ou des listes et le collez, la mise en forme est gardée. Le texte Markdown des apps d’IA (gras entre astérisques, etc.) est aussi mis en forme.</li>
+  <li>La synchronisation et les sauvegardes gardent les marques telles quelles, donc les anciennes versions de l’app affichent des marques comme les astérisques et # en texte.</li>
+</ul>
+
 <h3 id="helpVoices">Installer des voix pour la lecture à voix haute</h3>
 <p>La lecture à voix haute utilise les voix installées sur votre appareil. Une application web ne peut pas ouvrir les réglages de l'appareil&nbsp;: touchez votre appareil ci-dessous et suivez les étapes. Après l'installation, il faut parfois fermer complètement le navigateur (ou l'application installée) et le rouvrir pour voir la nouvelle voix. Choisissez une voix dans Réglages → Réglages de la lecture (TTS) → <b>Voix</b>.</p>
 

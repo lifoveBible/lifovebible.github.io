@@ -50,6 +50,8 @@ import { readLifovePack, packItems, isLifoveName } from './lifovePack.js';
 import { LANG_RE } from './langGuess.js';
 import { officialName } from './versionNames.js';
 import { markdownToHtml, isBlankMarkdown, helpFolders } from './markdown.js';
+import { memoInto, memoEditor, styleButtons } from './memoStyle.js';
+import { plain as memoPlain } from './memoMarkdown.js';
 import { listLocal, getLocal, putLocal, deleteLocal } from './localStore.js';
 import { offerKey, codeKey } from './bibleSync.js';
 import { formatChapter, formatVerses, rowsOfSingle } from './verseCopy.js';
@@ -1831,7 +1833,9 @@ new ResizeObserver(([e]) => {
 // 앱 my_memo. 지금 메모책의 메모만 보인다. 절 아래에 메모 글을 작게 보인다(앱 directmemo_preferences, 기본 켬).
 // 숨기면 본문 앞에 메모색 연필만(앱 7.8.5, 예전엔 ★. 설정으로 끌 수 있다), 연필을 누르면 입력판. 쓰기는 화면 아래에 붙는 입력판(앱 MemoPanel).
 // 입력 방식(저장하면 다음 절로 등)은 메모책마다(앱 MemoInput, 메모책 설정). 입력판 제목 줄 아이콘으로 둘을 바로 바꾼다
-const $memoPanel = $('memoPanel'), $memoText = $('memoText'), $memoAsk = $('memoAsk');
+const $memoPanel = $('memoPanel'), $memoText = memoEditor($('memoText')), $memoAsk = $('memoAsk');
+// 굵게·기울임 단추(2026-12-29 JC, 앱과 같이 입력 방식 아이콘 앞에)
+$('memoOpt0').before(...styleButtons($memoText, [S.memoStyleBold, S.memoStyleItalic]));
 let memos = new Map(); // 지금 장의 메모: 절 번호 → 글(memo.memoMap)
 let rangeMemos = []; // 지금 장에 걸친 여러 절 메모(rangeMemo.rangesInChapter, 메모책과 상관없이 모두)
 let rangeLinks = new Map(); // 여러 절 메모 uid → 연동한 절 메모 [{chapter, verse, text}]
@@ -1959,7 +1963,7 @@ function paintMemos() {
       if (text != null) {
         const m = document.createElement('div');
         m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
-        m.textContent = text; // 사용자 글도 textContent로만
+        memoInto(m, text); // 꾸밈(굵게 등)을 입혀서. 사용자 글은 글자 노드로만
         m.style.fontFamily = memoFontCss(memoBook);
         li.append(m);
       }
@@ -2489,7 +2493,7 @@ function rangeBox(r) {
   if ((r.memo ?? '').trim()) {
     const t = document.createElement('div');
     t.className = 'rm-text';
-    t.textContent = r.memo;
+    memoInto(t, r.memo);
     box.append(t);
   }
   const notes = rangeLinks.get(r.uid);
@@ -2503,7 +2507,14 @@ function rangeBox(r) {
     for (const n of notes) {
       const line = document.createElement('div');
       line.className = 'rm-note';
-      line.textContent = `${many ? `${n.chapter}:${n.verse}` : n.verse}  ${n.text.trim()}`;
+      // 절 번호 + 꾸민 메모(여러 줄이어도 번호 오른쪽에 붙게 두 칸)
+      const num = document.createElement('span');
+      num.className = 'rm-note-num';
+      num.textContent = String(many ? `${n.chapter}:${n.verse}` : n.verse);
+      const body = document.createElement('div');
+      body.className = 'rm-note-body';
+      memoInto(body, n.text.trim());
+      line.append(num, body);
       if (n.chapter === chapter && rangeLinksEditable.has(r.uid)) {
         line.classList.add('editable');
         line.dataset.verse = n.verse;
@@ -2702,7 +2713,9 @@ const $rmBox = $('rmBox');
 let rmEdit = null; // { m(열 때의 행), isNew, done }
 $('rmRangeLabel').textContent = S.rmRange;
 $('rmTitleLabel').textContent = S.rmTitleHint;
-$('rmMemo').placeholder = S.rmMemoHint;
+memoEditor($('rmMemo'));
+$('rmMemo').dataset.placeholder = S.rmMemoHint;
+$('rmMemoTools').append(...styleButtons($('rmMemo'), [S.memoStyleBold, S.memoStyleItalic]));
 label($('rmMemo'), S.rmMemoHint);
 $('rmLinkLabel').textContent = S.rmLink;
 $('rmLinkBookLabel').textContent = S.rmLinkBook('\u0000').split('\u0000')[0].trim(); // "연동할 메모책:" (뒤의 이름·▾는 고르기 상자가)
@@ -3953,7 +3966,7 @@ async function drawMemoList() {
 /** 검색어로 걸러 처음부터 다시 그린다. 개수는 검색 중이면 '찾은 수 / 전체'(앱 updateHeader) */
 function filterMemoList() {
   mlWords = memoWords($mlSearch.value);
-  mlShown = mlWords.length ? mlAll.filter((it) => memoMatches(`${mlRef(it)}\n${it.text}`, mlWords)) : mlAll;
+  mlShown = mlWords.length ? mlAll.filter((it) => memoMatches(`${mlRef(it)}\n${memoPlain(it.text)}`, mlWords)) : mlAll; // 표시(**)를 뺀 글에서
   $('mlCount').textContent = mlWords.length ? `${mlShown.length} / ${mlAll.length}` : mlAll.length;
   $('mlEmpty').textContent = mlAll.length ? S.mlSearchNone : S.mlEmpty;
   $('mlEmpty').hidden = mlShown.length > 0;
@@ -4004,14 +4017,18 @@ function mlEdit(it) {
     openRangeEditor(it.range, () => drawMemoList());
     return;
   }
-  const ta = document.createElement('textarea');
-  ta.className = 'ml-edit';
+  const ta = memoEditor(document.createElement('div'));
+  ta.classList.add('ml-edit');
   ta.style.fontFamily = mlFont(it);
-  ta.rows = 6;
   ta.value = it.text;
+  const wrap = document.createElement('div');
+  const tools = document.createElement('div');
+  tools.className = 'mm-tools';
+  tools.append(...styleButtons(ta, [S.memoStyleBold, S.memoStyleItalic]));
+  wrap.append(tools, ta);
   il.openBox({
     title: mlRef(it),
-    body: ta,
+    body: wrap,
     okText: S.save,
     cancelText: S.cancel,
     onOk: async () => {
@@ -4054,14 +4071,14 @@ function mlItem(it) {
   const body = document.createElement('span');
   body.className = 'mtext';
   body.style.fontFamily = mlFont(it);
-  markedText(body, it.text, mlWords);
+  memoInto(body, it.text, mlWords);
   btn.append(ref, body);
   // 누르면 바로 가지 않고 창에 메모 전체(JC 2026-12-27: 검색 결과처럼, 앱 MemoList와 같게). 글은 골라 복사, '그 절로 가기'
   btn.addEventListener('click', () => {
     const text = document.createElement('div');
     text.className = 'search-memo-text';
     text.style.fontFamily = mlFont(it);
-    markedText(text, it.text, mlWords);
+    memoInto(text, it.text, mlWords);
     il.openBox({
       title: mlRef(it),
       body: text,
@@ -6064,6 +6081,11 @@ async function loadHelp() {
     if (!res.ok) throw new Error(res.status);
     $helpBody.innerHTML = await res.text();
     $helpBody.prepend(noticeSection());
+    // 사용법의 메모 꾸밈 예시(2026-12-30 JC): 아래 칸은 위 칸의 글을 메모와 같은 규칙으로 꾸민다(예시와 실제가 어긋나지 않게)
+    for (const ex of $helpBody.querySelectorAll('.memo-ex')) {
+      const raw = ex.querySelector('.memo-raw'), out = ex.querySelector('.memo-out');
+      if (raw && out) memoInto(out, raw.textContent);
+    }
     helpLoaded = true;
     drawHelpTabs();
   } catch {
@@ -7452,12 +7474,12 @@ async function searchMemos(books, q) {
     console.warn('memos unavailable', e);
   }
   const inRange = new Set(books);
-  const out = memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(m.text, q))
+  const out = memoList(rows, 'book', memoBook).filter((m) => inRange.has(m.book) && textMatches(memoPlain(m.text), q))
     .map((m) => ({ kind: 'memo', book: m.book, chapter: m.chapter, verse: m.verse, text: m.text.trim(), font: memoFontCss(memoBook) }));
   for (const r of rangeList(ranges, 'book')) {
     if (!inRange.has(r.book_id)) continue;
     const title = rangeTitle(r);
-    if (!textMatches(r.memo ? `${title}\n${r.memo}` : title, q)) continue;
+    if (!textMatches(r.memo ? `${title}\n${memoPlain(r.memo)}` : title, q)) continue;
     // 직접 쓴 제목이면 범위가 안 보이므로 뒤에 (범위)
     const head = (r.title ?? '').trim() ? `${title} (${rangeLabel(r)})` : title;
     out.push({ kind: 'memo', range: r, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no, head, text: (r.memo ?? '').trim(), font: memoFontCss(r.memo_book) });
@@ -7473,7 +7495,17 @@ function showMemoHit(r, words) {
   const body = document.createElement('div');
   body.className = 'search-memo-text';
   body.style.fontFamily = r.font || '';
-  markedText(body, r.range ? r.head + (r.text ? `\n\n${r.text}` : '') : r.text, words);
+  if (r.range) {
+    const head = document.createElement('div');
+    markedText(head, r.head, words);
+    body.append(head);
+  }
+  if (r.text) {
+    const t = document.createElement('div');
+    if (r.range) t.style.marginTop = '1em';
+    memoInto(t, r.text, words);
+    body.append(t);
+  }
   il.openBox({
     title: `${NAMES[r.book]} ${r.range ? `${rangeLabel(r.range)} · ${S.rmListName}` : `${r.chapter}:${r.verse} · ${S.searchRowMemo}`}`,
     body,
@@ -7583,8 +7615,8 @@ function extraItem(r, words, cmtName) {
   }
   let text;
   if (r.kind !== 'memo') text = snippet(r.text, words[0], 60);
-  else if (r.range) text = r.head + (r.text ? ' · ' + memoSnippet(r.text, words[0]) : ''); // 검색어가 제목에만 있으면 글은 앞부분
-  else text = memoSnippet(r.text, words[0]);
+  else if (r.range) text = r.head + (r.text ? ' · ' + memoSnippet(memoPlain(r.text), words[0]) : ''); // 검색어가 제목에만 있으면 글은 앞부분
+  else text = memoSnippet(memoPlain(r.text), words[0]); // 표시(**)를 뺀 글
   const span = markedSpan(text, words);
   if (r.font) span.style.fontFamily = r.font; // 메모책 글꼴(머리 '창세기 1:1 · 메모'는 그대로)
   btn.append(ref, ' ', span);

@@ -93,6 +93,33 @@
 </ul>
 <p class="hint">A voz é a do aparelho, por isso muda de um aparelho para outro, e não é possível ler um idioma sem voz instalada. A tela fica ligada durante a leitura, mas ela pode parar se você trocar de app ou desligar a tela.</p>
 
+<h3 id="helpMemoStyle">Estilo nas notas</h3>
+<p>As notas recebem estilo com Markdown (a notação usada em documentos .md). As marcas são salvas como estão e só viram estilo ao mostrar. As regras são as mesmas do app Android (8.2.3 ou posterior).</p>
+<div class="memo-ex">
+  <div class="memo-cap">Quando você escreve</div>
+  <pre class="memo-raw"># Versículo do dia
+**No princípio** criou Deus os *céus* e a terra
+- Motivos de gratidão
+1. Primeiro
+&gt; Haja luz</pre>
+  <div class="memo-cap">Aparece assim</div>
+  <div class="memo-out"></div>
+</div>
+<ul>
+  <li><b>Negrito e itálico</b>: toque no botão <b>B</b> ou <b>I</b> do painel de notas. Com texto selecionado, ele recebe o estilo; sem seleção, o texto que você digitar em seguida recebe o estilo; toque de novo para tirar. A janela de notas de vários versículos e a caixa de edição de Minhas notas também têm os botões. Os asteriscos do exemplo são as marcas salvas pelos botões; asteriscos digitados por você ficam como asteriscos.</li>
+  <li><b>Formato da linha</b>: escreva uma marca bem no início da linha e <b>sempre coloque um espaço depois da marca</b>. Sem o espaço, a marca fica como texto (assim marcadores como #gratidão não viram títulos).
+  <ul>
+    <li># + espaço: título grande (## médio, ### pequeno). Ex.: "# Versículo do dia" é título, "#Versículo do dia" é texto</li>
+    <li>- + espaço: lista com marcadores (aparece com •)</li>
+    <li>1. + espaço: lista numerada (números como digitados)</li>
+    <li>&gt; + espaço: citação</li>
+    <li>Linha só com ---: linha horizontal</li>
+  </ul></li>
+  <li>Nas listas, linhas longas que quebram ficam recuadas depois do número ou marcador, e cada dois espaços no início da linha recuam mais um nível (até três).</li>
+  <li><b>Colar</b>: ao copiar de outro app ou de uma página web um texto com negrito, itálico, títulos ou listas e colá-lo, o estilo fica. Textos Markdown de apps de IA (negrito entre asteriscos etc.) também ganham estilo.</li>
+  <li>A sincronização e os backups levam as marcas como estão, então versões antigas do app mostram marcas como asteriscos e # como texto.</li>
+</ul>
+
 <h3 id="helpVoices">Instalar vozes para a leitura em voz alta</h3>
 <p>A leitura em voz alta usa as vozes instaladas no aparelho. Um app da web não consegue abrir as configurações do aparelho, por isso toque no seu aparelho abaixo e siga os passos. Depois de instalar, talvez seja preciso fechar totalmente o navegador (ou o app instalado) e abri-lo de novo para a nova voz aparecer. A voz é escolhida em Configurações → Configurações de voz (TTS) → <b>Voz</b>.</p>
 

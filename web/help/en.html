@@ -93,6 +93,33 @@
 </ul>
 <p class="hint">The voice comes from your device, so it differs between devices, and a language without an installed voice cannot be read. The screen is kept on while reading, but reading may stop if you switch apps or turn the screen off.</p>
 
+<h3 id="helpMemoStyle">Styling memos</h3>
+<p>Memos are styled with Markdown (the notation used in .md documents). The marks are saved as they are and turn into styling only when shown. The rules are the same as in the Android app (8.2.3 or later).</p>
+<div class="memo-ex">
+  <div class="memo-cap">When you write</div>
+  <pre class="memo-raw"># Today's verse
+**In the beginning** God *created* the heaven and the earth
+- Thanksgiving
+1. First
+&gt; Let there be light</pre>
+  <div class="memo-cap">It shows as</div>
+  <div class="memo-out"></div>
+</div>
+<ul>
+  <li><b>Bold and italics</b>: tap the <b>B</b> or <b>I</b> button in the memo input panel. With text selected, the selected text is styled; with nothing selected, the text you type next is styled; tap again to remove it. The multi-verse memo window and the edit box in My Memos have the buttons too. The asterisks in the example are the marks saved by the buttons; asterisks you type yourself stay as asterisks.</li>
+  <li><b>Line formats</b>: write a mark at the very start of a line and <b>always put one space after the mark</b>. Without the space, the mark stays as plain text (so tags like #thanks don't become headings).
+  <ul>
+    <li># + space: large heading (## medium, ### small). E.g. "# Today's verse" is a heading, "#Today's verse" is plain text</li>
+    <li>- + space: bulleted list (shown with •)</li>
+    <li>1. + space: numbered list (numbers show as typed)</li>
+    <li>&gt; + space: quote</li>
+    <li>A line of just ---: horizontal line</li>
+  </ul></li>
+  <li>In lists, long lines that wrap stay indented after the number or bullet, and each two spaces at the start of a line indent one more level (up to three).</li>
+  <li><b>Pasting</b>: when you copy text with bold, italics, headings or lists from another app or a web page and paste it, the styling is kept. Markdown text from AI apps (bold wrapped in asterisks and so on) becomes styled too.</li>
+  <li>Sync and backups carry the marks as they are, so older app versions that don't know styling show marks such as asterisks and # as plain text.</li>
+</ul>
+
 <h3 id="helpVoices">Installing voices for read aloud</h3>
 <p>Read aloud uses the voices installed on your device. A web app cannot open your device settings, so tap your device below and follow the steps. After installing, you may need to close the browser (or the installed app) completely and open it again before the new voice appears. Choose a voice in Settings → Speech (TTS) Settings → <b>Voice</b>.</p>
 

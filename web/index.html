@@ -93,7 +93,8 @@
       <button id="memoOpt3" type="button" class="memo-opt icon" aria-pressed="false"></button>
       <button id="memoOpt2" type="button" class="memo-opt icon" aria-pressed="false"></button>
     </div>
-    <textarea id="memoText" rows="3"></textarea>
+    <!-- 글 칸: 굵게 등을 바로 보이려고 textarea 대신 contenteditable(js/memoStyle.js memoEditor) -->
+    <div id="memoText"></div>
     <div class="memo-btns">
       <button id="memoDel"></button>
       <button id="memoToRange" hidden></button>
@@ -626,7 +627,8 @@
         <input id="rmTime" type="time">
         <button id="rmTimeClear" type="button" class="icon" hidden>✕</button>
       </div>
-      <textarea id="rmMemo" rows="8"></textarea>
+      <div class="rm-memo-tools" id="rmMemoTools"></div>
+      <div id="rmMemo"></div>
       <label class="check"><input type="checkbox" id="rmLinkIn"> <span id="rmLinkLabel"></span></label>
       <label id="rmLinkBookRow" class="rm-link-book" hidden><span id="rmLinkBookLabel"></span> <select id="rmLinkBook"></select></label>
     </div>

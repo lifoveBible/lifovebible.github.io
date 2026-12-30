@@ -471,6 +471,8 @@ const STRINGS = {
     rmTitleHint: '제목(비우면 날짜와 범위로)', // range_memo_title_hint
     rmNoTime: '시간 없음', // range_memo_no_time
     rmMemoHint: '메모', // range_memo_memo_hint
+    memoStyleBold: '굵게', // memo_style_bold
+    memoStyleItalic: '기울임', // memo_style_italic
     rmLink: '범위 안 절 메모 함께 보기', // range_memo_link
     rmLinkedDivider: '── 절 메모 ──', // range_memo_linked_divider
     rmLinkBook: (name) => `연동할 메모책: ${name} ▾`, // range_memo_link_book
@@ -1106,6 +1108,8 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     rmTitleHint: 'Title (empty: date and range)', // range_memo_title_hint
     rmNoTime: 'No time', // range_memo_no_time
     rmMemoHint: 'Memo', // range_memo_memo_hint
+    memoStyleBold: 'Bold', // memo_style_bold
+    memoStyleItalic: 'Italic', // memo_style_italic
     rmLink: 'Also show the verse memos in the range', // range_memo_link
     rmLinkedDivider: '── Verse memos ──', // range_memo_linked_divider
     rmLinkBook: (name) => `Memo book to show: ${name} ▾`, // range_memo_link_book
@@ -1740,6 +1744,8 @@ ${names}`,
     rmTitleHint: 'タイトル（空欄なら日付と範囲）', // range_memo_title_hint
     rmNoTime: '時刻なし', // range_memo_no_time
     rmMemoHint: 'メモ', // range_memo_memo_hint
+    memoStyleBold: '太字', // memo_style_bold
+    memoStyleItalic: '斜体', // memo_style_italic
     rmLink: '範囲内の節メモも表示', // range_memo_link
     rmLinkedDivider: '── 節メモ ──', // range_memo_linked_divider
     rmLinkBook: (name) => `連動するメモ帳: ${name} ▾`, // range_memo_link_book
@@ -2376,6 +2382,8 @@ ${names}`,
     rmTitleHint: '標題（留空則用日期與範圍）', // range_memo_title_hint
     rmNoTime: '無時間', // range_memo_no_time
     rmMemoHint: '備忘', // range_memo_memo_hint
+    memoStyleBold: '粗體', // memo_style_bold
+    memoStyleItalic: '斜體', // memo_style_italic
     rmLink: '一併顯示範圍內的節備忘', // range_memo_link
     rmLinkedDivider: '── 節備忘 ──', // range_memo_linked_divider
     rmLinkBook: (name) => `連動的備忘冊：${name} ▾`, // range_memo_link_book
@@ -3012,6 +3020,8 @@ ${names}`,
     rmTitleHint: '标题（留空则用日期与范围）', // range_memo_title_hint
     rmNoTime: '无时间', // range_memo_no_time
     rmMemoHint: '备忘', // range_memo_memo_hint
+    memoStyleBold: '粗体', // memo_style_bold
+    memoStyleItalic: '斜体', // memo_style_italic
     rmLink: '一并显示范围内的节备忘', // range_memo_link
     rmLinkedDivider: '── 节备忘 ──', // range_memo_linked_divider
     rmLinkBook: (name) => `连动的备忘册：${name} ▾`, // range_memo_link_book
@@ -3647,6 +3657,8 @@ ${names}`,
     rmTitleHint: 'Título (vacío: fecha y rango)', // range_memo_title_hint
     rmNoTime: 'Sin hora', // range_memo_no_time
     rmMemoHint: 'Nota', // range_memo_memo_hint
+    memoStyleBold: 'Negrita', // memo_style_bold
+    memoStyleItalic: 'Cursiva', // memo_style_italic
     rmLink: 'Mostrar también las notas de los versículos del rango', // range_memo_link
     rmLinkedDivider: '── Notas de versículos ──', // range_memo_linked_divider
     rmLinkBook: (name) => `Cuaderno que mostrar: ${name} ▾`, // range_memo_link_book
@@ -4282,6 +4294,8 @@ ${names}`,
     rmTitleHint: 'Título (vazio: data e intervalo)', // range_memo_title_hint
     rmNoTime: 'Sem hora', // range_memo_no_time
     rmMemoHint: 'Nota', // range_memo_memo_hint
+    memoStyleBold: 'Negrito', // memo_style_bold
+    memoStyleItalic: 'Itálico', // memo_style_italic
     rmLink: 'Mostrar também as notas dos versículos do intervalo', // range_memo_link
     rmLinkedDivider: '── Notas dos versículos ──', // range_memo_linked_divider
     rmLinkBook: (name) => `Caderno a mostrar: ${name} ▾`, // range_memo_link_book
@@ -4918,6 +4932,8 @@ ${names}`,
     rmTitleHint: 'Titre (vide : date et plage)', // range_memo_title_hint
     rmNoTime: 'Sans heure', // range_memo_no_time
     rmMemoHint: 'Note', // range_memo_memo_hint
+    memoStyleBold: 'Gras', // memo_style_bold
+    memoStyleItalic: 'Italique', // memo_style_italic
     rmLink: 'Afficher aussi les notes des versets de la plage', // range_memo_link
     rmLinkedDivider: '── Notes des versets ──', // range_memo_linked_divider
     rmLinkBook: (name) => `Carnet affiché : ${name} ▾`, // range_memo_link_book
