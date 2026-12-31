@@ -76,6 +76,13 @@ export function dateLabel(date, fmt) {
   return d ? fmt.date(d[0], d[1], d[2], fmt.weekdays[weekdayOf(date)]) : (date ?? '');
 }
 
+/** 창 제목 줄의 짧은 날짜(앱 shortDateLabel): 올해(year)면 연도 없이 fmt.dateShort(월, 일, 요일), 다른 해면 dateLabel */
+export function shortDateLabel(date, fmt, year) {
+  const d = ymd(date);
+  if (!d || d[0] !== year || !fmt.dateShort) return dateLabel(date, fmt);
+  return fmt.dateShort(d[1], d[2], fmt.weekdays[weekdayOf(date)]);
+}
+
 /**
  * 제목이 비었을 때 보일 제목(앱 autoTitle): "2026.12.27(주일) 오전 요 3:16–21". 날짜가 틀리면 날짜를, 시간이 없으면 때를 뺀다.
  * fmt: { date, weekdays, periods[4] }
@@ -178,9 +185,13 @@ export const rangesCovering = (list, chapter, verse) => list.filter((r) => cover
 /** 그 절에서 시작하는 것(상자를 붙일 것) */
 export const rangesStartingAt = (list, chapter, verse) => list.filter((r) => startsAt(r, chapter, verse));
 
-/** 나의메모목록 '여러 절 메모': 'recent'면 날짜·시각이 최근인 것이 위, 아니면 성경 차례(앱 fetchAllRangeMemos) */
+/**
+ * 나의메모목록 '여러 절 메모': 'recent'면 날짜·시각이 최근인 것이 위, 'edited'면 고친 시각이 늦은 것이 위(2026-12-31),
+ * 아니면 성경 차례(앱 fetchAllRangeMemos)
+ */
 export function rangeList(rows, order = 'book') {
   const list = alive(rows);
+  if (order === 'edited') return list.sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0) || (b.created_at || 0) - (a.created_at || 0));
   if (order === 'recent') {
     return list.sort((a, b) => cmpDesc(a.memo_date, b.memo_date) || cmpDesc(a.memo_time, b.memo_time)
       || (b.created_at || 0) - (a.created_at || 0));

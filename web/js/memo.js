@@ -34,6 +34,7 @@ export function memoRow(prev, memoBook, book, chapter, verse, text, ver, now = D
     memo: text,
     type: MEMO_TYPE,
     ver,
+    created_at: now, // 처음 쓴 때(웹에만 있는 칸, 2026-12-31 '최근 만든 순'. 고칠 때는 위에서 ...prev로 그대로)
     updated_at: now,
     deleted: 0,
     vv,
@@ -80,8 +81,9 @@ export function memoMap(rows, memoBook = DEFAULT_MEMO_BOOK) {
 
 /**
  * 나의메모목록(앱 MemoList)에 보일 항목. 한 메모책만, 지운 행·빈 메모는 뺀다.
- * 'book'은 책·장·절순(앱 기본 BOOK_ORDER), 'recent'는 고친 시각이 늦은 것부터.
- * 앱 TIMELY_ORDER는 _id 역순(처음 쓴 순서)인데 웹 행에는 _id가 없어서 updated_at을 쓴다(형광펜 목록과 같다)
+ * 'book'은 책·장·절순(앱 BOOK_ORDER), 'recent'는 처음 쓴 때가 늦은 것부터, 'edited'는 고친 시각이 늦은 것부터(2026-12-31).
+ * 앱 TIMELY_ORDER는 _id 역순(처음 쓴 순서)인데 웹 행에는 _id가 없어서 웹에만 있는 created_at을 쓰고,
+ * 없으면(옛 행·다른 기기에서 온 행) updated_at(형광펜 목록과 같다)
  */
 export function memoList(rows, order = 'book', memoBook = DEFAULT_MEMO_BOOK) {
   const items = [];
@@ -92,10 +94,12 @@ export function memoList(rows, order = 'book', memoBook = DEFAULT_MEMO_BOOK) {
     items.push({
       book: r.book_id, chapter: r.chapter_no, verse: r.verse_no,
       ver: typeof r.ver === 'string' ? r.ver : '', text: r.memo, updated_at: r.updated_at || 0,
+      created_at: r.created_at || r.updated_at || 0,
     });
   }
   const byPlace = (a, b) => a.book - b.book || a.chapter - b.chapter || a.verse - b.verse;
-  items.sort(order === 'recent' ? (a, b) => b.updated_at - a.updated_at || byPlace(a, b) : byPlace);
+  const key = order === 'edited' ? 'updated_at' : 'created_at';
+  items.sort(order === 'recent' || order === 'edited' ? (a, b) => b[key] - a[key] || byPlace(a, b) : byPlace);
   return items;
 }
 

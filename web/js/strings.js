@@ -431,7 +431,8 @@ const STRINGS = {
     removeHighlight: '선택한 절 형광펜 지우기', // menu_verse_underline_remove
     highlightFailed: '형광펜을 저장하지 못했습니다',
     myHighlights: '나의형광펜목록', // menu_underline_list
-    orderRecent: '최근목록순 정렬', // menu_timely_order
+    orderRecent: '최근 만든 순 정렬', // menu_timely_order
+    orderEdited: '최근 고친 순 정렬', // menu_edited_order
     orderBook: '책장절순 정렬', // menu_book_order
     hlEmpty: '형광펜을 칠한 구절이 없습니다.\n본문에서 절을 눌러 고른 뒤 [형광펜]을 누르면 칠할 수 있습니다.', // text_underline_empty를 웹에 맞게
     hlSend: '형광펜 보내기', // menu_underline_send
@@ -469,6 +470,7 @@ const STRINGS = {
     rmAddRange: '＋ 여러 절 메모 쓰기', // range_memo_add_range
     rmRange: '범위', // range_memo_range
     rmTitleHint: '제목(비우면 날짜와 범위로)', // range_memo_title_hint
+    rmTitleAuto: (t) => `제목: ${t}`, // range_memo_title_auto
     rmNoTime: '시간 없음', // range_memo_no_time
     rmMemoHint: '메모', // range_memo_memo_hint
     memoStyleBold: '굵게', // memo_style_bold
@@ -495,6 +497,7 @@ const STRINGS = {
     rmPickFirst: '여러 절 메모를 쓸 절을 둘 이상 먼저 고르세요.', // range_memo_pick_first
     rmGatherPickFirst: '메모가 있는 절을 둘 이상 먼저 고르세요.', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${m}.${d}(${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['주일', '월', '화', '수', '목', '금', '토'], // range_memo_weekdays
     rmPeriods: ['새벽', '오전', '오후', '저녁'], // range_memo_periods
     save: '저장', // alert_dialog_save
@@ -1068,8 +1071,9 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     removeHighlight: 'Remove the highlight', // menu_verse_underline_remove
     highlightFailed: 'Could not save the highlight',
     myHighlights: 'My Highlight', // menu_underline_list
-    orderRecent: 'Recent Order', // menu_timely_order
-    orderBook: 'Name Order', // menu_book_order
+    orderRecent: 'Recently Added', // menu_timely_order
+    orderEdited: 'Recently Edited', // menu_edited_order
+    orderBook: 'Book Order', // menu_book_order
     hlEmpty: 'No highlighted verses yet.\nTap verses in the reading screen to select them, then press [Highlight].', // text_underline_empty, adapted
     hlSend: 'Send Highlights', // menu_underline_send
     hlCopiedAll: 'Copied the highlight list',
@@ -1106,6 +1110,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     rmAddRange: '+ Write a multi-verse memo', // range_memo_add_range
     rmRange: 'Range', // range_memo_range
     rmTitleHint: 'Title (empty: date and range)', // range_memo_title_hint
+    rmTitleAuto: (t) => `Title: ${t}`, // range_memo_title_auto
     rmNoTime: 'No time', // range_memo_no_time
     rmMemoHint: 'Memo', // range_memo_memo_hint
     memoStyleBold: 'Bold', // memo_style_bold
@@ -1132,6 +1137,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     rmPickFirst: 'Select two or more verses first, then write a multi-verse memo.', // range_memo_pick_first
     rmGatherPickFirst: 'Select two or more verses that have memos first.', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')} (${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${m}-${d} (${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], // range_memo_weekdays
     rmPeriods: ['Dawn', 'Morning', 'Afternoon', 'Evening'], // range_memo_periods
     save: 'Save', // alert_dialog_save
@@ -1704,7 +1710,8 @@ ${names}`,
     removeHighlight: '線を消す', // menu_verse_underline_remove
     highlightFailed: '線を保存できませんでした',
     myHighlights: 'マイライン', // menu_underline_list
-    orderRecent: '新しい順', // menu_timely_order
+    orderRecent: '作成が新しい順', // menu_timely_order
+    orderEdited: '編集が新しい順', // menu_edited_order
     orderBook: '書名順', // menu_book_order
     hlEmpty: 'まだ線を引いた節がありません。\n本文画面で節をタップして選び、[線を引く]を押すと線を引けます。', // text_underline_empty를 웹에 맞게
     hlSend: '線を送る', // menu_underline_send
@@ -1742,6 +1749,7 @@ ${names}`,
     rmAddRange: '＋ 複数節メモを書く', // range_memo_add_range
     rmRange: '範囲', // range_memo_range
     rmTitleHint: 'タイトル（空欄なら日付と範囲）', // range_memo_title_hint
+    rmTitleAuto: (t) => `タイトル：${t}`, // range_memo_title_auto
     rmNoTime: '時刻なし', // range_memo_no_time
     rmMemoHint: 'メモ', // range_memo_memo_hint
     memoStyleBold: '太字', // memo_style_bold
@@ -1768,6 +1776,7 @@ ${names}`,
     rmPickFirst: '複数節メモを書く節を、先に2つ以上選んでください。', // range_memo_pick_first
     rmGatherPickFirst: 'メモのある節を、先に2つ以上選んでください。', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${m}/${d}(${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['日', '月', '火', '水', '木', '金', '土'], // range_memo_weekdays
     rmPeriods: ['早朝', '午前', '午後', '夜'], // range_memo_periods
     save: '保存', // alert_dialog_save
@@ -2342,8 +2351,9 @@ ${names}`,
     removeHighlight: '取消精選', // menu_verse_underline_remove
     highlightFailed: '無法儲存精選',
     myHighlights: '我的精選', // menu_underline_list
-    orderRecent: '最近的排序', // menu_timely_order
-    orderBook: '名稱排序', // menu_book_order
+    orderRecent: '最近新增排序', // menu_timely_order
+    orderEdited: '最近編輯排序', // menu_edited_order
+    orderBook: '書卷排序', // menu_book_order
     hlEmpty: '還沒有精選的經節。\n在閱讀畫面點選經節後，按「精選」即可加入精選。', // text_underline_empty를 웹에 맞게
     hlSend: '傳送精選', // menu_underline_send
     hlCopiedAll: '已將精選清單複製到剪貼簿。',
@@ -2380,6 +2390,7 @@ ${names}`,
     rmAddRange: '＋ 寫多節備忘', // range_memo_add_range
     rmRange: '範圍', // range_memo_range
     rmTitleHint: '標題（留空則用日期與範圍）', // range_memo_title_hint
+    rmTitleAuto: (t) => `標題：${t}`, // range_memo_title_auto
     rmNoTime: '無時間', // range_memo_no_time
     rmMemoHint: '備忘', // range_memo_memo_hint
     memoStyleBold: '粗體', // memo_style_bold
@@ -2406,6 +2417,7 @@ ${names}`,
     rmPickFirst: '請先選擇兩節以上，再寫多節備忘。', // range_memo_pick_first
     rmGatherPickFirst: '請先選擇兩節以上有備忘的節。', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${m}/${d}(${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['日', '一', '二', '三', '四', '五', '六'], // range_memo_weekdays
     rmPeriods: ['清晨', '上午', '下午', '晚上'], // range_memo_periods
     save: '儲存', // alert_dialog_save
@@ -2980,8 +2992,9 @@ ${names}`,
     removeHighlight: '取消精选', // menu_verse_underline_remove
     highlightFailed: '无法储存精选',
     myHighlights: '我的精选', // menu_underline_list
-    orderRecent: '最近的排序', // menu_timely_order
-    orderBook: '名称排序', // menu_book_order
+    orderRecent: '最近新增排序', // menu_timely_order
+    orderEdited: '最近编辑排序', // menu_edited_order
+    orderBook: '书卷排序', // menu_book_order
     hlEmpty: '还没有精选的经节。\n在阅读画面点选经节后，按「精选」即可加入精选。', // text_underline_empty를 웹에 맞게
     hlSend: '传送精选', // menu_underline_send
     hlCopiedAll: '已将精选清单复制到剪贴簿。',
@@ -3018,6 +3031,7 @@ ${names}`,
     rmAddRange: '＋ 写多节备忘', // range_memo_add_range
     rmRange: '范围', // range_memo_range
     rmTitleHint: '标题（留空则用日期与范围）', // range_memo_title_hint
+    rmTitleAuto: (t) => `标题：${t}`, // range_memo_title_auto
     rmNoTime: '无时间', // range_memo_no_time
     rmMemoHint: '备忘', // range_memo_memo_hint
     memoStyleBold: '粗体', // memo_style_bold
@@ -3044,6 +3058,7 @@ ${names}`,
     rmPickFirst: '请先选择两节以上，再写多节备忘。', // range_memo_pick_first
     rmGatherPickFirst: '请先选择两节以上有备忘的节。', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}(${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${m}/${d}(${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['日', '一', '二', '三', '四', '五', '六'], // range_memo_weekdays
     rmPeriods: ['清晨', '上午', '下午', '晚上'], // range_memo_periods
     save: '储存', // alert_dialog_save
@@ -3617,7 +3632,8 @@ ${names}`,
     removeHighlight: 'Quitar el resaltado', // menu_verse_underline_remove
     highlightFailed: 'No se pudo guardar el resaltado',
     myHighlights: 'Mis resaltados', // menu_underline_list
-    orderRecent: 'Más recientes', // menu_timely_order
+    orderRecent: 'Añadidos recientemente', // menu_timely_order
+    orderEdited: 'Editados recientemente', // menu_edited_order
     orderBook: 'Orden de los libros', // menu_book_order
     hlEmpty: 'Aún no hay versículos resaltados.\nToca versículos en la pantalla de lectura para seleccionarlos y pulsa [Resaltar].', // text_underline_empty를 웹에 맞게
     hlSend: 'Enviar resaltados', // menu_underline_send
@@ -3655,6 +3671,7 @@ ${names}`,
     rmAddRange: '+ Escribir nota de varios versículos', // range_memo_add_range
     rmRange: 'Rango', // range_memo_range
     rmTitleHint: 'Título (vacío: fecha y rango)', // range_memo_title_hint
+    rmTitleAuto: (t) => `Título: ${t}`, // range_memo_title_auto
     rmNoTime: 'Sin hora', // range_memo_no_time
     rmMemoHint: 'Nota', // range_memo_memo_hint
     memoStyleBold: 'Negrita', // memo_style_bold
@@ -3681,6 +3698,7 @@ ${names}`,
     rmPickFirst: 'Elige primero dos o más versículos para la nota de varios versículos.', // range_memo_pick_first
     rmGatherPickFirst: 'Elige primero dos o más versículos que tengan notas.', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${d}/${m} (${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], // range_memo_weekdays
     rmPeriods: ['Madrugada', 'Mañana', 'Tarde', 'Noche'], // range_memo_periods
     save: 'Guardar', // alert_dialog_save
@@ -4254,7 +4272,8 @@ ${names}`,
     removeHighlight: 'Remover destaque', // menu_verse_underline_remove
     highlightFailed: 'Não foi possível salvar o destaque',
     myHighlights: 'Meus destaques', // menu_underline_list
-    orderRecent: 'Mais recentes', // menu_timely_order
+    orderRecent: 'Adicionados recentemente', // menu_timely_order
+    orderEdited: 'Editados recentemente', // menu_edited_order
     orderBook: 'Ordem dos livros', // menu_book_order
     hlEmpty: 'Ainda não há versículos destacados.\nToque nos versículos na tela de leitura para selecioná-los e depois em [Destacar].', // text_underline_empty를 웹에 맞게
     hlSend: 'Enviar destaques', // menu_underline_send
@@ -4292,6 +4311,7 @@ ${names}`,
     rmAddRange: '+ Escrever nota de vários versículos', // range_memo_add_range
     rmRange: 'Intervalo', // range_memo_range
     rmTitleHint: 'Título (vazio: data e intervalo)', // range_memo_title_hint
+    rmTitleAuto: (t) => `Título: ${t}`, // range_memo_title_auto
     rmNoTime: 'Sem hora', // range_memo_no_time
     rmMemoHint: 'Nota', // range_memo_memo_hint
     memoStyleBold: 'Negrito', // memo_style_bold
@@ -4318,6 +4338,7 @@ ${names}`,
     rmPickFirst: 'Escolha antes dois ou mais versículos para a nota de vários versículos.', // range_memo_pick_first
     rmGatherPickFirst: 'Escolha antes dois ou mais versículos que tenham notas.', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${d}/${m} (${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], // range_memo_weekdays
     rmPeriods: ['Madrugada', 'Manhã', 'Tarde', 'Noite'], // range_memo_periods
     save: 'Salvar', // alert_dialog_save
@@ -4892,7 +4913,8 @@ ${names}`,
     removeHighlight: 'Retirer le surlignage',
     highlightFailed: "Impossible d'enregistrer le surlignage",
     myHighlights: 'Mes surlignages',
-    orderRecent: 'Par date',
+    orderRecent: 'Par date d’ajout',
+    orderEdited: 'Par date de modification',
     orderBook: 'Par livre',
     hlEmpty: "Aucun verset surligné.\nTouchez des versets dans l'écran de lecture pour les choisir, puis appuyez sur [Surligner].",
     hlSend: 'Envoyer les surlignages',
@@ -4930,6 +4952,7 @@ ${names}`,
     rmAddRange: '+ Écrire une note sur plusieurs versets', // range_memo_add_range
     rmRange: 'Plage', // range_memo_range
     rmTitleHint: 'Titre (vide : date et plage)', // range_memo_title_hint
+    rmTitleAuto: (t) => `Titre\u00a0: ${t}`, // range_memo_title_auto
     rmNoTime: 'Sans heure', // range_memo_no_time
     rmMemoHint: 'Note', // range_memo_memo_hint
     memoStyleBold: 'Gras', // memo_style_bold
@@ -4956,6 +4979,7 @@ ${names}`,
     rmPickFirst: 'Choisissez d’abord au moins deux versets pour la note sur plusieurs versets.', // range_memo_pick_first
     rmGatherPickFirst: 'Choisissez d’abord au moins deux versets qui ont des notes.', // range_memo_gather_pick_first
     rmDate: (y, m, d, w) => `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${w})`, // range_memo_date_format
+    rmDateShort: (m, d, w) => `${d}/${m} (${w})`, // 창 제목 줄, 올해 날짜(앱 RangeMemo.yearlessFormat)
     rmWeekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], // range_memo_weekdays
     rmPeriods: ['Aube', 'Matin', 'Après-midi', 'Soir'], // range_memo_periods
     save: 'Enregistrer',

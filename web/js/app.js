@@ -69,7 +69,7 @@ import {
 } from './userStore.js';
 import {
   rangesInChapter, rangesCovering, rangesStartingAt, rangeList, linkedNotes, linkBookOf, shownTitle as rangeShownTitle,
-  autoTitle as rangeAutoTitle, rangeLabel, dateLabel as rangeDateLabel, newRange, validRange, normalizeRange, localWhen, gatherText,
+  autoTitle as rangeAutoTitle, rangeLabel, dateLabel as rangeDateLabel, shortDateLabel as rangeShortDate, newRange, validRange, normalizeRange, localWhen, gatherText,
   appendText, extendTo, earliest, hasGaps, memoSnippet, startsAt as rangeStartsAt,
 } from './rangeMemo.js';
 import { buildBackup, backupName, openBackup, readBackup, planMerge, planReplace } from './appBackup.js';
@@ -2148,9 +2148,12 @@ function showMemoTitle() {
   const ref = S.verseRef(NAMES[memoAt.book], memoAt.chapter, memoAt.verse);
   const many = memoBooks.length > 1;
   const t = $('memoTitle');
-  t.textContent = many ? `${ref} · ${memoBookTitle(memoAt.memoBook)} ▾` : ref;
+  // 메모책이 둘 이상이면 참조에 밑줄만 긋고 누르면 메모책을 고른다(앱 2027-01-01: "참조 · 메모책 ▾"는 자리를 너무 차지).
+  // 메모책 이름은 마우스를 올리면(title) 보인다
+  t.textContent = ref;
   t.disabled = !many;
-  t.title = many ? S.memoBookPick : '';
+  t.classList.toggle('underlined', many);
+  t.title = many ? `${memoBookTitle(memoAt.memoBook)} · ${S.memoBookPick}` : '';
 }
 
 function closeMemo() {
@@ -2400,7 +2403,7 @@ if (window.visualViewport) {
 // 붙고(제목 한 줄, 누르면 펼침, 펼친 것은 이 기기에 기억 prefs.rangeOpen), 메모를 숨기면 상자도 숨는다. 계산은 rangeMemo.js
 
 /** 자동 제목·날짜 글의 꼴(언어마다) */
-const rangeFmt = () => ({ date: S.rmDate, weekdays: S.rmWeekdays, periods: S.rmPeriods });
+const rangeFmt = () => ({ date: S.rmDate, dateShort: S.rmDateShort, weekdays: S.rmWeekdays, periods: S.rmPeriods });
 /** 화면에 보일 제목(적은 제목, 비었으면 날짜·때·범위) */
 const rangeTitle = (r) => rangeShownTitle(r, rangeFmt(), NAMES[r.book_id]);
 
@@ -2712,7 +2715,7 @@ async function gatherMemos() {
 const $rmBox = $('rmBox');
 let rmEdit = null; // { m(열 때의 행), isNew, done }
 $('rmRangeLabel').textContent = S.rmRange;
-$('rmTitleLabel').textContent = S.rmTitleHint;
+label($('rmRangeBtn'), S.rmRange);
 memoEditor($('rmMemo'));
 $('rmMemo').dataset.placeholder = S.rmMemoHint;
 $('rmMemoTools').append(...styleButtons($('rmMemo'), [S.memoStyleBold, S.memoStyleItalic]));
@@ -2721,9 +2724,8 @@ $('rmLinkLabel').textContent = S.rmLink;
 $('rmLinkBookLabel').textContent = S.rmLinkBook('\u0000').split('\u0000')[0].trim(); // "연동할 메모책:" (뒤의 이름·▾는 고르기 상자가)
 label($('rmTimeClear'), S.rmNoTime);
 $('rmDelete').textContent = S.del;
-$('rmCancel').textContent = S.cancel;
+$('rmCancel').textContent = S.close; // 닫기 = 예전 취소(묻지 않고 저장하지 않음, 앱과 같게)
 $('rmSave').textContent = S.save;
-label($('rmClose'), S.close);
 for (const id of ['rmCh1', 'rmV1', 'rmCh2', 'rmV2']) label($(id), S.rmRange);
 
 /** 창의 범위 칸을 읽은 행(숫자가 아닌 칸은 NaN) */
@@ -2743,9 +2745,12 @@ function rmRefresh() {
   if (!rmEdit) return;
   const f = rmFields();
   const ok = [f.chapter_no, f.verse_no, f.chapter_to, f.verse_to].every(Number.isInteger);
-  $('rmTitleIn').placeholder = rangeAutoTitle(ok ? normalizeRange(f) : rmEdit.m, rangeFmt(), NAMES[f.book_id]);
-  const d = rangeDateLabel(f.memo_date, rangeFmt());
-  $('rmWeekday').textContent = d && d !== f.memo_date ? d : '';
+  const shown = ok ? normalizeRange(f) : rmEdit.m;
+  $('rmTitleIn').placeholder = S.rmTitleAuto(rangeAutoTitle(shown, rangeFmt(), NAMES[f.book_id]));
+  // 제목 줄: 범위(책 이름 + 3:16–21), 짧은 날짜(올해면 연도 없이), 시간(없으면 '시간 없음')
+  $('rmRangeBtn').textContent = `${NAMES[f.book_id] || ''} ${rangeLabel(shown)}`.trim();
+  $('rmDateBtn').textContent = rangeShortDate(f.memo_date, rangeFmt(), new Date().getFullYear()) || '—';
+  $('rmTimeBtn').textContent = f.memo_time || S.rmNoTime;
   $('rmTimeClear').hidden = !f.memo_time;
   $('rmLinkBookRow').hidden = !f.link_verses || memoBooks.length < 2;
 }
@@ -2762,7 +2767,7 @@ function openRangeEditor(m, done) {
     return;
   }
   rmEdit = { m: { ...m }, isNew: !m.uid, done: done || null };
-  $('rmTitle').textContent = rmEdit.isNew ? S.rmMenu : rangeTitle(m);
+  $('rmRangeRow').hidden = true;
   $('rmBook').textContent = NAMES[m.book_id] || '';
   $('rmCh1').value = m.chapter_no;
   $('rmV1').value = m.verse_no;
@@ -2780,9 +2785,30 @@ function openRangeEditor(m, done) {
   $('rmDelete').hidden = rmEdit.isNew;
   rmNote('');
   rmRefresh();
-  $rmBox.showModal();
+  // 비모달로 연다: 창 밖(뒤 본문)을 스크롤·누를 수 있게(앱 FLAG_NOT_TOUCH_MODAL과 같게). 창 높이는 --rm-h로 알려 본문 아래 여백에
+  $rmBox.show();
   (rmEdit.isNew && !m.memo ? $('rmTitleIn') : $('rmMemo')).focus();
 }
+
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--rm-h', $rmBox.open ? `${Math.ceil($rmBox.offsetHeight)}px` : '0px');
+}).observe($rmBox);
+
+// 제목 줄의 범위를 누르면 범위 칸을 펼치고 접는다(앱은 작은 창)
+$('rmRangeBtn').addEventListener('click', () => {
+  $('rmRangeRow').hidden = !$('rmRangeRow').hidden;
+  if (!$('rmRangeRow').hidden) $('rmCh1').focus();
+});
+/** 날짜·시간 글자 단추: 숨은 입력 칸의 브라우저 고르기를 띄운다(showPicker가 없는 옛 브라우저는 칸을 누른 것처럼) */
+function openNativePicker(input) {
+  try {
+    if (input.showPicker) { input.showPicker(); return; }
+  } catch { /* 아래로 */ }
+  input.focus();
+  input.click();
+}
+$('rmDateBtn').addEventListener('click', () => openNativePicker($('rmDate')));
+$('rmTimeBtn').addEventListener('click', () => openNativePicker($('rmTime')));
 
 for (const id of ['rmCh1', 'rmV1', 'rmCh2', 'rmV2', 'rmDate', 'rmTime', 'rmLinkIn']) {
   $(id).addEventListener('input', rmRefresh);
@@ -2800,6 +2826,7 @@ async function saveRangeEditor() {
   const chapters = CHAPTERS[f.book_id] || 150;
   if (!validRange(f, chapters)) {
     rmNote(S.rmBadRange);
+    $('rmRangeRow').hidden = false; // 접혀 있으면 고칠 칸이 보이게
     return;
   }
   // 새 것인데 아무것도 쓰지 않았으면 만들지 않는다(앱과 같다)
@@ -2837,17 +2864,23 @@ async function deleteRangeEditor() {
 function closeRangeEditor() {
   rmEdit = null;
   if ($rmBox.open) $rmBox.close();
+  document.documentElement.style.setProperty('--rm-h', '0px');
 }
 $('rmSave').addEventListener('click', saveRangeEditor);
 $('rmDelete').addEventListener('click', deleteRangeEditor);
 $('rmCancel').addEventListener('click', closeRangeEditor);
-$('rmClose').addEventListener('click', closeRangeEditor);
-$rmBox.addEventListener('close', () => { rmEdit = null; });
+$rmBox.addEventListener('close', () => {
+  rmEdit = null;
+  document.documentElement.style.setProperty('--rm-h', '0px');
+});
 // PC: Ctrl+Enter로 저장(입력판과 같게). 창 밖을 눌러도 닫지 않는다: 긴 글을 쓰다 잘못 눌러 잃지 않게
 $rmBox.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
     e.preventDefault();
     saveRangeEditor();
+  } else if (e.key === 'Escape') { // 비모달 창은 Esc로 닫히지 않아서 직접(취소와 같다)
+    e.preventDefault();
+    closeRangeEditor();
   }
 });
 
@@ -3740,11 +3773,19 @@ function hlNote(text, error = false) {
 const verName = (code) => versionList.find((v) => v.code === code)?.name || code;
 const hlRef = (it) => `${S.verseRef(NAMES[it.book], it.chapter, it.verse)} · ${verName(it.ver)}`;
 
+/**
+ * 나의형광펜목록·나의메모목록 정렬 세 가지(앱 ListOrder, 2026-12-31): 최근 만든 순, 최근 고친 순, 책장절순.
+ * 앱은 메뉴 단추 하나를 눌러 돌리지만 웹은 고르기 칸이라 지금 정렬이 글로 보여서 그대로 고르기 칸에 셋을 둔다.
+ * option()은 아래쪽 const라 처음 열 때 부른다
+ */
+const orderOptions = () => [option('recent', S.orderRecent), option('edited', S.orderEdited), option('book', S.orderBook)];
+const savedOrder = (v) => (v === 'edited' || v === 'book' ? v : 'recent');
+
 async function openHighlights() {
   hlNote('');
   // option()은 아래쪽 const라 처음 열 때 채운다(맨 위에서 부르면 아직 없다)
-  if (!$hlOrder.options.length) $hlOrder.append(option('recent', S.orderRecent), option('book', S.orderBook));
-  $hlOrder.value = 'recent';
+  if (!$hlOrder.options.length) $hlOrder.append(...orderOptions());
+  $hlOrder.value = savedOrder(prefs.hlOrder); // 고른 정렬은 남긴다(앱 underline_list_order, 2026-12-31)
   $hlList.replaceChildren();
   $hlBox.showModal();
   drawHighlights();
@@ -3846,7 +3887,11 @@ async function sendListText(text, note, copiedMsg) {
   }
 }
 
-$hlOrder.addEventListener('change', drawHighlights);
+$hlOrder.addEventListener('change', () => {
+  prefs.hlOrder = $hlOrder.value;
+  savePrefs();
+  drawHighlights();
+});
 $('hlSend').addEventListener('click', () => {
   if (hlItems.length) sendListText(highlightsText(hlItems, hlRef), hlNote, S.hlCopiedAll);
 });
@@ -3905,8 +3950,9 @@ function openMemoList() {
     return;
   }
   mlNote('');
-  if (!$mlOrder.options.length) $mlOrder.append(option('book', S.orderBook), option('recent', S.orderRecent));
-  $mlOrder.value = 'book';
+  if (!$mlOrder.options.length) $mlOrder.append(...orderOptions());
+  // 처음은 앱처럼 최근 만든 순(전에는 책장절순), 고른 정렬은 남긴다(앱 memo_list_order, 2026-12-31)
+  $mlOrder.value = savedOrder(prefs.mlOrder);
   $mlSearch.value = ''; // 앱도 화면을 새로 열면 검색어가 없다
   $('mlSearchClear').hidden = true;
   $mlList.replaceChildren();
@@ -4126,7 +4172,11 @@ function mlItem(it) {
   return li;
 }
 
-$mlOrder.addEventListener('change', drawMemoList);
+$mlOrder.addEventListener('change', () => {
+  prefs.mlOrder = $mlOrder.value;
+  savePrefs();
+  drawMemoList();
+});
 $mlSearch.addEventListener('input', () => {
   $('mlSearchClear').hidden = !$mlSearch.value;
   filterMemoList();

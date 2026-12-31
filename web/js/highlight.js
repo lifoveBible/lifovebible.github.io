@@ -21,6 +21,9 @@ export function highlightRow(prev, ver, book, chapter, verse, text, now = Date.n
     verse_no: verse,
     verse_content: `${verse} ${text}`,
     type: HIGHLIGHT_TYPE,
+    // 칠한 때(웹에만 있는 칸, 2026-12-31 '최근 만든 순'). 앱은 _id 순서로 보지만 웹 행에는 _id가 없다.
+    // 앱 백업·동기화 파일에는 쓰지 않는다(정해진 칸만 쓰고, 모르는 칸은 무시하는 약속)
+    created_at: now,
     updated_at: now,
     deleted: 0,
   };
@@ -71,7 +74,8 @@ export function highlightActions(targets, map) {
 
 /**
  * 나의형광펜목록(앱 UnderlineList)에 보일 줄들. 지운 행은 뺀다.
- * order 'recent': 최근에 칠한 것부터(앱은 _id 역순인데 웹에는 _id가 없어 updated_at 역순. 지웠다 다시 칠하면 앞으로 온다),
+ * order 'recent': 최근에 칠한 것부터(앱 TIMELY_ORDER는 _id 역순. 웹은 created_at, 없으면(옛 행·다른 기기에서 온 행) updated_at),
+ * 'edited': 고친 시각(updated_at) 늦은 것부터(앱 EDITED_ORDER, 2026-12-31),
  * 'book': 책·장·절 순(앱 fetchAllUnderlines의 BOOK_ORDER). 같으면 책·장·절, 역본 코드 순으로 늘 같은 순서가 되게
  * @returns {{ver: string, book: number, chapter: number, verse: number, text: string, updated_at: number}[]}
  */
@@ -81,12 +85,13 @@ export function highlightList(rows, order = 'recent') {
     if (r.deleted || !Number.isInteger(r.book_id) || !Number.isInteger(r.verse_no)) continue;
     items.push({
       ver: r.ver, book: r.book_id, chapter: r.chapter_no, verse: r.verse_no,
-      text: contentText(r.verse_content), updated_at: r.updated_at || 0,
+      text: contentText(r.verse_content), updated_at: r.updated_at || 0, created_at: r.created_at || r.updated_at || 0,
     });
   }
   const byPlace = (a, b) => a.book - b.book || a.chapter - b.chapter || a.verse - b.verse
     || (a.ver < b.ver ? -1 : a.ver > b.ver ? 1 : 0);
-  items.sort(order === 'book' ? byPlace : (a, b) => b.updated_at - a.updated_at || byPlace(a, b));
+  const key = order === 'edited' ? 'updated_at' : 'created_at';
+  items.sort(order === 'book' ? byPlace : (a, b) => b[key] - a[key] || byPlace(a, b));
   return items;
 }
 
