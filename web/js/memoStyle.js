@@ -8,6 +8,7 @@ import {
   BOLD, ITALIC, STRIKE, HEADING, BULLET, ORDERED, QUOTE, RULE, MARKER, F_BOLD, F_ITALIC, F_STRIKE,
 } from './memoMarkdown.js';
 import { highlightParts } from './search.js';
+import { findRefs } from './memoRefs.js';
 
 // ------------------------------------------------------------------
 // 보이기
@@ -15,9 +16,11 @@ import { highlightParts } from './search.js';
 
 /**
  * el 안을 메모 raw를 꾸민 것으로 바꾼다. 줄마다 div(.mm-line): 제목 .mm-h1~6, 목록 .mm-li(매달린 들여쓰기),
- * 인용 .mm-q, 가로줄 .mm-hr. words가 있으면 찾은 글자를 <mark>로(표시를 뺀 글에서 찾는다)
+ * 인용 .mm-q, 가로줄 .mm-hr. words가 있으면 찾은 글자를 <mark>로(표시를 뺀 글에서 찾는다).
+ * refs({table, open})를 주면 적은 성경 참조(`단 6:1` 등, memoRefs.js)를 밑줄 링크 a.memo-ref로: 누르면 open(target)
+ * (2027-01-01 JC, 앱 MemoStyle.withRefs). 링크 누르기는 메모 칸의 누르기(고치기 등)로 번지지 않는다
  */
-export function memoInto(el, raw, words = []) {
+export function memoInto(el, raw, words = [], refs = null) {
   const r = renderMemo(raw ?? '');
   const t = r.text;
   const f = flagsOf(r);
@@ -28,6 +31,12 @@ export function memoInto(el, raw, words = []) {
       if (part.hit) for (let k = 0; k < part.text.length; k++) hit[i + k] = true;
       i += part.text.length;
     }
+  }
+  let link = null; // 글자마다 참조 번호(없으면 -1)
+  const found = refs?.table ? findRefs(t, refs.table) : [];
+  if (found.length) {
+    link = new Array(t.length).fill(-1);
+    found.forEach((r, n) => { for (let k = r.start; k < r.end; k++) link[k] = n; });
   }
   const lineStyle = new Map(); // 줄 시작 자리 → 줄 꾸밈
   for (const s of r.styles) {
@@ -52,7 +61,33 @@ export function memoInto(el, raw, words = []) {
       div.style.setProperty('--mm-mk', s.marker);
     } else if (s?.type === QUOTE) div.classList.add('mm-q');
     else if (s?.type === RULE) div.classList.add('mm-hr');
-    if (s?.type !== RULE) runs(div, t, f, ls, ce, hit);
+    if (s?.type !== RULE) {
+      if (!link) runs(div, t, f, ls, ce, hit);
+      else {
+        // 참조마다 a로 묶고 그 안에서 꾸밈 묶음(runs)
+        let i = ls;
+        while (i < ce) {
+          const n = link[i];
+          let j = i + 1;
+          while (j < ce && link[j] === n) j++;
+          if (n < 0) runs(div, t, f, i, j, hit);
+          else {
+            const a = document.createElement('a');
+            a.className = 'memo-ref';
+            a.href = '#';
+            const target = found[n].target;
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              refs.open(target);
+            });
+            runs(a, t, f, i, j, hit);
+            div.append(a);
+          }
+          i = j;
+        }
+      }
+    }
     if (!div.firstChild) div.append(document.createElement('br')); // 빈 줄도 한 줄 높이
     el.append(div);
     if (nl < 0) break;

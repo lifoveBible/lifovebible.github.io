@@ -52,6 +52,7 @@ import { LANG_RE } from './langGuess.js';
 import { officialName } from './versionNames.js';
 import { markdownToHtml, isBlankMarkdown, helpFolders } from './markdown.js';
 import { memoInto, memoEditor, styleButtons } from './memoStyle.js';
+import { refTableFor } from './memoRefs.js';
 import { plain as memoPlain } from './memoMarkdown.js';
 import { listLocal, getLocal, putLocal, deleteLocal } from './localStore.js';
 import { offerKey, codeKey } from './bibleSync.js';
@@ -295,6 +296,20 @@ const il = createInterlinear({
 });
 // ---- 주석 팝업(앱 7.8.5) ----
 // 받아 둔 역본 중 biblename 셋째 줄이 commentary인 것. 팝업은 원문분해 팝업과 같은 자리(#ilDock)
+/**
+ * 메모에 적은 성경 참조(단 6:1 등)의 링크(2027-01-01 JC, 앱 MemoStyle.withRefs): 이름표는 지금 책 이름(NAMES, '역본의 책 이름'이면
+ * 바뀐다) → 화면 언어 → 한국어 → 영어 → 나머지. 책 이름이 바뀔 때만 다시 만든다. 누르면 주석의 관주 미리 보기 창
+ */
+let memoRefCache = null, memoRefKey = '';
+function memoRefs() {
+  const k = NAMES.join('\n');
+  if (!memoRefCache || k !== memoRefKey) {
+    memoRefCache = { table: refTableFor(lang, NAMES), open: (target) => cmt.preview(target) };
+    memoRefKey = k;
+  }
+  return memoRefCache;
+}
+
 const cmt = createCommentary({
   S, NAMES, prefs, savePrefs, label, showToast, placeVerseAbove, cachedBlob, getLocal, chapterRows, jumpTo, screenRoom, moveTo,
   versions: async () => pickableVersions(versionList, cachedSet, [], cacheOk),
@@ -2006,7 +2021,7 @@ function paintMemos() {
       if (text != null) {
         const m = document.createElement('div');
         m.className = li.querySelector(':scope > .il-flow[dir="rtl"]') ? 'memo memo-rtl' : 'memo'; // 히브리어 원문 줄이면 오른쪽 정렬
-        memoInto(m, text); // 꾸밈(굵게 등)을 입혀서. 사용자 글은 글자 노드로만
+        memoInto(m, text, [], memoRefs()); // 꾸밈(굵게 등)과 성경 참조 링크를 입혀서. 사용자 글은 글자 노드로만
         m.style.fontFamily = memoFontCss(memoBook);
         li.append(m);
       }
@@ -2539,7 +2554,7 @@ function rangeBox(r) {
   if ((r.memo ?? '').trim()) {
     const t = document.createElement('div');
     t.className = 'rm-text';
-    memoInto(t, r.memo);
+    memoInto(t, r.memo, [], memoRefs());
     box.append(t);
   }
   const notes = rangeLinks.get(r.uid);
@@ -2559,7 +2574,7 @@ function rangeBox(r) {
       num.textContent = String(many ? `${n.chapter}:${n.verse}` : n.verse);
       const body = document.createElement('div');
       body.className = 'rm-note-body';
-      memoInto(body, n.text.trim());
+      memoInto(body, n.text.trim(), [], memoRefs());
       line.append(num, body);
       if (n.chapter === chapter && rangeLinksEditable.has(r.uid)) {
         line.classList.add('editable');
@@ -4167,7 +4182,7 @@ function mlItem(it) {
     const text = document.createElement('div');
     text.className = 'search-memo-text';
     text.style.fontFamily = mlFont(it);
-    memoInto(text, it.text, mlWords);
+    memoInto(text, it.text, mlWords, memoRefs());
     il.openBox({
       title: mlRef(it),
       body: text,
@@ -7600,7 +7615,7 @@ function showMemoHit(r, words) {
   if (r.text) {
     const t = document.createElement('div');
     if (r.range) t.style.marginTop = '1em';
-    memoInto(t, r.text, words);
+    memoInto(t, r.text, words, memoRefs());
     body.append(t);
   }
   il.openBox({

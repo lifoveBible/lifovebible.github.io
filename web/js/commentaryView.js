@@ -690,6 +690,8 @@ export function createCommentary(ctx) {
 
   return {
     refresh, forget, show, close, openSettings, summary, refreshVersions, readingBoxes,
+    /** 성경 참조 미리 보기(메모에 적은 참조도 씀, memoRefs.js) */
+    preview,
     /** 설정 > 주석·원문분해 설정을 바꿨을 때 열린 팝업 높이를 다시 정한다(앱 refreshColors: 다시 열었다) */
     refit: () => fit(),
     /** 본문 동작 바에 [주석 보기]를 보일지: 켠 주석이 하나라도 있으면 */
