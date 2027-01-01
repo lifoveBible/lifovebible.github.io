@@ -1,24 +1,25 @@
-<!-- 2026-12-30 8.2.3 -->
+<!-- 2027-01-01 8.2.5 -->
 
-## Version 8.2.3 has been released! Please update from the Play Store.
+## Version 8.2.5 has been released! Please update from the Play Store.
+
+Happy New Year! May God's Word bring you peace throughout 2027.
 
 [Update from the Play Store](https://play.google.com/store/apps/details?id=net.lifove.android.lifovebible)
 
-- Memos can now be styled. The **B** and **I** buttons in the memo input panel's title bar add bold and italics, and a line that starts with # (heading), - (list), 1. (numbered list) or > (quote) **followed by a space** shows that way ("# Today's verse" is a heading, "#Today's verse" stays plain text). This follows Markdown (.md) notation. For details, see **How do I style memos?** in Help > Usage.
-- Text with bold or italics copied from another app (an AI app, a web browser and so on) keeps its styling when pasted into a memo. Text with Markdown marks, such as bold wrapped in asterisks, becomes styled too.
-- Copying text from commentaries in Unified view, the commentary popup, search result windows or My Memos windows now copies bold and italics too.
-- The **Multi-verse** button in the memo input panel is now an icon.
-- Quick menu buttons you checked now stay on the bar, dimmed, even when they can't be used yet (for example with only one Bible, or no parallel Bibles chosen). Tap one to see what it needs.
-- Quick menu settings are saved on every change, so your checks stay even if the window closes when a tablet rotates (Cancel restores the earlier settings).
-- **One column** is now available on tablets too, in the quick menu and the parallel Bibles window. Portrait and landscape are remembered separately.
+- You can now choose an app font. In Settings > Theme and Text > **App font**, pick 'App text' to show menus, lists and windows in the font set for the main Bible (the font in its color settings). With 'All versions too', parallel Bibles, interlinear texts and commentaries use the same font as well (Hebrew keeps its own font). The default is Off.
+- The quick menu has a new app font button. Each tap switches Off → App text → All versions too.
+- The cross-reference preview window and commentaries' chapter overviews and book introductions now use the font set for each translation or commentary.
+- Bible references written in memos, such as 'Dn 6:1', 'Daniel 6:1-3', 'Gn 1:1,3' or 'Rm 8:28; 12:1', are underlined, and tapping one shows the verse in a small window (memos and multi-verse memos in Unified view, and the memo windows of My Memos and search). Both abbreviations and full book names work.
+- Changing 'Open the app in Unified view' now takes effect right away. Turning it on from the book list takes you straight to Unified view, and after turning it off in Unified view, Back shows the book list instead of closing the app. Also fixed: after turning it on from the book list and leaving with Back, reopening the app still showed the book list.
+- In the main Bible and parallel Bibles pickers, translation names now look the way they do in the text (translation color, font, bold, italics). With the app font set to 'All versions too', they use the main Bible's font.
 
-**Changes in 8.2.2**
+**Changes in 8.2.4**
 
-- You can now set a **font** for each Bible. In Unified view, tap the color dot next to a Bible's name to open **Set Translation Text Color**, then tap **Font** to see representative fonts for that Bible's language (19 serif, sans-serif and handwriting fonts for English). A font is downloaded once when you pick it, and Unified view then shows that Bible in it.
-- You can also add your own font file (.ttf, .otf) with **Load from file**. Long-press a downloaded or loaded font in the list to delete it.
-- You can set a **font for each memo book** too. In **Manage memo books**, tap a memo book and choose **Font**; memos in Unified view, the memo input panel, My Memos and search results then use it. Multi-verse memos follow the font of their linked memo book.
-- Tapping a memo in My Memos opens the whole memo in a window. Use **Go to this verse** to go to the verse, or long-press a memo to edit it right there.
-- When you select several verses in Unified view and copy or send them, the book name and chapter appear only on the first verse; the following verses show just their verse numbers.
+- The sort item in the My Memos and My Highlight menus is now a single button that cycles **Recently Added → Recently Edited → Book Order** each time you tap it. With Recently Edited, an old memo moves to the top when you edit it. The order you pick stays the next time you open the list. The menu icon is now up and down arrows with a small badge for the order (clock, pencil, book), so it is easier to tell it is the sort button.
+- The multi-verse memo window now sits at the bottom of the screen instead of covering the text. It uses at most half the screen (half of the space above the keyboard when the keyboard is up), and you can scroll the text behind it down to the last verse while you write.
+- The multi-verse memo window now looks like the memo input panel. The title bar holds the range, date and time and the Delete, Close and Save buttons, and below it the title field stays in place with the **B** and **I** buttons on its right. Tap the range to change it; dates in the current year are shown without the year.
+- The multi-verse memo window now uses the colors of your theme (its text was white and unreadable with light themes). If you change the theme from the quick menu while the memo input panel or a multi-verse memo window is open, it switches to the new colors right away.
+- When you have more than one memo book, the memo input panel's title no longer shows the memo book name; the verse (e.g. Colossians 4:6) is underlined instead. Tap it to choose a memo book as before. This leaves more room in the title bar.
 
 ## 196 Bibles in many languages have been added.
 
