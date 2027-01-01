@@ -199,6 +199,7 @@ const STRINGS = {
       words_ltr: "히브리어처럼 오른쪽부터 쓰는 원문 단어를 왼쪽부터 놓기를 켜고 끕니다. 빗금 아이콘이면 켜져 있는 것입니다. 처음 값은 기기(브라우저) 언어가 왼쪽부터 쓰는 언어면 켜짐입니다.",
       scroll_handle: "주석·원문분해 상자가 있을 때 화면 전체를 스크롤하는 원(스크롤 손잡이)을 켜고 끕니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       ruby: '발음(병음·후리가나) 크기를 끔 → 50% → 60% → 70% → 80% → 끔 차례로 바꿉니다. 和合本简体拼音이나 口語訳(ふりがな)를 받아 두었을 때 나옵니다.',
+      app_font: '앱 글꼴을 돌려 가며 바꿉니다: 적용 안 함 → 화면 글씨에(메뉴·목록·창 글씨를 읽을 성경 글꼴로) → 모든 역본까지(함께 읽을 성경·원문분해·주석 본문도). 설정 테마와 글자의 앱 글꼴과 같습니다.',
       bar_bottom: "책·장·절 바를 화면 아래나 위로 옮깁니다. 화살표는 옮겨 갈 쪽입니다.",
       verse_after_book: "책 버튼으로 책과 장을 고른 뒤 절 선택 창도 이어서 열지 정합니다. 빗금 아이콘이면 켜져 있는 것입니다.",
       one_column: "여러 역본을 볼 때 1단(아래로)과 여러 단(나란히) 사이에서 바꿉니다. 2단 아이콘이면 지금 1단이고, 누르면 여러 단이 됩니다.",
@@ -263,6 +264,10 @@ const STRINGS = {
     rubySize: '발음 표시', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: '和合本简体拼音이나 口語訳(ふりがな)를 받아 두면 和合本(간체) 글자 위에 병음, 口語訳 글자 위에 후리가나를 보입니다. 크기는 본문 글자 대비로 고르고, 끔이면 보이지 않습니다.', // 앱 text_pref_ruby_summary
     rubyOff: '끔', // 앱 text_ruby_off
+    appFont: '앱 글꼴', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: '읽을 성경에 정한 글꼴(색 점 창의 글꼴)을 메뉴·목록·창 글씨에 씁니다. ‘모든 역본까지’면 함께 읽을 성경·원문분해·주석 본문도 같은 글꼴입니다. 읽을 성경에 글꼴을 정하지 않았으면 기본 글꼴 그대로입니다.',
+    appFontOptions: ['적용 안 함', '화면 글씨에', '모든 역본까지'], // off · ui · all
+    appFontNone: (n) => `읽을 성경(${n})에 정한 글꼴이 없습니다. 그 역본의 색 점을 눌러 글꼴을 고르세요.`,
     scrollHandle: "스크롤 손잡이", // text_scroll_handle
     scrollHandleHint: "주석·원문분해 상자가 화면에 있으면 작은 원이 나옵니다. 원을 끌면 상자 안이 아니라 화면 전체가 스크롤됩니다. 꾹 눌러 옮길 수 있고, 아래 휴지통에 놓으면 꺼집니다.", // text_scroll_handle_summary
     scrollHandleRemoved: "스크롤 손잡이를 껐습니다. 퀵 메뉴나 설정에서 다시 켤 수 있습니다.", // text_scroll_handle_removed
@@ -839,6 +844,7 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
       words_ltr: "Turns on and off laying out right-to-left original words such as Hebrew from the left. A slashed icon means it is on. The default is on if your device (browser) language reads left to right.",
       scroll_handle: "Turns on and off the circle (scroll handle) that scrolls the whole screen when commentary or interlinear boxes are shown. A slashed icon means it is on.",
       ruby: 'Cycles the pronunciation (pinyin, furigana) size: off, 50%, 60%, 70%, 80%, then off again. Shown when you have downloaded 和合本简体拼音 or 口語訳(ふりがな).',
+      app_font: 'Cycles the app font: Off → App text (menus, lists and windows in the main Bible’s font) → All versions too (parallel Bibles, interlinear texts and commentaries as well). Same as Theme and Text › App font.',
       bar_bottom: "Moves the book/chapter bar to the bottom or top of the screen. The arrow shows where it will go.",
       verse_after_book: "Sets whether the verse picker opens right after you pick a book and chapter with the book button. A slashed icon means it is on.",
       one_column: "With several versions, switches between one column (stacked) and several columns (side by side). A two-column icon means one column now; tap it for several columns.",
@@ -903,6 +909,10 @@ ${names}`, // 웹에서 먼저: 동기화 역본 제안(5a)
     rubySize: 'Show pronunciation', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: 'Shows pinyin above the Chinese Union Version (simplified) and furigana above the Japanese Colloquial Bible when you have downloaded 和合本简体拼音 or 口語訳(ふりがな). Choose the size relative to the text, or Off.', // 앱 text_pref_ruby_summary
     rubyOff: 'Off', // 앱 text_ruby_off
+    appFont: 'App font', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: 'Uses the font set for the main Bible (in its color dot window) for menus, lists and windows. With “All versions too”, parallel Bibles, interlinear texts and commentaries also use it. If the main Bible has no font, the default font stays.',
+    appFontOptions: ['Off', 'App text', 'All versions too'], // off · ui · all
+    appFontNone: (n) => `The main Bible (${n}) has no font. Tap its color dot to choose one.`,
     scrollHandle: "Scroll handle", // text_scroll_handle
     scrollHandleHint: "When commentary or interlinear boxes are on screen, a small circle appears. Drag it to scroll the whole screen instead of the box. Long-press to move it, or drop it on the trash at the bottom to turn it off.", // text_scroll_handle_summary
     scrollHandleRemoved: "Scroll handle turned off. You can turn it back on in the quick menu or Settings.", // text_scroll_handle_removed
@@ -1478,6 +1488,7 @@ ${names}`,
       words_ltr: "ヘブライ語のように右から書く原語の単語を左から並べるかを切り替えます。斜線のアイコンはオンを表します。初期値は端末(ブラウザ)の言語が左から書く言語ならオンです。",
       scroll_handle: "注解・原語分解の枠があるとき画面全体をスクロールする円(スクロールハンドル)をオン・オフします。斜線のアイコンはオンを表します。",
       ruby: '読み(ピンイン・ふりがな)の大きさをオフ → 50% → 60% → 70% → 80% → オフの順に切り替えます。和合本简体拼音または口語訳(ふりがな)をダウンロードしているときに表示されます。',
+      app_font: 'アプリのフォントを順に切り替えます：適用しない → 画面の文字に(メニュー・リスト・ウィンドウを読む聖書のフォントで) → すべての訳にも(一緒に読む聖書・原文分解・注解の本文も)。設定「テーマと文字」のアプリのフォントと同じです。',
       bar_bottom: "書・章・節のバーを画面の下か上に移します。矢印は移る方向です。",
       verse_after_book: "書ボタンで書と章を選んだあと、節の選択画面も続けて開くかを決めます。斜線のアイコンはオンを表します。",
       one_column: "複数の訳を見るとき、1段（縦に並べる）と複数段（横に並べる）を切り替えます。2段のアイコンは今1段で、押すと複数段になります。",
@@ -1542,6 +1553,10 @@ ${names}`,
     rubySize: '読みを表示', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: '和合本简体拼音または口語訳(ふりがな)をダウンロードしていると、和合本(簡体字)の上にピンイン、口語訳の漢字の上にふりがなを表示します。本文の文字に対する大きさを選び、オフにすると表示しません。', // 앱 text_pref_ruby_summary
     rubyOff: 'オフ', // 앱 text_ruby_off
+    appFont: 'アプリのフォント', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: '読む聖書に設定したフォント(色の点のウィンドウのフォント)をメニュー・リスト・ウィンドウの文字に使います。「すべての訳にも」では、一緒に読む聖書・原文分解・注解の本文も同じフォントになります。読む聖書にフォントを設定していなければ既定のフォントのままです。',
+    appFontOptions: ['適用しない', '画面の文字に', 'すべての訳にも'], // off · ui · all
+    appFontNone: (n) => `読む聖書(${n})にフォントが設定されていません。その訳の色の点をタップしてフォントを選んでください。`,
     scrollHandle: "スクロールハンドル", // text_scroll_handle
     scrollHandleHint: "注解・原語分解の枠が画面にあると、小さな円が表示されます。円をドラッグすると、枠の中ではなく画面全体がスクロールします。長押しで移動でき、下のごみ箱に置くとオフになります。", // text_scroll_handle_summary
     scrollHandleRemoved: "スクロールハンドルをオフにしました。クイックメニューまたは設定で再びオンにできます。", // text_scroll_handle_removed
@@ -2119,6 +2134,7 @@ ${names}`,
       words_ltr: "切換是否把希伯來文等由右至左的原文單字由左邊排起。斜線圖示表示已開啟。裝置(瀏覽器)語言由左至右書寫時預設開啟。",
       scroll_handle: "開啟或關閉在有註釋・原文分解框時捲動整個畫面的圓圈(捲動把手)。斜線圖示表示已開啟。",
       ruby: '依序切換讀音(拼音・假名注音)大小：關閉 → 50% → 60% → 70% → 80% → 關閉。下載了和合本简体拼音或口語訳(ふりがな)時才會出現。',
+      app_font: '輪流切換 App 字型：不套用 → 畫面文字(選單、清單與視窗使用主要聖經的字型) → 所有譯本也套用(並讀聖經、原文分解與註釋本文也一樣)。與設定「主題與文字」的 App 字型相同。',
       bar_bottom: "將書卷·章·節列移到畫面下方或上方。箭頭表示要移去的方向。",
       verse_after_book: "設定用書卷按鈕選好書卷與章後，是否接著開啟經節選擇視窗。斜線圖示表示已開啟。",
       one_column: "檢視多個譯本時，在一欄（上下排列）與多欄（左右並排）之間切換。兩欄圖示表示目前為一欄，點按即變為多欄。",
@@ -2183,6 +2199,10 @@ ${names}`,
     rubySize: '顯示讀音', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: '下載了和合本简体拼音或口語訳(ふりがな)後，於和合本(簡體)文字上方顯示拼音，於日語口語譯漢字上方顯示假名注音。可選擇相對於經文文字的大小，選「關閉」則不顯示。', // 앱 text_pref_ruby_summary
     rubyOff: '關閉', // 앱 text_ruby_off
+    appFont: 'App 字型', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: '將主要聖經設定的字型(顏色圓點視窗中的字型)用於選單、清單與視窗文字。選「所有譯本也套用」時，並讀聖經、原文分解與註釋本文也使用同一字型。主要聖經沒有設定字型時，維持預設字型。',
+    appFontOptions: ['不套用', '畫面文字', '所有譯本也套用'], // off · ui · all
+    appFontNone: (n) => `主要聖經(${n})沒有設定字型。請點選該譯本的顏色圓點來選擇字型。`,
     scrollHandle: "捲動把手", // text_scroll_handle
     scrollHandleHint: "畫面上有註釋或原文分解框時，會出現一個小圓圈。拖動它可捲動整個畫面，而不是框內。長按可移動位置，放到下方的垃圾桶即可關閉。", // text_scroll_handle_summary
     scrollHandleRemoved: "已關閉捲動把手。可在快速選單或設定中重新開啟。", // text_scroll_handle_removed
@@ -2760,6 +2780,7 @@ ${names}`,
       words_ltr: "切换是否把希伯来文等从右到左的原文单词从左边排起。斜线图标表示已开启。设备(浏览器)语言从左到右书写时默认开启。",
       scroll_handle: "开启或关闭在有注释・原文分解框时滚动整个画面的圆圈(滚动把手)。斜线图标表示已开启。",
       ruby: '依序切换读音(拼音・假名注音)大小：关闭 → 50% → 60% → 70% → 80% → 关闭。下载了和合本简体拼音或口語訳(ふりがな)时才会出现。',
+      app_font: '轮流切换 App 字型：不套用 → 画面文字(选单、清单与视窗使用主要圣经的字型) → 所有译本也套用(并读圣经、原文分解与注释本文也一样)。与设定「主题与文字」的 App 字型相同。',
       bar_bottom: "将书卷·章·节列移到画面下方或上方。箭头表示要移去的方向。",
       verse_after_book: "设定用书卷按钮选好书卷与章后，是否接著开启经节选择视窗。斜线图示表示已开启。",
       one_column: "检视多个译本时，在一栏（上下排列）与多栏（左右并排）之间切换。两栏图示表示目前为一栏，点按即变为多栏。",
@@ -2824,6 +2845,10 @@ ${names}`,
     rubySize: '显示读音', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: '下载了和合本简体拼音或口語訳(ふりがな)后，于和合本(简体)文字上方显示拼音，于日语口语译汉字上方显示假名注音。可选择相对于经文文字的大小，选「关闭」则不显示。', // 앱 text_pref_ruby_summary
     rubyOff: '关闭', // 앱 text_ruby_off
+    appFont: 'App 字型', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: '将主要圣经设定的字型(颜色圆点视窗中的字型)用于选单、清单与视窗文字。选「所有译本也套用」时，并读圣经、原文分解与注释本文也使用同一字型。主要圣经没有设定字型时，维持预设字型。',
+    appFontOptions: ['不套用', '画面文字', '所有译本也套用'], // off · ui · all
+    appFontNone: (n) => `主要圣经(${n})没有设定字型。请点选该译本的颜色圆点来选择字型。`,
     scrollHandle: "滚动把手", // text_scroll_handle
     scrollHandleHint: "画面上有注释或原文分解框时，会出现一个小圆圈。拖动它可滚动整个画面，而不是框内。长按可移动位置，放到下方的垃圾桶即可关闭。", // text_scroll_handle_summary
     scrollHandleRemoved: "已关闭滚动把手。可在快速选单或设定中重新开启。", // text_scroll_handle_removed
@@ -3400,6 +3425,7 @@ ${names}`,
       words_ltr: "Activa o desactiva colocar desde la izquierda las palabras originales de derecha a izquierda, como el hebreo. Un icono tachado indica que está activado. Viene activado si el idioma del dispositivo (navegador) se lee de izquierda a derecha.",
       scroll_handle: "Activa o desactiva el círculo (asa de desplazamiento) que desplaza toda la pantalla cuando hay cuadros de comentario o interlineales. Un icono tachado indica que está activado.",
       ruby: 'Cambia el tamaño de la pronunciación (pinyin, furigana): desactivado, 50%, 60%, 70%, 80% y de nuevo desactivado. Aparece si descargó 和合本简体拼音 o 口語訳(ふりがな).',
+      app_font: 'Cambia la fuente de la app: Desactivado → Textos de la app (menús, listas y ventanas con la fuente de la Biblia principal) → Todas las versiones también (Biblias paralelas, textos interlineales y comentarios también). Igual que Tema y texto › Fuente de la app.',
       bar_bottom: "Mueve la barra de libro/capítulo abajo o arriba de la pantalla. La flecha muestra adónde irá.",
       verse_after_book: "Decide si la ventana de versículos se abre justo después de elegir libro y capítulo con el botón del libro. Un icono tachado indica que está activado.",
       one_column: "Con varias versiones, cambia entre una columna (una debajo de otra) y varias columnas (lado a lado). Un icono de dos columnas indica que ahora hay una columna; tóquelo para varias.",
@@ -3464,6 +3490,10 @@ ${names}`,
     rubySize: 'Mostrar pronunciación', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: 'Si descargó 和合本简体拼音 o 口語訳(ふりがな), el texto muestra pinyin sobre la Versión Unión china (simplificada) y furigana sobre la Biblia japonesa coloquial. Elija el tamaño respecto al texto, o Desactivado.', // 앱 text_pref_ruby_summary
     rubyOff: 'Desactivado', // 앱 text_ruby_off
+    appFont: 'Fuente de la app', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: 'Usa la fuente definida para la Biblia principal (en la ventana de su punto de color) en menús, listas y ventanas. Con «Todas las versiones también», las Biblias paralelas, los textos interlineales y los comentarios también la usan. Si la Biblia principal no tiene fuente, se mantiene la predeterminada.',
+    appFontOptions: ['Desactivado', 'Textos de la app', 'Todas las versiones también'], // off · ui · all
+    appFontNone: (n) => `La Biblia principal (${n}) no tiene fuente. Toque su punto de color para elegir una.`,
     scrollHandle: "Asa de desplazamiento", // text_scroll_handle
     scrollHandleHint: "Cuando hay cuadros de comentario o interlineales en la pantalla, aparece un pequeño círculo. Arrástrelo para desplazar toda la pantalla en lugar del cuadro. Manténgalo pulsado para moverlo, o suéltelo en la papelera de abajo para desactivarlo.", // text_scroll_handle_summary
     scrollHandleRemoved: "Asa de desplazamiento desactivada. Puede volver a activarla en el menú rápido o en Ajustes.", // text_scroll_handle_removed
@@ -4040,6 +4070,7 @@ ${names}`,
       words_ltr: "Liga ou desliga colocar a partir da esquerda as palavras originais da direita para a esquerda, como o hebraico. Um ícone riscado indica que está ligado. Vem ligado se o idioma do dispositivo (navegador) é lido da esquerda para a direita.",
       scroll_handle: "Liga ou desliga o círculo (alça de rolagem) que rola a tela inteira quando há caixas de comentário ou interlineares. Um ícone riscado indica que está ligado.",
       ruby: 'Alterna o tamanho da pronúncia (pinyin, furigana): desativado, 50%, 60%, 70%, 80% e de novo desativado. Aparece se você baixou 和合本简体拼音 ou 口語訳(ふりがな).',
+      app_font: 'Alterna a fonte do app: Desativado → Textos do app (menus, listas e janelas na fonte da Bíblia principal) → Todas as versões também (Bíblias paralelas, textos interlineares e comentários também). Igual a Tema e texto › Fonte do app.',
       bar_bottom: "Move a barra de livro/capítulo para baixo ou para cima da tela. A seta mostra para onde vai.",
       verse_after_book: "Define se a janela de versículos abre logo depois de escolher livro e capítulo com o botão do livro. Um ícone riscado indica que está ligado.",
       one_column: "Com várias versões, alterna entre uma coluna (uma abaixo da outra) e várias colunas (lado a lado). Um ícone de duas colunas indica uma coluna agora; toque para várias.",
@@ -4104,6 +4135,10 @@ ${names}`,
     rubySize: 'Mostrar pronúncia', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: 'Se você baixou 和合本简体拼音 ou 口語訳(ふりがな), o texto mostra pinyin sobre a Versão União chinesa (simplificada) e furigana sobre a Bíblia japonesa coloquial. Escolha o tamanho em relação ao texto, ou Desativado.', // 앱 text_pref_ruby_summary
     rubyOff: 'Desativado', // 앱 text_ruby_off
+    appFont: 'Fonte do app', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: 'Usa a fonte definida para a Bíblia principal (na janela do ponto de cor dela) nos menus, listas e janelas. Com “Todas as versões também”, as Bíblias paralelas, os textos interlineares e os comentários também a usam. Se a Bíblia principal não tiver fonte, fica a fonte padrão.',
+    appFontOptions: ['Desativado', 'Textos do app', 'Todas as versões também'], // off · ui · all
+    appFontNone: (n) => `A Bíblia principal (${n}) não tem fonte. Toque no ponto de cor dela para escolher uma.`,
     scrollHandle: "Alça de rolagem", // text_scroll_handle
     scrollHandleHint: "Quando há caixas de comentário ou interlineares na tela, aparece um pequeno círculo. Arraste-o para rolar a tela inteira em vez da caixa. Toque e segure para movê-lo ou solte-o na lixeira embaixo para desativá-lo.", // text_scroll_handle_summary
     scrollHandleRemoved: "Alça de rolagem desativada. Você pode ativá-la de novo no menu rápido ou em Configurações.", // text_scroll_handle_removed
@@ -4681,6 +4716,7 @@ ${names}`,
       words_ltr: "Active ou désactive le placement depuis la gauche des mots originaux de droite à gauche, comme l'hébreu. Une icône barrée indique que c'est actif. Activé par défaut si la langue de l'appareil (navigateur) se lit de gauche à droite.",
       scroll_handle: "Active ou désactive le cercle (poignée de défilement) qui fait défiler tout l’écran quand des cadres de commentaire ou d’interlinéaire sont affichés. Une icône barrée indique que c’est actif.",
       ruby: 'Fait tourner la taille de la prononciation (pinyin, furigana) : désactivé, 50 %, 60 %, 70 %, 80 %, puis de nouveau désactivé. Apparaît si vous avez téléchargé 和合本简体拼音 ou 口語訳(ふりがな).',
+      app_font: 'Fait défiler la police de l’app : Désactivé → Textes de l’app (menus, listes et fenêtres dans la police de la Bible principale) → Toutes les versions aussi (Bibles parallèles, textes interlinéaires et commentaires aussi). Comme Thème et texte › Police de l’app.',
       bar_bottom: "Place la barre livre/chapitre en bas ou en haut de l’écran. La flèche montre où elle ira.",
       verse_after_book: "Choisit si la fenêtre des versets s’ouvre juste après le choix du livre et du chapitre avec le bouton du livre. Une icône barrée indique que c’est actif.",
       one_column: "Avec plusieurs versions, passe d’une colonne (l’une sous l’autre) à plusieurs colonnes (côte à côte). Une icône à deux colonnes indique une colonne maintenant ; touchez-la pour plusieurs.",
@@ -4745,6 +4781,10 @@ ${names}`,
     rubySize: 'Afficher la prononciation', // 앱 text_pref_ruby(설정 '발음 표시' 크기)
     rubySizeHint: 'Si vous avez téléchargé 和合本简体拼音 ou 口語訳(ふりがな), le texte affiche le pinyin au-dessus de la Version de l\'Union chinoise (simplifiée) et les furigana au-dessus de la Bible japonaise en langue courante. Choisissez la taille par rapport au texte, ou Désactivé.', // 앱 text_pref_ruby_summary
     rubyOff: 'Désactivé', // 앱 text_ruby_off
+    appFont: 'Police de l’app', // 앱 text_pref_app_font(2027-01-01 JC)
+    appFontHint: 'Utilise la police définie pour la Bible principale (dans la fenêtre de son point de couleur) pour les menus, listes et fenêtres. Avec « Toutes les versions aussi », les Bibles parallèles, les textes interlinéaires et les commentaires l’utilisent aussi. Si la Bible principale n’a pas de police, la police par défaut reste.',
+    appFontOptions: ['Désactivé', 'Textes de l’app', 'Toutes les versions aussi'], // off · ui · all
+    appFontNone: (n) => `La Bible principale (${n}) n’a pas de police. Touchez son point de couleur pour en choisir une.`,
     scrollHandle: "Poignée de défilement", // text_scroll_handle
     scrollHandleHint: "Quand des cadres de commentaire ou d’interlinéaire sont à l’écran, un petit cercle apparaît. Faites-le glisser pour faire défiler tout l’écran au lieu du cadre. Appuyez longuement pour le déplacer, ou déposez-le sur la corbeille en bas pour le désactiver.", // text_scroll_handle_summary
     scrollHandleRemoved: "Poignée de défilement désactivée. Vous pouvez la réactiver dans le menu rapide ou les Réglages.", // text_scroll_handle_removed

@@ -66,9 +66,13 @@ body {
   min-height: 100dvh;
   background: var(--page-bg);
   color: var(--fg);
-  font-family: var(--base-font);
+  /* 앱 글꼴(js/appFont.js, 2027-01-01 JC): '화면 글씨에'면 --ui-font가 읽을 성경 글꼴. 본문 자리는 아래에서 기본 글꼴로 되돌린다 */
+  font-family: var(--ui-font, var(--base-font));
   line-height: 1.7;
 }
+/* 본문(역본 줄·주석·원문분해·관주 미리 보기·검색 결과)은 역본마다의 글꼴, 없으면 기본 글꼴(앱 글꼴 '화면 글씨에'를 넣지 않음) */
+#verses, #cmtBody, #ilPopupBody, .cmt-preview, #searchResults { font-family: var(--base-font); }
+input, textarea { font-family: inherit; }
 button, select { font: inherit; color: inherit; }
 button {
   min-height: 40px;

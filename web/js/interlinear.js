@@ -1343,6 +1343,7 @@ export function createInterlinear(ctx) {
       items, checked, mainName: displayName(il.text.meta, tag), S, label: ctx.label, scroller: $('ilBoxBody'),
       foot: footKinds(vers.filter(isLla).map(metaOf), (names) => pickLang(names, tag), S.ilSecOther),
       colorOf: ctx.colorOf,
+      lookOf: ctx.nameLook,
       onDot: async (it) => { if (await ctx.pickColor(it)) moved = true; },
       onVersionOrder: (keys) => {
         moved = true;

@@ -258,6 +258,11 @@ export function createCommentary(ctx) {
     }
     mirrorArrows(arrows);
     $body.lang = v.lang || '';
+    // 주석마다 정한 글꼴·굵게·기울임(앱 CommentaryPopup과 같게, 2027-01-01 JC: 웹 주석 창은 따르지 않았다). 장 개요·책 해설 탭도 이 칸
+    const look = ctx.verLook(code);
+    $body.style.fontFamily = look.font || '';
+    $body.style.fontWeight = look.style.bold ? 'bold' : '';
+    $body.style.fontStyle = look.style.italic ? 'italic' : '';
     select(openTab > 0 && contents[openTab] ? openTab : 0); // 본문 화면 주석 상자의 장 개요·책 해설 단추로 열면 그 탭
 
     popVerse = verse;
@@ -418,6 +423,7 @@ export function createCommentary(ctx) {
         if (versions.length > 1) body.append(el('h4', null, v.name));
         const block = el('div');
         if (v.lang) block.lang = v.lang;
+        block.style.fontFamily = ctx.verLook(v.code).font || ''; // 역본마다 정한 글꼴(2027-01-01 JC: 기본 글꼴로만 나왔다)
         for (let c = p.chapter; c <= p.chapterEnd && !cut; c++) {
           let rows;
           try {

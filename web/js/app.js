@@ -24,6 +24,7 @@ import {
 } from './parallelNames.js';
 import { openColorPicker } from './colorPicker.js';
 import { fontCss } from './fonts.js';
+import { APP_FONTS, appFontMode, uiFontId, verFontId } from './appFont.js';
 import { openFontPicker } from './fontPicker.js';
 import { idLabel } from './fontCatalog.js';
 import { createCommentary } from './commentaryView.js';
@@ -175,7 +176,7 @@ const hadDataBefore = (() => {
 // 시작할 때 본 공지 번호(도움말 공지 탭이 공지 창보다 먼저 열려도 새 사용자를 가리게)
 const releaseSeenAtStart = (() => { try { return localStorage.getItem(RELEASE_SEEN_KEY); } catch { return null; } })();
 const prefs = loadPrefs();
-// prefs: { pos: {book, chapter}, fontSize, versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기), menuIcons(☰ 메뉴를 아이콘으로, 메인 메뉴 설정 창의 체크),
+// prefs: { pos: {book, chapter}, fontSize, appFont('off'|'ui'|'all', 앱 글꼴 js/appFont.js), versions: [{code, url, name, lang}], oneColumn, started, barTop, menuReverse(바가 아래일 때 ☰ 메뉴 뒤집기), menuIcons(☰ 메뉴를 아이콘으로, 메인 메뉴 설정 창의 체크),
 //          versionBookNames(역본의 책 이름, 기본 끔), fontColor, bgColor, navBar(앱 값 1~8), navUnit('verse'|'page'|'chapter'),
 //          navPos('right-middle'|'right-bottom'|'left-middle'|'left-bottom', 웹에만. 기본 오른쪽 아래),
 //          numSide('auto'|'left'|'right'), verseAlign('auto'|'left'|'right'|'center')(웹에만, verseLayout.js. 없으면 자동),
@@ -260,8 +261,9 @@ const il = createInterlinear({
   lineLook: (key) => ({
     color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
     style: verStyleOf(prefs.verStyle, key),
-    font: fontCss(verStyleOf(prefs.verStyle, key).font), // CSS font-family('' = 기본)
+    font: verFontCss(key), // CSS font-family('' = 기본). 앱 글꼴 '모든 역본까지'면 읽을 성경 글꼴
   }),
+  nameLook: (key) => nameLook(key), // 함께 읽을 성경 창 이름의 본문 모양
   /** 줄 이름 표에 쓸 이름: 짧은 이름(색 점 창)이 있으면 그것 */
   shortNameOf: (key) => verStyleOf(prefs.verStyle, key).shortName,
   /** 함께 읽을 성경 이름 설정(앱 parallel_names_preference·parallel_names_pos_preference) */
@@ -297,6 +299,8 @@ const cmt = createCommentary({
   S, NAMES, prefs, savePrefs, label, showToast, placeVerseAbove, cachedBlob, getLocal, chapterRows, jumpTo, screenRoom, moveTo,
   versions: async () => pickableVersions(versionList, cachedSet, [], cacheOk),
   readingVersions: () => prefs.versions, // 참조 미리 보기에 쓸 역본(주석은 거기서 뺀다)
+  // 주석 창 글·관주 미리 보기의 글자 모양과 글꼴(앱 글꼴 '모든 역본까지'면 읽을 성경 글꼴)
+  verLook: (code) => ({ style: verStyleOf(prefs.verStyle, code), font: verFontCss(code) }),
   closeInterlinear: () => il.closePopup(),
   // 원문 탭: 주석 팝업은 본문 화면에서만 열리므로 절 수는 지금 본문의 것(원문분해 팝업과 같다)
   hasOriginal: (book0, chapter, verse) => il.hasOriginal(book0, chapter, verse, $verses.childElementCount),
@@ -410,7 +414,7 @@ const quickName = (m) => ({
   theme_next: S.themeNext, bookmarks: S.bookmarks, highlights: S.myHighlights, memos: S.myMemos, read_table: S.readStats,
   fullscreen: S.quickFullscreen, keep_on: S.keepOn, nav: S.navBar, swipe: S.swipeChapter, swipe_anim: S.swipeAnim,
   audio_read: S.ttsReadCheck, divider: S.verseDivider, words_ltr: S.wordsLtr, scroll_handle: S.scrollHandle, ruby: S.rubySize,
-  download: S.download,
+  download: S.download, app_font: S.appFont,
 })[m];
 const svgIcon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // 아이콘은 앱 퀵 메뉴 그림 그대로(2026-12-21 JC). js/quickIcons.js는 tools/app-quick-icons.js가 앱 res/drawable/ic_quick_*.xml에서
@@ -462,6 +466,10 @@ function quickSetIcon(m) {
     }
     case 'ruby': // 80%면 다음이 끔이라 빗금(앱 QuickMenu.icon)
       return appQuickIcon(rubySize(prefs.rubySize) >= 80 ? 'ruby_off' : 'ruby');
+    case 'app_font': { // 다음 값의 모양: 적용 안 함이면 화면 글씨(창 틀 T), 화면 글씨면 모든 역본(T와 본문 줄), 모든 역본이면 빗금
+      const now = appFontMode(prefs.appFont);
+      return appQuickIcon(now === 'ui' ? 'app_font_all' : now === 'all' ? 'app_font_off' : 'app_font');
+    }
     case 'par_names_pos': // 다음 값의 모양: 지금 절 위 한 줄이면 글 앞 아이콘
       return appQuickIcon(namesPref(prefs.parNamesWhen, prefs.parNamesWhere).where === WHERE_LINE ? 'names_inline' : 'names_where');
     default: return appQuickIcon(appName(m));
@@ -682,6 +690,16 @@ function quickToggle(m) {
     $('setWordsLtr').checked = prefs.wordsLtr;
     render();
     showToast(S.quickOnOff(S.wordsLtr, prefs.wordsLtr));
+  } else if (m === 'app_font') {
+    // 앱 글꼴(2027-01-01 JC, 앱 QuickMenu app_font): 적용 안 함 → 화면 글씨에 → 모든 역본까지
+    prefs.appFont = nextValue(APP_FONTS, appFontMode(prefs.appFont));
+    savePrefs();
+    $('setAppFont').value = prefs.appFont;
+    applyAppFont();
+    render();
+    const main = prefs.versions[0];
+    if (prefs.appFont !== 'off' && !mainFontId()) showToast(S.appFontNone(main?.name || main?.code || ''));
+    else showToast(`${S.appFont}: ${S.appFontOptions[APP_FONTS.indexOf(prefs.appFont)]}`);
   } else if (m === 'ruby') {
     prefs.rubySize = nextValue(RUBY_SIZES, rubySize(prefs.rubySize));
     savePrefs();
@@ -1142,6 +1160,7 @@ async function render() {
   const slide = slideDir; // 이번 그리기에만 쓴다(뒤로 가기 등 다른 길로 그릴 때는 움직이지 않게)
   slideDir = null;
   clearSelection(); // 다른 장(또는 다른 역본)에서 고른 절이 남지 않게
+  applyAppFont(); // 읽을 성경이나 그 글꼴이 바뀌었을 수 있다(앱 글꼴)
   if (il.on) { // 원문분해보기 모드: 바·이동 버튼·메모판은 그대로 두고 본문만 interlinear.js가 그린다
     il.render(slide);
     return;
@@ -1348,13 +1367,13 @@ function colorVerses(root = $verses, codes = shown.codes) {
   const bg = cssColorToHex(getComputedStyle(document.body).backgroundColor);
   const colors = (codes || []).map((c) => readableColor(verOrderOf(verOrder, c)?.color, bg) || '');
   // 역본별 글자 모양(굵게·기울임·크기, 함께 읽을 성경 창의 색 점에서 정함, 앱 VerStyle 2026-12-19). 본문 글에만(절 번호는 그대로)
-  const styles = (codes || []).map((c) => verStyleOf(prefs.verStyle, c));
+  const styles = (codes || []).map((c) => ({ ...verStyleOf(prefs.verStyle, c), css: verFontCss(c) }));
   const put = (node, st) => {
     if (!node) return;
     node.style.fontWeight = st.bold ? 'bold' : '';
     node.style.fontStyle = st.italic ? 'italic' : '';
     node.style.fontSize = st.size === 100 ? '' : st.size + '%';
-    node.style.fontFamily = fontCss(st.font); // 역본별 글꼴(앱 VerFont 2026-12-27)
+    node.style.fontFamily = st.css; // 역본별 글꼴(앱 VerFont 2026-12-27), 앱 글꼴 '모든 역본까지'면 읽을 성경 글꼴
   };
   if (colors.length === 1) {
     for (const li of root.children) {
@@ -1381,6 +1400,30 @@ function verIndex(cell, n) {
 /** 역본(또는 원문분해 본문) 언어: 글꼴 고르기 창 맨 앞 글꼴 묶음. 목록 항목에 없으면(원문분해 창의 목록) 찾아본다 */
 const verLangOf = (item) => item.lang || (isLla(item.key) ? il.readingTexts().find((t) => t.key === item.key)?.lang
   : versionList.find((v) => v.code === item.key)?.lang) || '';
+
+// ---- 앱 글꼴(js/appFont.js, 2027-01-01 JC, 앱 AppFont) ----
+/** 읽을 성경에 정한 글꼴 저장 값('' = 없음) */
+const mainFontId = () => verStyleOf(prefs.verStyle, prefs.versions[0]?.code || '').font || '';
+/** 역본(주석·원문분해 본문 포함) 글에 쓸 CSS font-family('' = 기본): 앱 글꼴 '모든 역본까지'면 읽을 성경 글꼴 */
+function verFontCss(key) {
+  return fontCss(verFontId(prefs.appFont, verStyleOf(prefs.verStyle, key).font, mainFontId()));
+}
+/** 고르기 창(읽을 성경·함께 읽을 성경) 역본 이름의 모양: 본문에 보이는 색·글꼴·굵게·기울임(앱 PickList.row, 2027-01-01 JC) */
+function nameLook(key) {
+  const st = verStyleOf(prefs.verStyle, key);
+  return {
+    color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
+    font: verFontCss(key),
+    bold: !!st.bold,
+    italic: !!st.italic,
+  };
+}
+/** 화면 글씨의 글꼴(--ui-font). 읽을 성경·그 글꼴·설정이 바뀌면 다시 부른다(applyView) */
+function applyAppFont() {
+  const css = fontCss(uiFontId(prefs.appFont, mainFontId()));
+  if (css) document.documentElement.style.setProperty('--ui-font', css);
+  else document.documentElement.style.removeProperty('--ui-font');
+}
 
 /** 메모책 글꼴(앱 VerFont.memoKey, 2026-12-27 JC): 기기 설정 prefs.memoFonts {메모책 uid: 저장 값}. CSS font-family('' = 기본) */
 const memoFontCss = (uid) => fontCss(prefs.memoFonts?.[uid || DEFAULT_MEMO_BOOK] || '');
@@ -4723,6 +4766,7 @@ function applyView() {
   root.style.setProperty('--version-gap', gap.version + 'em');
   root.style.setProperty('--stacked-gap', gap.stacked + 'em');
   root.classList.toggle('verse-divider', !!prefs.verseDivider);
+  applyAppFont();
   const ui = uiScheme(prefs.bgColor);
   root.classList.toggle('ui-dark', ui === 'dark');
   root.classList.toggle('ui-light', ui === 'light');
@@ -5210,6 +5254,7 @@ function openSettings(page = '') {
   $('setDivider').checked = !!prefs.verseDivider;
   $('setWordsLtr').checked = wordsLtr(prefs.wordsLtr, uiRtl());
   $('setRubySize').value = String(rubySize(prefs.rubySize));
+  $('setAppFont').value = appFontMode(prefs.appFont);
   $('setScrollHandle').checked = prefs.scrollHandle !== false;
   const pp = popupPrefs(prefs);
   $('setPopupBg').value = pp.bg;
@@ -6297,6 +6342,7 @@ function drawVerList() {
   const one = createPickList({
     items, checked, single: true, mainName: '', foot: [], scroller: $('verBody'), S, label,
     colorOf: verDotColor,
+    lookOf: nameLook,
     onChange: () => {
       draft = [...checked];
       updateDraft();
@@ -6330,7 +6376,7 @@ let shownCmtKey = '';
 const ctxLook = (key) => ({
   color: readableColor(verOrderOf(verOrder, key)?.color, cssColorToHex(getComputedStyle(document.body).backgroundColor)) || '',
   style: verStyleOf(prefs.verStyle, key),
-  font: fontCss(verStyleOf(prefs.verStyle, key).font),
+  font: verFontCss(key),
 });
 
 /**
@@ -6376,6 +6422,7 @@ function drawPickList(bibles, commentaries) {
   pp.list = createPickList({
     items, checked, mainName: main?.name || '', foot: il.footFor(items.map((it) => it.key)), scroller: $('verBody'), S, label,
     colorOf: verDotColor,
+    lookOf: nameLook,
     onDot: async (it) => { if (await pickVerColor(it)) pp.moved = true; },
     onVersionOrder: (keys) => {
       pp.moved = true;
@@ -7997,6 +8044,17 @@ $('setWordsLtrHint').textContent = S.wordsLtrHint;
 $('setWordsLtr').addEventListener('change', (e) => {
   prefs.wordsLtr = e.target.checked;
   savePrefs();
+  render();
+});
+// 설정 > 테마와 글자 '앱 글꼴'(앱 app_font_preference, 2027-01-01 JC): 적용 안 함 · 화면 글씨에 · 모든 역본까지
+$('appFontLabel').textContent = S.appFont;
+$('appFontHint').textContent = S.appFontHint;
+$('setAppFont').append(...APP_FONTS.map((v, i) => option(v, S.appFontOptions[i])));
+$('setAppFont').addEventListener('change', (e) => {
+  prefs.appFont = appFontMode(e.target.value);
+  savePrefs();
+  applyAppFont();
+  applyQuick();
   render();
 });
 // 설정 > 테마와 글자 '발음 표시'(앱 ruby_size_preference): 끔·50~80%

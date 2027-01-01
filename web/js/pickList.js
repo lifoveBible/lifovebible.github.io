@@ -23,6 +23,8 @@ const el = (tag, cls, text) => {
  * @param {((keys: string[]) => void)|null} o.onCommentOrder 주석 줄 차례. null이면 주석 줄은 옮길 수 없다
  * @param {() => void} [o.onChange] 체크가 바뀌었을 때
  * @param {(key: string) => string} [o.colorOf] 색 점의 색(CSS). 빈 글이면 본문 글자색. 없으면 색 점을 두지 않는다
+ * @param {(key: string) => {color: string, font: string, bold: boolean, italic: boolean}} [o.lookOf] 이름을 본문에 보이는 모양으로
+ *   (역본 색·글꼴·굵게·기울임, 앱 PickList.row 2027-01-01 JC). 글꼴이 없으면 기본 글꼴(앱 글꼴 '화면 글씨에'를 넣지 않음)
  * @param {(item: object) => Promise<any>} [o.onDot] 색 점을 눌렀을 때(색 창). 끝나면 점 색을 다시 칠한다
  * @param {boolean} [o.single] 하나만 고르기(읽을 성경 선택, 앱 pickText의 PickList single). 맨 위 '읽을 성경' 줄과 모두 해제는 없고
  *   고른 이름 줄을 늘 보인다(앱 chosenLine)
@@ -82,6 +84,7 @@ export function createPickList(o) {
       dot.addEventListener('click', async () => {
         await o.onDot?.(it);
         paintDots();
+        paintNames(); // 색 창에서 바꾼 색·글꼴·모양을 이름에도 바로
       });
       li.append(dot);
     }
@@ -226,7 +229,21 @@ export function createPickList(o) {
     }
   }
 
+  /** 이름을 본문 모양으로(lookOf). 크기는 줄 높이가 고르게 그대로. 굵게가 아니면 비워 두어 읽을 성경 창의 고른 줄 굵게(css)가 남는다 */
+  function paintNames() {
+    if (!o.lookOf) return;
+    for (const li of rows()) {
+      const n = li.querySelector('.pick-name');
+      const lk = o.lookOf(li.dataset.key);
+      n.style.color = lk.color || '';
+      n.style.fontFamily = lk.font || 'var(--base-font)';
+      n.style.fontWeight = lk.bold ? 'bold' : '';
+      n.style.fontStyle = lk.italic ? 'italic' : '';
+    }
+  }
+
   paintDots();
+  paintNames();
   refresh();
   return {
     el: wrap,

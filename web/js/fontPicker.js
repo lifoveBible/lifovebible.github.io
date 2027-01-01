@@ -51,7 +51,7 @@ export function openFontPicker(o) {
       const b = el('button', 'font-row' + (id === current ? ' on' : ''));
       b.type = 'button';
       const name = el('span', 'font-name', (id === current ? '✓ ' : '') + text);
-      if (family) name.style.fontFamily = family;
+      name.style.fontFamily = family || 'var(--base-font)'; // 글꼴 이름은 그 글꼴로, 기본은 기본 글꼴(앱 글꼴을 넣지 않음)
       b.append(name);
       if (extra) b.append(extra);
       b.addEventListener('click', () => done(id));

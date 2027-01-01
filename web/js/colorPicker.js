@@ -58,7 +58,7 @@ export function openColorPicker(o) {
     sample.style.fontWeight = style.bold ? 'bold' : '';
     sample.style.fontStyle = style.italic ? 'italic' : '';
     sample.style.fontSize = (o.basePx * style.size) / 100 + 'px';
-    sample.style.fontFamily = fontCss(style.font);
+    sample.style.fontFamily = fontCss(style.font) || 'var(--base-font)'; // 이 역본 자신의 글꼴(앱 글꼴을 넣지 않고)
   };
 
   if (style && !o.boxed) {
