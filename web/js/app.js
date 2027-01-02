@@ -3403,19 +3403,32 @@ label($('ttsPrev'), S.prev);
 label($('ttsNext'), S.next);
 label($('ttsStop'), S.ttsStop);
 
+// ▶·❚❚·■ 글자는 글꼴 줄 상자에서 위로 떠 보여(2027-01-02 JC) 그림으로(Material play_arrow·pause·stop)
+// 함수 선언(끌어올림)이라 이 줄보다 앞에서 showTtsBtn이 불려도 된다(const였다면 uiRtl 때처럼 시작이 멈출 수 있음)
+function ttsSvg(kind, size = 24) {
+  const d = { play: 'M8 5v14l11-7z', pause: 'M6 19h4V5H6zm8-14v14h4V5z', stop: 'M6 6h12v12H6z' }[kind];
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+}
+$('ttsStop').innerHTML = ttsSvg('stop');
+
 function showTtsBtn() {
   $ttsBtn.hidden = !synth || prefs.ttsButton === false;
   if (tts) {
     $ttsBtn.textContent = speedLabel(ttsRate());
     label($ttsBtn, S.ttsSpeed(speedLabel(ttsRate())));
   } else {
-    $ttsBtn.textContent = '▶︎';
+    // ▶ 글자는 글꼴 줄 상자에서 위로 떠 보여(2027-01-02 JC) 그림으로
+    $ttsBtn.innerHTML = ttsSvg('play', 20);
     label($ttsBtn, selected.size ? S.ttsPlayVerse : S.ttsPlay);
   }
   $ttsBtn.classList.toggle('from-verse', !tts && selected.size > 0);
   $ttsBar.hidden = !tts;
   if (tts) {
-    $ttsPause.textContent = tts.paused ? '▶︎' : '❚❚';
+    const icon = tts.paused ? 'resume' : 'pause';
+    if ($ttsPause.dataset.icon !== icon) { // 읽는 동안 자주 불리므로 모양이 같으면 다시 넣지 않는다
+      $ttsPause.dataset.icon = icon;
+      $ttsPause.innerHTML = ttsSvg(tts.paused ? 'play' : 'pause');
+    }
     label($ttsPause, tts.paused ? S.ttsResume : S.ttsPause);
   }
 }
@@ -4781,13 +4794,15 @@ function applyView() {
   root.style.setProperty('--version-gap', gap.version + 'em');
   root.style.setProperty('--stacked-gap', gap.stacked + 'em');
   root.classList.toggle('verse-divider', !!prefs.verseDivider);
+  root.classList.toggle('night', !!prefs.night); // 책·장 바 단추 테두리 없애기(css)
   applyAppFont();
   const ui = uiScheme(prefs.bgColor);
   root.classList.toggle('ui-dark', ui === 'dark');
   root.classList.toggle('ui-light', ui === 'light');
   for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
     const dark = ui ? ui === 'dark' : m.media.includes('dark');
-    m.content = dark ? '#1e1e1e' : '#f6f6f6'; // --bar 색(브라우저 주소창·상태바)
+    // 책·장 바 색(본문 배경, 고르지 않았으면 --bg)과 같게(브라우저 주소창·상태바)
+    m.content = bg || (dark ? '#121212' : '#ffffff');
   }
   // 메모 글자색(앱 memocolor). 고르지 않았으면 css가 본문 글자색을 흐리게(--page-muted)
   const mc = validColor(prefs.memoColor);

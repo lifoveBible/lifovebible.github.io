@@ -103,16 +103,23 @@ select {
   flex-wrap: wrap-reverse;
   gap: 6px;
   padding: 6px 8px;
-  background: var(--bar);
-  border-top: 1px solid var(--line);
+  /* 책·장 바는 본문 배경·글자색(앱 InterlinearView.applyLook: header를 본문 배경색으로, 단추 글자는 본문 글자색).
+     전에는 --bar(밝게/어둡게 두 가지)라 세피아·녹색·남색 테마에서도 회색이었다(2027-01-02 JC) */
+  --bar-line: color-mix(in srgb, var(--page-fg) 20%, var(--page-bg));
+  background: var(--page-bg);
+  color: var(--page-fg);
+  border-top: 1px solid var(--bar-line);
 }
+.bar button { background: var(--page-bg); border-color: var(--bar-line); }
+/* 야간 모드: 단추 테두리 없이(앱: 눈부심 방지로 단추 바탕을 본문 배경색으로) */
+:root.night .bar button { border-color: transparent; }
 .bar-top .bar {
   top: 0;
   bottom: auto;
   order: 0;
   flex-wrap: wrap;
   border-top: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--bar-line);
 }
 .nav { display: flex; gap: 4px; flex: 1 1 200px; min-width: 0; }
 .tools { display: flex; gap: 4px; flex: none; justify-content: flex-end; }
@@ -153,7 +160,7 @@ select {
   font-variant-numeric: tabular-nums;
 }
 #verseNow { font-weight: 600; }
-#verseLast { color: var(--muted); border-top: 1px solid var(--line); min-width: 2.2em; text-align: center; }
+#verseLast { color: var(--page-muted); border-top: 1px solid var(--bar-line); min-width: 2.2em; text-align: center; }
 #verseLast:empty { display: none; }
 /* 읽음 체크 상자(앱 read_check). 라벨 전체를 눌러도 되게 칸을 키운다 */
 .read-check { flex: none; display: flex; align-items: center; justify-content: center; min-width: 34px; cursor: pointer; }
@@ -162,6 +169,9 @@ select {
 /* 음성 읽기 단추(앱 book_audio). 읽는 동안 "1.3x"처럼 속도가 보여도 폭이 그대로이게 */
 .tts-btn { flex: none; min-width: 44px; padding: 4px 4px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .tts-btn[hidden] { display: none; }
+/* 바·퀵 메뉴 단추의 그림은 block으로: inline이면 글자 기준선에 앉아 아래에 글자 내림 자리만큼 빈 곳이 생겨
+   그림이 위로 치우쳤다(2027-01-02 JC: 번개 아래 여백이 큼. 잰 값 위 5.4px, 아래 12.6px). ▶·☰ 글자도 같은 까닭으로 그림으로 바꿨다 */
+:is(#ttsBtn, #searchBtn, #menuBtn, .quick-pop .icon) > svg { display: block; margin: auto; }
 /* 절을 고르면 ▶가 '고른 절부터 듣기'임을 보이게 강조색으로 */
 .tts-btn.from-verse { color: var(--accent); border-color: var(--accent); }
 /* 음성 읽기 줄. 바 안의 한 줄(늘 다른 것들 뒤 order). 바가 아래면(wrap-reverse) 책·장 줄 위에, 위면 아래에 온다 */
