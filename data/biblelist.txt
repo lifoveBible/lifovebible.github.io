@@ -1,4 +1,4 @@
-304
+305
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027773
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018804
@@ -21,6 +21,7 @@ korbarnes,https://lifove-dl.lifovebible.workers.dev/data/korbarnes.lfa,반스 �
 korwesley,https://lifove-dl.lifovebible.workers.dev/data/korwesley.lfa,존 웨슬리 주석,ko,commentary,6065835
 korfamily,https://lifove-dl.lifovebible.workers.dev/data/korfamily.lfa,가정 성경 주석(신약),ko,commentary,1725707
 korlightfoot,https://lifove-dl.lifovebible.workers.dev/data/korlightfoot.lfa,라이트풋 탈무드 복음서 주석,ko,commentary,1151651
+korscofield,https://lifove-dl.lifovebible.workers.dev/data/korscofield.lfa,스코필드 관주 해설(1917),ko,commentary,1422741
 tsknkrv,https://lifove-dl.lifovebible.workers.dev/data/tsknkrv.lfa,관주,ko,commentary,10715176
 ckjv,https://lifove-dl.lifovebible.workers.dev/data/ckjv.lfa,中文英皇欽定本上帝版繁體,zh-TW,,1890242
 ckjvgod,https://lifove-dl.lifovebible.workers.dev/data/ckjvgod.lfa,中文英皇欽定本神版繁體,zh-TW,,1895551
@@ -63,7 +64,7 @@ family,https://lifove-dl.lifovebible.workers.dev/data/family.lfa,Family Bible No
 burkitt,https://lifove-dl.lifovebible.workers.dev/data/burkitt.lfa,Burkitt's Expository Notes (NT),en,commentary,2622951
 lightfoot,https://lifove-dl.lifovebible.workers.dev/data/lightfoot.lfa,Lightfoot: Gospels from the Talmud,en,commentary,918759
 luther,https://lifove-dl.lifovebible.workers.dev/data/luther.lfa,Luther's Commentary (selections),en,commentary,3884160
-scofield,https://lifove-dl.lifovebible.workers.dev/data/scofield.lfa,Scofield Reference Notes (1917),en,commentary,868205
+scofield,https://lifove-dl.lifovebible.workers.dev/data/scofield.lfa,Scofield Reference Notes (1917),en,commentary,868169
 arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,الكتاب المقدس (فاندايك),ar,,2289734
 arabicnav,https://lifove-dl.lifovebible.workers.dev/data/arabicnav.lfa,العربية(KetabElHayat),ar,,2561061
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Shqip(Bibla e Shenjtë),sq,,2035843
