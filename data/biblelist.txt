@@ -1,4 +1,4 @@
-303
+304
 kornkrv,https://lifove-dl.lifovebible.workers.dev/data/kornkrv.lfa,개역개정,ko,,2027773
 korrnksv,https://lifove-dl.lifovebible.workers.dev/data/korrnksv.lfa,새번역,ko,,2332564
 korhrv,https://lifove-dl.lifovebible.workers.dev/data/korhrv.lfa,개역한글,ko,,2018804
@@ -63,6 +63,7 @@ family,https://lifove-dl.lifovebible.workers.dev/data/family.lfa,Family Bible No
 burkitt,https://lifove-dl.lifovebible.workers.dev/data/burkitt.lfa,Burkitt's Expository Notes (NT),en,commentary,2622951
 lightfoot,https://lifove-dl.lifovebible.workers.dev/data/lightfoot.lfa,Lightfoot: Gospels from the Talmud,en,commentary,918759
 luther,https://lifove-dl.lifovebible.workers.dev/data/luther.lfa,Luther's Commentary (selections),en,commentary,3884160
+scofield,https://lifove-dl.lifovebible.workers.dev/data/scofield.lfa,Scofield Reference Notes (1917),en,commentary,868205
 arabic,https://lifove-dl.lifovebible.workers.dev/data/arabic.lfa,الكتاب المقدس (فاندايك),ar,,2289734
 arabicnav,https://lifove-dl.lifovebible.workers.dev/data/arabicnav.lfa,العربية(KetabElHayat),ar,,2561061
 albanian,https://lifove-dl.lifovebible.workers.dev/data/albanian.lfa,Shqip(Bibla e Shenjtë),sq,,2035843
